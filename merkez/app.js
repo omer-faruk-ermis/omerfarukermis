@@ -57,6 +57,11 @@ const P = {
   arsiv: '<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4"/>',
   dis: '<path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
   bekle: '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>',
+  sohbet: '<path d="M4.5 5.5h15v10h-9l-4.5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
+  atac: '<path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/>',
+  mikrofon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  telefon: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  daha: '<circle cx="5.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor"/>',
   sira: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4.5h1.5V8M4 8h3"/><path d="M4 13.5c.3-.9 1-1.4 1.8-1.4.9 0 1.5.6 1.5 1.3 0 1.2-3.3 1.8-3.3 3.6h3.4"/>',
   yukari: '<path d="m6 15 6-6 6 6"/>',
   tutamak: '<circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/>',
@@ -140,7 +145,7 @@ const S = {
   cikan: {}, // panelden kayıttan çıkarılan kurgu tarzları (Merkez işleyene kadar gizli)
   kurguRv: {}, // gönderilen kurgu revizeleri (iyimser)
 };
-const SEKMELER = [["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
+const SEKMELER = [["sohbet", "Sohbet"], ["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
 const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
 
 function kanal(k) {
@@ -335,7 +340,15 @@ function iskelet() {
   <main class="ana"><div id="sayfa"></div></main>
   <div class="dock" id="dock">
     <form class="komut" id="komut-form" autocomplete="off">
-      <div class="komut-kutu"><textarea id="komut" rows="1" placeholder="Merkez'e yaz" enterkeyhint="send" aria-label="Merkez'e yaz"></textarea><button class="gonder" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>
+      <div class="ek-satir" id="ek-satir" hidden></div>
+      <div class="komut-kutu">
+        <button type="button" class="ek-btn" data-e="foto-sec" title="Fotoğraf" aria-label="Fotoğraf ekle">${ik("atac")}</button>
+        <textarea id="komut" rows="1" placeholder="Merkez'e yaz" enterkeyhint="send" aria-label="Merkez'e yaz"></textarea>
+        <button type="button" class="ek-btn" data-e="ses-bas" title="Ses kaydı" aria-label="Ses kaydı">${ik("mikrofon")}</button>
+        <button class="gonder" title="Gönder" aria-label="Gönder">${ik("gonder")}</button>
+      </div>
+      <div class="kayit" id="kayit" hidden></div>
+      <input type="file" id="foto-girdi" accept="image/*" multiple hidden>
     </form>
     <nav class="alt-gez" data-nav aria-label="Bölümler"></nav>
   </div>
@@ -345,23 +358,22 @@ function iskelet() {
   // İçerik dock'un altında kalmasın: dock yüksekliği (komut kutusu büyüdükçe) değişkene yazılır
   const dock = $("#dock");
   new ResizeObserver(() => document.documentElement.style.setProperty("--dock", dock.offsetHeight + "px")).observe(dock);
+  // Sohbet akışı üst çubuğun hemen altından başlar
+  const ust = $("header.ust");
+  new ResizeObserver(() => document.documentElement.style.setProperty("--ust", Math.round(ust.getBoundingClientRect().bottom) + "px")).observe(ust);
   const ta = $("#komut");
   ta.value = LS.al("mz-taslak", "");
   boyutla(ta);
   ta.addEventListener("input", () => { LS.yaz("mz-taslak", ta.value); boyutla(ta); });
   ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); $("#komut-form").requestSubmit(); } });
-  $("#komut-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const m = ta.value.trim();
-    if (!m) return ta.focus();
-    try {
-      await komut("calis", { metin: m }, m);
-      ta.value = "";
-      LS.sil("mz-taslak");
-      boyutla(ta);
-      tost(ik("gonder") + "Gönderildi");
-    } catch (x) { tost(ik("hayir") + "Gönderilemedi", true, x.message); }
-  });
+  // Yazı kutusu her bölümde; dokununca Sohbet'e geçer (kullanıcı 2026-12-05: "direkt bir chat ekranı görülmeli")
+  const sohbeteGec = () => { if (S.sekme !== "sohbet") location.hash = "#sohbet"; };
+  ta.addEventListener("focus", sohbeteGec);
+  ta.addEventListener("pointerdown", sohbeteGec);
+  ta.addEventListener("click", sohbeteGec);
+  $("#foto-girdi").addEventListener("change", (e) => fotoEkle(e.target.files).finally(() => (e.target.value = "")));
+  $("#komut-form").addEventListener("submit", (e) => { e.preventDefault(); mesajGonder(); });
+  klavyeIzle();
 }
 const boyutla = (ta) => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
 
@@ -378,7 +390,7 @@ function sekmeSayisi(sek, k = "") {
 const baglantiIpucu = () => S.sonGorulme ? "Merkez son görülme: " + new Date(S.sonGorulme).toLocaleString("tr-TR") : "";
 const baglantiIc = () => `<i></i>${acik() ? "Merkez bağlı" : "Merkez kapalı"}${!acik() && S.sonGorulme ? `<small>${zaman(new Date(S.sonGorulme).toISOString())}</small>` : ""}`;
 const baglantiHtml = () => `<span class="baglanti ${acik() ? "acik" : "kapali"}" title="${esc(baglantiIpucu())}">${baglantiIc()}</span>`;
-const sekmeAdi = () => (SEKMELER.find((s) => s[0] === S.sekme) || SEKMELER[1])[1];
+const sekmeAdi = () => (SEKMELER.find((s) => s[0] === S.sekme) || ["onay", "Onay"])[1];
 
 // Başlık + bağlantı + toplam (seçili kanal ya da hepsi için video / foto / metin)
 function ustCiz() {
@@ -391,9 +403,9 @@ function ustCiz() {
   n.innerHTML = baglantiIc();
   $("#nabiz-nokta").className = a ? "acik" : "";
   $("#nabiz-nokta").title = a ? "Merkez bağlı" : "Merkez kapalı";
-  $("#baslik").innerHTML = `${sekmeAdi()}${d && S.sekme !== "kurgu" ? `<span>${say(sekmeSayisi(S.sekme, S.kanal))}</span>` : ""}`;
+  $("#baslik").innerHTML = S.sekme === "sohbet" ? `Sohbet${S.sh.ad ? `<small class="sh-ad" title="Merkez sohbeti">${esc(S.sh.ad)}</small>` : ""}` : `${sekmeAdi()}${d && S.sekme !== "kurgu" ? `<span>${say(sekmeSayisi(S.sekme, S.kanal))}</span>` : ""}`;
   const kb = $("#kanal-btn");
-  kb.hidden = !d || S.sekme === "kurgu";
+  kb.hidden = !d || ["kurgu", "sohbet"].includes(S.sekme);
   kb.innerHTML = (S.kanal ? rozet(S.kanal) : "Hepsi") + ik("asagi");
   if (d?.sayac) {
     const ks = S.kanal ? [S.kanal] : Object.keys(d.sayac);
@@ -401,21 +413,32 @@ function ustCiz() {
     $("#stok").innerHTML = `<h3>${S.kanal ? esc(kanalKisa(S.kanal)) + " toplam" : "Toplam"}</h3>` + [["video", "Video"], ["foto", "Foto"], ["metin", "Metin"]].map(([t, ad]) => `<span>${ad}</span><b>${say(top(t))}</b>`).join("");
   }
 }
+// Telefonda alt çubukta en çok 5 öğe: Depo ve Kurgu "Daha" altında (seçiliyse Daha onun adını alır)
+const DAHA = ["depo", "kurgu"];
 function navCiz() {
-  const html = SEKMELER.map(([id, ad]) => {
-    const n = id === "kurgu" ? 0 : sekmeSayisi(id, S.kanal);
+  const oge = ([id, ad]) => {
+    const n = ["kurgu", "sohbet"].includes(id) ? 0 : sekmeSayisi(id, S.kanal);
     const ak = S.sekme === id;
-    // Sıra: çalışan sayısı (yeşil) + sıradaki sayısı
+    // Sıra: çalışan sayısı (yeşil) + sıradaki sayısı; Sohbet: yanıt bekleyen mesaj
     const cal = id === "sira" ? siraIsler().filter((x) => CALISAN_D.includes(x.d)).length + (S.durum?.sira?.dg || []).length : 0;
-    return `<a href="#${id}" class="${ak ? "aktif" : ""} ${cal ? "cal-var" : ""}" ${ak ? 'aria-current="page"' : ""} ${id === "sira" ? `title="Çalışan ${cal} · sırada ${n}"` : ""}>${ik(id)}<span>${ad}</span>${cal ? `<i class="cal">${say(cal)}</i>` : ""}${n ? `<i>${n > 999 ? "999+" : say(n)}</i>` : ""}</a>`;
-  }).join("");
-  for (const el of $$("[data-nav]")) el.innerHTML = html;
+    const shN = id === "sohbet" ? shBekleyen().length : 0;
+    return `<a href="#${id}" class="${ak ? "aktif" : ""} ${cal ? "cal-var" : ""}" ${ak ? 'aria-current="page"' : ""} ${id === "sira" ? `title="Çalışan ${cal} · sırada ${n}"` : ""}>${ik(id)}<span>${ad}</span>${cal ? `<i class="cal">${say(cal)}</i>` : ""}${n ? `<i>${n > 999 ? "999+" : say(n)}</i>` : ""}${shN ? `<i class="cal">${shN}</i>` : ""}</a>`;
+  };
+  const tam = SEKMELER.map(oge).join("");
+  const dahaAk = DAHA.includes(S.sekme);
+  const dahaAd = dahaAk ? SEKMELER.find((s) => s[0] === S.sekme) : null;
+  const alt = SEKMELER.filter(([id]) => !DAHA.includes(id)).map(oge).join("") +
+    `<a href="#${dahaAk ? S.sekme : "daha"}" data-e="daha" class="${dahaAk ? "aktif" : ""}" aria-haspopup="dialog">${ik(dahaAk ? S.sekme : "daha")}<span>${dahaAd ? dahaAd[1] : "Daha"}</span></a>`;
+  for (const el of $$("[data-nav]")) { const h = el.classList.contains("alt-gez") ? alt : tam; if (el.dataset.son !== h) { el.innerHTML = h; el.dataset.son = h; } }
+}
+function dahaAc() {
+  cekmeceAc(`${cekmeceBas("Daha")}<div class="liste">${DAHA.map((id) => { const ad = SEKMELER.find((s) => s[0] === id)[1]; const n = id === "kurgu" ? (S.durum?.kurgu || []).length : sekmeSayisi(id, S.kanal); return `<a class="satir ince" href="#${id}" data-e="kapat">${ik(id)}<span class="gov"><b>${ad}</b></span><small>${say(n)}</small></a>`; }).join("")}</div>`);
 }
 // Sol menüdeki kanal listesi (telefonda aynı seçim kanal düğmesinin açtığı tabloda)
 function kanalCiz() {
   const el = $("#kanallar");
   if (!el || !S.durum) return;
-  el.hidden = S.sekme === "kurgu";
+  el.hidden = ["kurgu", "sohbet"].includes(S.sekme);
   const sat = (k, ic, ad, uzun) => { const n = sekmeSayisi(S.sekme, k); return `<button class="kanal-satir ${S.kanal === k ? "aktif" : ""} ${n ? "" : "sifir"}" data-e="kanal" data-v="${k}" aria-pressed="${S.kanal === k}" title="${esc(uzun)}">${ic}<span>${ad}</span><b>${say(n)}</b></button>`; };
   el.innerHTML = sat("", ik("hepsi"), "Hepsi", "Tüm kanallar") + Object.keys(S.durum.kanallar).map((k) => sat(k, `<i class="nokta" style="--r:${esc(kanal(k).renk)}"></i>`, esc(kanalKisa(k)), kanal(k).ad)).join("");
 }
@@ -437,7 +460,8 @@ function ciz() {
     $("#sayfa").dataset.son = "";
     return;
   }
-  const f = { yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz }[S.sekme] || onayCiz;
+  const f = { sohbet: shSayfa, yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz }[S.sekme] || onayCiz;
+  document.documentElement.classList.toggle("sh-sayfa", S.sekme === "sohbet");
   const html = f();
   if ($("#sayfa").dataset.son !== html && !S.surukle) {
     $("#sayfa").innerHTML = html;
@@ -445,6 +469,7 @@ function ciz() {
     kapaklariBagla($("#sayfa"));
   }
   siraSecimCiz();
+  if (S.sekme === "sohbet") { shCiz(); if (!S.sh.sonOku) shYukle(); }
   if ($("#cekmece").classList.contains("acik") && cekmeceYenile) cekmeceYenile();
 }
 
@@ -604,6 +629,319 @@ function kurguCiz() {
   }
   const l = hepsi.filter((s) => s.tur === f);
   return ust + (l.length ? kurguIzgara(l, f) : bos("kurgu", "Tarz yok"));
+}
+
+// ---------- Sohbet (kullanıcı 2026-12-05: "Direkt bir chat ekranı görülmeli … fotoğraf falan da ekleyebilmeliyim, hatta ses kaydı
+// da yapabilmeliyim" · "Konuşmanın geçmişini bu arayüzde göremiyorum") ----------
+// Merkez'in aktif sohbetinin aynası: sohbet.json (son 30 mesaj, yazıyor) + sohbet-p<k>.json (eski sayfalar, yukarı kaydırınca).
+// Mesaj "calis" komutuyla gider (Çalış açıkken doğrudan sohbete, Beklet'te iş sırasına); ekler önce köprüye (gelen_yukle).
+S.sh = { m: new Map(), s: "", n: 0, ad: "", yz: 0, h: "", yok: false, sonOku: 0, sayfaYuk: false };
+S.ekler = [];
+const shBekleyen = () => S.komutlar.filter((k) => k.tur === "calis" && k.shGoster && !k.shGoruldu && Date.now() - new Date(k.zaman).getTime() < 6 * 3600e3);
+async function shYukle(zorla = false) {
+  if (!depo || (S.sh.yukleniyor && !zorla)) return;
+  S.sh.yukleniyor = true;
+  try {
+    const s = await depo.oku("sohbet.json");
+    S.sh.sonOku = Date.now();
+    if (!s) { S.sh.yok = "bos"; return shCiz(); }
+    const j = JSON.parse(s);
+    S.sh.yok = false;
+    if (j.h === S.sh.h && !zorla) return;
+    if (j.s !== S.sh.s) S.sh.m = new Map(), shDugum.clear(), (S.sh.altaKay = true);
+    Object.assign(S.sh, { s: j.s, n: j.n, ad: j.ad, yz: j.yz, h: j.h, sayfa: j.sayfa || 30 });
+    for (const x of j.m) S.sh.m.set(x.i, x);
+    shCiz();
+    ustCiz();
+  } catch (e) {
+    S.sh.yok = e.message === "ad" ? "kopru" : "hata";
+    shCiz();
+  } finally { S.sh.yukleniyor = false; }
+}
+async function shEskiYukle() {
+  const ilk = Math.min(...S.sh.m.keys());
+  if (S.sh.sayfaYuk || !isFinite(ilk) || ilk <= 0) return;
+  S.sh.sayfaYuk = true;
+  const akis = $("#sh-akis");
+  const once = akis.scrollHeight - akis.scrollTop;
+  try {
+    // Her seferinde en az ~30 eski mesaj (sayfa sınırı ortaya denk gelirse bir önceki sayfa da)
+    let eklenen = 0;
+    for (let tur = 0; tur < 2 && eklenen < 25; tur++) {
+      const en = Math.min(...S.sh.m.keys());
+      if (en <= 0) break;
+      const j = JSON.parse((await depo.oku(`sohbet-p${Math.floor((en - 1) / (S.sh.sayfa || 30))}.json`)) || "null");
+      if (j?.s !== S.sh.s) break;
+      for (const x of j.m) if (!S.sh.m.has(x.i)) S.sh.m.set(x.i, x), eklenen++;
+    }
+    shCiz(false);
+    akis.scrollTop = akis.scrollHeight - once; // okuduğun yer kaymasın
+  } catch {} finally { S.sh.sayfaYuk = false; }
+}
+// Sade markdown: başlık, madde, tablo, kalın/eğik/kod, bağlantı, kod bloğu; ```rapor mini kart; ```onay / ```metin bağlantı; görseller küçük
+function shMd(s) {
+  const satirIc = (t) => esc(t)
+    .replace(/!\[([^\]]*)\]\((d|g):([\w-]*)\)/g, (x, alt, tur, id) => tur === "d" && id ? `<img class="sh-gorsel" src="${esc(depo.gorselUrl(id))}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" data-e="sh-gorsel" data-id="${id}">` : `<span class="sh-gorsel yer">${ik("foto")}</span>`)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const blok = (dil, govde) => {
+    const ilk = () => { try { return JSON.parse(govde.trim().split("\n")[0] || govde); } catch { return null; } };
+    if (dil === "rapor") {
+      let j = null;
+      try { j = JSON.parse(govde); } catch {}
+      if (!j) return `<pre class="sh-kod">${esc(govde)}</pre>`;
+      const say2 = Object.entries(j.sayilar || {}).slice(0, 6);
+      return `<div class="sh-rapor"><b>${esc(j.baslik || "Rapor")}</b>${(j.ozet || []).length ? `<ul>${j.ozet.slice(0, 5).map((o) => `<li>${esc(typeof o === "string" ? o : o.metin || JSON.stringify(o))}</li>`).join("")}</ul>` : ""}${say2.length ? `<div class="sh-sayilar">${say2.map(([k, v]) => `<span><b>${esc(typeof v === "object" ? v.deger ?? JSON.stringify(v) : v)}</b>${esc(k)}</span>`).join("")}</div>` : ""}</div>`;
+    }
+    if (dil === "onay") { const j = ilk(); return j ? `<button class="sh-bag" data-e="sh-onay">${ik(j.not ? "kalem" : "onay")}<span>${j.not ? "Not listesi" : "Onay listesi"}: <b>${esc(j.b || "")}</b></span>${ik("asagi", "sag-ok")}</button>` : ""; }
+    if (dil === "metin") { const j = ilk(); return j ? `<button class="sh-bag" data-e="sh-metin" data-yol="${esc(j.dosya || "")}">${ik("metin")}<span>Metin: <b>${esc(j.b || "")}</b></span>${ik("asagi", "sag-ok")}</button>` : ""; }
+    return `<pre class="sh-kod">${esc(govde)}</pre>`;
+  };
+  let h = "";
+  const parca = String(s || "").replace(/\r/g, "").split(/```(\w*)[ \t]*\n?([\s\S]*?)```/);
+  for (let i = 0; i < parca.length; i++) {
+    if (i % 3 === 1) { h += blok(parca[i], parca[i + 1] || ""); i++; continue; }
+    const satirlar = parca[i].split("\n");
+    let liste = "", tablo = [];
+    const tabloBitir = () => {
+      if (!tablo.length) return;
+      const sat = tablo.filter((r) => !/^\s*\|?\s*:?-{2,}/.test(r)).map((r) => r.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|"));
+      h += `<div class="sh-tablo"><table>${sat.map((r, k) => `<tr>${r.map((c) => (k ? `<td>${satirIc(c.trim())}</td>` : `<th>${satirIc(c.trim())}</th>`)).join("")}</tr>`).join("")}</table></div>`;
+      tablo = [];
+    };
+    const listeBitir = () => { if (liste) (h += `</${liste}>`), (liste = ""); };
+    for (const l of satirlar) {
+      if (/^\s*\|.*\|\s*$/.test(l)) { listeBitir(); tablo.push(l); continue; }
+      tabloBitir();
+      const b = l.match(/^(#{1,4})\s+(.*)/);
+      const mad = l.match(/^\s*[-*•]\s+(.*)/);
+      const num = l.match(/^\s*\d+[.)]\s+(.*)/);
+      if (mad || num) {
+        const t = mad ? "ul" : "ol";
+        if (liste !== t) listeBitir(), (h += `<${t}>`), (liste = t);
+        h += `<li>${satirIc((mad || num)[1])}</li>`;
+        continue;
+      }
+      listeBitir();
+      if (b) h += `<h${Math.min(6, b[1].length + 2)}>${satirIc(b[2])}</h${Math.min(6, b[1].length + 2)}>`;
+      else if (l.trim()) h += `<p>${satirIc(l)}</p>`;
+    }
+    tabloBitir();
+    listeBitir();
+  }
+  return h;
+}
+const shSaat = (z) => (z ? new Date(z).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "");
+function shMesajHtml(x) {
+  if (x.r === "o") return `<div class="sh-oto" title="${esc(x.t)}">${ik("calis", "mini")}${esc(String(x.t).replace(/^\[Merkez bildirimi\]\s*/, "").split("\n")[0].slice(0, 120))}</div>`;
+  if (x.r === "c") return `<div class="sh-m sh-o">${shMd(x.t)}${x.c ? '<span class="sh-yaziyor" aria-label="Yazıyor"><i></i><i></i><i></i></span>' : ""}<small>${shSaat(x.z)}</small></div>`;
+  let t = x.r === "u" ? String(x.t).replace(/^\[uzak\]\s*/, "") : x.t;
+  // Ses mesajı: etiket + dosya satırı yerine "Ses 0:10" çipi, altında döküm
+  let ses = "";
+  t = t.replace(/\[uzak · ses(?: (\d+) sn)?\]\s*/g, (m, sn) => ((ses = `<span class="sh-ek">${ik("mikrofon", "mini")}Ses${sn ? " " + sure(+sn) : ""}</span>`), "")).replace(/^\(ses: [^)\n]+\)\s*$/gm, "");
+  return `<div class="sh-m sh-sen ${x.r === "u" ? "uzak" : ""}">${ses}${shMd(t)}<small>${x.r === "u" ? ik("telefon", "mini") : ""}${shSaat(x.z)}${x.a === "sirada" ? " · sırada" : ""}</small></div>`;
+}
+// Gönderilen, henüz sohbette görünmeyen mesajlar (gönderiliyor / bekliyor / döküm)
+function shBekleyenHtml(k) {
+  const s = k.sonuc;
+  const d = !s ? (acik() ? ["calis", "doner", "Gönderiliyor"] : ["kumsaat", "", "Merkez açılınca gidecek"]) : !s.ok ? ["hayir", "kirmizi", s.hata || "Gitmedi"] : s.bekliyor ? ["kumsaat", "sari", "Bekliyor"] : ["evet", "", "İletildi"];
+  return `<div class="sh-m sh-sen bekleyen">${k.metin ? `<p>${esc(k.metin)}</p>` : ""}${(k.ekOzet || []).map((e) => `<span class="sh-ek">${ik(e.tur === "ses" ? "mikrofon" : "foto", "mini")}${esc(e.ad)}</span>`).join("")}${(s?.dokum || []).map((t) => `<p class="sh-dokum">${ik("mikrofon", "mini")}${esc(t || "…")}</p>`).join("")}<small class="${d[1] === "doner" ? "" : d[1]}">${ik(d[0], "mini " + d[1])}${esc(d[2])}</small></div>`;
+}
+const shDugum = new Map();
+function shCiz(kaydir = true) {
+  const akis = $("#sh-akis");
+  if (!akis) return;
+  const altta = akis.scrollHeight - akis.scrollTop - akis.clientHeight < 160;
+  const l = [...S.sh.m.values()].sort((a, b) => a.i - b.i);
+  // Gönderdiğin mesaj sohbette göründüyse bekleyenden düşer
+  for (const k of shBekleyen()) {
+    const z = new Date(k.zaman).getTime() - 120e3;
+    const parca = String(k.metin || "").slice(0, 40);
+    if (l.some((x) => x.r === "u" && new Date(x.z).getTime() >= z && (parca ? x.t.includes(parca) : /\[uzak · ses|!\[foto/.test(x.t)))) k.shGoruldu = true;
+  }
+  LS.yaz("mz-komut", S.komutlar);
+  const ust = S.sh.yok === "kopru" ? bos("baglan", "Köprü güncellemesi gerekiyor") : S.sh.yok === "bos" ? bos("sohbet", "Sohbet henüz gelmedi") : !l.length ? `<div class="bos"><span class="yukleniyor"></span></div>` : "";
+  const enEski = l[0]?.i ?? 0;
+  const html = [`<div class="sh-bas">${enEski > 0 ? `<button class="btn" data-e="sh-eski">${ik("yukari")}<span>Önceki mesajlar</span><b class="say">${enEski}</b></button>` : ust}</div>`];
+  const yeni = [];
+  for (const x of l) {
+    const anah = x.i + "|" + x.t.length + "|" + (x.c || "") + "|" + (x.a || "") + "|" + x.t.slice(-40);
+    let d = shDugum.get(x.i);
+    if (!d || d.anah !== anah) {
+      const el = document.createElement("div");
+      el.innerHTML = shMesajHtml(x);
+      d = { anah, el: el.firstElementChild };
+      shDugum.set(x.i, d);
+    }
+    yeni.push(d.el);
+  }
+  const bek = shBekleyen().slice().reverse();
+  const sonC = l.at(-1);
+  const bekleyor = bek.some((k) => k.sonuc?.ok && !k.sonuc.bekliyor) && !(sonC?.r === "c" && sonC.c);
+  // DOM: üst + mesaj düğümleri (değişmeyen düğüme dokunulmaz) + bekleyenler
+  akis.querySelector(".sh-bas")?.remove();
+  akis.querySelector(".sh-son")?.remove();
+  const bas = document.createElement("div");
+  bas.innerHTML = html[0];
+  akis.prepend(bas.firstElementChild);
+  const mevcut = [...akis.children].filter((c) => !c.classList.contains("sh-bas"));
+  if (mevcut.length !== yeni.length || mevcut.some((c, i) => c !== yeni[i])) {
+    for (const c of mevcut) c.remove();
+    akis.append(...yeni);
+  }
+  const son = document.createElement("div");
+  son.className = "sh-son";
+  son.innerHTML = bek.map(shBekleyenHtml).join("") + (bekleyor || (S.sh.yz && !(sonC?.c)) ? '<div class="sh-m sh-o"><span class="sh-yaziyor" aria-label="Yazıyor"><i></i><i></i><i></i></span></div>' : "");
+  akis.append(son);
+  if (kaydir && (altta || S.sh.altaKay)) { akis.scrollTop = akis.scrollHeight; S.sh.altaKay = false; }
+  navCiz();
+}
+function shSayfa() {
+  return `<div class="sh" id="sh"><div class="sh-akis" id="sh-akis" aria-live="polite"></div></div>`;
+}
+// Sohbet açıkken yoklama: cevap yazılırken / bekleyen mesaj varken 4 sn, değilse 12 sn
+setInterval(() => {
+  if (S.sekme !== "sohbet" || document.hidden || !oturum.al() || !depo) return;
+  const sik = S.sh.yz || shBekleyen().length;
+  if (Date.now() - S.sh.sonOku > (sik ? 4e3 : 12e3)) shYukle();
+}, 2000);
+
+// Mesaj gönder: önce ekler köprüye (base64, foto ≤ 1600 px jpg, ses ≤ 10 dk), sonra tek "calis" komutu
+const b64 = (blob) => new Promise((coz, red) => { const r = new FileReader(); r.onload = () => coz(String(r.result).split(",")[1] || ""); r.onerror = red; r.readAsDataURL(blob); });
+let gonderiyor = false;
+async function mesajGonder() {
+  const ta = $("#komut");
+  const m = ta.value.trim();
+  if (S.kayit) return tost(ik("mikrofon") + "Önce kaydı bitir", true);
+  if (!m && !S.ekler.length) return ta.focus();
+  if (gonderiyor) return;
+  gonderiyor = true;
+  const btn = $("#komut-form .gonder");
+  btn.classList.add("bekle");
+  try {
+    const yuk = [];
+    for (const e of S.ekler) {
+      e.durum = "yukleniyor";
+      ekCiz();
+      const j = await depo.cagir("gelen_yukle", { ad: e.ad, mime: e.mime, veri: await b64(e.blob) });
+      yuk.push({ id: j.id, tur: e.tur, mime: e.mime, ...(e.sure ? { sure: Math.round(e.sure) } : {}) });
+      e.durum = "tamam";
+    }
+    const ekOzet = S.ekler.map((e) => ({ tur: e.tur, ad: e.tur === "ses" ? `Ses ${sure(e.sure)}` : "Foto" }));
+    await komut("calis", { metin: m, ...(yuk.length ? { ekler: yuk } : {}) }, m || ekOzet.map((e) => e.ad).join(", "));
+    Object.assign(S.komutlar[0], { metin: m, ekOzet, shGoster: 1 });
+    LS.yaz("mz-komut", S.komutlar);
+    for (const e of S.ekler) if (e.url) URL.revokeObjectURL(e.url);
+    S.ekler = [];
+    ekCiz();
+    ta.value = "";
+    LS.sil("mz-taslak");
+    boyutla(ta);
+    if (S.sekme !== "sohbet") location.hash = "#sohbet";
+    S.sh.altaKay = true;
+    shCiz();
+    setTimeout(() => shYukle(), 3000);
+  } catch (x) {
+    for (const e of S.ekler) if (e.durum === "yukleniyor") e.durum = "";
+    ekCiz();
+    tost(ik("hayir") + "Gönderilemedi", true, x.message === "islem" ? "Köprü güncellemesi gerekiyor" : x.message);
+  } finally {
+    gonderiyor = false;
+    btn.classList.remove("bekle");
+  }
+}
+const sure = (sn) => { sn = Math.round(sn || 0); return `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, "0")}`; };
+function ekCiz() {
+  const el = $("#ek-satir");
+  if (!el) return;
+  el.hidden = !S.ekler.length;
+  el.innerHTML = S.ekler.map((e, i) => `<span class="ek ${e.tur} ${e.durum || ""}">${e.tur === "foto" ? `<img src="${e.url}" alt="">` : `${ik("mikrofon")}<b>${sure(e.sure)}</b>`}${e.durum === "yukleniyor" ? '<span class="yukleniyor"></span>' : `<button type="button" class="ek-sil" data-e="ek-sil" data-i="${i}" aria-label="Kaldır">${ik("kapat")}</button>`}</span>`).join("");
+}
+// Foto: ≤ 1600 px, jpeg 0.85 (telefon fotoğrafı köprüye hızlı gider)
+async function fotoKucult(f) {
+  let w, h, kaynak;
+  try { kaynak = await createImageBitmap(f, { imageOrientation: "from-image" }); w = kaynak.width; h = kaynak.height; }
+  catch { kaynak = await new Promise((coz, red) => { const im = new Image(); im.onload = () => coz(im); im.onerror = red; im.src = URL.createObjectURL(f); }); w = kaynak.naturalWidth; h = kaynak.naturalHeight; }
+  const o = Math.min(1, 1600 / Math.max(w, h));
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * o);
+  c.height = Math.round(h * o);
+  c.getContext("2d").drawImage(kaynak, 0, 0, c.width, c.height);
+  return new Promise((coz) => c.toBlob(coz, "image/jpeg", 0.85));
+}
+async function fotoEkle(dosyalar) {
+  for (const f of [...(dosyalar || [])].slice(0, 6 - S.ekler.length)) {
+    if (!/^image\//.test(f.type)) continue;
+    try {
+      const blob = await fotoKucult(f);
+      S.ekler.push({ tur: "foto", blob, mime: "image/jpeg", ad: `foto-${Date.now()}.jpg`, url: URL.createObjectURL(blob) });
+    } catch { tost(ik("hayir") + "Foto açılamadı", true); }
+  }
+  ekCiz();
+  $("#komut")?.focus({ preventScroll: true });
+}
+// Ses kaydı: dokun başlat / Bitti; en çok 10 dk; webm/opus (iOS'ta mp4/aac), 32 kbps
+async function sesBasla() {
+  if (S.kayit) return;
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return tost(ik("hayir") + "Ses kaydı yok", true, "Tarayıcı desteklemiyor");
+  let akim;
+  try { akim = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch { return tost(ik("hayir") + "Mikrofon izni yok", true); }
+  const tip = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find((t) => MediaRecorder.isTypeSupported?.(t)) || "";
+  const r = new MediaRecorder(akim, { ...(tip ? { mimeType: tip } : {}), audioBitsPerSecond: 32000 });
+  const k = { r, akim, bas: Date.now(), parca: [], iptal: false };
+  r.ondataavailable = (e) => e.data?.size && k.parca.push(e.data);
+  r.onstop = () => {
+    akim.getTracks().forEach((t) => t.stop());
+    clearInterval(k.z);
+    S.kayit = null;
+    kayitCiz();
+    if (k.iptal || !k.parca.length) return;
+    const mime = (r.mimeType || tip || "audio/webm").split(";")[0];
+    const blob = new Blob(k.parca, { type: mime });
+    S.ekler.push({ tur: "ses", blob, mime, ad: `ses-${Date.now()}.${/mp4/.test(mime) ? "m4a" : /ogg/.test(mime) ? "ogg" : "webm"}`, sure: (Date.now() - k.bas) / 1000 });
+    ekCiz();
+  };
+  S.kayit = k;
+  r.start(1000);
+  k.z = setInterval(() => { if ((Date.now() - k.bas) / 1000 >= 600) sesBitir(); else kayitCiz(); }, 250);
+  kayitCiz();
+}
+function sesBitir(iptal = false) {
+  if (!S.kayit) return;
+  S.kayit.iptal = iptal;
+  try { S.kayit.r.stop(); } catch { S.kayit = null; kayitCiz(); }
+}
+function kayitCiz() {
+  const el = $("#kayit");
+  if (!el) return;
+  const k = S.kayit;
+  $("#komut-form").classList.toggle("kayitta", !!k);
+  el.hidden = !k;
+  if (k) el.innerHTML = `<button type="button" class="btn" data-e="ses-iptal" aria-label="Kaydı sil">${ik("kapat")}</button><span class="kayit-sure"><i></i>${sure((Date.now() - k.bas) / 1000)}<small>/ 10:00</small></span><button type="button" class="btn ana" data-e="ses-bitir">${ik("evet")}<span>Bitti</span></button>`;
+}
+
+// Klavye (kullanıcı 2026-12-05: "yazarken alt menü ekranın ortasına geliyor"): yazı kutusu klavyenin hemen üstünde, alt menü gizli.
+// interactive-widget=resizes-content (Android) + visualViewport (iOS: düzen alanı küçülmez, klavye yüksekliği hesaplanır).
+function klavyeIzle() {
+  const kok = document.documentElement;
+  const f = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    const yazi = document.activeElement?.matches?.("textarea, input:not([type=checkbox]):not([type=file])");
+    const acik = kb > 80 || (yazi && matchMedia("(pointer:coarse)").matches && vv.height < window.screen.height * 0.6);
+    kok.classList.toggle("klavye", !!acik);
+    kok.style.setProperty("--kb", (kb > 80 ? kb : 0) + "px");
+    if (acik && S.sekme === "sohbet") { const a = $("#sh-akis"); if (a && a.scrollHeight - a.scrollTop - a.clientHeight < 240) a.scrollTop = a.scrollHeight; }
+  };
+  window.visualViewport?.addEventListener("resize", f);
+  window.visualViewport?.addEventListener("scroll", f);
+  document.addEventListener("focusin", () => setTimeout(f, 60));
+  document.addEventListener("focusout", () => setTimeout(f, 60));
+  // iOS: odakta sayfa yukarı kaymasın (yalnız görünür alan kayar; kutu --kb ile klavyenin üstüne oturur)
+  window.addEventListener("scroll", () => { if (kok.classList.contains("klavye") && S.sekme === "sohbet" && window.scrollY) window.scrollTo(0, 0); });
+  f();
 }
 
 // ---------- İş sırası (kullanıcı 2026-12-05: "Çalış dediğimde neler çalışacak, hangi sırada görevler yapılacak … başka işi en öne
@@ -1009,6 +1347,8 @@ function secimBalon() {
   b.style.left = Math.min(innerWidth - 110, Math.max(8, r.left + r.width / 2 - 50)) + "px";
   b.dataset.alinti = s.toString().trim().slice(0, 600);
 }
+// Sohbet: yukarı kaydırınca 30 eski mesaj daha
+document.addEventListener("scroll", (e) => { if (e.target?.id === "sh-akis" && e.target.scrollTop < 120) shEskiYukle(); }, true);
 document.addEventListener("selectionchange", () => { clearTimeout(secimBalon.z); secimBalon.z = setTimeout(secimBalon, 180); });
 
 function gorevAc(id) {
@@ -1102,6 +1442,22 @@ document.addEventListener("click", async (e) => {
   const ds = el.dataset;
   try {
     if (a === "kapat") return cekmeceKapat();
+    // Sohbet + ekler
+    if (a === "daha") { e.preventDefault(); return dahaAc(); }
+    if (a === "foto-sec") return $("#foto-girdi").click();
+    if (a === "ses-bas") return sesBasla();
+    if (a === "ses-bitir") return sesBitir(false);
+    if (a === "ses-iptal") return sesBitir(true);
+    if (a === "ek-sil") { const x = S.ekler.splice(+ds.i, 1)[0]; if (x?.url) URL.revokeObjectURL(x.url); return ekCiz(); }
+    if (a === "sh-eski") return shEskiYukle();
+    if (a === "sh-onay") { location.hash = "#onay"; return; }
+    if (a === "sh-metin") {
+      const nyol = (y) => String(y || "").replace(/\\/g, "/").toLowerCase();
+      const t = (S.durum?.icerik || []).flatMap((c) => c.mt || []).find((m) => nyol(m.yol) === nyol(ds.yol));
+      if (!t) return tost(ik("metin") + "Metin panelde yok", true);
+      return metinAc(t.yol);
+    }
+    if (a === "sh-gorsel") { cekmeceAc(`<img class="tam" src="${esc(depo.gorselUrl(ds.id))}" alt="" referrerpolicy="no-referrer">`, null, "genis"); return; }
     if (a === "yenile") { S.hata = ""; ciz(); return yukle(); }
     if (a === "filtre") { S.filtre[ds.ad] = ds.v; S.sinir = 60; LS.yaz("mz-filtre", S.filtre); if (ds.ad === "kurgu-sec") return stilSec(S.stilSecVk); return ciz(); }
     if (a === "kanal") { S.kanal = ds.v; S.sinir = 60; LS.yaz("mz-kanal", S.kanal); if ($("#cekmece").classList.contains("acik")) cekmeceKapat(); return ciz(); }
