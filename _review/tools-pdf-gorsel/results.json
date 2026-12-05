@@ -1,0 +1,255 @@
+{
+  "jpg-to-pdf": {
+    "slug": "jpg-to-pdf",
+    "pass": true,
+    "checks": [
+      "4 sayfa (4)",
+      "tüm sayfalar A4: [[842,595,0],[842,595,0],[842,595,0],[842,595,0]]",
+      "fit modunda 1. sayfa 1600x1200px -> 1200x900pt: [1200,900,0]",
+      "döndürülmüş photo2 900x1400 -> 1050x675pt",
+      "PDF reddedildi, satır içi mesaj + bağlantı: doc-a.pdf eklenmedi: PDF bir resim değil. PDF dosyalarını tek dosyada ",
+      "HEIC + JPG -> 2 sayfalık PDF (sample-2-sayfa.pdf)"
+    ],
+    "errs": [],
+    "ms": 3685,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-to-jpg": {
+    "slug": "pdf-to-jpg",
+    "pass": true,
+    "checks": [
+      "bozuk PDF mesajı: not-a-pdf.pdf: Dosya okunamadı. Bozuk olabilir ya da gerçek bir PDF değil.",
+      "ZIP içinde 10 JPG: 10",
+      "150 DPI A4 = 1240x1753 jpeg",
+      "tek sayfa 300 DPI: doc-10-sayfa-03.jpg 2480x3507"
+    ],
+    "errs": [],
+    "ms": 2520,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-to-png": {
+    "slug": "pdf-to-png",
+    "pass": true,
+    "checks": [
+      "ZIP içinde 2 PNG",
+      "Letter 96 DPI = 816x1056"
+    ],
+    "errs": [],
+    "ms": 2171,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-birlestirme": {
+    "slug": "pdf-birlestirme",
+    "pass": true,
+    "checks": [
+      "şifreli PDF uyarısı: locked.pdf: Bu PDF şifre korumalı ya da düzenlemeye kilitli. Önce korumayı kaldırıp tekrar dene.",
+      "2+3+2 = 7 sayfa: 7",
+      "sıra: önce Letter (doc-b) sonra A4",
+      "geçersiz aralık: “12-14” geçersiz: bu PDF 10 sayfa."
+    ],
+    "errs": [],
+    "ms": 2327,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-bolme": {
+    "slug": "pdf-bolme",
+    "pass": true,
+    "checks": [
+      "aralıklar -> 3 PDF, sayfa sayıları [2,3,5]",
+      "her sayfa ayrı -> 10 PDF",
+      "her 4 sayfada -> 3 PDF",
+      "seçerek çıkar -> 2 sayfalık tek PDF",
+      "hatalı aralık mesajı: “abc” anlaşılamadı. Örnek biçim: 1-3, 5, 8-"
+    ],
+    "errs": [],
+    "ms": 3278,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-sayfa-silme": {
+    "slug": "pdf-sayfa-silme",
+    "pass": true,
+    "checks": [
+      "yazılan aralık 4 sayfayı işaretledi 4 sayfa silinecek, 6 sayfa kalacak.",
+      "10 - 4 = 6 sayfa",
+      "tüm sayfalar seçilince silme kapalı"
+    ],
+    "errs": [],
+    "ms": 2652,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-dondurme": {
+    "slug": "pdf-dondurme",
+    "pass": true,
+    "checks": [
+      "dönüşler [0,90,180]: [0,90,180]",
+      "tümünü sola sonrası [270,0,90]"
+    ],
+    "errs": [],
+    "ms": 2408,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "pdf-sikistirma": {
+    "slug": "pdf-sikistirma",
+    "pass": true,
+    "checks": [
+      "3 sayfa, A4 korunmuş",
+      "Dengeli: 2.59 MB -> 0.25 MB",
+      "Güçlü < Dengeli: 73839",
+      "güçlü modda metin uyarısı görünüyor",
+      "kayıpsız sonuç: 1,45 KBönce1,45 KBsonra−%0değişimBu PDF küçülmedi. Dosya zaten iyi sıkıştırılmış"
+    ],
+    "errs": [],
+    "ms": 6529,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "png-to-jpg": {
+    "slug": "png-to-jpg",
+    "pass": true,
+    "checks": [
+      "JPG 800x600",
+      "şeffaf köşe kırmızı ile doldu: 254,0,0",
+      "JPG reddedildi: photo1.jpg eklenmedi: yalnız PNG dosyaları eklenebilir."
+    ],
+    "errs": [],
+    "ms": 2611,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "jpg-to-png": {
+    "slug": "jpg-to-png",
+    "pass": true,
+    "checks": [
+      "ZIP içinde 2 PNG",
+      "photo2.png 900x1400"
+    ],
+    "errs": [],
+    "ms": 2420,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "webp-to-jpg": {
+    "slug": "webp-to-jpg",
+    "pass": true,
+    "checks": [
+      "WebP->JPG 1000x700",
+      "WebP->PNG"
+    ],
+    "errs": [],
+    "ms": 2253,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "heic-to-jpg": {
+    "slug": "heic-to-jpg",
+    "pass": true,
+    "checks": [
+      "HEIC->JPG 1440x960, 148384 B"
+    ],
+    "errs": [],
+    "ms": 2911,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "resim-kucultme": {
+    "slug": "resim-kucultme",
+    "pass": true,
+    "checks": [
+      "kalite 75 + 1920px: 2653 KB -> 419 KB, 1920x1440",
+      "hedef 100 KB: 97.9 KB, 1378x1033",
+      "toplu: [\"alpha.webp\",\"photo1.jpg\"] (şeffaf PNG -> WebP)"
+    ],
+    "errs": [],
+    "ms": 2693,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "resim-boyutlandirma": {
+    "slug": "resim-boyutlandirma",
+    "pass": true,
+    "checks": [
+      "oran kilidi: 800 -> yükseklik 600",
+      "piksel: 800x600",
+      "vesikalık kırp: 531x709",
+      "toplu %25 PNG: png 225x350, png 400x300"
+    ],
+    "errs": [],
+    "ms": 2752,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "qr-kod-olusturucu": {
+    "slug": "qr-kod-olusturucu",
+    "pass": true,
+    "checks": [
+      "PNG 984px çözüldü: https://omerfarukermis.com/araclar/?q=şğü",
+      "SVG geçerli",
+      "Wi-Fi içerik: WIFI:T:WPA;S:Ev\\;Ağı;P:p@ss\\:1;;",
+      "WhatsApp: https://wa.me/905535846263?text=Merhaba",
+      "düşük kontrast uyarısı"
+    ],
+    "errs": [],
+    "ms": 3746,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "arka-plan-silme": {
+    "slug": "arka-plan-silme",
+    "pass": true,
+    "checks": [
+      "işlem süresi (model indirme dahil) 14.3 sn; Hazır (13.9 sn). Arka planı seç, PNG olarak indir.",
+      "PNG 768x768 alfa kanallı",
+      "köşe şeffaf (alfa 0), merkez dolu (alfa 255); şeffaf %44, opak %26",
+      "beyaz zeminli JPG, köşe 255,255,255",
+      "dış istekler: cdn.jsdelivr.net, staticimgly.com"
+    ],
+    "errs": [],
+    "ms": 16531,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "sifreli-pdf": {
+    "slug": "sifreli-pdf",
+    "pass": true,
+    "checks": [
+      "yanlış şifrede form tekrar soruyor",
+      "doğru şifreyle açıldı ve JPG indi (prompt yok): locked-sayfa-1.jpg"
+    ],
+    "errs": [],
+    "ms": 2548,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "qr-url": {
+    "slug": "qr-url",
+    "pass": true,
+    "checks": [
+      "\"ornek\" -> uyarı, QR yok",
+      "\"ornek.com/menu\" -> https:// eklendi, not gösterildi"
+    ],
+    "errs": [],
+    "ms": 3108,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "cevrimdisi": {
+    "slug": "cevrimdisi",
+    "pass": true,
+    "checks": [
+      "jpg-to-pdf: internet kapalıyken çalıştı (photo1-2-sayfa.pdf)",
+      "pdf-to-jpg: internet kapalıyken çalıştı (doc-a-jpg.zip)",
+      "pdf-birlestirme: internet kapalıyken çalıştı (doc-a-birlesik.pdf)",
+      "pdf-bolme: internet kapalıyken çalıştı (doc-10-bolunmus.zip)",
+      "pdf-sikistirma: internet kapalıyken çalıştı (scan-sikistirilmis.pdf)",
+      "resim-kucultme: internet kapalıyken çalıştı (kucultulmus-resimler.zip)",
+      "heic-to-jpg: internet kapalıyken çalıştı (sample.jpg)"
+    ],
+    "errs": [],
+    "ms": 19191,
+    "at": "2026-11-05T23:05:39.976Z"
+  },
+  "mobil": {
+    "slug": "mobil",
+    "pass": true,
+    "checks": [
+      "dokunmatik cihazda dropzone başlığı: Resimlerini seç",
+      "ayarlar mobilde kapalı geliyor",
+      "\"PDF oluştur\" ekranın altında görünür (y=786)",
+      "eylem çubuğu özeti: 4 resim · 81 KB",
+      "ayar özeti: A4 · Otomatik · Normal · Dengeli",
+      "QR önizleme içerik alanının hemen altında (y=558), ayarlar altta ve kapalı (true)"
+    ],
+    "errs": [],
+    "ms": 3525,
+    "at": "2026-11-05T23:05:39.976Z"
+  }
+}

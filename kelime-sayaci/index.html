@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Kelime Sayacı – Online Kelime ve Cümle Sayma</title>
+<meta name="description" content="Metnini yapıştır; kelime, karakter, cümle, paragraf sayısını ve tahmini okuma süresini anında gör. Ödev, makale ve SEO yazıların için ideal.">
+<link rel="canonical" href="https://www.omerfarukermis.com/kelime-sayaci/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ücretsiz Araçlar · omerfarukermis.com">
+<meta property="og:title" content="Kelime Sayacı — Türkçe uyumlu online kelime sayma">
+<meta property="og:description" content="Kelime, karakter, cümle, paragraf, okuma süresi ve anahtar kelime yoğunluğu. Metin tarayıcıdan çıkmaz.">
+<meta property="og:url" content="https://www.omerfarukermis.com/kelime-sayaci/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/kelime-sayaci.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Online Kelime Sayacı","url":"https://www.omerfarukermis.com/kelime-sayaci/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://www.omerfarukermis.com/araclar/"},{"@type":"ListItem","position":2,"name":"Metin araçları","item":"https://www.omerfarukermis.com/metin-araclari/"},{"@type":"ListItem","position":3,"name":"Kelime sayacı","item":"https://www.omerfarukermis.com/kelime-sayaci/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kelime sayısı nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Boşluk ve satır sonlarıyla ayrılan her harf veya rakam grubu bir kelime sayılır. Noktalama işaretleri kelime sayılmaz. Kesme işaretli (Ankara'da) ve tireli (çay-şeker) kelimeler ile 1.250,50 gibi sayılar tek kelimedir."}},{"@type":"Question","name":"Okuma süresi nasıl hesaplanıyor?","acceptedAnswer":{"@type":"Answer","text":"Ortalama dakikada 200 kelime okuma hızı esas alınır. Hızı 150 veya 260 kelimeye değiştirebilirsin. Konuşma süresi dakikada 130 kelimeyle hesaplanır."}},{"@type":"Question","name":"Metnim kaydediliyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır, metin yalnızca tarayıcında işlenir ve hiçbir yere gönderilmez. Taslak, sayfayı kapatırsan kaybolmasın diye sadece bu cihazda saklanır; Temizle düğmesi onu da siler."}},{"@type":"Question","name":"Boşluklu ve boşluksuz karakter sayısı neden farklı?","acceptedAnswer":{"@type":"Answer","text":"Boşluklu sayımda kelimeler arasındaki boşluklar ve satır sonları da karakter sayılır. Boşluksuz sayım yalnızca harf, rakam ve işaretleri sayar."}},{"@type":"Question","name":"Anahtar kelime yoğunluğu ne işe yarar?","acceptedAnswer":{"@type":"Answer","text":"Bir kelimenin metindeki tüm kelimelere oranını gösterir. SEO yazılarında ana kelimenin yeterince geçip geçmediğini ve gereksiz tekrar olup olmadığını anlamana yardım eder."}}]}]}</script>
+<style>
+  .tool-main, .tool-aside { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  @media (pointer: coarse) { .tool-shell .btn--sm, .tool-shell .icon-btn, .tool-shell .chip { min-height: 44px; } .tool-shell .icon-btn { min-width: 44px; } }
+  .wc-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .wc-actions { gap: 6px; }
+
+  .count-peek { position: sticky; bottom: 10px; z-index: 5; width: fit-content; max-width: calc(100% - 20px); margin: -42px 10px 12px auto; padding: 8px 12px; border-radius: 999px; background: var(--text); color: var(--bg); font: 600 var(--fs-xs)/1 var(--f-mono); box-shadow: 0 6px 18px -6px rgba(0,0,0,.45); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .count-peek.is-over { background: var(--danger); color: #fff; }
+  @media (min-width: 761px) { .count-peek { display: none; } }
+  .wc-text { min-height: 280px; font-size: 1.02rem; line-height: 1.7; }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; margin-top: 16px; }
+  .strip > div { background: var(--bg-sunk); padding: 14px 16px 12px; min-width: 0; }
+  .strip b { display: block; font: 700 clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.05 var(--f-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .strip span { font: 500 var(--fs-xs)/1.3 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .strip .is-main b { color: var(--accent); }
+  @media (max-width: 560px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kw-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 10px; }
+  .kw-head h2 { font-size: var(--fs-lg); margin: 0; }
+  .kw { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .kw li { display: grid; grid-template-columns: minmax(0, 9rem) 1fr auto; gap: 12px; align-items: center; font-size: var(--fs-sm); }
+  .kw .w { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kw .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .kw .bar i { display: block; height: 100%; width: var(--p); background: var(--accent); border-radius: inherit; transition: width .3s var(--ease); }
+  .kw .n { font: 500 var(--fs-xs)/1 var(--f-mono); color: var(--muted); min-width: 6.5em; text-align: right; }
+  .kw-empty { font-size: var(--fs-sm); color: var(--muted); }
+  .dl { display: grid; gap: 0; margin: 0; }
+  .dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+  .dl div:last-child { border-bottom: 0; }
+  .dl dt { color: var(--muted); }
+  .dl dd { margin: 0; font: 600 var(--fs-sm)/1.3 var(--f-mono); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .goal-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; font: 600 var(--fs-xs)/1 var(--f-mono); cursor: pointer; color: var(--text-2); }
+  .chip:hover, .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .goal-meta { display: flex; justify-content: space-between; font: 500 var(--fs-xs)/1.4 var(--f-mono); color: var(--muted); margin-top: 8px; }
+  .progress.is-done > i { background: var(--amber); }
+</style>
+</head>
+<body>
+<!--@header-tools-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header site-header--tools">
+  <div class="container">
+    <a class="brand" href="/araclar/" aria-label="Ücretsiz online araçlar"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar<br><small>Ömer Faruk Ermiş</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Araç menüsü">
+      <a href="/pdf-araclari/">PDF</a>
+      <a href="/resim-araclari/">Resim</a>
+      <a href="/hesaplama-araclari/">Hesaplama</a>
+      <a href="/metin-araclari/">Metin</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/araclar/">Tüm araçlar</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/egitim/">AI Eğitimleri</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-tools-->
+<main id="main">
+  <div class="container">
+    <section class="tool-hero">
+      <ol class="breadcrumb"><li><a href="/araclar/">Araçlar</a></li><li><a href="/metin-araclari/">Metin araçları</a></li><li>Kelime sayacı</li></ol>
+      <h1>Kelime sayacı</h1>
+      <p class="lead">Metni yapıştır; kelime, karakter, cümle ve paragraf sayısı yazdıkça güncellenir. Okuma süresi ve en sık geçen kelimeler de burada. Metin cihazından çıkmaz.</p>
+    </section>
+
+    <div class="tool-shell">
+      <div class="tool-main">
+<div class="panel">
+          <div class="wc-bar">
+            <label for="txt" class="panel-title" style="margin:0">Metnin</label>
+            <div class="row wc-actions">
+              <button type="button" class="btn btn--sm btn--ghost" id="sample">Örnek metin</button>
+              <button type="button" class="btn btn--sm btn--ghost" id="open">Dosya aç</button>
+              <button type="button" class="btn btn--sm btn--ghost" id="copy">Kopyala</button>
+              <button type="button" class="btn btn--sm btn--ghost" id="clear">Temizle</button>
+            </div>
+          </div>
+          <textarea id="txt" class="textarea wc-text" placeholder="Metnini buraya yaz ya da yapıştır (Ctrl+V)…" spellcheck="true" autocomplete="off"></textarea>
+          <div class="count-peek" id="peek" aria-hidden="true">0 kelime · 0 karakter</div>
+          <input type="file" id="file" accept=".txt,.md,.csv,.srt,.html,text/plain" hidden>
+          <div class="strip" id="strip">
+            <div class="is-main"><b id="s-words">0</b><span>Kelime</span></div>
+            <div><b id="s-chars">0</b><span>Karakter</span></div>
+            <div><b id="s-nospace">0</b><span>Boşluksuz</span></div>
+            <div><b id="s-sent">0</b><span>Cümle</span></div>
+            <div><b id="s-para">0</b><span>Paragraf</span></div>
+            <div><b id="s-read">0 sn</b><span>Okuma süresi</span></div>
+            <div><b id="s-speak">0 sn</b><span>Konuşma süresi</span></div>
+            <div><b id="s-syl">0</b><span>Hece</span></div>
+          </div>
+          <div class="kw-head">
+            <h2>En sık geçen kelimeler</h2>
+            <div class="row" style="gap:14px">
+              <label class="check"><input type="checkbox" id="kwStop"> Bağlaçları da say</label>
+              <label class="check"><input type="checkbox" id="kwShort"> 1-2 harflileri de say</label>
+            </div>
+          </div>
+          <ol class="kw" id="kw"><li class="kw-empty">Metin yazınca burada kelime yoğunluğu görünür.</li></ol>
+        </div>
+
+        <div data-ad="banner" data-ad-context="metin"></div>
+
+        <article class="prose">
+<h2>Kelime sayacı nasıl kullanılır?</h2>
+          <p>Metni kutuya yapıştır ya da doğrudan yaz. Sayılar her tuş vuruşunda güncellenir; ayrıca bir düğmeye basman gerekmez. Word, Google Dokümanlar ya da bir web sayfasından kopyaladığın metin olduğu gibi çalışır. Elinde .txt veya .srt dosyası varsa <b>Dosya aç</b> ile içeriği kutuya alabilirsin.</p>
+          <p>Taslağın sadece bu tarayıcıda, kendi cihazında tutulur. Sayfayı yanlışlıkla kapatırsan geri geldiğinde metin yerinde olur. <b>Temizle</b> düğmesi hem kutuyu hem kayıtlı taslağı siler. Hiçbir harf bir sunucuya gönderilmez.</p>
+
+          <h2>Kelimeler nasıl sayılıyor?</h2>
+          <p>Birçok sayaç metni yalnızca boşluklardan böler. Bu yüzden "Ankara'da" kelimesini iki, "12,5" sayısını iki, tek başına duran bir tireyi ise bir kelime sayar. Bu araç Türkçe yazıma göre çalışır:</p>
+          <ul>
+            <li><b>Kesme işareti</b> kelimeyi bölmez: <code>İstanbul'a</code>, <code>2026'da</code> tek kelimedir.</li>
+            <li><b>Tireli bileşikler</b> tek kelimedir: <code>çay-şeker</code>, <code>alt-üst</code>.</li>
+            <li><b>Sayılar</b> binlik ve ondalık ayırıcılarıyla birlikte tek kelimedir: <code>1.250,50</code>.</li>
+            <li><b>Noktalama işaretleri</b>, emoji ve tek başına duran semboller kelime sayılmaz.</li>
+            <li><b>Cümle</b> sayısında "Dr.", "Prof.", "örn.", "bkz." gibi kısaltmalardaki nokta cümleyi bitirmez.</li>
+            <li><b>Karakter</b> sayımında emoji ve birleşik harfler, ekranda göründüğü gibi tek karakter sayılır.</li>
+          </ul>
+
+          <h2>Okuma ve konuşma süresi</h2>
+          <p>Okuma süresi dakikada ortalama 200 kelimeyle hesaplanır. Sağdaki menüden hızı 150 ya da 260 kelimeye çekebilirsin. Konuşma süresi dakikada 130 kelime esas alır. Sunum, YouTube senaryosu ya da konuşma metni hazırlıyorsan bu rakam gerçeğe yakındır. Heyecanlı bir sunumda dakikada 150 kelimeyi geçmek kolaydır; provada <a href="/kronometre/">kronometreyle</a> kendi hızını ölçmek en sağlıklısı.</p>
+          <table>
+            <tr><th>Kelime sayısı</th><th>Okuma (200/dk)</th><th>Sesli okuma (130/dk)</th></tr>
+            <tr><td>300</td><td>1 dk 30 sn</td><td>2 dk 18 sn</td></tr>
+            <tr><td>500</td><td>2 dk 30 sn</td><td>3 dk 51 sn</td></tr>
+            <tr><td>1.000</td><td>5 dk</td><td>7 dk 42 sn</td></tr>
+            <tr><td>2.000</td><td>10 dk</td><td>15 dk 23 sn</td></tr>
+          </table>
+
+          <h2>Ödev, makale ve SEO yazılarında kelime sınırı</h2>
+          <p>Okul ödevleri genellikle kelime aralığıyla verilir: "en az 500, en fazla 800 kelime" gibi. Sağdaki <b>Hedef kelime sayısı</b> kutusuna sınırı yazarsan ilerleme çubuğu ne kadar kaldığını gösterir. Tez ve makale özetlerinde sınır kuruma göre değişir. Teslimden önce kendi kılavuzunu kontrol et.</p>
+          <p>Blog yazılarında ise kelime sayısından çok konunun eksiksiz anlatılması önemlidir. Yine de bir rehber yazısının 800-1.500 kelime arasında olması yaygındır. <b>En sık geçen kelimeler</b> listesi, ana anahtar kelimeni yeterince kullanıp kullanmadığını gösterir. Bir kelimenin yoğunluğu %3'ü geçiyorsa metin tekrara düşmüş olabilir. Eş anlamlılarla çeşitlendirmek hem okuru hem arama motorlarını memnun eder. "ve, ile, için, bu" gibi bağlaçlar varsayılan olarak listeye girmez; istersen kutucukla açabilirsin.</p>
+
+          <h2>Karakter sınırı olan yerler için</h2>
+          <p>Tweet, Instagram biyografisi, meta açıklama ya da SMS gibi karakterle sınırlı metinlerde <a href="/karakter-sayaci/">karakter sayacı</a> daha kullanışlı. O araç her platformun sınırını ayrı ayrı gösterir. Başlıkların harflerini düzeltmek için <a href="/buyuk-kucuk-harf-cevirme/">büyük küçük harf çevirme</a>, bir tutarı yazıyla yazmak için <a href="/sayiyi-yaziya-cevirme/">sayıyı yazıya çevirme</a> aracını kullanabilirsin.</p>
+          <h2>Telefonda kullanırken</h2>
+          <p>Telefonda yazarken klavye ekranın yarısını kaplar ve alttaki sayaç kartları görünmez. Bu yüzden mobilde metin kutusunun sağ altında küçük bir rozet durur: kelime ve karakter sayısını, hedef koyduysan hedefini de gösterir. Klavyeyi kapatmadan 500 kelimeye ulaşıp ulaşmadığını görürsün. Taslak her harfte bu cihaza kaydedildiği için telefonda yarım bıraktığın ödeve aynı tarayıcıdan sonra da devam edebilirsin.</p>
+        </article>
+
+        <section aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            <details><summary>Kelime sayısı nasıl hesaplanır?</summary><p>Boşluk ve satır sonlarıyla ayrılan her harf veya rakam grubu bir kelime sayılır. Noktalama işaretleri kelime sayılmaz. Kesme işaretli (Ankara'da) ve tireli (çay-şeker) kelimeler ile 1.250,50 gibi sayılar tek kelimedir.</p></details>
+            <details><summary>Okuma süresi nasıl hesaplanıyor?</summary><p>Ortalama dakikada 200 kelime okuma hızı esas alınır. Hızı 150 veya 260 kelimeye değiştirebilirsin. Konuşma süresi dakikada 130 kelimeyle hesaplanır.</p></details>
+            <details><summary>Metnim kaydediliyor mu?</summary><p>Hayır, metin yalnızca tarayıcında işlenir ve hiçbir yere gönderilmez. Taslak, sayfayı kapatırsan kaybolmasın diye sadece bu cihazda saklanır; Temizle düğmesi onu da siler.</p></details>
+            <details><summary>Boşluklu ve boşluksuz karakter sayısı neden farklı?</summary><p>Boşluklu sayımda kelimeler arasındaki boşluklar ve satır sonları da karakter sayılır. Boşluksuz sayım yalnızca harf, rakam ve işaretleri sayar.</p></details>
+            <details><summary>Anahtar kelime yoğunluğu ne işe yarar?</summary><p>Bir kelimenin metindeki tüm kelimelere oranını gösterir. SEO yazılarında ana kelimenin yeterince geçip geçmediğini ve gereksiz tekrar olup olmadığını anlamana yardım eder.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-aside">
+<div class="panel">
+          <h2 class="panel-title">Hedef kelime sayısı</h2>
+          <div class="field">
+            <label for="goal" class="sr-only">Hedef kelime</label>
+            <input id="goal" class="input" type="number" min="1" step="50" inputmode="numeric" placeholder="Örn. 500">
+          </div>
+          <div class="goal-row" id="goalChips">
+            <button type="button" class="chip" data-goal="300">300</button><button type="button" class="chip" data-goal="500">500</button><button type="button" class="chip" data-goal="1000">1000</button><button type="button" class="chip" data-goal="2000">2000</button>
+          </div>
+          <div class="progress" style="margin-top:14px"><i id="goalBar"></i></div>
+          <div class="goal-meta"><span id="goalPct">%0</span><span id="goalLeft">Hedef seç</span></div>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Ayrıntılar</h2>
+          <dl class="dl">
+            <div><dt>Benzersiz kelime</dt><dd id="d-uniq">0</dd></div>
+            <div><dt>Harf</dt><dd id="d-letters">0</dd></div>
+            <div><dt>Satır</dt><dd id="d-lines">0</dd></div>
+            <div><dt>Ort. kelime uzunluğu</dt><dd id="d-avg">0</dd></div>
+            <div><dt>Ort. cümle uzunluğu</dt><dd id="d-avgs">0</dd></div>
+            <div><dt>En uzun kelime</dt><dd id="d-long">—</dd></div>
+          </dl>
+          <div class="field" style="margin-top:14px">
+            <label for="wpm">Okuma hızı</label>
+            <select id="wpm" class="select">
+              <option value="150">Yavaş · 150 kelime/dk</option>
+              <option value="200" selected>Ortalama · 200 kelime/dk</option>
+              <option value="260">Hızlı · 260 kelime/dk</option>
+            </select>
+          </div>
+        </div>
+        <div data-ad="card" data-ad-context="metin"></div>
+      </aside>
+    </div>
+
+    <section class="section--tight">
+      <h2>Diğer metin araçları</h2>
+      <!--@related:metin-->
+<div class="related-guides"><span class="eyebrow">İlgili rehber</span><a class="link-arrow" href="/rehber/chatgpt-ile-cv-hazirlama/">ChatGPT ile CV hazırlama</a></div><div class="tool-grid"><a class="tool-card" href="/instagram-yazi-tipi/" data-k="font süslü yazı bio nick yazı stili"><span class="ti">𝓐</span><span><b>Instagram yazı tipi</b><span>38 süslü yazı stili, tek dokunuşla kopyala</span></span></a><a class="tool-card" href="/karakter-sayaci/" data-k="harf sayısı twitter sms"><span class="ti">Aa</span><span><b>Karakter sayacı</b><span>X, Instagram, meta ve SMS sınırları</span></span></a><a class="tool-card" href="/sayiyi-yaziya-cevirme/"><span class="ti">1→a</span><span><b>Sayıyı yazıya çevirme</b><span>Tutarı lira ve kuruşla yazıyla yaz</span></span></a><a class="tool-card" href="/sifre-olusturucu/" data-k="parola güvenli"><span class="ti">***</span><span><b>Şifre oluşturucu</b><span>Güçlü şifre ve Türkçe parola cümlesi</span></span></a><a class="tool-card" href="/buyuk-kucuk-harf-cevirme/"><span class="ti">Iİ</span><span><b>Büyük küçük harf çevirme</b><span>Türkçe İ/ı uyumlu harf dönüştürücü</span></span></a><a class="tool-card" href="/ters-yazi/" data-k="ayna yazı tersine çevir"><span class="ti">Ɐ</span><span><b>Ters yazı</b><span>Tersten, baş aşağı ve ayna yazı çevirici</span></span></a><a class="tool-card" href="/brut-net-maas-hesaplama/" data-k="maaş bordro asgari ücret net"><span class="ti">₺</span><span><b>Brüt net maaş 2026</b><span>Brütten nete, netten brüte 12 ay bordro</span></span></a><a class="tool-card" href="/hesap-makinesi/"><span class="ti">±</span><span><b>Hesap makinesi</b><span>Basit ve bilimsel mod, işlem geçmişi</span></span></a></div>
+<!--/@related:metin-->
+    </section>
+  </div>
+</main>
+<!--@footer-tools-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/araclar/"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar</span></a>
+        <p style="margin-top:14px;max-width:40ch">Kayıt yok, yükleme yok. Tüm araçlar dosyalarını tarayıcında işler; hiçbir dosya sunucuya gönderilmez. Hazırlayan: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener">Ömer Faruk Ermiş</a>.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Popüler araçlar</h4>
+        <ul>
+          <li><a href="/brut-net-maas-hesaplama/">Brüt net maaş 2026</a></li>
+          <li><a href="/hesap-makinesi/">Hesap makinesi</a></li>
+          <li><a href="/yuzde-hesaplama/">Yüzde hesaplama</a></li>
+          <li><a href="/kidem-tazminati-hesaplama/">Kıdem tazminatı</a></li>
+          <li><a href="/jpg-to-pdf/">JPG to PDF</a></li>
+          <li><a href="/kdv-hesaplama/">KDV hesaplama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Öğren</h4>
+        <ul>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/yazilim/">Özel yazılım</a></li>
+          <li><a data-wa="Merhaba, araçlar sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp ile yaz</a></li>
+          <li><a href="/araclar/#oneri">Araç öner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> omerfarukermis.com · Tüm araçlar ücretsiz</span><span>Sonuçlar bilgi amaçlıdır; resmî işlemlerde ilgili kurumla doğrulayın.</span></div>
+  </div>
+</footer>
+
+<!--/@footer-tools-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/kelime-sayaci/sayac.js" defer></script>
+<script src="/kelime-sayaci/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1541 @@
+[
+ {
+  "title": "JPG to PDF – Resimleri PDF'e Çevir (Ücretsiz)",
+  "titleLen": 45,
+  "desc": "JPG, PNG ve WebP resimleri tek PDF dosyasına çevirin, sayfa sırasını sürükleyerek ayarlayın. Dosyalarınız yüklenmez, işlem tarayıcınızda yapılır.",
+  "canon": "https://www.omerfarukermis.com/jpg-to-pdf/",
+  "h1": [
+   "JPG to PDF: resimleri PDF'e çevir"
+  ],
+  "h2": [
+   "JPG'yi PDF'e çevirme nasıl yapılır?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 416,
+   "h": 352
+  },
+  "shell": {
+   "top": 416,
+   "bottom": 817,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 433,
+   "bottom": 668,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 594,
+   "bottom": 638,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 837,
+    "bottom": 969,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   },
+   {
+    "type": "card",
+    "top": 4061,
+    "bottom": 4359,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 346,
+  "mainWords": 623,
+  "faq": 5,
+  "internal": 17,
+  "internalUniq": 14,
+  "docH": 5979,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "jpg-to-pdf",
+  "desc_len": 145,
+  "bytes": {
+   "script": 47691,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 21550,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 21550 /jpg-to-pdf/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 7510 /jpg-to-pdf/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF to JPG – PDF'i Resme Çevir (Ücretsiz)",
+  "titleLen": 41,
+  "desc": "PDF sayfalarını yüksek kaliteli JPG resimlere dönüştürün, istediğiniz sayfaları seçin, tek tek ya da ZIP olarak indirin. Dosyanız sunucuya gönderilmez.",
+  "canon": "https://www.omerfarukermis.com/pdf-to-jpg/",
+  "h1": [
+   "PDF to JPG: PDF'i resme çevir"
+  ],
+  "h2": [
+   "PDF'i JPG'ye çevirme nasıl yapılır?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 387,
+   "h": 323
+  },
+  "shell": {
+   "top": 387,
+   "bottom": 788,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 404,
+   "bottom": 640,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 566,
+   "bottom": 610,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 808,
+    "bottom": 919,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 3892,
+    "bottom": 4168,
+    "h": 276,
+    "txt": "REKLAM TİKTOK · @OMERFARUKERMİS Bilmediğin ücretsiz siteler 60 saniyede bir araç"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 349,
+  "mainWords": 613,
+  "faq": 4,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 5789,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-to-jpg",
+  "desc_len": 151,
+  "bytes": {
+   "script": 46579,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 20334,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 20334 /pdf-to-jpg/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 6398 /assets/js/pdf-to-image.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF to PNG – PDF Sayfalarını PNG'ye Çevir",
+  "titleLen": 41,
+  "desc": "PDF sayfalarını kayıpsız ve keskin PNG resimlere dönüştürün. 300 DPI'a kadar çözünürlük, sayfa seçimi ve ZIP indirme. Dosyanız cihazınızdan çıkmaz.",
+  "canon": "https://www.omerfarukermis.com/pdf-to-png/",
+  "h1": [
+   "PDF to PNG: sayfaları kayıpsız resme çevir"
+  ],
+  "h2": [
+   "PDF'i PNG'ye neden çevirirsin?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 387,
+   "h": 323
+  },
+  "shell": {
+   "top": 387,
+   "bottom": 788,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 404,
+   "bottom": 640,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 566,
+   "bottom": 610,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 808,
+    "bottom": 919,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 3772,
+    "bottom": 4069,
+    "h": 297,
+    "txt": "REKLAM YOUTUBE · @ERMİSFARUK Ücretsiz araçlar, AI taktikleri Bu siteyi nasıl kur"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 313,
+  "mainWords": 582,
+  "faq": 4,
+  "internal": 15,
+  "internalUniq": 14,
+  "docH": 5689,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-to-png",
+  "desc_len": 147,
+  "bytes": {
+   "script": 46579,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 20192,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 20192 /pdf-to-png/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 6398 /assets/js/pdf-to-image.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF Birleştirme – PDF Dosyalarını Ücretsiz Birleştir",
+  "titleLen": 52,
+  "desc": "Birden fazla PDF dosyasını sıralayıp ücretsiz olarak tek PDF'te birleştirin. Kayıt yok, dosyanız sunucuya yüklenmez; işlem tamamen tarayıcınızda yapılır.",
+  "canon": "https://www.omerfarukermis.com/pdf-birlestirme/",
+  "h1": [
+   "PDF birleştirme"
+  ],
+  "h2": [
+   "PDF dosyaları nasıl birleştirilir?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 351,
+   "h": 287
+  },
+  "shell": {
+   "top": 351,
+   "bottom": 752,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 368,
+   "bottom": 604,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 530,
+   "bottom": 574,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 772,
+    "bottom": 884,
+    "h": 111,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   },
+   {
+    "type": "card",
+    "top": 3874,
+    "bottom": 4172,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 342,
+  "mainWords": 604,
+  "faq": 5,
+  "internal": 16,
+  "internalUniq": 11,
+  "docH": 5792,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-birlestirme",
+  "desc_len": 153,
+  "bytes": {
+   "script": 46820,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 19958,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 19958 /pdf-birlestirme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 6639 /pdf-birlestirme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF Bölme – PDF Sayfa Ayırma ve Çıkarma",
+  "titleLen": 39,
+  "desc": "PDF dosyasını sayfa aralıklarına bölün, her sayfayı ayrı PDF yapın ya da seçtiğiniz sayfaları çıkarın. Ücretsiz, kayıtsız ve tamamen tarayıcıda.",
+  "canon": "https://www.omerfarukermis.com/pdf-bolme/",
+  "h1": [
+   "PDF bölme ve sayfa ayırma"
+  ],
+  "h2": [
+   "PDF nasıl bölünür?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 450,
+   "h": 386
+  },
+  "shell": {
+   "top": 450,
+   "bottom": 832,
+   "h": 382
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 467,
+   "bottom": 684,
+   "h": 216
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 610,
+   "bottom": 654,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 852,
+    "bottom": 963,
+    "h": 111,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   },
+   {
+    "type": "card",
+    "top": 4046,
+    "bottom": 4343,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 366,
+  "mainWords": 635,
+  "faq": 4,
+  "internal": 15,
+  "internalUniq": 11,
+  "docH": 5963,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-bolme",
+  "desc_len": 144,
+  "bytes": {
+   "script": 48745,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 20600,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 20600 /pdf-bolme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 4300 /assets/js/pdf-pages.js",
+   "script 4264 /pdf-bolme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF Sayfa Silme – PDF'ten Sayfa Çıkar (Ücretsiz)",
+  "titleLen": 48,
+  "desc": "PDF'teki gereksiz sayfaları tıklayarak işaretleyin ya da numarasını yazın, kalan sayfaları yeni PDF olarak indirin. Dosyanız cihazınızdan çıkmaz.",
+  "canon": "https://www.omerfarukermis.com/pdf-sayfa-silme/",
+  "h1": [
+   "PDF sayfa silme"
+  ],
+  "h2": [
+   "PDF'ten sayfa nasıl silinir?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 380,
+   "h": 316
+  },
+  "shell": {
+   "top": 380,
+   "bottom": 781,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 397,
+   "bottom": 633,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 559,
+   "bottom": 603,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 801,
+    "bottom": 912,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 3764,
+    "bottom": 4061,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 321,
+  "mainWords": 583,
+  "faq": 4,
+  "internal": 16,
+  "internalUniq": 12,
+  "docH": 5681,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-sayfa-silme",
+  "desc_len": 145,
+  "bytes": {
+   "script": 47357,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 19463,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 19463 /pdf-sayfa-silme/",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 4300 /assets/js/pdf-pages.js",
+   "script 2876 /pdf-sayfa-silme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF Döndürme – PDF Sayfalarını Çevir (Ücretsiz)",
+  "titleLen": 47,
+  "desc": "Yan ya da ters duran PDF sayfalarını tek tek veya hepsini birden 90° döndürün ve kalıcı olarak kaydedin. Kalite kaybı yok, dosyanız yüklenmez.",
+  "canon": "https://www.omerfarukermis.com/pdf-dondurme/",
+  "h1": [
+   "PDF döndürme"
+  ],
+  "h2": [
+   "PDF sayfaları nasıl döndürülür?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 415,
+   "h": 351
+  },
+  "shell": {
+   "top": 415,
+   "bottom": 796,
+   "h": 382
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 432,
+   "bottom": 648,
+   "h": 216
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 574,
+   "bottom": 618,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 816,
+    "bottom": 968,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 3793,
+    "bottom": 4090,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 330,
+  "mainWords": 590,
+  "faq": 4,
+  "internal": 16,
+  "internalUniq": 12,
+  "docH": 5711,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-dondurme",
+  "desc_len": 142,
+  "bytes": {
+   "script": 47839,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 19250,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 19250 /pdf-dondurme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 4300 /assets/js/pdf-pages.js",
+   "script 3358 /pdf-dondurme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PDF Sıkıştırma – PDF Boyutunu Küçült (Ücretsiz)",
+  "titleLen": 47,
+  "desc": "PDF dosyasının boyutunu küçültün, sıkıştırma seviyesini siz seçin, önce ve sonra boyutunu görün. Taranmış belgeler için ideal; dosyanız yüklenmez.",
+  "canon": "https://www.omerfarukermis.com/pdf-sikistirma/",
+  "h1": [
+   "PDF sıkıştırma: PDF boyutunu küçült"
+  ],
+  "h2": [
+   "PDF boyutu nasıl küçültülür?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer PDF araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 387,
+   "h": 323
+  },
+  "shell": {
+   "top": 387,
+   "bottom": 814,
+   "h": 427
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 404,
+   "bottom": 620,
+   "h": 216
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 546,
+   "bottom": 590,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 834,
+    "bottom": 985,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 3997,
+    "bottom": 4294,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 301,
+  "mainWords": 570,
+  "faq": 5,
+  "internal": 16,
+  "internalUniq": 13,
+  "docH": 5915,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-sikistirma",
+  "desc_len": 146,
+  "bytes": {
+   "script": 45612,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 20622,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 20622 /pdf-sikistirma/",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 5431 /pdf-sikistirma/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Resim Küçültme – Fotoğraf Boyutunu KB Olarak Küçült",
+  "titleLen": 51,
+  "desc": "Fotoğraf ve resimlerin dosya boyutunu kaliteyi koruyarak KB/MB cinsinden küçültün. e-Devlet ve başvuru formları için ideal; dosyanız yüklenmez.",
+  "canon": "https://www.omerfarukermis.com/resim-kucultme/",
+  "h1": [
+   "Resim küçültme: fotoğraf boyutunu düşür"
+  ],
+  "h2": [
+   "Fotoğraf boyutu nasıl küçültülür?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 452,
+   "h": 388
+  },
+  "shell": {
+   "top": 452,
+   "bottom": 834,
+   "h": 382
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 469,
+   "bottom": 685,
+   "h": 216
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 611,
+   "bottom": 655,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 854,
+    "bottom": 986,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 4132,
+    "bottom": 4429,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 360,
+  "mainWords": 628,
+  "faq": 4,
+  "internal": 16,
+  "internalUniq": 14,
+  "docH": 6049,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "resim-kucultme",
+  "desc_len": 143,
+  "bytes": {
+   "script": 53311,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 21044,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 21044 /resim-kucultme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 8758 /assets/js/img-convert.js",
+   "script 4372 /resim-kucultme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Resim Boyutlandırma – Piksel ve Yüzdeyle Ayarla",
+  "titleLen": 47,
+  "desc": "Resim ve fotoğrafları piksel, yüzde veya hazır ölçülerle (vesikalık, Instagram, YouTube) yeniden boyutlandırın. En-boy oranı korunur, toplu işlem yapılır.",
+  "canon": "https://www.omerfarukermis.com/resim-boyutlandirma/",
+  "h1": [
+   "Resim boyutlandırma"
+  ],
+  "h2": [
+   "Resim nasıl yeniden boyutlandırılır?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 380,
+   "h": 316
+  },
+  "shell": {
+   "top": 380,
+   "bottom": 781,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 397,
+   "bottom": 633,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 559,
+   "bottom": 603,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 801,
+    "bottom": 912,
+    "h": 111,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   },
+   {
+    "type": "card",
+    "top": 3985,
+    "bottom": 4282,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 377,
+  "mainWords": 627,
+  "faq": 4,
+  "internal": 15,
+  "internalUniq": 11,
+  "docH": 5902,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "resim-boyutlandirma",
+  "desc_len": 154,
+  "bytes": {
+   "script": 53408,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 22821,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22821 /resim-boyutlandirma/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 8758 /assets/js/img-convert.js",
+   "script 4469 /resim-boyutlandirma/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "PNG to JPG – PNG'yi JPG'ye Çevir (Toplu, Ücretsiz)",
+  "titleLen": 50,
+  "desc": "PNG resimlerinizi kalite ayarıyla JPG'ye dönüştürün, toplu çevirip ZIP indirin. Şeffaf alan için arka plan rengi seçin. Dosyanız hiçbir yere yüklenmez.",
+  "canon": "https://www.omerfarukermis.com/png-to-jpg/",
+  "h1": [
+   "PNG to JPG dönüştürücü"
+  ],
+  "h2": [
+   "PNG'yi JPG'ye neden çevirirsin?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 387,
+   "h": 323
+  },
+  "shell": {
+   "top": 387,
+   "bottom": 788,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 404,
+   "bottom": 640,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 566,
+   "bottom": 610,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 808,
+    "bottom": 960,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 3922,
+    "bottom": 4219,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 340,
+  "mainWords": 599,
+  "faq": 4,
+  "internal": 16,
+  "internalUniq": 14,
+  "docH": 5839,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "png-to-jpg",
+  "desc_len": 151,
+  "bytes": {
+   "script": 48939,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 19608,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 19608 /png-to-jpg/",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 8758 /assets/js/img-convert.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "JPG to PNG – JPG'yi PNG'ye Çevir (Toplu, Ücretsiz)",
+  "titleLen": 50,
+  "desc": "JPG ve JPEG resimleri kayıpsız PNG formatına dönüştürün. Toplu çevirme, ZIP indirme, kayıt yok. Dönüştürme tarayıcınızda yapılır; dosyanız yüklenmez.",
+  "canon": "https://www.omerfarukermis.com/jpg-to-png/",
+  "h1": [
+   "JPG to PNG dönüştürücü"
+  ],
+  "h2": [
+   "JPG'yi PNG'ye ne zaman çevirmelisin?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 416,
+   "h": 352
+  },
+  "shell": {
+   "top": 416,
+   "bottom": 798,
+   "h": 382
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 433,
+   "bottom": 649,
+   "h": 216
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 575,
+   "bottom": 619,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 818,
+    "bottom": 929,
+    "h": 111,
+    "txt": "REKLAM YOUTUBE · @ERMİSFARUK Ücretsiz araçlar, AI taktikleri Bu siteyi nasıl kur"
+   },
+   {
+    "type": "card",
+    "top": 3990,
+    "bottom": 4287,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 332,
+  "mainWords": 585,
+  "faq": 4,
+  "internal": 15,
+  "internalUniq": 11,
+  "docH": 5908,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "jpg-to-png",
+  "desc_len": 149,
+  "bytes": {
+   "script": 48939,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 19145,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 19145 /jpg-to-png/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 8758 /assets/js/img-convert.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "WebP to JPG – WebP'yi JPG veya PNG'ye Çevir",
+  "titleLen": 43,
+  "desc": "Web'den indirdiğiniz WebP resimleri saniyeler içinde JPG veya PNG'ye dönüştürün. Toplu dönüştürme, kalite ayarı ve ZIP indirme; işlem tarayıcınızda.",
+  "canon": "https://www.omerfarukermis.com/webp-to-jpg/",
+  "h1": [
+   "WebP to JPG dönüştürücü"
+  ],
+  "h2": [
+   "WebP nedir, neden açılmıyor?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 416,
+   "h": 352
+  },
+  "shell": {
+   "top": 416,
+   "bottom": 798,
+   "h": 382
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 433,
+   "bottom": 649,
+   "h": 216
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 575,
+   "bottom": 619,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 818,
+    "bottom": 929,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 3904,
+    "bottom": 4201,
+    "h": 297,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 333,
+  "mainWords": 591,
+  "faq": 5,
+  "internal": 15,
+  "internalUniq": 12,
+  "docH": 5821,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "webp-to-jpg",
+  "desc_len": 148,
+  "bytes": {
+   "script": 48939,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 20060,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 20060 /webp-to-jpg/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 8758 /assets/js/img-convert.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "HEIC to JPG – iPhone Fotoğrafını JPG'ye Çevir",
+  "titleLen": 45,
+  "desc": "iPhone'un HEIC/HEIF fotoğraflarını JPG veya PNG'ye dönüştürün. Toplu çevirme ve ZIP indirme. Fotoğraflarınız cihazınızdan dışarı çıkmaz, yüklenmez.",
+  "canon": "https://www.omerfarukermis.com/heic-to-jpg/",
+  "h1": [
+   "HEIC to JPG: iPhone fotoğraflarını çevir"
+  ],
+  "h2": [
+   "HEIC dosyası nedir?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 416,
+   "h": 352
+  },
+  "shell": {
+   "top": 416,
+   "bottom": 817,
+   "h": 401
+  },
+  "firstCtl": {
+   "tag": "DIV#drop.dropzone",
+   "top": 433,
+   "bottom": 668,
+   "h": 235
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 594,
+   "bottom": 638,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 837,
+    "bottom": 969,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 3931,
+    "bottom": 4228,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 362,
+  "mainWords": 625,
+  "faq": 4,
+  "internal": 15,
+  "internalUniq": 13,
+  "docH": 5848,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "heic-to-jpg",
+  "desc_len": 147,
+  "bytes": {
+   "script": 48939,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 19768,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 19768 /heic-to-jpg/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 8758 /assets/js/img-convert.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Arka Plan Silme – Fotoğraf Arka Planını Kaldır",
+  "titleLen": 46,
+  "desc": "Fotoğrafın arka planını yapay zekâyla otomatik silin, şeffaf PNG ya da istediğiniz renkte zeminle indirin. Fotoğraf yüklenmez, işlem tarayıcınızda yapılır.",
+  "canon": "https://www.omerfarukermis.com/arka-plan-silme/",
+  "h1": [
+   "Arka plan silme"
+  ],
+  "h2": [
+   "Fotoğrafın arka planı nasıl silinir?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 409,
+   "h": 345
+  },
+  "shell": {
+   "top": 409,
+   "bottom": 994,
+   "h": 585
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 459,
+   "bottom": 498,
+   "h": 38
+  },
+  "prim": {
+   "tag": "SPAN#.btn btn--primary",
+   "top": 727,
+   "bottom": 771,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1014,
+    "bottom": 1125,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 3941,
+    "bottom": 4238,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 322,
+  "mainWords": 632,
+  "faq": 4,
+  "internal": 15,
+  "internalUniq": 12,
+  "docH": 5858,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Hızlı (~53 MB)",
+   "Yüksek kalite (~95 M"
+  ],
+  "headerH": 64,
+  "slug": "arka-plan-silme",
+  "desc_len": 155,
+  "bytes": {
+   "script": 45847,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 22687,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22687 /arka-plan-silme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 5666 /arka-plan-silme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "QR Kod Oluşturucu – Ücretsiz Karekod Yap",
+  "titleLen": 40,
+  "desc": "Link, metin, Wi-Fi, WhatsApp, kartvizit, telefon ve e-posta için ücretsiz QR kod oluşturun, PNG veya SVG indirin. Süresi dolmaz, kayıt gerekmez, takip yok.",
+  "canon": "https://www.omerfarukermis.com/qr-kod-olusturucu/",
+  "h1": [
+   "QR kod oluşturucu"
+  ],
+  "h2": [
+   "QR kod nasıl oluşturulur?",
+   "Sık sorulan sorular",
+   "3 ADIMDA",
+   "NEDEN BURADA?",
+   "Diğer görsel araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 380,
+   "h": 316
+  },
+  "shell": {
+   "top": 380,
+   "bottom": 1934,
+   "h": 1554
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 431,
+   "bottom": 469,
+   "h": 38
+  },
+  "prim": {
+   "tag": "BUTTON#dlPng.btn btn--primary",
+   "top": 1621,
+   "bottom": 1665,
+   "h": 44
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1954,
+    "bottom": 2086,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   },
+   {
+    "type": "card",
+    "top": 5012,
+    "bottom": 5310,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 322,
+  "mainWords": 659,
+  "faq": 5,
+  "internal": 14,
+  "internalUniq": 13,
+  "docH": 6930,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Link",
+   "Metin",
+   "Wi-Fi",
+   "WhatsApp",
+   "Kartvizit",
+   "Telefon",
+   "E-posta",
+   "L",
+   "M",
+   "Q"
+  ],
+  "headerH": 64,
+  "slug": "qr-kod-olusturucu",
+  "desc_len": 155,
+  "bytes": {
+   "script": 47889,
+   "stylesheet": 55919,
+   "font": 217884,
+   "document": 25627,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 25627 /qr-kod-olusturucu/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 8922 /assets/css/filetools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 20649 /assets/js/filetools.js",
+   "script 7708 /qr-kod-olusturucu/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ }
+]

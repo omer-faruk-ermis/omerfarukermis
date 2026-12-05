@@ -1,320 +1,486 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dilek & Ömer - Düğün Davetiyesi</title>
-    <meta name="description" content="Dilek ve Ömer'in mutlu günlerine davetlisiniz. Dijital Düğün Davetiyesi.">
-    <!-- Google Fonts: Cinzel for headings, Montserrat for body -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ömer Faruk Ermiş — Yazılımcı, Yapay Zekâ ve İçerik</title>
+<meta name="description" content="Ankara'da yazılımcı. Özel yazılım, CRM ve yapay zekâ entegrasyonu, dijital davetiye ve yapay zekâ eğitimleri. 15 yıldır içerik üretiyorum.">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="profile"><meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ömer Faruk Ermiş">
+<meta property="og:title" content="Ömer Faruk Ermiş — Yazılımcı, yapay zekâ ve içerik">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ömer Faruk Ermiş — Yazılımcı, yapay zekâ ve içerik">
+<meta name="twitter:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta name="twitter:image" content="https://www.omerfarukermis.com/assets/og/home.png">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://www.omerfarukermis.com/#person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/","jobTitle":"Yazılım Geliştirici","description":"Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.","email":"mailto:omerfarukermis171@gmail.com","telephone":"+905535846263","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"knowsAbout":["Yazılım geliştirme","CRM","Yapay zekâ entegrasyonu","Claude Code","Laravel","Java","Spring Boot","İçerik üretimi","YouTube"],"sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]},
+{"@type":"WebSite","@id":"https://www.omerfarukermis.com/#website","url":"https://www.omerfarukermis.com/","name":"Ömer Faruk Ermiş","inLanguage":"tr","publisher":{"@id":"https://www.omerfarukermis.com/#person"}},
+{"@type":"ProfilePage","url":"https://www.omerfarukermis.com/","mainEntity":{"@id":"https://www.omerfarukermis.com/#person"}}
+]}
+</script>
+<style>
+:root{
+  --graphite:#15171C; --paper:#F4F1EA; --lab:#9BE564; --amber:#FFB547; --ink:#2A2D35;
+  --grid:rgba(21,23,28,.075); --rule:rgba(42,45,53,.22); --muted:#5F636C;
+  --sg:"Space Grotesk",ui-sans-serif,sans-serif; --plex:"IBM Plex Sans",ui-sans-serif,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--graphite);color:var(--ink);font:400 17px/1.62 var(--plex);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* desk grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px dashed var(--ink);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--lab);color:var(--graphite);padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180x180.png">
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--graphite);border-bottom:1px solid #2a2d35}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px 26px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);font:700 16px/1 var(--sg);white-space:nowrap;min-height:44px}
+.brand .led,.wa-btn .led{width:8px;height:8px;border-radius:50%;background:var(--lab);box-shadow:0 0 0 3px rgba(155,229,100,.16);flex:none}
+.brand small{font:400 12.5px var(--mono);color:#8A9099}
+.mainnav{display:flex;gap:4px;margin-left:auto}
+.mainnav a{color:#C9CCD2;text-decoration:none;font:500 15px/1 var(--sg);padding:10px 12px;border-radius:3px 3px 0 0;white-space:nowrap;min-height:40px;display:flex;align-items:center}
+.mainnav a:hover{background:var(--paper);color:var(--graphite)}
+.mainnav a:focus-visible{outline-color:var(--lab)}
+.top .clock{font:400 12.5px var(--mono);color:#8A9099;white-space:nowrap}
+.wa-btn{display:inline-flex;align-items:center;gap:9px;background:var(--paper);color:var(--graphite);text-decoration:none;font:700 14.5px/1 var(--sg);padding:11px 14px;min-height:42px;white-space:nowrap}
+.wa-btn:hover{background:var(--lab)}
+.wa-btn:focus-visible{outline:2px dashed var(--lab)}
+section{scroll-margin-top:80px}
+
+/* the notebook page */
+.page{position:relative;z-index:1;max-width:1080px;margin:26px auto 90px;background:var(--paper);
+  background-image:
+    linear-gradient(90deg,transparent 71px,rgba(214,92,72,.38) 71px,rgba(214,92,72,.38) 73px,transparent 73px),
+    repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 24px);
+  padding:56px 64px 72px 112px;border-radius:3px 6px 6px 3px;
+  box-shadow:0 1px 0 #d8d3c6,0 2px 0 #c9c3b4,0 3px 0 #e9e5db,0 4px 0 #bfb9aa,0 30px 60px -20px #000;
+  transform-origin:50% 0}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+  }
+}
+/* binder holes */
+.page::before{content:"";position:absolute;left:26px;top:60px;bottom:60px;width:18px;
+  background:radial-gradient(circle at 9px 9px,var(--graphite) 0 7px,transparent 7.5px) 0 0/18px 120px repeat-y;opacity:.92}
+
+.meta-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:400 13px/1.4 var(--mono);color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:12px}
+.meta-row strong{color:var(--ink);font-weight:600}
+
+h1,h2,h3{font-family:var(--sg);color:var(--graphite);margin:0}
+h1{font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:1;letter-spacing:-.035em;margin:56px 0 0;max-width:15ch;text-wrap:balance}
+h1 .ln{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .js h1 .ln{clip-path:inset(0 100% 0 0);animation:write 1.1s cubic-bezier(.6,.05,.3,1) forwards}
+  .js h1 .ln:nth-child(2){animation-delay:.75s}
+  .js h1 .ln:nth-child(3){animation-delay:1.45s}
+  @keyframes write{to{clip-path:inset(0 0 0 0)}}
+}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:58ch;margin:28px 0 0;color:var(--ink)}
+.byline{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:22px;font:300 22px/1.2 var(--sg);color:var(--graphite)}
+.byline span{font:400 13px/1.4 var(--mono);color:var(--muted)}
+mark.hl{color:inherit;background:linear-gradient(transparent 38%,rgba(155,229,100,.85) 38% 88%,transparent 88%) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+@media (prefers-reduced-motion:no-preference){ .js mark.hl{background-size:0 100%;transition:background-size .9s cubic-bezier(.6,.05,.3,1)} .js mark.hl.on{background-size:100% 100%} }
+
+/* margin notes (on the page, amber "handwritten") */
+.note{position:absolute;top:520px;right:-18px;transform:rotate(3deg);max-width:190px;background:var(--amber);color:#3a2a06;
+  font:500 14px/1.35 var(--sg);padding:10px 12px 12px;box-shadow:2px 3px 0 rgba(0,0,0,.12)}
+.note::before{content:"";position:absolute;top:-9px;left:40%;width:56px;height:18px;background:rgba(244,241,234,.7);transform:rotate(-4deg)}
+
+section{position:relative;margin-top:96px}
+.sec-h{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--graphite);padding-bottom:10px;margin-bottom:26px}
+.sec-h h2{font-weight:700;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.02em;line-height:1.05}
+.sec-h .pg{margin-left:auto;font:400 13px var(--mono);color:var(--muted);white-space:nowrap}
+.sec-intro{max-width:60ch;margin:-6px 0 28px;color:var(--muted)}
+
+/* prompt cell */
+.cell{margin-top:56px;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--graphite);max-width:820px}
+.cell-top{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);font:400 13px var(--mono);color:var(--muted)}
+.cell-top .in{color:var(--graphite);font-weight:600}
+.run{margin-left:auto;font:600 14px var(--sg);background:var(--graphite);color:var(--paper);border:0;padding:10px 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.run .dot{width:9px;height:9px;border-radius:50%;background:#6B7078}
+.run[aria-busy="true"] .dot,.run.done .dot{background:var(--lab)}
+.run:hover{background:#000}
+.run:focus-visible{outline:2px dashed var(--graphite);outline-offset:3px}
+.prompt{margin:0;padding:16px 18px;font:400 14.5px/1.65 var(--mono);color:var(--graphite);white-space:pre-wrap}
+.out{margin:0;padding:16px 18px;border-top:1px dashed var(--rule);font:400 14px/1.65 var(--mono);color:#3a3d45;background:#FBFAF6;white-space:pre-wrap;min-height:3.3em}
+.out .k{color:#2E7D1E;font-weight:600}
+.out-label{font:400 12px var(--mono);color:var(--muted);padding:10px 18px 0;background:#FBFAF6;border-top:1px dashed var(--rule)}
+.out-label+.out{border-top:0}
+.caret{display:inline-block;width:.55em;height:1.1em;background:var(--graphite);vertical-align:-2px}
+
+/* materials list (services) */
+.mat{list-style:none;margin:0;padding:0}
+.mat li{display:grid;grid-template-columns:28px minmax(180px,1.1fr) 2fr auto;gap:8px 20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.led2{width:12px;height:12px;border-radius:50%;background:#C9C5B9;border:1px solid rgba(0,0,0,.25);transform:translateY(2px)}
+.led2.on{background:var(--lab);border-color:#4c8a26}
+.mat h3{font-weight:700;font-size:21px;letter-spacing:-.01em}
+.mat p{margin:0;color:#3D4049}
+.mat a.go{font:600 15px var(--sg);color:var(--graphite);text-decoration:none;border-bottom:2px solid var(--graphite);padding:10px 0 2px;white-space:nowrap}
+.mat a.go:hover{background:var(--lab)}
+.mat .tag{font:400 12.5px var(--mono);color:var(--muted);display:block;margin-top:4px}
+.mat .tag.price{color:var(--graphite);font-weight:600;margin-top:2px}
+
+/* experiments */
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.exp details{background:#fff;border:1px solid var(--rule);position:relative}
+.exp details::before{content:"";position:absolute;top:-1px;right:18px;width:46px;height:12px;background:var(--graphite);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.exp summary{list-style:none;cursor:pointer;padding:18px 20px 16px;display:grid;gap:6px;min-height:44px}
+.exp summary::-webkit-details-marker{display:none}
+.exp .code{font:600 13px var(--mono);color:var(--muted)}
+.exp .code em{font-style:normal;color:#2E7D1E}
+.exp summary h3{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.exp summary p{margin:0;color:#3D4049;font-size:16px}
+.exp .tog{font:400 13px var(--mono);color:var(--graphite);margin-top:6px}
+.exp .tog .t-c,.exp details[open] .tog .t-o{display:none}
+.exp details[open] .tog .t-c{display:inline}
+.exp .body{padding:0 20px 20px;border-top:1px dashed var(--rule)}
+.exp dl{margin:14px 0 0;display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:15.5px}
+.exp dt{font:600 13px/1.7 var(--mono);color:var(--muted)}
+.exp dd{margin:0}
+.exp .body a{display:inline-block;margin-top:14px;font:600 15px var(--sg);padding:8px 0;color:var(--graphite)}
+.exp .stack{font:400 13px var(--mono);color:#555a63}
+
+/* field notes (content) */
+.field{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.field .big{margin:0 0 24px;font:300 clamp(64px,9vw,128px)/.9 var(--sg);letter-spacing:-.05em;color:var(--graphite)}
+.field .big small{display:block;font:500 18px/1.3 var(--sg);letter-spacing:0;margin-top:12px;max-width:26ch}
+.chan{list-style:none;margin:0;padding:0}
+.chan li{border-bottom:1px solid var(--rule)}
+.chan a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;text-decoration:none;min-height:44px}
+.chan b{font:700 19px var(--sg);color:var(--graphite)}
+.chan span{font:400 14px var(--mono);color:var(--muted);text-align:right}
+.chan i{grid-column:1/-1;font-style:normal;color:#3D4049;font-size:15.5px}
+.chan a:hover b{background:var(--lab)}
+
+/* method */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+.steps li{padding:18px 18px 4px 0;border-right:1px dashed var(--rule);margin-right:18px}
+.steps li:last-child{border-right:0}
+.steps .n{font:600 13px var(--mono);color:var(--muted)}
+.steps h3{font-size:20px;margin:6px 0 6px}
+.steps p{margin:0;font-size:15.5px;color:#3D4049}
+.quote{font:300 clamp(24px,2.6vw,34px)/1.25 var(--sg);letter-spacing:-.015em;color:var(--graphite);max-width:30ch;margin:0 0 30px}
+
+/* site footer (on the desk) */
+.site-foot{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px 56px;color:#A3A7AF;font-size:15px}
+.site-foot .cols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px;border-top:1px solid #2f323a;padding-top:30px}
+.site-foot h2{font:600 12.5px/1 var(--mono);color:#8A9099;margin:0 0 14px;letter-spacing:.02em}
+.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.site-foot a{color:var(--paper);text-decoration:none;display:inline-block;padding:4px 0}
+.site-foot a:hover{color:var(--lab)}
+.site-foot a:focus-visible{outline:2px dashed var(--lab)}
+.site-foot .me b{display:block;font:700 18px var(--sg);color:var(--paper);margin-bottom:8px}
+.site-foot .me p{margin:0;max-width:30ch}
+.site-foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:34px;font:400 12.5px var(--mono);color:#8A9099}
+
+/* brief form */
+.brief{margin-top:34px;border-top:1px dashed var(--rule);padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;max-width:860px}
+.brief .full{grid-column:1/-1}
+.brief label{display:block;font:400 13px var(--mono);color:var(--muted);margin-bottom:4px}
+.brief input,.brief select,.brief textarea{width:100%;font:400 17px/1.5 var(--plex);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--graphite);padding:8px 2px;border-radius:0}
+.brief textarea{min-height:93px;resize:vertical;background:repeating-linear-gradient(transparent 0 30px,rgba(42,45,53,.18) 30px 31px);line-height:31px;border-bottom:0}
+.brief input:focus,.brief select:focus,.brief textarea:focus{outline:2px dashed var(--ink);outline-offset:3px}
+.brief .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brief .hint{font:400 13px var(--mono);color:var(--muted);margin:0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
+.contact p{max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 20px;font:600 17px var(--sg);text-decoration:none;border:2px solid var(--graphite);color:var(--graphite);background:transparent;cursor:pointer}
+.btn.wa{background:var(--graphite);color:var(--paper)}
+.btn.wa .led{width:9px;height:9px;border-radius:50%;background:var(--lab)}
+.btn:hover{background:var(--lab);color:var(--graphite)}
+.mail{font:400 15px var(--mono);color:var(--muted);margin-top:14px;word-break:break-all}
+.foot{margin-top:72px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 13px var(--mono);color:var(--muted)}
+
+
+@media (max-width:1060px){ .top .clock{display:none} }
+@media (max-width:900px){
+  .top-in{flex-wrap:wrap;padding:8px 14px;gap:4px 10px}
+  .brand small{display:none}
+  .wa-btn{margin-left:auto;padding:10px 12px}
+  .mainnav{order:3;width:calc(100% + 28px);margin:0 -14px;padding:0 10px;overflow-x:auto;scrollbar-width:none}
+  .mainnav::-webkit-scrollbar{display:none}
+  .mainnav a{font-size:14.5px;padding:10px 10px}
+  .site-foot .cols{grid-template-columns:1fr 1fr}
+  .site-foot .me{grid-column:1/-1}
+  .brief{grid-template-columns:1fr}
+  .sec-h{flex-wrap:wrap;gap:4px 16px}
+  .page{animation:none!important;transform:none!important}
+  .page{padding:40px 26px 56px 54px;margin:18px 10px 80px}
+  .page{background-image:linear-gradient(90deg,transparent 38px,rgba(214,92,72,.38) 38px,rgba(214,92,72,.38) 40px,transparent 40px),repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 24px)}
+  .page::before{left:10px;width:16px;background-size:16px 120px;background-image:radial-gradient(circle at 8px 8px,var(--graphite) 0 5.5px,transparent 6px)}
+  .note{position:relative;right:auto;display:block;margin:24px 0 0 auto;max-width:240px}
+  .mat li{grid-template-columns:22px 1fr;}
+  .mat li p,.mat li .go{grid-column:2}
+  .mat li .go{justify-self:start}
+  .exp{grid-template-columns:1fr}
+  .field,.contact{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps li{border-right:0;margin-right:0;border-bottom:1px dashed var(--rule);padding-bottom:14px}
+  section{margin-top:72px}
+  .exp dl{grid-template-columns:1fr;gap:2px}
+  .exp dd{margin-bottom:8px}
+}
+@media (max-width:480px){ .steps{grid-template-columns:1fr} .chan span{text-align:left;grid-column:1/-1} .chan a{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Ömer Faruk Ermiş, ana sayfa"><span class="led" aria-hidden="true"></span>Ömer Faruk Ermiş <small>/ labfaruk</small></a>
+    <nav class="mainnav" aria-label="Ana menü">
+      <a href="/yazilim/">Yazılım</a>
+      <a href="/davetiye/">Dijital davetiye</a>
+      <a href="/egitim/">Eğitimler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <span class="clock">Ankara · genelde aynı gün dönüş</span>
+    <a class="wa-btn" data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20web%20sitenden%20ula%C5%9F%C4%B1yorum."><span class="led" aria-hidden="true"></span>WhatsApp</a>
+  </div>
+</header>
 
+<main id="main" class="page">
+  <div class="meta-row">
+    <span><strong>Ömer Faruk Ermiş</strong> · Defter no. 15</span>
+    <span>Başlangıç: 2011 · Son kayıt: Kasım 2026</span>
+  </div>
 
+  <h1 aria-label="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum."><span class="ln" aria-hidden="true">Yazılımcıyım.</span><span class="ln" aria-hidden="true">Yapay zekâyla iş yapmanın</span><span class="ln" aria-hidden="true">pratik tarafını anlatıyorum.</span></h1>
+  <p class="lead">Ankara'dan çalışıyorum. Bir B2B şirketin CRM'ini ve yapay zekâ servisini geliştirdim; aynısını işletmeler için kuruyorum. Kodun çoğunu yapay zekâya yazdırıyorum; <mark class="hl">ne yazılacağına ve neyin yayına çıkacağına ben karar veriyorum.</mark></p>
+  <div class="byline">Ömer Faruk Ermiş <span>operatör yazılımcı · 15 yıl içerik</span></div>
 
-
-    <!-- YouTube Müzik Oynatıcı -->
-    <div id="youtube-audio" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;"></div>
-    <script src="https://www.youtube.com/iframe_api"></script>
-
-    <!-- Müzik Kontrol Butonu -->
-    <button id="music-toggle" class="music-btn hidden" aria-label="Müziği oynat/durdur">
-        <svg class="music-icon play-icon" viewBox="0 0 24 24" width="24" height="24">
-            <path fill="currentColor"
-                d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6zm-2 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
-        </svg>
-        <svg class="music-icon pause-icon hidden" viewBox="0 0 24 24" width="24" height="24">
-            <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-        </svg>
-    </button>
-
-    <!-- 1. Açılış Ekranı (Splash Screen / Zarf) -->
-    <div id="splash-screen" class="splash-container">
-        <div class="envelope-wrapper">
-            <div class="envelope-card">
-                <div class="envelope-header">
-                    <span class="envelope-date">21 . 07 . 2026</span>
-                </div>
-                <h1 class="envelope-names">Dilek & Ömer</h1>
-                <p class="envelope-sub" data-i18n="envelopeSub">Birlikteliğe ilk adımımızı atarken sizleri de aramızda görmekten mutluluk
-                    duyarız.</p>
-                <div class="wax-seal-container">
-                    <button id="open-invitation" class="wax-seal" aria-label="Davetiyeyi Aç">
-                        <span class="wax-seal-text" data-i18n="openBtn">AÇ</span>
-                    </button>
-                    <span class="seal-glow"></span>
-                </div>
-                <p class="click-instruction" data-i18n="clickInstruction">Lütfen davetiyeyi açmak için mühüre tıklayın</p>
-            </div>
-        </div>
+  <div class="cell" aria-labelledby="cell-h">
+    <div class="cell-top"><span class="in" id="cell-h">In [1]</span><span>iş promptu örneği</span>
+      <button class="run" type="button" id="run" aria-controls="out"><span class="dot" aria-hidden="true"></span>Çalıştır</button>
     </div>
+<pre class="prompt">Ekteki haftalık saha raporunu oku.
+Planın %10 gerisinde kalan şantiyeleri listele,
+her biri için raporda geçen olası nedeni tek cümleyle yaz.
+Emin olmadığın yerde "raporda yok" de, tahmin etme.</pre>
+    <div class="out-label">Out [1] · örnek çıktı, veriler temsilî</div>
+<pre class="out" id="out" aria-live="polite"><span class="k">Şantiye B</span>  plan %100 · gerçekleşen %86 · %14 geride
+           neden: "malzeme teslimi iki gün gecikti" (rapor, s.2)
+<span class="k">Şantiye E</span>  plan %100 · gerçekleşen %88 · %12 geride
+           neden: raporda yok
+Diğer 5 şantiye plan aralığında.</pre>
+  </div>
+  <aside class="note">Bu tür bir istemi CRM'deki rapor ekranı çağırıyor; sonuç insan onayından geçiyor.</aside>
 
-    <!-- Davetiye Ana İçerik -->
-    <main id="main-content" class="main-content hidden">
+  <section id="duzenek" aria-labelledby="h-duzenek">
+    <div class="sec-h"><h2 id="h-duzenek">Neler yapıyorum</h2><span class="pg">düzenek · s. 2</span></div>
+    <p class="sec-intro">Yeşil ışık yanan satırlar şu an iş alıyor. Fiyatlar başlangıç fiyatı; kapsam netleşince yazılı teklif veriyorum.</p>
+    <ul class="mat">
+      <li><span class="led2 on" title="İş alıyor"></span><div><h3>Özel yazılım &amp; CRM</h3><span class="tag">Laravel · Filament · MySQL</span><span class="tag price">120.000 TL'den</span></div><p>Müşteri, teklif, satış ve saha takibini Excel'den çıkarıp işletmenize göre yazılmış bir panele taşıyorum. Kimse kullanmayacağı ekrana para ödemesin diye önce süreci dinliyorum.</p><a class="go" href="/yazilim/">Yazılım sayfası</a></li>
+      <li><span class="led2 on" title="İş alıyor"></span><div><h3>Yapay zekâ entegrasyonu</h3><span class="tag">rapor · belge · ilan</span><span class="tag price">60.000 TL'den</span></div><p>Var olan sisteminize rapor okuyan, belge özetleyen, ilan ve doküman tarayan bir katman ekliyorum. Neyi yapay zekâya bırakıp neyi insanda tutacağımızı birlikte seçiyoruz.</p><a class="go" href="/yazilim/#yapay-zeka">Nasıl çalışıyor</a></li>
+      <li><span class="led2 on" title="İş alıyor"></span><div><h3>Dijital davetiye</h3><span class="tag">düğün · nişan · etkinlik</span><span class="tag price">990 TL'den</span></div><p>Linkle paylaşılan davetiye: konum, geri sayım, katılım bildirimi, müzik. 48 saatte taslak, matbaa beklemek yok.</p><a class="go" href="/davetiye/">Davetiyeleri gör</a></li>
+      <li><span class="led2 on" title="Kayıt açık"></span><div><h3>Eğitimler</h3><span class="tag">ekran başında, uygulamalı</span><span class="tag price">2.500 TL'den</span></div><p>Yapay zekâ araçlarıyla gündelik işi hızlandırmayı anlatıyorum. Slayt okumak yok; kendi işinizin üstünde birlikte deniyoruz.</p><a class="go" href="/egitim/">Eğitim programı</a></li>
+      <li><span class="led2 on" title="İş alıyor"></span><div><h3>Web siteleri</h3><span class="tag">1-3 hafta</span><span class="tag price">25.000 TL'den</span></div><p>Hızlı açılan, Google'da bulunan, formu doğrudan WhatsApp'a düşen kurumsal siteler. Bu sayfa da onlardan biri.</p><a class="go" href="/yazilim/#paketler">Paketleri gör</a></li>
+    </ul>
+  </section>
 
-        <!-- Kahraman Bölümü (Hero Section) -->
-        <section id="hero" class="hero-section">
-            <div class="hero-overlay"></div>
-            <div class="hero-content-wrapper">
-                <div class="hero-content">
-                    <div class="ornament-top">
-                        <svg viewBox="0 0 100 20" width="120" height="24">
-                            <path d="M 10,10 C 30,2 70,2 90,10" fill="none" stroke="currentColor" stroke-width="1.5" />
-                            <circle cx="50" cy="5" r="3" fill="currentColor" />
-                        </svg>
-                    </div>
-                    <h2 class="hero-title">Dilek & Ömer</h2>
-                    <p class="hero-quote" data-i18n="heroQuote">"Bir ömrü birlikte geçirmeye, sevgiyle ve umutla yürümeye karar verdik. Bu en
-                        özel
-                        günümüzde sizleri yanımızda görmek bizlere mutluluk verecektir."</p>
-                    <div class="hero-date">
-                        <span class="day" data-i18n="tuesday">Salı</span>
-                        <span class="divider">|</span>
-                        <span class="full-date" data-i18n="july21">21 TEMMUZ 2026</span>
-                        <span class="divider">|</span>
-                        <span class="time">17:00</span>
-                    </div>
-                    <div class="ornament-bottom">
-                        <svg viewBox="0 0 100 20" width="120" height="24">
-                            <path d="M 10,10 C 30,18 70,18 90,10" fill="none" stroke="currentColor"
-                                stroke-width="1.5" />
-                            <circle cx="50" cy="15" r="3" fill="currentColor" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-            <a href="#countdown" class="scroll-down" aria-label="Aşağı kaydır">
-                <svg viewBox="0 0 24 24" width="24" height="24">
-                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                        stroke-width="2" d="M12 5v14m0 0l-4-4m4 4l4-4" />
-                </svg>
-            </a>
-        </section>
+  <section id="deneyler" aria-labelledby="h-deney">
+    <div class="sec-h"><h2 id="h-deney">Kurduğum sistemler</h2><span class="pg">deney kayıtları · s. 3–4</span></div>
+    <p class="sec-intro">Her kart bir proje. Tıklayınca fikir, kurulum ve sonuç açılıyor; ayrıntısı vaka çalışmasında.</p>
+    <div class="exp">
+      <details>
+        <summary><span class="code"><em>DENEY-014</em> · CRM + yapay zekâ</span><h3>Şirket içi CRM ve yanındaki yapay zekâ servisi</h3><p>Saha operasyonu yapan bir B2B firmanın teklif, sözleşme, onay ve proje akışı tek panelde.</p><span class="tog"><span class="t-o">Kaydı aç</span><span class="t-c">Kaydı kapat</span></span></summary>
+        <div class="body"><dl>
+          <dt>Fikir</dt><dd>Raporları ve ihale ilanlarını insan yerine bir servis ön okursa ekip zamanını asıl işe ayırır.</dd>
+          <dt>Kurulum</dt><dd>Laravel 13 + Filament 5 + MySQL ile CRM: teklif, sözleşme, onay akışı, proje, personel. CRM'in analiz isteklerini ayrı bir AI servisi karşılıyor: rapor analizi, ihale ilanı taraması.</dd>
+          <dt>Sonuç</dt><dd>Yayında, ekip her gün kullanıyor. Servis CRM'den bağımsız; model değişse panel etkilenmiyor.</dd>
+        </dl><a href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/" aria-label="Vaka çalışması: Şirket içi CRM ve yapay zekâ servisi">Vaka çalışmasını oku</a></div>
+      </details>
+      <details>
+        <summary><span class="code"><em>DENEY-015</em> · Java / Spring</span><h3>SMS yönetim API'si</h3><p>SMS gönderimi için referans mimari: numara doğrulama, alıcı bazında durum takibi, değiştirilebilir sağlayıcı katmanı.</p><span class="tog"><span class="t-o">Kaydı aç</span><span class="t-c">Kaydı kapat</span></span></summary>
+        <div class="body"><dl>
+          <dt>Fikir</dt><dd>SMS'i doğru göndermek zor: hatalı numara sağlayıcıya gitmemeli, toplu gönderimde her alıcının sonucu ayrı tutulmalı, sağlayıcı değişince kod değişmemeli.</dd>
+          <dt>Kurulum</dt><dd>Java 21, Spring Boot 4, Spring Data JPA, MySQL, Flyway. E.164 numara doğrulama; sağlayıcı bir arayüzün arkasında: bugün mock, yarın gerçek operatör.</dd>
+          <dt>Sonuç</dt><dd>Çekirdek çalışıyor. JWT, kuyrukla asenkron gönderim ve teslim raporu webhook'u planlı. Müşteri işi değil, referans mimari.</dd>
+        </dl><a href="/yazilim/projeler/sms-api-servisi/" aria-label="Vaka çalışması: SMS gönderim API'si">Vaka çalışmasını oku</a></div>
+      </details>
+      <details>
+        <summary><span class="code"><em>DENEY-016</em> · ajan</span><h3>Merkez ajan ve sosyal medya paneli</h3><p>Birden çok hesabın içerik havuzu, takvimi ve paylaşım durumu tek yerde.</p><span class="tog"><span class="t-o">Kaydı aç</span><span class="t-c">Kaydı kapat</span></span></summary>
+        <div class="body"><dl>
+          <dt>Fikir</dt><dd>Taslağı yapay zekâ yazar, kuralları kod denetlerse günlük paylaşım bir rutine döner.</dd>
+          <dt>Kurulum</dt><dd>İçerik havuzu, saat dağıtımı, kopya metin ve art arda aynı konu denetimi; paylaşılınca durum güncelleniyor.</dd>
+          <dt>Sonuç</dt><dd>Kendi hesaplarımda kullanıyorum. Hangi gönderinin ne zaman çıktığı tek tabloda.</dd>
+        </dl><a href="/yazilim/projeler/sosyal-medya-ajan-paneli/" aria-label="Vaka çalışması: Merkez ajan ve sosyal medya paneli">Vaka çalışmasını oku</a></div>
+      </details>
+      <details>
+        <summary><span class="code"><em>DENEY-017</em> · video</span><h3>Yapay zekâ ile video üretim hattı</h3><p>Senaryodan dikey kısa videoya: seslendirme, görsel, altyazı ve render tek hatta.</p><span class="tog"><span class="t-o">Kaydı aç</span><span class="t-c">Kaydı kapat</span></span></summary>
+        <div class="body"><dl>
+          <dt>Fikir</dt><dd>Kısa videoda zamanın çoğu tekrarlayan teknik işe gidiyor; bunlar bir hatta dökülebilir, yayın kararı insanda kalır.</dd>
+          <dt>Kurulum</dt><dd>Senaryo → seslendirme (TTS) → kelime zamanlaması → görsel → Remotion ile animasyon ve altyazı → 1080×1920 dikey render → insan kontrolü.</dd>
+          <dt>Sonuç</dt><dd>Üretimde, birden çok YouTube kanalında kullanılıyor. Beğenilmeyen adım tek başına yeniden çalışıyor.</dd>
+        </dl><a href="/yazilim/projeler/ai-video-uretim-hatti/" aria-label="Vaka çalışması: Yapay zekâ video üretim hattı">Vaka çalışmasını oku</a></div>
+      </details>
+      <details>
+        <summary><span class="code"><em>DENEY-018</em> · web</span><h3>Dijital davetiye platformu</h3><p>Düğün ve nişan davetiyesi, linkle paylaşılıyor.</p><span class="tog"><span class="t-o">Kaydı aç</span><span class="t-c">Kaydı kapat</span></span></summary>
+        <div class="body"><dl>
+          <dt>Fikir</dt><dd>Davetiyenin asıl işi bilgi vermek: yer, saat, yol tarifi. Bunu kâğıttan iyi yapan bir sayfa yeter.</dd>
+          <dt>Kurulum</dt><dd>Statik sayfa, şablonlar, konum, geri sayım, katılım bildirimi.</dd>
+          <dt>Sonuç</dt><dd>Satışta. Örnekler davetiye sayfasında.</dd>
+        </dl><a href="/yazilim/projeler/dijital-davetiye-platformu/" aria-label="Vaka çalışması: Dijital davetiye platformu">Vaka çalışmasını oku</a></div>
+      </details>
+      <details>
+        <summary><span class="code"><em>DENEY-019</em> · araçlar</span><h3>Ücretsiz araçlar sitesi</h3><p>Tarayıcıda çalışan hesap, PDF ve görsel araçları.</p><span class="tog"><span class="t-o">Kaydı aç</span><span class="t-c">Kaydı kapat</span></span></summary>
+        <div class="body"><dl>
+          <dt>Fikir</dt><dd>İnsanlar küçük bir iş için üyelik istemeyen, dosyayı sunucuya göndermeyen araç arıyor.</dd>
+          <dt>Kurulum</dt><dd>Her araç tek statik sayfa; işlem tarayıcıda yapılıyor.</dd>
+          <dt>Sonuç</dt><dd>Yayında, bu sitenin içinde. Liste büyüyor.</dd>
+        </dl><a href="/yazilim/projeler/ucretsiz-arac-sitesi/" aria-label="Vaka çalışması: Ücretsiz araçlar sitesi">Vaka çalışmasını oku</a></div>
+      </details>
+    </div>
+  </section>
 
-        <!-- Detaylar (Düğün & Kına) -->
-        <section id="details" class="details-section fade-in-element">
-            <div class="container">
-                <div class="details-grid">
-                    <!-- Düğün Kartı -->
-                    <div class="details-card">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24" width="36" height="36">
-                                <path fill="currentColor"
-                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                            </svg>
-                        </div>
-                        <h4 data-i18n="weddingCeremony">Düğün Töreni</h4>
-                        <div class="card-line"></div>
-                        <p class="time" data-i18n="time17">Saat: 17:00</p>
-                        <p class="venue">Class Düğün Salonu</p>
-                        <p class="address">Fatih Sultan Mehmet, 139186 Sk., 42770 Kulu / Konya</p>
-                    </div>
+  <section id="saha" aria-labelledby="h-saha">
+    <div class="sec-h"><h2 id="h-saha">İçerik tarafı</h2><span class="pg">saha notları · s. 5</span></div>
+    <div class="field">
+      <div>
+        <p class="big">15 yıl<small>video çekiyorum. Şimdi kısa videolarda yapay zekâ araçlarını, ücretsiz siteleri ve içerik üretimini anlatıyorum.</small></p>
+        <p style="max-width:44ch;color:#3D4049">Videodaki her araç denediğim bir araç. Çalışmayanı da söylüyorum; <mark class="hl">o da bir sonuç.</mark></p>
+      </div>
+      <ul class="chan">
+        <li><a href="https://www.youtube.com/@ermisfaruk" rel="me noopener" target="_blank"><b>YouTube</b><span>@ermisfaruk</span><i>Uzun anlatımlar, ekran başında denemeler.</i></a></li>
+        <li><a href="https://www.instagram.com/labfaruk" rel="me noopener" target="_blank"><b>Instagram</b><span>@labfaruk</span><i>Kaydedip sonra dönülen karuseller.</i></a></li>
+        <li><a href="https://www.threads.com/@labfaruk" rel="me noopener" target="_blank"><b>Threads</b><span>@labfaruk</span><i>Yazılımcı hayatı, sorular, sohbet.</i></a></li>
+        <li><a href="https://www.tiktok.com/@omerfarukermis" rel="me noopener" target="_blank"><b>TikTok</b><span>@omerfarukermis</span><i>Kısa ipuçları, ücretsiz araçlar.</i></a></li>
+      </ul>
+    </div>
+  </section>
 
-                    <!-- Kına Kartı -->
-                    <div class="details-card">
-                        <div class="card-icon">
-                            <svg viewBox="0 0 24 24" width="36" height="36">
-                                <path fill="currentColor"
-                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z" />
-                            </svg>
-                        </div>
-                        <h4 data-i18n="hennaNight">Kına Gecesi</h4>
-                        <div class="card-line"></div>
-                        <p class="time" data-i18n="time21">Saat: 21:00</p>
-                        <p class="venue">Class Düğün Salonu</p>
-                        <p class="address">Fatih Sultan Mehmet, 139186 Sk., 42770 Kulu / Konya</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section id="yontem" aria-labelledby="h-yontem">
+    <div class="sec-h"><h2 id="h-yontem">Nasıl çalışıyorum</h2><span class="pg">yöntem · s. 6</span></div>
+    <p class="quote">Kodu yapay zekâ yazıyor. Neyi yazacağını, neyi sileceğini ve hangisinin yayına çıkacağını ben söylüyorum.</p>
+    <ol class="steps">
+      <li><span class="n">Adım 1</span><h3>Dinlerim</h3><p>30 dakikalık ücretsiz görüşmede işin bugün nasıl yürüdüğünü öğrenirim.</p></li>
+      <li><span class="n">Adım 2</span><h3>Teklif ve prototip</h3><p>Yazılı teklif, sabit fiyat. Ardından yapay zekâyla birkaç günde tıklanabilir taslak.</p></li>
+      <li><span class="n">Adım 3</span><h3>Geliştir, test et</h3><p>Her değişikliği okurum, gerçek veriyle denerim.</p></li>
+      <li><span class="n">Adım 4</span><h3>Teslim ve destek</h3><p>Yayına alırım, kullanılırken düzeltirim.</p></li>
+    </ol>
+  </section>
 
-        <!-- 3. Fotoğraf Galerisi (Photo Gallery Section) -->
-        <section id="gallery" class="gallery-section fade-in-element">
-            <div class="container">
-                <h3 class="section-title" data-i18n="photoGallery">Fotoğraf Galerisi</h3>
-                <div class="gallery-grid">
-                    <div class="gallery-item" data-index="0">
-                        <img src="assets/1.JPG" alt="Dilek & Ömer Fotoğraf 1" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="1">
-                        <img src="assets/11.jpg" alt="Dilek & Ömer Fotoğraf 2" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="2">
-                        <img src="assets/3.JPG" alt="Dilek & Ömer Fotoğraf 3" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="3">
-                        <img src="assets/4.JPG" alt="Dilek & Ömer Fotoğraf 4" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="4">
-                        <img src="assets/5.jpg" alt="Dilek & Ömer Fotoğraf 5" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="5">
-                        <img src="assets/10.jpg" alt="Dilek & Ömer Fotoğraf 6" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="6">
-                        <img src="assets/7.JPG" alt="Dilek & Ömer Fotoğraf 7" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="7">
-                        <img src="assets/8.JPG" alt="Dilek & Ömer Fotoğraf 8" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                    <div class="gallery-item" data-index="8">
-                        <img src="assets/9.JPG" alt="Dilek & Ömer Fotoğraf 9" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="zoom-icon">+</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section id="iletisim" aria-labelledby="h-ilet">
+    <div class="sec-h"><h2 id="h-ilet">Bir iş önerin</h2><span class="pg">yeni kayıt · s. 7</span></div>
+    <div class="contact">
+      <div>
+        <p>Ne yaptırmak istediğinizi iki cümleyle yazın, genelde aynı gün dönerim. Telefon: <a href="tel:+905535846263">0553 584 62 63</a></p>
+        <p class="mail" id="mailtxt">omerfarukermis171@gmail.com</p>
+      </div>
+      <div class="btns">
+        <a class="btn wa" data-wa="Merhaba Ömer, aklımda bir iş var: " href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20akl%C4%B1mda%20bir%20i%C5%9F%20var%3A%20"><span class="led" aria-hidden="true"></span>WhatsApp'tan yaz</a>
+        <a class="btn" data-mail="Web sitesi üzerinden" href="mailto:omerfarukermis171@gmail.com?subject=Web%20sitesi%20%C3%BCzerinden" id="mailbtn">E-posta gönder</a>
+        <button class="btn" type="button" id="copy" hidden>Adresi kopyala</button>
+      </div>
+    </div>
+    <form class="brief" id="brief" aria-label="Kısa proje notu">
+      <div><label for="f-name">Adınız</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div><label for="f-topic">Konu</label><select id="f-topic" name="topic"><option>Özel yazılım / CRM</option><option>Yapay zekâ entegrasyonu</option><option>Dijital davetiye</option><option>Eğitim</option><option>Web sitesi</option><option>Diğer</option></select></div>
+      <div class="full"><label for="f-msg">Kısaca anlatın</label><textarea id="f-msg" name="msg" required placeholder="Örn: 12 kişilik satış ekibimiz teklifleri Excel'de tutuyor, panele taşımak istiyoruz."></textarea></div>
+      <div class="full acts"><button class="btn wa" type="submit" data-via="wa"><span class="led" aria-hidden="true"></span>WhatsApp ile gönder</button><button class="btn" type="submit" data-via="mail">E-posta ile gönder</button><p class="hint">Notunuz WhatsApp mesajı ya da e-posta olarak hazırlanır; göndermeden önce görürsünüz.</p></div>
+    </form>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="cols">
+    <div class="me"><b>Ömer Faruk Ermiş</b><p>Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum. Ankara'dan, tüm Türkiye'ye.</p></div>
+    <nav aria-labelledby="ft-h"><h2 id="ft-h">Hizmetler</h2><ul>
+      <li><a href="/yazilim/">Özel yazılım &amp; CRM</a></li>
+      <li><a href="/yazilim/#yapay-zeka">Yapay zekâ entegrasyonu</a></li>
+      <li><a href="/davetiye/">Dijital davetiye</a></li>
+      <li><a href="/davetiye/ornekler/">Davetiye örnekleri</a></li></ul></nav>
+    <nav aria-labelledby="ft-e"><h2 id="ft-e">Eğitimler</h2><ul>
+      <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+      <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+      <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+      <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+      <li><a href="/rehber/">Ücretsiz rehberler</a></li></ul></nav>
+    <nav aria-labelledby="ft-p"><h2 id="ft-p">Projeler</h2><ul>
+      <li><a href="/yazilim/projeler/">Tüm projeler</a></li>
+      <li><a href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/">CRM + yapay zekâ</a></li>
+      <li><a href="/yazilim/projeler/sms-api-servisi/">SMS API</a></li>
+      <li><a href="/yazilim/projeler/ai-video-uretim-hatti/">AI video hattı</a></li></ul></nav>
+    <nav aria-labelledby="ft-s"><h2 id="ft-s">Hesaplar</h2><ul>
+      <li><a href="https://www.youtube.com/@ermisfaruk" rel="me noopener" target="_blank">YouTube</a></li>
+      <li><a href="https://www.instagram.com/labfaruk" rel="me noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.threads.com/@labfaruk" rel="me noopener" target="_blank">Threads</a></li>
+      <li><a href="https://www.tiktok.com/@omerfarukermis" rel="me noopener" target="_blank">TikTok</a></li>
+      <li><a href="https://github.com/omer-faruk-ermis" rel="me noopener" target="_blank">GitHub</a></li></ul></nav>
+  </div>
+  <div class="bottom"><span>© <span data-year>2026</span> Ömer Faruk Ermiş · Ankara</span><span>Kodun çoğunu yapay zekâ yazdı, kararları ben verdim.</span></div>
+</footer>
 
 
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        <!-- 2. Geri Sayım Bölümü (Countdown Section) -->
-        <section id="countdown" class="countdown-section fade-in-element">
-            <div class="container">
-                <h3 class="section-title" data-i18n="countdown">Geri Sayım</h3>
-                <p class="section-subtitle" data-i18n="countdownSub">Bu mutlu güne kavuşmamıza kalan süre</p>
-                <div class="timer-container">
-                    <div class="timer-box">
-                        <span id="days" class="timer-number">00</span>
-                        <span class="timer-label" data-i18n="days">Gün</span>
-                    </div>
-                    <div class="timer-box">
-                        <span id="hours" class="timer-number">00</span>
-                        <span class="timer-label" data-i18n="hours">Saat</span>
-                    </div>
-                    <div class="timer-box">
-                        <span id="minutes" class="timer-number">00</span>
-                        <span class="timer-label" data-i18n="minutes">Dakika</span>
-                    </div>
-                    <div class="timer-box">
-                        <span id="seconds" class="timer-number">00</span>
-                        <span class="timer-label" data-i18n="seconds">Saniye</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  // prompt cell: hide static output until run
+  var out = document.getElementById('out'), run = document.getElementById('run');
+  var full = out.innerHTML; var ran = false;
+  out.innerHTML = "<span style=\"color:#6b6f77\">Çalıştır'a basınca çıktı burada akacak.</span>";
+  run.addEventListener('click', function(){
+    if (run.getAttribute('aria-busy') === 'true') return;
+    run.setAttribute('aria-busy','true'); run.lastChild.textContent = ran ? 'Tekrar' : 'Çalışıyor';
+    var tmp = document.createElement('div'); tmp.innerHTML = full;
+    var plain = tmp.textContent;
+    if (reduce){ out.innerHTML = full; done(); return; }
+    var i = 0, last = 0; out.textContent = '';
+    function step(t){
+      if (t - last > 14){ i = Math.min(plain.length, i + 3); last = t;
+        out.innerHTML = ''; out.appendChild(document.createTextNode(plain.slice(0,i)));
+        var k = document.createElement('span'); k.className='caret'; out.appendChild(k); }
+      if (i < plain.length) requestAnimationFrame(step); else { out.innerHTML = full; done(); }
+    }
+    requestAnimationFrame(step);
+    function done(){ ran = true; run.removeAttribute('aria-busy'); run.classList.add('done'); run.lastChild.textContent = 'Tekrar çalıştır'; }
+  });
 
-        <!-- Fotoğraf Lightbox Modal -->
-        <div id="lightbox" class="lightbox-modal">
-            <button class="lightbox-close" aria-label="Kapat">&times;</button>
-            <button class="lightbox-prev" aria-label="Önceki">&#10094;</button>
-            <button class="lightbox-next" aria-label="Sonraki">&#10095;</button>
-            <div class="lightbox-content">
-                <img id="lightbox-img" src="" alt="Büyütülmüş fotoğraf">
-            </div>
-        </div>
+  // copy email
+  var cp = document.getElementById('copy');
+  if (navigator.clipboard){ cp.hidden = false; cp.addEventListener('click', function(){
+    navigator.clipboard.writeText('omerfarukermis171@gmail.com').then(function(){ cp.textContent='Kopyalandı'; setTimeout(function(){cp.textContent='Adresi kopyala'},1800); });
+  }); }
 
-        <!-- 4. Konum Bölümü (Location Section) -->
-        <section id="location" class="location-section fade-in-element">
-            <div class="container">
-                <h3 class="section-title" data-i18n="location">Ulaşım ve Konum</h3>
-                <p class="section-subtitle" data-i18n="locationSub">Düğün ve kına alanına kolayca ulaşmanız için yol tarifi edinin</p>
+  // brief form -> WhatsApp / e-posta
+  var f = document.getElementById('brief'), via = 'wa';
+  f.querySelectorAll('[data-via]').forEach(function(b){ b.addEventListener('click', function(){ via = b.getAttribute('data-via'); }); });
+  f.addEventListener('submit', function(e){ e.preventDefault();
+    var n = document.getElementById('f-name').value.trim(), t = document.getElementById('f-topic').value, m = document.getElementById('f-msg').value.trim();
+    var text = 'Merhaba Ömer, ben ' + n + '.\nKonu: ' + t + '\n\n' + m;
+    try { if (window.UI && UI.track) UI.track('generate_lead', {method: via, form: 'home'}); } catch(err){}
+    if (via === 'wa') window.open('https://wa.me/905535846263?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    else location.href = 'mailto:omerfarukermis171@gmail.com?subject=' + encodeURIComponent(t + ' — ' + n) + '&body=' + encodeURIComponent(text);
+  });
 
-                <div class="location-grid">
-                    <div class="location-info">
-                        <div class="location-detail-item">
-                            <svg viewBox="0 0 24 24" width="24" height="24" class="location-icon">
-                                <path fill="currentColor"
-                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                            </svg>
-                            <div>
-                                <h5 data-i18n="addressInfo">Adres Bilgisi</h5>
-                                <p>CLASS DÜĞÜN SALONU<br>Fatih Sultan Mehmet, 139186 Sk., 42770 Kulu / Konya</p>
-                            </div>
-                        </div>
-                        <div class="location-detail-item">
-                            <svg viewBox="0 0 24 24" width="24" height="24" class="location-icon">
-                                <path fill="currentColor"
-                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
-                            </svg>
-                            <div>
-                                <h5 data-i18n="importantNote">Önemli Not</h5>
-                                <p data-i18n="parkingNote">Salonumuzda geniş otopark alanı mevcuttur. Düğün ve kına organizasyonları aynı
-                                    salonda gerçekleştirilecektir.</p>
-                            </div>
-                        </div>
-                        <div class="map-action-buttons">
-                            <a href="https://maps.google.com/?q=CLASS+DUGUN+SALONU+Fatih+Sultan+Mehmet+139186+Sk+42770+Kulu+Konya"
-                                target="_blank" class="map-btn google-btn">
-                                <svg viewBox="0 0 24 24" width="18" height="18">
-                                    <path fill="currentColor"
-                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                                </svg>
-                                <span data-i18n="googleMaps">Google Haritalar</span>
-                            </a>
-                            <a href="https://maps.apple.com/?q=CLASS+DUGUN+SALONU+Fatih+Sultan+Mehmet+139186+Sk+42770+Kulu+Konya"
-                                target="_blank" class="map-btn apple-btn">
-                                <svg viewBox="0 0 24 24" width="18" height="18">
-                                    <path fill="currentColor"
-                                        d="M17.9 17.4c-.8.8-1.5 1.6-2.4 1.6s-1.2-.5-2.3-.5-1.4.5-2.2.5-1.5-.7-2.3-1.6c-1.7-2.1-3-6-1.2-8.9.9-1.4 2.4-2.3 4-2.3 1.3 0 2.4.9 3.2.9s1.6-.9 3.1-.7c1.4.1 2.5.8 3.2 1.8-3 .8-2.5 4.5.1 5.5-.6 1.7-1.3 3.3-2.1 4.5zM15.9 4.2c.6-.8 1-1.9.9-3-.9.1-2.1.6-2.7 1.4-.5.6-1 1.7-.8 2.8.9.1 2-.5 2.6-1.2z" />
-                                </svg>
-                                <span data-i18n="appleMaps">Apple Haritalar</span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="location-map">
-                        <iframe
-                            src="https://maps.google.com/maps?q=CLASS%20DUGUN%20SALONU%20Kulu%20Konya&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="container">
-                <span class="footer-names">Dilek & Ömer</span>
-                <p class="footer-thankyou" data-i18n="footerThankYou">Mutluluğumuzu paylaşan herkese teşekkür ederiz.</p>
-                <div class="footer-date" data-i18n="july21TitleCase">21 Temmuz 2026</div>
-            </div>
-        </footer>
-
-    </main>
-
-    <!-- JS ve Animasyon Kütüphanesi -->
-    <script src="script.js"></script>
+  // highlighter: CSS <mark>, drawn in when visible
+  var marks = [].slice.call(document.querySelectorAll('mark.hl'));
+  if (!('IntersectionObserver' in window)) marks.forEach(function(m){ m.classList.add('on'); });
+  else { var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ var m = e.target; setTimeout(function(){ m.classList.add('on'); }, m === marks[0] ? 1500 : 150); io.unobserve(m); } }); }, {threshold:.6}); marks.forEach(function(m){ io.observe(m); }); }
+})();
+</script>
 </body>
-
 </html>

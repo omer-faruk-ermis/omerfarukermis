@@ -1,0 +1,197 @@
+  <section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>SMS Management API · v1 · referans</span><span class="win-r"><span class="live-dot"></span>200 · 41 ms</span></div>
+          <div class="ui api-ui">
+            <aside class="api-nav">
+              <div class="ui-sec" style="padding-top:2px">SMS</div>
+              <div class="ep on"><span class="m m-post">POST</span>/api/sms</div>
+              <div class="ep"><span class="m m-get">GET</span>/api/sms/{id}</div>
+              <div class="ep"><span class="m m-get">GET</span>/api/sms?status=</div>
+              <div class="ui-sec">Rehber</div>
+              <div class="ep"><span class="m m-post">POST</span>/api/contacts</div>
+              <div class="ep"><span class="m m-get">GET</span>/api/contacts</div>
+              <div class="ui-sec">Sistem</div>
+              <div class="ep"><span class="m m-get">GET</span>/ping</div>
+            </aside>
+            <div class="api-body">
+              <div class="api-col">
+                <div class="api-h"><span class="m m-post">POST</span><b>/api/sms</b><small>Bir metni 1-100 alıcıya gönderir</small></div>
+<pre class="code-ui"><span class="c">// istek gövdesi</span>
+{
+  <span class="k">"recipients"</span>: [
+    <span class="s">"+905551112233"</span>,
+    <span class="s">"+905554445566"</span>
+  ],
+  <span class="k">"text"</span>: <span class="s">"Siparişiniz kargoya verildi."</span>
+}
+<span class="c">// kurallar: E.164 numara · en çok 100 alıcı
+// metin ≤ 918 karakter (GSM-7'de 6 parça;
+// Türkçe karakterde parça sınırı 67'ye düşer)</span></pre>
+              </div>
+              <div class="api-col">
+                <div class="api-h"><span class="st st--g">200 OK</span><small>her alıcı için ayrı sonuç</small></div>
+<pre class="code-ui">{
+  <span class="k">"id"</span>: <span class="n">1842</span>,
+  <span class="k">"text"</span>: <span class="s">"Siparişiniz kargoya verildi."</span>,
+  <span class="k">"createdAt"</span>: <span class="s">"2026-11-06T09:12:44Z"</span>,
+  <span class="k">"messages"</span>: [
+    { <span class="k">"phoneNumber"</span>: <span class="s">"+905551112233"</span>,
+      <span class="k">"status"</span>: <span class="s">"SENT"</span>,
+      <span class="k">"providerMessageId"</span>: <span class="s">"mock-7f3a"</span> },
+    { <span class="k">"phoneNumber"</span>: <span class="s">"+905554445566"</span>,
+      <span class="k">"status"</span>: <span class="s">"FAILED"</span>,
+      <span class="k">"error"</span>: <span class="s">"gateway timeout"</span> }
+  ]
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="shot-cap">Uç noktalar ve örnek istek / yanıt · numaralar ve kimlikler temsili</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cs-cols">
+      <div>
+        <span class="eyebrow">Problem</span>
+        <h2>SMS göndermek kolay, doğru göndermek zor</h2>
+        <p>Bir SMS sağlayıcısının API'sini doğrudan uygulamanın içinden çağırmak ilk gün işe yarar. Sonra sorular gelir: hatalı numara neden sağlayıcıya kadar gitti, hangi mesaj kime ulaştı, sağlayıcı değişirse kaç dosya değişecek, geçmiş gönderimlerde nasıl arama yapılacak?</p>
+        <ul>
+          <li>Numara biçimi ve metin uzunluğu kontrol edilmeden gönderim</li>
+          <li>Toplu gönderimde alıcı bazında sonucun kaybolması</li>
+          <li>Sağlayıcıya sıkı bağlı kod</li>
+          <li>Veritabanı şemasının elle, belgesiz değişmesi</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Yaklaşım</span>
+        <h2>Katmanlı, sağlayıcıdan bağımsız, sürümlü şema</h2>
+        <p>Klasik ama sağlam bir katman yapısı kurdum: denetleyici yalnızca HTTP ile ilgileniyor, servis iş kuralını yürütüyor, depo katmanı veritabanını soyutluyor. İstek gövdesi Bean Validation ile, telefon numaraları özel bir E.164 doğrulayıcısıyla kontrol ediliyor; kurala uymayan istek veritabanına bile ulaşmıyor.</p>
+        <p>Her gönderim bir istek kaydı ve alıcı başına bir mesaj kaydı olarak tutuluyor; her mesajın kendi durumu (QUEUED, PROCESSING, SENT, DELIVERED, FAILED), sağlayıcı kimliği ve hata metni var. Sağlayıcı bir arayüzün arkasında; bugün sahte (mock) bir gateway, yarın gerçek bir operatör tek sınıfla takılıyor. Şema değişiklikleri Flyway migration'larıyla sürümleniyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mimari">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Mimari</span><h2>Katmanlar ve gönderim akışı</h2><p>İş kuralı tek yerde; dış dünya (HTTP ve sağlayıcı) kenarlarda.</p></div>
+      <figure class="arch" style="margin:0">
+        <div class="arch-scroll">
+          <svg viewBox="0 0 960 360" role="img" aria-labelledby="arch6t">
+            <title id="arch6t">SMS gönderim API servisinin katman ve akış diyagramı</title>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-acc"/></marker></defs>
+            <rect class="n" x="20" y="130" width="130" height="70" rx="10"/><text x="34" y="156" class="t-h">İstemci</text><text x="34" y="176" class="t-s">uygulama · panel</text>
+            <rect class="zone" x="180" y="24" width="600" height="320" rx="16"/><text x="200" y="48" class="t-s">SPRING BOOT · Java 21</text>
+            <rect class="n" x="200" y="64" width="170" height="62" rx="10"/><text x="214" y="90" class="t-h">Doğrulama</text><text x="214" y="110" class="t-s">@Valid · E.164 · ≤918</text>
+            <rect class="n-acc" x="200" y="140" width="170" height="62" rx="10"/><text x="214" y="166" class="t-h">Controller</text><text x="214" y="186" class="t-s">/api/sms · /api/contacts</text>
+            <rect class="n" x="200" y="216" width="170" height="62" rx="10"/><text x="214" y="242" class="t-h">Hata yakalayıcı</text><text x="214" y="262" class="t-s">alan bazında 400 yanıtı</text>
+            <rect class="n-acc" x="410" y="140" width="160" height="62" rx="10"/><text x="424" y="166" class="t-h">SmsService</text><text x="424" y="186" class="t-s">iş kuralı · durum</text>
+            <rect class="n" x="410" y="64" width="160" height="62" rx="10"/><text x="424" y="90" class="t-h">ContactService</text><text x="424" y="110" class="t-s">tekil numara</text>
+            <rect class="n" x="410" y="230" width="160" height="62" rx="10"/><text x="424" y="256" class="t-h">JPA depoları</text><text x="424" y="276" class="t-s">sayfalı arama</text>
+            <rect class="n-amb" x="600" y="140" width="175" height="62" rx="10"/><text x="614" y="166" class="t-h">SmsGateway</text><text x="614" y="186" class="t-s">arayüz</text>
+            <rect class="n" x="600" y="64" width="175" height="62" rx="10"/><text x="614" y="90" class="t-h">MockSmsGateway</text><text x="614" y="110" class="t-s">bugün</text>
+            <rect class="n" x="820" y="140" width="120" height="62" rx="10"/><text x="834" y="166" class="t-h">Operatör</text><text x="834" y="186" class="t-s">gerçek sağlayıcı</text>
+            <rect class="n" x="410" y="306" width="365" height="30" rx="8"/><text x="424" y="326" class="t-s">MySQL · Flyway V1 tablolar · V2 geçmiş indeksleri · V3 rehber</text>
+            <path class="e-acc flow" d="M150 165H198" marker-end="url(#aha)"/>
+            <path class="e" d="M285 140V128" marker-end="url(#ah)"/>
+            <path class="e" d="M285 202V214" marker-end="url(#ah)"/>
+            <path class="e-acc flow" d="M370 171H408" marker-end="url(#aha)"/>
+            <path class="e" d="M370 150H390V95H408" marker-end="url(#ah)"/>
+            <path class="e" d="M490 202V228" marker-end="url(#ah)"/>
+            <path class="e" d="M490 292V304" marker-end="url(#ah)"/>
+            <path class="e-acc flow" d="M570 171H598" marker-end="url(#aha)"/>
+            <path class="e" d="M687 126V138" marker-end="url(#ah)" stroke-dasharray="3 3"/>
+            <path class="e" d="M775 171H818" marker-end="url(#ah)" stroke-dasharray="4 4"/><text x="780" y="162" class="t-l">yarın</text>
+          </svg>
+        </div>
+        <p class="arch-hint">← Diyagramı yana kaydırın →</p>
+        <div class="arch-stack"><div class="nd"><b>İstemci</b><span>uygulama · panel</span></div><div class="ar">↓</div><div class="zone-h">Spring Boot · Java 21</div><div class="zone-b"><div class="nd"><b>Doğrulama</b><span>@Valid · E.164 · ≤918 karakter</span></div><div class="ar">↓</div><div class="nd nd--acc"><b>Controller</b><span>/api/sms · /api/contacts</span></div><div class="ar">↓ (hata → alan bazında 400)</div><div class="row2"><div class="nd nd--acc"><b>SmsService</b><span>iş kuralı · durum</span></div><div class="nd"><b>ContactService</b><span>tekil numara</span></div></div><div class="ar">↓</div><div class="row2"><div class="nd"><b>JPA depoları</b><span>sayfalı arama</span></div><div class="nd"><b>MySQL + Flyway</b><span>V1 · V2 · V3</span></div></div><div class="ar">↓</div><div class="nd nd--amb"><b>SmsGateway</b><span>arayüz</span></div></div><div class="ar">↓</div><div class="row2"><div class="nd"><b>MockSmsGateway</b><span>bugün</span></div><div class="nd"><b>Operatör</b><span>yarın, tek sınıf</span></div></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Öne çıkan özellikler</span><h2>API'de neler var?</h2></div>
+      <div class="feat-grid">
+        <div class="feat"><span class="num">01</span><h3>Girdi doğrulama</h3><p>Özel E.164 doğrulayıcı, alıcı sayısı ve metin uzunluğu sınırı; hatalar alan bazında, okunur bir 400 yanıtıyla döner. Türkçe karaktere göre parça hesabı planlı.</p></div>
+        <div class="feat"><span class="num">02</span><h3>Alıcı bazında durum</h3><p>Toplu gönderimde her numaranın kendi durumu, sağlayıcı kimliği ve hata metni ayrı tutulur.</p></div>
+        <div class="feat"><span class="num">03</span><h3>Geçmişte arama</h3><p>Duruma ve tarih aralığına göre filtre, sayfalı ve en yeni önce; geçmiş için ayrı indeksler.</p></div>
+        <div class="feat"><span class="num">04</span><h3>Sağlayıcıdan bağımsızlık</h3><p>Gönderim bir arayüzün arkasında; operatör değişikliği iş kuralına dokunmadan yapılır.</p></div>
+        <div class="feat"><span class="num">05</span><h3>Sürümlü şema</h3><p>Flyway migration'ları: her ortamda aynı şema, geri izlenebilir değişiklik.</p></div>
+        <div class="feat"><span class="num">06</span><h3>Rehber yönetimi</h3><p>Kişi kaydı, tekil numara kuralı ve çakışmada anlamlı hata.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>GET /api/sms?status=FAILED&amp;from=2026-11-01 · sayfa 1 / 3</span><span class="win-r">20 / sayfa</span></div>
+          <div class="ui" style="grid-template-columns:minmax(0,1fr);min-height:0">
+            <div class="ui-main">
+              <div class="kpis">
+                <div class="kpi"><span>QUEUED</span><b>12</b></div>
+                <div class="kpi"><span>SENT</span><b>1.204</b><small>son 7 gün</small></div>
+                <div class="kpi"><span>DELIVERED</span><b>1.181</b></div>
+                <div class="kpi"><span>FAILED</span><b>23</b><small class="dn">filtre açık</small></div>
+              </div>
+              <div class="panel-ui">
+                <table class="tbl">
+                  <thead><tr><th>İstek</th><th>Numara</th><th class="hide-sm">Metin</th><th>Durum</th><th class="hide-sm">Hata</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono"><b>#1842</b></td><td class="mono">+90555•••5566</td><td class="hide-sm ell">Siparişiniz kargoya verildi.</td><td><span class="st st--r">FAILED</span></td><td class="hide-sm mono">gateway timeout</td></tr>
+                    <tr><td class="mono"><b>#1839</b></td><td class="mono">+90532•••0091</td><td class="hide-sm ell">Randevunuz yarın 10:30'da.</td><td><span class="st st--r">FAILED</span></td><td class="hide-sm mono">invalid destination</td></tr>
+                    <tr><td class="mono"><b>#1831</b></td><td class="mono">+90505•••7720</td><td class="hide-sm ell">Doğrulama kodunuz: 48•••</td><td><span class="st st--r">FAILED</span></td><td class="hide-sm mono">rate limited</td></tr>
+                    <tr><td class="mono"><b>#1826</b></td><td class="mono">+90544•••3318</td><td class="hide-sm ell">Ödemeniz alınmıştır, teşekkürler.</td><td><span class="st st--r">FAILED</span></td><td class="hide-sm mono">gateway timeout</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="shot-cap">Geçmiş arama ekranı (API yanıtının görselleştirilmiş hâli) · temsili veri</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Teknoloji</span><h2>Kullanılan yığın</h2></div>
+      <div class="stack-grid">
+        <div class="stack-grp"><h3>Uygulama</h3><div><span class="tag">Java 21</span><span class="tag">Spring Boot 4</span><span class="tag">Spring Web MVC</span><span class="tag">Bean Validation</span></div></div>
+        <div class="stack-grp"><h3>Veri</h3><div><span class="tag">Spring Data JPA</span><span class="tag">MySQL</span><span class="tag">Flyway</span></div></div>
+        <div class="stack-grp"><h3>Tasarım</h3><div><span class="tag">Katmanlı mimari</span><span class="tag">DTO / record</span><span class="tag">Gateway arayüzü</span><span class="tag">Merkezi hata yönetimi</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Bu proje neyi gösteriyor?</span><h2>Sizin projeniz için anlamı</h2></div>
+      <div class="shows">
+        <div><h3>Entegrasyonu sağlam kurmak</h3><p>SMS, ödeme, kargo, e-fatura: dış servis değişse bile sizin kodunuz değişmesin diye araya bir katman koymak.</p></div>
+        <div><h3>Kurumsal Java yığını</h3><p>PHP/Laravel'in yanında Java ve Spring Boot ile de çalışıyorum; ekibinizin yığınına uyum sağlarım.</p></div>
+        <div><h3>İzlenebilirlik</h3><p>"Mesaj gitti mi?" sorusunun cevabı tahmin değil, kayıttır. Bu, her iş sisteminde aynı önemde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Sonuç</span><h2>Nerede duruyor?</h2></div>
+      <div class="result-box">
+        <p>Çekirdek API çalışır durumda: doğrulama, gönderim, alıcı bazında durum, geçmiş arama, rehber ve şema migration'ları tamam. Bu proje bir müşteri işi değil; yüksek hacimli mesajlaşma sistemlerinin çekirdeğini küçük ve gerçekçi biçimde kurduğum bir referans mimari.</p>
+        <ul>
+          <li>Sağlayıcı şu an sahte (mock) gateway; gerçek operatör entegrasyonu tek sınıfla eklenecek şekilde hazır.</li>
+          <li>Sonraki adımlar planlı: JWT ile kimlik doğrulama ve rol bazlı yetki, kuyrukla asenkron gönderim, teslim raporu webhook'u.</li>
+          <li>Sizin projenizde bu yapı, kullandığınız SMS firmasının API'siyle birkaç gün içinde gerçek gönderime bağlanabilir.</li>
+        </ul>
+      </div>
+    </div>
+  </section>

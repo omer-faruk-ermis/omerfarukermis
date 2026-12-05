@@ -1,0 +1,7 @@
+[
+{"slug":"mp4-to-mp3","name":"MP4 to MP3","desc":"Videodan sesi ayır, MP3 ya da WAV indir","cat":"medya","icon":"♫","popular":true,"rank":11},
+{"slug":"ses-kesme","name":"Ses kesme","desc":"MP3 kes, fade ekle, 30 sn zil sesi yap","cat":"medya","icon":"✂","popular":false,"rank":38},
+{"slug":"instagram-yazi-tipi","name":"Instagram yazı tipi","desc":"38 süslü yazı stili, tek dokunuşla kopyala","cat":"metin","icon":"𝓐","popular":true,"rank":13},
+{"slug":"ters-yazi","name":"Ters yazı","desc":"Tersten, baş aşağı ve ayna yazı çevirici","cat":"metin","icon":"Ɐ","popular":false,"rank":45},
+{"slug":"gif-olusturucu","name":"GIF oluşturucu","desc":"Resimlerden hareketli GIF yap, önizle, indir","cat":"gorsel","icon":"GIF","popular":false,"rank":20}
+]

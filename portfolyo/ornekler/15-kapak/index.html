@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERMİŞ · Sayı 15: Yapay zekâyla çalışmanın pratik tarafı</title>
+<meta name="description" content="Ömer Faruk Ermiş'in dergi formatında portfolyosu: kapak konusu operatör yazılımcılık, hizmet rehberi, seçili işler, rakamlar ve arka kapakta iletişim.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="ERMİŞ · Sayı 15">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ömer Faruk Ermiş","jobTitle":"Yazılımcı","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"email":"mailto:omerfarukermis171@gmail.com","url":"https://www.omerfarukermis.com/","sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]}</script>
+<style>
+:root{--white:#FFFFFF;--oxblood:#5E1224;--sage:#A8B5A0;--ink:#1B1B1B;--photo-shadow:#00000033;--grey:#6A6A66;--rule:#E3E3DF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-size:19px;line-height:1.6;font-variation-settings:"SOFT" 30,"WONK" 0}
+a{color:inherit}
+::selection{background:var(--oxblood);color:var(--white)}
+:focus-visible{outline:2px solid var(--oxblood);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+.g{font-family:"Schibsted Grotesk",ui-sans-serif,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.folio{display:flex;justify-content:space-between;gap:16px;font-family:"Schibsted Grotesk",sans-serif;font-size:13px;color:var(--grey);border-bottom:1px solid var(--rule);padding:14px 0;margin-bottom:56px}
+.folio b{color:var(--oxblood);font-weight:700}
+
+/* COVER */
+.cover{position:relative;min-height:100svh;overflow:hidden;background:var(--white);display:grid}
+.cover-top{position:absolute;inset:18px clamp(16px,3vw,40px) auto;display:flex;justify-content:space-between;font-family:"Schibsted Grotesk",sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--oxblood);z-index:4;text-transform:uppercase}
+.logo{position:absolute;left:0;right:0;top:10vh;text-align:center;z-index:1;font-weight:900;color:var(--oxblood);line-height:.78;font-size:min(29vw,46vh);letter-spacing:-.035em;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;user-select:none}
+@supports (animation-timeline: scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .logo{animation:rise linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+    @keyframes rise{to{transform:translateY(-9vh)}}
+  }
+}
+.figure{position:absolute;left:50%;bottom:0;translate:-50% 0;width:min(84vw,780px,98vh);z-index:2;filter:drop-shadow(0 18px 30px var(--photo-shadow))}
+.figure svg{display:block;width:100%;height:auto}
+.lines{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:24px;padding:0 clamp(16px,3vw,40px) 34px;align-self:end}
+.lines .left{max-width:340px}
+.lines .right{justify-self:end;text-align:right;max-width:300px;display:grid;gap:14px}
+.kicker{font-family:"Schibsted Grotesk",sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--oxblood);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.02;font-weight:700;color:var(--oxblood);font-variation-settings:"opsz" 96,"SOFT" 60,"WONK" 0;text-wrap:balance}
+.lines .left p{font-family:"Schibsted Grotesk",sans-serif;font-size:15px;margin-top:12px;line-height:1.45}
+.cl{text-decoration:none;display:block}
+.cl b{display:block;font-size:20px;line-height:1.15;font-weight:600;color:var(--ink);font-variation-settings:"opsz" 48}
+.cl span{font-family:"Schibsted Grotesk",sans-serif;font-size:12.5px;font-weight:700;color:var(--oxblood);letter-spacing:.04em}
+.cl:hover b{color:var(--oxblood)}
+.barcode{position:absolute;right:clamp(16px,3vw,40px);top:calc(4.5vh + min(29vw,46vh)*.8 + 18px);z-index:3;background:#fff;padding:6px 8px 4px;font-family:"Schibsted Grotesk",sans-serif;font-size:9px;text-align:center;letter-spacing:.1em;display:none}
+
+/* TOC */
+.toc{padding:72px 0 96px}
+.toc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.toc h2{font-size:clamp(3.4rem,8vw,7.5rem);line-height:.86;font-weight:800;color:var(--oxblood);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+.toc .ed{margin-top:28px;font-size:18px;max-width:34ch}
+.toc .ed em{font-style:italic}
+.toc ol{list-style:none;border-top:2px solid var(--oxblood)}
+.toc li a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.toc .pg{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:26px;color:var(--oxblood);font-variant-numeric:tabular-nums}
+.toc .t b{display:block;font-size:24px;font-weight:600;line-height:1.15;font-variation-settings:"opsz" 48}
+.toc .t span{font-family:"Schibsted Grotesk",sans-serif;font-size:15px;color:var(--grey)}
+.toc li a:hover b{color:var(--oxblood)}
+
+/* FEATURE */
+.feature{padding:24px 0 96px}
+.feature h2{font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:.92;font-weight:800;color:var(--oxblood);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.02em;max-width:14ch}
+.standfirst{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.35;max-width:40ch;margin:24px 0 10px;font-weight:400}
+.byline{font-family:"Schibsted Grotesk",sans-serif;font-size:13px;color:var(--grey);margin-bottom:40px}
+.essay{column-count:2;column-gap:56px;column-rule:1px solid var(--rule);font-variation-settings:"opsz" 14,"SOFT" 30;hyphens:auto}
+.essay p{margin-bottom:1em;text-wrap:pretty}
+.essay p:first-child::first-letter{float:left;font-size:4.6em;line-height:.82;padding:.06em .08em 0 0;font-weight:800;color:var(--oxblood);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+@supports (initial-letter:3){.essay p:first-child::first-letter{float:none;font-size:inherit;initial-letter:3;padding:0 .1em 0 0;line-height:1}}
+.pull{column-span:all;margin:24px 0 32px;padding:26px 0;border-top:2px solid var(--oxblood);border-bottom:2px solid var(--oxblood);font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;color:var(--oxblood);font-weight:600;font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;text-align:center}
+
+/* GUIDE */
+.guide{background:var(--sage);padding:0 0 96px}
+.guide .folio{border-color:rgba(27,27,27,.2);color:#2E3A2B}
+.guide h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.92;font-weight:800;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;color:var(--oxblood);margin-bottom:12px}
+.guide .intro{max-width:46ch;margin-bottom:44px}
+.gcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.gi{border-top:2px solid var(--ink);padding:22px 0 30px}
+.gi h3{font-size:30px;line-height:1.05;font-weight:700;font-variation-settings:"opsz" 72}
+.gi dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 18px;margin:16px 0 18px;font-size:17px}
+.gi dt{font-family:"Schibsted Grotesk",sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding-top:4px}
+.gi a.go{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:16px;text-decoration:none;border-bottom:2px solid var(--oxblood);color:var(--oxblood);padding:6px 0;display:inline-block}
+.gi a.go:hover{color:var(--ink);border-color:var(--ink)}
+
+/* PORTFOLIO */
+.portfolio{padding:0 0 64px}
+.portfolio > .wrap > h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.92;font-weight:800;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;color:var(--oxblood);margin-bottom:48px}
+.spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding:40px 0;border-top:1px solid var(--rule)}
+.spread:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.spread:nth-of-type(even) .plate{order:2}
+.plate{aspect-ratio:4/3;background:var(--sage);position:relative;overflow:hidden;box-shadow:0 22px 40px -22px var(--photo-shadow)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate figcaption{position:absolute;left:12px;bottom:10px;font-family:"Schibsted Grotesk",sans-serif;font-size:11px;letter-spacing:.06em;color:var(--white);text-transform:uppercase;font-weight:700}
+.spread .no{font-family:"Schibsted Grotesk",sans-serif;font-size:13px;font-weight:800;color:var(--oxblood);letter-spacing:.06em}
+.spread h3{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.02;font-weight:700;margin:8px 0 14px;font-variation-settings:"opsz" 96}
+.spread p{max-width:44ch}
+.spread .tech{font-family:"Schibsted Grotesk",sans-serif;font-size:14px;color:var(--grey);margin-top:12px}
+.spread .rd{display:inline-block;margin-top:16px;font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:15px;color:var(--oxblood);text-decoration:none;border-bottom:2px solid currentColor;padding:4px 0}
+
+/* NUMBERS */
+.numbers{padding:0 0 96px}
+.numbers h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.92;font-weight:800;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;color:var(--oxblood);margin-bottom:40px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--oxblood)}
+.nums div{padding:24px 24px 24px 0;border-right:1px solid var(--rule);margin-right:24px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-size:clamp(4.4rem,9vw,8rem);line-height:.85;font-weight:300;color:var(--oxblood);font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0}
+.nums span{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:15px;margin-top:12px}
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+.chan a{padding:16px 16px 16px 0;text-decoration:none;border-bottom:1px solid var(--rule)}
+.chan b{display:block;font-family:"Schibsted Grotesk",sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--oxblood)}
+.chan span{font-size:21px;font-weight:600;font-variation-settings:"opsz" 48}
+.chan a:hover span{color:var(--oxblood)}
+
+/* BACK COVER */
+.back > .wrap{width:100%}
+.back{background:var(--oxblood);color:var(--white);min-height:92svh;display:grid;align-content:space-between;padding:28px 0 40px}
+.back .folio{color:#E6C9CF;border-color:rgba(255,255,255,.25)}
+.back .folio b{color:#fff}
+.back h2{font-size:clamp(3rem,9vw,8.4rem);line-height:.86;font-weight:800;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;letter-spacing:-.02em;max-width:12ch}
+.back p{font-size:20px;max-width:40ch;margin-top:24px;color:#F3E3E6}
+.back .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:17px;text-decoration:none;border:2px solid #fff;color:#fff;background:none;cursor:pointer}
+.btn.solid{background:#fff;color:var(--oxblood)}
+.btn:hover{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+.back :focus-visible{outline-color:#fff}
+.bc{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:56px}
+.bc .code{background:#fff;padding:10px 12px 6px;color:var(--ink);font-family:"Schibsted Grotesk",sans-serif;font-size:10px;letter-spacing:.14em;text-align:center}
+.bc .code svg{display:block;width:180px;height:56px}
+.bc small{font-family:"Schibsted Grotesk",sans-serif;font-size:13px;color:#E6C9CF}
+
+.chip{position:fixed;right:12px;bottom:12px;z-index:50;font-family:"Schibsted Grotesk",sans-serif;font-size:12.5px;font-weight:600;background:#fff;color:var(--oxblood);border:1px solid var(--oxblood);padding:5px 12px;text-decoration:none}
+.chip:hover{background:var(--oxblood);color:#fff}
+
+/* page turn */
+::view-transition-old(root){animation:turn-out .45s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:turn-in .45s cubic-bezier(.4,0,.2,1) both}
+@keyframes turn-out{to{transform:translateX(-12%) rotateY(8deg);opacity:0}}
+@keyframes turn-in{from{transform:translateX(12%);opacity:0}}
+
+@media (max-width:860px){
+  .logo{font-size:30vw;top:27vh}
+  .lines{grid-template-columns:1fr;gap:16px;padding-bottom:58px}
+  .lines .right{display:none}
+  .lines .left{background:rgba(255,255,255,.92);padding:14px 14px 12px;max-width:none}
+  .figure{width:175vw}
+  .toc-grid,.spread,.spread:nth-of-type(even){grid-template-columns:1fr;gap:24px}
+  .spread:nth-of-type(even) .plate{order:0}
+  .essay{column-count:1}
+  .gcols{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div:nth-child(2){border-right:0;margin-right:0}
+  .chan{grid-template-columns:1fr 1fr}
+  .gi dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#icindekiler">İçeriğe geç</a>
+
+<header class="cover" aria-label="Kapak">
+  <div class="cover-top"><span>Sayı 15 · Kasım 2026 · Ankara</span><span>Ücretsiz</span></div>
+  <div class="logo" aria-hidden="true">ERMİŞ</div>
+  <figure class="figure" aria-hidden="true">
+    <svg viewBox="0 0 620 560">
+      <defs>
+        <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#A8B5A0"/><stop offset=".18" stop-color="#2B2B2B"/><stop offset=".85" stop-color="#262626"/><stop offset="1" stop-color="#5E1224"/></linearGradient>
+        <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#FFFFFF" opacity=".07"/></pattern>
+      </defs>
+      <!-- head and shoulders seen from behind -->
+      <path d="M40 560 C 46 448, 120 404, 214 392 C 238 388, 252 372, 254 352 L 256 318 C 222 300, 204 262, 202 214 C 198 134, 248 82, 312 82 C 378 82, 426 136, 422 214 C 420 262, 400 300, 366 318 L 368 352 C 370 372, 384 388, 408 392 C 502 404, 576 448, 582 560 Z" fill="url(#rim)"/>
+      <path d="M40 560 C 46 448, 120 404, 214 392 C 238 388, 252 372, 254 352 L 256 318 C 222 300, 204 262, 202 214 C 198 134, 248 82, 312 82 C 378 82, 426 136, 422 214 C 420 262, 400 300, 366 318 L 368 352 C 370 372, 384 388, 408 392 C 502 404, 576 448, 582 560 Z" fill="url(#dots)"/>
+      <path d="M214 160 C 232 104, 300 84, 352 98 C 396 112, 420 150, 420 190 C 404 150, 360 128, 314 132 C 268 134, 232 150, 214 160 Z" fill="#141414" opacity=".7"/>
+      <path d="M200 206 C 194 222, 196 240, 206 248" stroke="#A8B5A0" stroke-width="3" fill="none" opacity=".7"/>
+      <path d="M252 380 C 290 396, 334 396, 372 380" stroke="#A8B5A0" stroke-width="2.5" fill="none" opacity=".45"/><ellipse cx="204" cy="222" rx="9" ry="20" fill="#262626"/><ellipse cx="420" cy="222" rx="9" ry="20" fill="#3A1A20"/>
+    </svg>
+  </figure>
+  <div class="lines">
+    <div class="left">
+      <p class="kicker">Kapak konusu</p>
+      <h1>Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.</h1>
+      <p>Ömer Faruk Ermiş, Ankara. CRM ve yapay zekâ servisleri geliştiriyor, 15 yıldır içerik üretiyor.</p>
+    </div>
+    <div class="right">
+      <a class="cl" href="#kapak-konusu"><b>Operatör yazılımcı ne demek?</b><span>s. 04</span></a>
+      <a class="cl" href="#portfolyo"><b>Excel'den tek panele: bir CRM'in hikâyesi</b><span>s. 12</span></a>
+      <a class="cl" href="#rehber"><b>Davetiye tek link olunca</b><span>s. 10</span></a>
+      <a class="cl" href="#rakamlarla"><b>15 yıl kamera önünde</b><span>s. 18</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="toc wrap" id="icindekiler" aria-labelledby="toc-h">
+  <div class="folio"><span><b>ERMİŞ</b> Sayı 15</span><span>s. 02</span></div>
+  <div class="toc-grid">
+    <div>
+      <h2 id="toc-h">İçindekiler</h2>
+      <p class="ed">Bu sayı tek bir kişiyi anlatıyor: kodu yapay zekâya yazdıran, kararı kendisi veren, bir de 15 yıldır kamera karşısında olan bir yazılımcıyı. <em>Editörün notu:</em> editör de kendisi.</p>
+    </div>
+    <ol>
+      <li><a href="#kapak-konusu" data-turn><span class="pg">04</span><span class="t"><b>Kapak konusu: Operatör yazılımcı</b><span>Kod ucuzladı, doğru soru pahalılaştı</span></span></a></li>
+      <li><a href="#rehber" data-turn><span class="pg">10</span><span class="t"><b>Hizmet rehberi</b><span>Özel yazılım, yapay zekâ, davetiye, eğitim</span></span></a></li>
+      <li><a href="#portfolyo" data-turn><span class="pg">12</span><span class="t"><b>Portfolyo</b><span>Altı iş, altı ayrı sorun</span></span></a></li>
+      <li><a href="#rakamlarla" data-turn><span class="pg">18</span><span class="t"><b>Rakamlarla ve kanallar</b><span>15 yıl, 4 platform, uydurma sayı yok</span></span></a></li>
+      <li><a href="#arka-kapak" data-turn><span class="pg">20</span><span class="t"><b>Arka kapak</b><span>Abonelik yok, WhatsApp var</span></span></a></li>
+    </ol>
+  </div>
+</section>
+
+<article class="feature wrap" id="kapak-konusu" aria-labelledby="f-h">
+  <div class="folio"><span><b>Kapak konusu</b></span><span>s. 04</span></div>
+  <h2 id="f-h">Operatör yazılımcı</h2>
+  <p class="standfirst">Ömer Faruk Ermiş kodun çoğunu artık kendisi yazmıyor. Yazdırıyor, okuyor, deniyor ve sorumluluğunu alıyor. Bu yazı, o farkın ne anlama geldiğini anlatıyor.</p>
+  <p class="byline">Yazı: Ömer Faruk Ermiş · Ankara</p>
+  <div class="essay">
+    <p>Ankara'da bir masada iki ekran var. Birinde yapay zekâya verilmiş bir görev yazıyor: hangi tablolar, hangi kurallar, hangi durumda ne olacak. Diğerinde çıkan kod. Benim işim ikisinin arasında duruyor: tarif etmek, okumak, çalıştırmak, beğenmezsem geri göndermek.</p>
+    <p>Buna operatör yazılımcılık diyorum. Pilot uçağı kendi kaslarıyla kaldırmıyor ama nereye gideceğine o karar veriyor, bir şey ters giderse sorumlu da o. Kodun satır satır kimin parmağından çıktığı artık o kadar önemli değil; doğru işin, doğru sırayla, test edilerek yapılması önemli.</p>
+    <p>Bu yöntemle bir B2B şirketin teklif, sözleşme, onay, proje ve personel süreçlerini tek panele taşıdım. Yanına, CRM'in kontrollü biçimde çağırdığı ayrı bir yapay zekâ servisi kurdum. Kendi videolarım için senaryodan dikey videoya giden bir üretim hattı yazdım. Bu sitedeki ücretsiz araçlar ve dijital davetiyeler de aynı masadan çıktı.</p>
+    <p>Hız buradan geliyor. Ama hızın bir bedeli var: yapay zekâ kendinden emin bir şekilde yanlış yapabiliyor. O yüzden teslim ettiğim hiçbir şey gerçek veriyle denenmeden çıkmıyor. Hızlıyım ama aceleci değilim.</p>
+    <p>Bir de kameranın önü var. 15 yıldır içerik üretiyorum; kısa videolarda yapay zekâ araçlarını, ücretsiz siteleri ve içerik üretimini anlatıyorum. Bu iki iş birbirini besliyor: anlattığım şeyi kullanıyorum, kullandığım şeyi anlatıyorum. Karmaşık bir işi iki dakikada anlatılır hale getirmek, bir müşterinin derdini dinlerken de işe yarıyor.</p>
+    <div class="pull">Kod ucuzladı. Doğru soru pahalılaştı.</div>
+    <p>Benimle çalışmak dört adımdan oluşuyor. Önce dinliyorum: iş bugün nasıl dönüyor, nerede takılıyor. Sonra birkaç günde tıklanabilir bir ilk sürüm çıkarıyorum. Gerçek veriyle geliştirip deniyoruz. En son yayına alıyorum; sonrasında da bir mesaj uzağındayım.</p>
+    <p>Uzun bir teklif dosyası yok, karmaşık bir süreç yok. Ne istediğinizi iki cümleyle yazın, gerisini birlikte çizelim.</p>
+  </div>
+</article>
+
+<section class="guide" id="rehber" aria-labelledby="g-h">
+  <div class="wrap">
+    <div class="folio"><span><b>Hizmet rehberi</b></span><span>s. 10</span></div>
+    <h2 id="g-h">Hizmet rehberi</h2>
+    <p class="intro">Dört iş, dört ayrı kapı. Her birinin kendi sayfasında fiyat, süreç ve örnekler var.</p>
+    <div class="gcols">
+      <div class="gi"><h3>Özel yazılım &amp; CRM</h3><dl><dt>Kimin için</dt><dd>Müşteri, teklif ve proje takibini Excel'de yürüten işletmeler.</dd><dt>Ne alırsınız</dt><dd>İşinize göre yazılmış, tek veritabanında çalışan bir yönetim paneli.</dd></dl><a class="go" href="/yazilim/">Yazılım sayfasını aç</a></div>
+      <div class="gi"><h3>Yapay zekâ entegrasyonu</h3><dl><dt>Kimin için</dt><dd>Raporları, dokümanları ve ilanları elle okumaktan yorulan ekipler.</dd><dt>Ne alırsınız</dt><dd>Mevcut sisteminizin çağırdığı, rapor analiz eden ayrı bir servis.</dd></dl><a class="go" href="/yazilim/#yapay-zeka">Örneklere bak</a></div>
+      <div class="gi"><h3>Dijital davetiye</h3><dl><dt>Kimin için</dt><dd>Düğün, nişan ve kına hazırlığındaki çiftler ve aileler.</dd><dt>Ne alırsınız</dt><dd>Müzikli, geri sayımlı, haritalı ve galerili tek linklik davetiye.</dd></dl><a class="go" href="/davetiye/">Davetiyeleri gör</a></div>
+      <div class="gi"><h3>Eğitimler</h3><dl><dt>Kimin için</dt><dd>Yapay zekâyı günlük işinde gerçekten kullanmak isteyen kişi ve ekipler.</dd><dt>Ne alırsınız</dt><dd>Doğru soru, ajana iş verme ve çıktıyı denetleme üzerine uygulamalı program.</dd></dl><a class="go" href="/egitim/">Eğitim programını aç</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolyo" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="folio"><span><b>Portfolyo</b></span><span>s. 12</span></div>
+    <h2 id="p-h">Portfolyo</h2>
+
+    <div class="spread">
+      <figure class="plate" style="background:#5E1224"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="#FFFFFF" opacity=".16"><rect x="40" y="60" width="120" height="150" transform="rotate(-8 100 135)"/><rect x="60" y="70" width="120" height="150" transform="rotate(5 120 145)"/></g><rect x="190" y="70" width="170" height="160" fill="#FFFFFF"/><rect x="190" y="70" width="170" height="26" fill="#A8B5A0"/><g fill="#5E1224"><rect x="204" y="110" width="90" height="8"/><rect x="204" y="130" width="130" height="8" opacity=".5"/><rect x="204" y="150" width="70" height="8" opacity=".5"/><rect x="204" y="170" width="110" height="8" opacity=".5"/><rect x="300" y="200" width="46" height="16"/></g></svg><figcaption>Dağınık dosyalardan tek panele</figcaption></figure>
+      <div><span class="no">01 · Kurumsal</span><h3>CRM ve yapay zekâ servisi</h3><p>Saha operasyonu olan bir B2B şirketin teklif, sözleşme, onay, proje ve personel süreçlerini tek bir yönetim paneline taşıdım. Yapay zekâ işleri CRM'in içine gömülmedi; CRM'in kontrollü biçimde çağırdığı ayrı bir servis rapor analizi ve ilan taraması yapıyor.</p><p class="tech">Laravel, Filament, MySQL. CRM canlıda, yapay zekâ servisi aşamalı.</p><a class="rd" href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/">Vaka çalışmasını oku</a></div>
+    </div>
+    <div class="spread">
+      <figure class="plate"><svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="#1B1B1B" stroke-width="3"><rect x="60" y="60" width="150" height="50" rx="16" fill="#FFFFFF"/><rect x="190" y="130" width="150" height="50" rx="16" fill="#5E1224" stroke="#5E1224"/><rect x="60" y="200" width="110" height="40" rx="16" fill="#FFFFFF"/></g><g fill="#FFFFFF"><rect x="206" y="150" width="90" height="8"/></g><g fill="#1B1B1B"><rect x="76" y="80" width="100" height="8"/><rect x="76" y="216" width="60" height="8"/></g></svg><figcaption>Tek kapıdan SMS</figcaption></figure>
+      <div><span class="no">02 · Referans mimari</span><h3>SMS API servisi</h3><p>Telefon numarası doğrulama, mesaj durum takibi, rehber yönetimi, sayfalı listeleme ve SMS sağlayıcısını değiştirilebilir kılan bir gateway katmanı. Yüksek hacimli mesajlaşmanın çekirdeğini küçük ama gerçekçi bir REST API olarak kurdum.</p><p class="tech">Java 21, Spring Boot, JPA, MySQL. Çekirdek hazır, sağlayıcı şimdilik taklit.</p><a class="rd" href="/yazilim/projeler/sms-api-servisi/">Vaka çalışmasını oku</a></div>
+    </div>
+    <div class="spread">
+      <figure class="plate" style="background:#1B1B1B"><svg viewBox="0 0 400 300" aria-hidden="true"><g stroke="#FFFFFF" stroke-opacity=".18"><path d="M60 70 H 340 M60 110 H 340 M60 150 H 340 M60 190 H 340 M60 230 H 340"/><path d="M100 50 V 250 M140 50 V 250 M180 50 V 250 M220 50 V 250 M260 50 V 250 M300 50 V 250"/></g><g><rect x="104" y="76" width="32" height="26" fill="#A8B5A0"/><rect x="184" y="116" width="32" height="26" fill="#FFFFFF"/><rect x="264" y="156" width="32" height="26" fill="#5E1224" stroke="#FFFFFF"/><rect x="144" y="196" width="32" height="26" fill="#A8B5A0"/><rect x="224" y="76" width="32" height="26" fill="#FFFFFF" opacity=".6"/></g></svg><figcaption>Beş kanal, tek takvim</figcaption></figure>
+      <div><span class="no">03 · İç araç</span><h3>Merkez: sosyal medya ajan paneli</h3><p>Beş kanalın içerik planı, zamanlama ve ajan görevleri tek ekranda. Kendi bilgisayarımda çalışan bir panel; ajanlar metin ve görsel taslağı hazırlıyor, onay bende.</p><p class="tech">Node.js, yerel web paneli, LLM. Günlük kullanımda.</p><a class="rd" href="/yazilim/projeler/sosyal-medya-ajan-paneli/">Vaka çalışmasını oku</a></div>
+    </div>
+    <div class="spread">
+      <figure class="plate" style="background:#A8B5A0"><svg viewBox="0 0 400 300" aria-hidden="true"><g><rect x="70" y="40" width="70" height="124" fill="#1B1B1B"/><rect x="165" y="40" width="70" height="124" fill="#5E1224"/><rect x="260" y="40" width="70" height="124" fill="#1B1B1B"/><rect x="80" y="140" width="50" height="8" fill="#FFFFFF"/><rect x="175" y="140" width="50" height="8" fill="#FFFFFF"/><rect x="270" y="140" width="50" height="8" fill="#FFFFFF"/></g><path d="M50 222 l8-16 8 26 8-20 8 14 8-22 8 28 8-12 8 8 8-18 8 24 8-10 8 6 8-16 8 20 8-8 8 4 8-14 8 18 8-6 8 2 8-12 8 10 8-4 8 2 8-8 8 6 8-10 8 4 8-6 8 4 8-2" fill="none" stroke="#1B1B1B" stroke-width="2.5"/></svg><figcaption>Senaryodan dikey videoya</figcaption></figure>
+      <div><span class="no">04 · Üretim hattı</span><h3>Yapay zekâ video üretim hattı</h3><p>Senaryo, seslendirme, kelime zamanlaması, görsel, animasyon, altyazı ve render ayrı adımlar. Her adım kendi dosyasını yazıyor; beğenilmeyen adım tek başına yeniden çalışıyor. Yayın kararı insanda.</p><p class="tech">Node.js, Remotion, FFmpeg, LLM/TTS. Birden çok kanalda üretimde.</p><a class="rd" href="/yazilim/projeler/ai-video-uretim-hatti/">Vaka çalışmasını oku</a></div>
+    </div>
+    <div class="spread">
+      <figure class="plate" style="background:#FFFFFF;outline:1px solid #E3E3DF"><svg viewBox="0 0 400 300" aria-hidden="true"><rect x="140" y="24" width="120" height="252" rx="18" fill="#5E1224"/><text x="200" y="96" text-anchor="middle" style="font-family:Fraunces,serif;font-size:20px;font-weight:700;fill:#fff">E &amp; D</text><rect x="160" y="120" width="80" height="40" fill="#FFFFFF" opacity=".15"/><g fill="#FFFFFF"><rect x="160" y="128" width="22" height="24"/><rect x="189" y="128" width="22" height="24"/><rect x="218" y="128" width="22" height="24"/></g><circle cx="200" cy="196" r="12" fill="#A8B5A0"/><rect x="160" y="226" width="80" height="22" rx="11" fill="#FFFFFF"/></svg><figcaption>Tek link, sıfır sunucu</figcaption></figure>
+      <div><span class="no">05 · Ürün</span><h3>Dijital davetiye platformu</h3><p>Basılı davetiye pahalı, tek görsel yetersiz. Müzikli, geri sayımlı, haritalı ve galerili davetiyeleri tek linkle yayınlayan, barındırma maliyeti neredeyse sıfır bir yapı kurdum.</p><p class="tech">Statik HTML/CSS/JS, GitHub Pages. Satışta.</p><a class="rd" href="/yazilim/projeler/dijital-davetiye-platformu/">Vaka çalışmasını oku</a></div>
+    </div>
+    <div class="spread">
+      <figure class="plate" style="background:#1B1B1B"><svg viewBox="0 0 400 300" aria-hidden="true"><g><rect x="90" y="60" width="90" height="80" fill="#A8B5A0"/><rect x="220" y="60" width="90" height="80" fill="#FFFFFF"/><rect x="90" y="160" width="90" height="80" fill="#5E1224" stroke="#FFFFFF" stroke-opacity=".4"/><rect x="220" y="160" width="90" height="80" fill="none" stroke="#FFFFFF" stroke-dasharray="6 6" stroke-opacity=".6"/></g><g fill="#1B1B1B"><rect x="120" y="96" width="30" height="6"/><rect x="132" y="84" width="6" height="30"/></g></svg><figcaption>Dosya cihazda kalır</figcaption></figure>
+      <div><span class="no">06 · Web</span><h3>Ücretsiz araçlar sitesi</h3><p>PDF birleştirme, görsel küçültme, KDV ve maaş hesabı gibi araçları dosyayı hiçbir sunucuya göndermeden tarayıcıda çalıştıran, aramadan büyüyen bir site.</p><p class="tech">Statik HTML, vanilla JS, Node derleyici. Yayında, büyüyor.</p><a class="rd" href="/yazilim/projeler/ucretsiz-arac-sitesi/">Vaka çalışmasını oku</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers wrap" id="rakamlarla" aria-labelledby="n-h">
+  <div class="folio"><span><b>Rakamlarla</b></span><span>s. 18</span></div>
+  <h2 id="n-h">Rakamlarla</h2>
+  <div class="nums">
+    <div><b>15</b><span>yıldır içerik üretiyor</span></div>
+    <div><b>4</b><span>platformda yayında</span></div>
+    <div><b>6</b><span>iş bu sayıda</span></div>
+    <div><b>1</b><span>kişi: yazan, çeken, teslim eden</span></div>
+  </div>
+  <div class="chan">
+    <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener"><b>YouTube</b><span>@ermisfaruk</span></a>
+    <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener"><b>Instagram</b><span>@labfaruk</span></a>
+    <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener"><b>Threads</b><span>@labfaruk</span></a>
+    <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener"><b>TikTok</b><span>@omerfarukermis</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="back" id="arka-kapak" aria-labelledby="b-h">
+  <div class="wrap"><div class="folio"><span><b>Arka kapak</b></span><span>s. 20</span></div></div>
+  <div class="wrap">
+    <h2 id="b-h">Abonelik yok. WhatsApp var.</h2>
+    <p>Bir yazılım işi, bir davetiye ya da bir eğitim sorusu. İki cümleyle yazın; genelde aynı gün dönüyorum.</p>
+    <div class="row">
+      <a class="btn solid" href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20sitende%20g%C3%B6rd%C3%BCm%2C%20bir%20i%C5%9F%20i%C3%A7in%20yaz%C4%B1yorum.">WhatsApp'tan yaz</a>
+      <a class="btn" href="mailto:omerfarukermis171@gmail.com?subject=Merhaba%20%C3%96mer">E-posta gönder</a>
+      <button class="btn" type="button" data-copy="omerfarukermis171@gmail.com">E-postayı kopyala</button>
+    </div>
+    <div class="bc">
+      <small>ERMİŞ, Ömer Faruk Ermiş tarafından Ankara'da hazırlanır. Kapaktaki çizim temsilîdir; asıl kapak gerçek bir portreyle basılacak.</small>
+      <div class="code" aria-label="Barkod: WhatsApp numarası"><svg viewBox="0 0 180 56" preserveAspectRatio="none" data-barcode></svg>0553 584 62 63</div>
+    </div>
+  </div>
+</footer>
+
+<a class="chip" href="/portfolyo/ornekler/">Tasarım örneği 15/15 · Tümünü gör</a>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // barcode drawn from the phone number digits
+  var bc = document.querySelector('[data-barcode]'), digits = '905535846263', x = 2, out = '';
+  digits.split('').forEach(function(d, i){ var n = +d; [1 + (n % 3), 1 + (n >> 2), 2, 1 + ((n + i) % 2)].forEach(function(w, j){ if (j % 2 === 0) out += '<rect x="' + x + '" y="0" width="' + w + '" height="56" fill="#1B1B1B"/>'; x += w + 1; }); });
+  bc.setAttribute('viewBox', '0 0 ' + (x + 2) + ' 56'); bc.innerHTML = out;
+  // page turn between table of contents and sections
+  document.querySelectorAll('[data-turn], .cl').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      if (!document.startViewTransition || reduce) return;
+      e.preventDefault();
+      document.startViewTransition(function(){ t.scrollIntoView({ behavior:'instant' }); history.replaceState(null, '', a.getAttribute('href')); });
+      setTimeout(function(){ var h = t.querySelector('h2'); if (h){ h.setAttribute('tabindex', '-1'); h.focus({ preventScroll:true }); } }, 480);
+    });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', function(){ var o = b.textContent; var ok = function(){ b.textContent = 'Kopyalandı'; setTimeout(function(){ b.textContent = o; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(ok, function(){ b.textContent = b.dataset.copy; }); else b.textContent = b.dataset.copy; }); });
+})();
+</script>
+</body>
+</html>

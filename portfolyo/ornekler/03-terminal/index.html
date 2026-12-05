@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ömer Faruk Ermiş · Terminal (tasarım örneği 03)</title>
+<meta name="description" content="omer@ankara:~$ Ömer Faruk Ermiş'in terminaline bağlanın: hizmetler, projeler, içerikler ve iletişim komutlarla. JavaScript yoksa düz belge olarak okunur.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#1D2021">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="omer@ankara:~$">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ömer Faruk Ermiş","jobTitle":"Yazılımcı","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"email":"mailto:omerfarukermis171@gmail.com","url":"https://www.omerfarukermis.com/","sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]}</script>
+<style>
+:root{--bg:#1D2021;--bg1:#282828;--bg2:#32302F;--fg:#EBDBB2;--yellow:#FABD2F;--aqua:#8EC07C;--red:#FB4934;--dim:#928374;--blue:#83A598;--orange:#FE8019;
+  --mono:"Martian Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 14.5px/1.65 var(--mono);font-variation-settings:"wdth" 92;overflow-x:clip}
+a{color:var(--aqua);text-underline-offset:3px}
+a:hover{color:var(--yellow)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--yellow);color:var(--bg);padding:6px 10px;z-index:9}
+
+/* ---------- tmux bar ---------- */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:0;background:var(--bg2);font-size:12.5px;height:30px;white-space:nowrap;overflow:hidden}
+.bar .sess{background:var(--aqua);color:var(--bg);padding:0 12px;height:100%;display:flex;align-items:center;font-weight:700}
+.bar .win{padding:0 12px;color:var(--dim);height:100%;display:flex;align-items:center;cursor:pointer;background:none;border:0;font:inherit}
+.bar .win[aria-pressed="true"]{color:var(--fg);background:var(--bg1)}
+.bar .win[aria-pressed="true"]::after{content:"*";color:var(--yellow)}
+.bar .right{margin-left:auto;display:flex;height:100%}
+.bar .right span{padding:0 12px;display:flex;align-items:center;gap:6px}
+.bar .br{color:var(--yellow)}
+.bar .on{background:var(--bg1)}
+.bar .on i{width:7px;height:7px;border-radius:50%;background:var(--aqua);display:inline-block}
+.bar .clock{background:var(--yellow);color:var(--bg);font-weight:700}
+
+/* ---------- terminal ---------- */
+#term{display:none}
+.js #term{display:block}
+.js.gui #term{display:none}
+.term{max-width:1180px;margin:0 auto;padding:22px 24px 140px;min-height:calc(100vh - 30px)}
+.log>*{margin:0}
+.line{white-space:pre-wrap;word-break:break-word}
+.ps{color:var(--aqua)}.ps b{color:var(--yellow);font-weight:600}
+.dim{color:var(--dim)}.y{color:var(--yellow)}.r{color:var(--red)}.a{color:var(--aqua)}.o{color:var(--orange)}.bl{color:var(--blue)}
+.banner{font-weight:800;font-variation-settings:"wdth" 112.5;font-size:clamp(30px,6.2vw,84px);line-height:1.1;letter-spacing:-.02em;color:var(--fg);margin:0!important}
+.banner span{display:block}
+.banner .y{color:var(--yellow)}
+.hero{font-weight:300;font-size:clamp(18px,2vw,26px);line-height:1.35;max-width:40ch;margin:10px 0 4px!important;font-variation-settings:"wdth" 100}
+.out{margin:6px 0 18px!important;padding-left:0}
+.out a{overflow-wrap:anywhere}
+.top{display:flex;align-items:center;gap:48px;margin:18px 0 10px;flex-wrap:wrap}
+.fetch{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:1px 14px;font-size:13px;border-left:2px solid var(--yellow);padding:6px 0 6px 16px}
+.fetch dt{color:var(--yellow)}.fetch dd{margin:0}
+.fetch .sw{display:flex;gap:0;margin-top:6px;grid-column:1/-1}.fetch .sw i{width:22px;height:12px}
+.out h2{font-size:inherit;font-weight:700;color:var(--yellow);margin:0 0 6px}
+table.t{border-collapse:collapse;margin:4px 0 6px;width:100%;max-width:980px}
+table.t th{color:var(--dim);font-weight:400;text-align:left;padding:2px 18px 4px 0;border-bottom:1px dashed var(--dim)}
+table.t td{padding:6px 18px 6px 0;vertical-align:top;border-bottom:1px solid #2f2d2b}
+table.t td:first-child{color:var(--yellow);white-space:nowrap}
+ul.ls{list-style:none;margin:0;padding:0}
+ul.ls li{padding:2px 0}
+ul.ls li::before{content:"▸ ";color:var(--dim)}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px;margin:0}
+.kv dt{color:var(--dim)}.kv dd{margin:0}
+.bars{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;align-items:center}
+.bars span.b{color:var(--aqua);white-space:pre}
+.tool{display:grid;grid-template-columns:5.5em 1fr;gap:0 10px}
+.tool b{font-weight:600}
+.tool .Read{color:var(--blue)}.tool .Edit{color:var(--yellow)}.tool .Write{color:var(--orange)}.tool .Bash{color:var(--aqua)}.tool .Plan{color:var(--fg)}.tool .Ömer{color:var(--red)}
+
+.prompt{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+.prompt label{white-space:nowrap}
+.prompt input{flex:1;min-width:8ch;background:transparent;border:0;color:var(--fg);font:inherit;font-size:16px;caret-color:var(--yellow);padding:4px 0;outline:none}
+.prompt input:focus-visible{outline:none}
+.prompt:focus-within label{text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:5px}
+.hint{color:var(--dim);font-size:12.5px;margin-top:2px}
+
+.chips{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg2);border-top:1px solid #3c3836;padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.chips button,.chips a{flex:none;background:var(--bg1);color:var(--fg);border:1px solid #504945;font:500 13px var(--mono);padding:9px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chips button:hover{border-color:var(--yellow);color:var(--yellow)}
+.chips .k{color:var(--dim);margin-right:6px}
+.chips .wa{background:var(--aqua);color:var(--bg);border-color:var(--aqua);font-weight:700}
+.chips .demo{color:var(--dim);border-style:dashed}
+.scan{pointer-events:none;position:fixed;inset:0;z-index:4;background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+@media (prefers-reduced-motion:no-preference){ .cur{animation:blink 1.05s steps(1) infinite} @keyframes blink{50%{opacity:0}} }
+.cur{display:inline-block;width:.6em;height:1.15em;background:var(--yellow);vertical-align:-3px}
+
+/* ---------- gui / no-js document ---------- */
+.doc{max-width:860px;margin:0 auto;padding:36px 24px 120px}
+.js .doc{display:none}
+.js.gui .doc{display:block}
+.doc h1{font-weight:800;font-variation-settings:"wdth" 112.5;font-size:clamp(30px,5vw,58px);line-height:1;margin:10px 0 18px;letter-spacing:-.02em}
+.doc .lede{font-size:clamp(18px,2vw,22px);font-weight:300;line-height:1.45;margin:0 0 10px;max-width:42ch}
+.doc h2{color:var(--yellow);font-size:16px;margin:48px 0 12px;border-bottom:1px dashed var(--dim);padding-bottom:6px}
+.doc h2::before{content:"## ";color:var(--dim)}
+.doc h3{font-size:15px;margin:18px 0 4px;color:var(--fg)}
+.doc p,.doc li{max-width:68ch}
+.doc ul{padding-left:20px}
+.doc .back{font:inherit;background:var(--bg2);color:var(--fg);border:1px solid #504945;padding:8px 12px;cursor:pointer;min-height:40px}
+.gui-only{display:none}.js .gui-only{display:inline-flex}
+.chip{position:fixed;right:12px;bottom:66px;z-index:6;background:var(--bg);color:var(--dim);border:1px solid #504945;font:400 11.5px var(--mono);padding:6px 10px;text-decoration:none}
+.chip:hover{color:var(--yellow);border-color:var(--yellow)}
+@media (max-width:700px){
+  body{font-size:13px}
+  .term{padding:16px 14px 150px}
+  .bar .win.w2,.bar .br-wrap{display:none}
+  table.t,table.t tbody,table.t tr,table.t td{display:block;width:100%}
+  table.t thead{display:none}
+  table.t tr{border-bottom:1px solid #3c3836;padding:8px 0}
+  table.t td{border:0;padding:1px 0}
+  .tool{grid-template-columns:5.6em 1fr}
+  .bar .on{display:none}
+  .banner{font-size:clamp(34px,11vw,60px)}
+  .chip{bottom:64px;right:8px;font-size:10.5px}
+  .kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}
+  .bars{grid-template-columns:1fr}.bars span.b{font-size:11px}
+  .top{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#cmd">Komut satırına geç</a>
+
+<div class="bar" role="toolbar" aria-label="tmux durum çubuğu">
+  <span class="sess">omer@ankara</span>
+  <button class="win" type="button" id="w-term" aria-pressed="true">1:terminal</button>
+  <button class="win w2" type="button" id="w-gui" aria-pressed="false">2:gui</button>
+  <div class="right"><span class="br-wrap"><span class="br">⎇ main</span></span><span class="on"><i></i>online</span><span class="clock" id="clock">Ankara --:--</span></div>
+</div>
+
+<!-- terminal (JS) -->
+<section id="term" class="term" aria-label="Etkileşimli terminal">
+  <div class="log" id="log" aria-live="polite"></div>
+  <form class="prompt" id="pf" autocomplete="off">
+    <label for="cmd" class="ps">omer@ankara:<b>~</b>$</label>
+    <input id="cmd" name="cmd" spellcheck="false" autocapitalize="off" aria-describedby="hint" enterkeyhint="send">
+  </form>
+  <p class="hint" id="hint">Komut yazın ve Enter'a basın. Tab tamamlar, ↑/↓ geçmişte gezer. <span class="y">help</span> ile başlayın.</p>
+</section>
+
+<!-- the same content as a plain document: shown without JS and with `gui` -->
+<main class="doc" id="doc">
+  <button class="back gui-only" type="button" id="back">← terminale dön</button>
+  <p class="dim">omer@ankara:~$ cat README.md</p>
+  <h1>Ömer Faruk Ermiş</h1>
+  <p class="lede">Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.</p>
+  <p>Ankara'dan çalışıyorum. Şirketlere CRM ve yapay zekâ servisleri geliştiriyorum. Kodun çoğunu yapay zekâya yazdırıyorum; ne yazılacağına, neyin yayına çıkacağına ben karar veriyorum. Buna operatör yazılımcılık diyorum. 15 yıldır da içerik üretiyorum.</p>
+
+  <h2 id="hizmetler">Hizmetler</h2>
+  <h3><a href="/yazilim/">Özel yazılım &amp; CRM</a></h3><p>Müşteri, teklif, satış ve saha takibini Excel'den çıkarıp işletmenize göre yazılmış bir panele taşıyorum. Laravel, Filament, MySQL.</p>
+  <h3><a href="/yazilim/#yapay-zeka">Yapay zekâ entegrasyonu</a></h3><p>Var olan sisteminize rapor okuyan, belge özetleyen, ilan ve doküman tarayan bir katman ekliyorum.</p>
+  <h3><a href="/davetiye/">Dijital davetiye</a></h3><p>Düğün, nişan ve etkinlikler için linkle paylaşılan davetiye: konum, geri sayım, katılım bildirimi.</p>
+  <h3><a href="/egitim/">Eğitimler</a></h3><p>Yapay zekâ araçlarıyla gündelik işi hızlandırmayı ekran başında, uygulamalı anlatıyorum.</p>
+
+  <h2 id="projeler">Projeler</h2>
+  <ul>
+    <li><a href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/">Şirket içi CRM + yapay zekâ servisi</a>: saha operasyonu yapan bir B2B firma için teklif, sözleşme, onay, proje ve personel paneli; ayrı AI servisi raporları analiz ediyor, ihale ilanlarını tarıyor.</li>
+    <li><a href="/yazilim/projeler/sms-api-servisi/">SMS yönetim API'si</a>: referans mimari, sağlayıcı mock. Java 21, Spring Boot 4, JPA, MySQL, Flyway, E.164 doğrulama.</li>
+    <li><a href="/yazilim/projeler/sosyal-medya-ajan-paneli/">Merkez ajan / sosyal medya paneli</a>: içerik havuzu, zamanlama ve paylaşım durumu tek yerde.</li>
+    <li><a href="/yazilim/projeler/ai-video-uretim-hatti/">Yapay zekâ video üretim hattı</a>: senaryodan seslendirmeli, altyazılı dikey kısa video.</li>
+    <li><a href="/yazilim/projeler/dijital-davetiye-platformu/">Dijital davetiye platformu</a>: linkle paylaşılan davetiyeler.</li>
+    <li><a href="/yazilim/projeler/ucretsiz-arac-sitesi/">Ücretsiz araçlar sitesi</a>: tarayıcıda çalışan hesap, PDF ve görsel araçları.</li>
+  </ul>
+
+  <h2 id="icerik">İçerik</h2>
+  <p>15 yıldır video çekiyorum. Kısa videolarda yapay zekâ araçlarını, ücretsiz siteleri ve içerik üretimini anlatıyorum.</p>
+  <ul>
+    <li>YouTube: <a href="https://www.youtube.com/@ermisfaruk" rel="me">@ermisfaruk</a></li>
+    <li>Instagram: <a href="https://www.instagram.com/labfaruk" rel="me">@labfaruk</a> · Threads: <a href="https://www.threads.com/@labfaruk" rel="me">@labfaruk</a></li>
+    <li>TikTok: <a href="https://www.tiktok.com/@omerfarukermis" rel="me">@omerfarukermis</a></li>
+    <li>GitHub: <a href="https://github.com/omer-faruk-ermis" rel="me">omer-faruk-ermis</a></li>
+  </ul>
+
+  <h2 id="yontem">Nasıl çalışıyorum</h2>
+  <ol><li>Dinlerim: iş bugün nasıl yürüyor?</li><li>Yapay zekâyla hızlı, tıklanabilir bir prototip çıkarırım.</li><li>Geliştiririm, her değişikliği okur ve test ederim.</li><li>Teslim ederim, kullanılırken desteklerim.</li></ol>
+
+  <h2 id="iletisim">İletişim</h2>
+  <p><a href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum.">WhatsApp'tan yaz (0553 584 62 63)</a><br><a href="mailto:omerfarukermis171@gmail.com?subject=Siteden%20geliyorum">omerfarukermis171@gmail.com</a></p>
+</main>
+
+<nav class="chips" aria-label="Hızlı komutlar" id="chips">
+  <button type="button" data-c="help"><span class="k">$</span>help</button>
+  <button type="button" data-c="hizmetler"><span class="k">$</span>hizmetler</button>
+  <button type="button" data-c="projeler"><span class="k">$</span>projeler</button>
+  <button type="button" data-c='ajan "web sitesi yap"'><span class="k">$</span>ajan "web sitesi yap"</button>
+  <button type="button" data-c="icerik"><span class="k">$</span>icerik</button>
+  <button type="button" data-c="istatistik"><span class="k">$</span>istatistik</button>
+  <button type="button" data-c="gui"><span class="k">$</span>gui</button>
+  <a class="wa" href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum.">iletisim --whatsapp</a>
+</nav>
+<div class="scan" aria-hidden="true"></div>
+<a class="chip" href="/portfolyo/ornekler/">Tasarım örneği 03/15 · Tümünü gör</a>
+
+<script>
+(function(){
+  var R = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var log = document.getElementById('log'), input = document.getElementById('cmd'), form = document.getElementById('pf');
+  var WA = 'https://wa.me/905535846263?text=' + encodeURIComponent('Merhaba Ömer, siteni gördüm. Bir iş için konuşmak istiyorum.');
+  var MAIL = 'omerfarukermis171@gmail.com';
+  var hist = [], hi = 0, busy = false;
+
+  // clock
+  var clk = document.getElementById('clock');
+  function tick(){ try{ clk.textContent = 'Ankara ' + new Intl.DateTimeFormat('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date()); }catch(e){} }
+  tick(); setInterval(tick, 20000);
+
+  function h(tag, attrs, kids){ var e = document.createElement(tag); if (attrs) for (var k in attrs){ if (k === 'html') e.innerHTML = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids||[]).forEach(function(c){ if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return e; }
+  function out(node){ var w = h('div', {'class':'out'}); if (typeof node === 'string') w.innerHTML = node; else w.appendChild(node); log.appendChild(w); return w; }
+  function echo(c){ log.appendChild(h('p', {'class':'line', html:'<span class="ps">omer@ankara:<b>~</b>$</span> ' + esc(c)})); }
+  function esc(s){ return s.replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+  function scroll(){ input.scrollIntoView({block:'end'}); }
+  function link(href, text, ext){ return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + text + '</a>'; }
+
+  var PROJ = {
+    crm:{slug:'crm-ve-yapay-zeka-servisi',ad:'Şirket içi CRM + yapay zekâ servisi',stack:'Laravel 13 · Filament 5 · MySQL · ayrı AI servisi',sorun:'Saha operasyonu yapan bir B2B firmanın teklif, sözleşme, onay ve proje işleri dağınıktı; raporları ve ihale ilanlarını insanlar tek tek okuyordu.',cozum:'Tek panelde teklif, sözleşme, onay akışı, proje ve personel. CRM\'in analiz isteklerini ayrı bir AI servisi karşılıyor: rapor analizi ve ihale ilanı taraması.',durum:'Yayında, ekip her gün kullanıyor.'},
+    sms:{slug:'sms-api-servisi',ad:'SMS yönetim API\'si',stack:'Java 21 · Spring Boot 4 · JPA · MySQL · Flyway',sorun:'Referans mimari. SMS göndermek kolay, doğru göndermek zor: hatalı numara sağlayıcıya gitmemeli, toplu gönderimde her alıcının sonucu ayrı tutulmalı.',cozum:'E.164 numara doğrulama, alıcı bazında durum takibi, sayfalı geçmiş, Flyway ile sürümlü şema. Sağlayıcı bir arayüzün arkasında: bugün mock, yarın gerçek operatör.',durum:'Çekirdek hazır; JWT, kuyrukla gönderim ve teslim raporu webhook\'u planlı. Müşteri işi değil.'},
+    ajan:{slug:'sosyal-medya-ajan-paneli',ad:'Merkez ajan / sosyal medya paneli',stack:'Node · JSON havuz · ajan iş akışı',sorun:'Birden çok hesabın içeriği, saati ve durumu farklı yerlerde duruyordu.',cozum:'İçerik havuzu, saat dağıtımı, kopya metin ve art arda aynı konu denetimi tek panelde. Taslağı yapay zekâ yazıyor, kuralları kod denetliyor.',durum:'Kendi hesaplarımda kullanıyorum.'},
+    video:{slug:'ai-video-uretim-hatti',ad:'Yapay zekâ video üretim hattı',stack:'Node.js · Remotion · FFmpeg · LLM/TTS',sorun:'Kısa videoda zamanın çoğu tekrarlayan teknik işe gidiyordu: seslendirme, altyazı, format, render.',cozum:'Senaryo → seslendirme (TTS) → kelime zamanlaması → görsel → Remotion ile animasyon ve altyazı → 1080×1920 render → insan kontrolü. Her adım ayrı çalışıyor.',durum:'Üretimde, birden çok YouTube kanalında.'},
+    davetiye:{slug:'dijital-davetiye-platformu',ad:'Dijital davetiye platformu',stack:'Statik HTML · CSS · JS',sorun:'Kâğıt davetiye yol tarifi vermiyor, katılımı ölçmüyor.',cozum:'Linkle paylaşılan davetiye: konum, geri sayım, katılım bildirimi, müzik.',durum:'Satışta.'},
+    araclar:{slug:'ucretsiz-arac-sitesi',ad:'Ücretsiz araçlar sitesi',stack:'Statik sayfalar · tarayıcıda işlem',sorun:'Küçük işler için üyelik isteyen, dosyayı sunucuya yükleten siteler.',cozum:'Her araç tek sayfa; hesaplama, PDF ve görsel işlemleri tarayıcıda yapılıyor.',durum:'Yayında, liste büyüyor.'}
+  };
+
+  var C = {
+    help: function(){ return out('<h2>Komutlar</h2><table class="t"><tbody>' + [
+      ['hakkimda','kimim, ne yapıyorum'],['hizmetler','iş aldığım alanlar'],['projeler','seçili işler; ayrıntı: projeler --detay crm'],
+      ['davetiye','/davetiye sayfasını yeni sekmede açar'],['egitim','/egitim sayfasını yeni sekmede açar'],['araclar','ücretsiz araçlar'],
+      ['icerik','YouTube, Instagram, Threads, TikTok'],['istatistik','yıllar, ASCII grafik'],['yontem','nasıl çalışıyorum'],
+      ['ajan "web sitesi yap"','bir işi yapay zekâyla nasıl yürüttüğümü canlandırır'],['iletisim','iletisim --whatsapp · iletisim --eposta'],
+      ['gui','aynı içeriği düz belge olarak gösterir'],['clear','ekranı temizler'],['history','komut geçmişi']
+    ].map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>'); },
+    hakkimda: function(){ return out('<dl class="kv"><dt>ad</dt><dd>Ömer Faruk Ermiş</dd><dt>konum</dt><dd>Ankara</dd><dt>iş</dt><dd>Şirketlere CRM ve yapay zekâ servisleri geliştiriyorum.</dd><dt>yöntem</dt><dd>Kodun çoğunu yapay zekâya yazdırıyorum; ne yazılacağına ve neyin yayına çıkacağına ben karar veriyorum.</dd><dt>içerik</dt><dd>15 yıldır video çekiyorum. Yapay zekâ araçları, ücretsiz siteler, içerik üretimi.</dd></dl>'); },
+    hizmetler: function(){ return out('<table class="t"><thead><tr><th>hizmet</th><th>ne yapıyorum</th><th>sayfa</th></tr></thead><tbody>' +
+      '<tr><td>Özel yazılım &amp; CRM</td><td>Müşteri, teklif, satış ve saha takibini Excel\'den çıkarıp işletmenize göre yazılmış panele taşıyorum.</td><td>' + link('/yazilim/','/yazilim/') + '</td></tr>' +
+      '<tr><td>Yapay zekâ entegrasyonu</td><td>Mevcut sisteme rapor okuyan, belge özetleyen, ilan ve doküman tarayan katman.</td><td>' + link('/yazilim/#yapay-zeka','/yazilim/#yapay-zeka') + '</td></tr>' +
+      '<tr><td>Dijital davetiye</td><td>Düğün, nişan, etkinlik. Konum, geri sayım, katılım bildirimi.</td><td>' + link('/davetiye/','/davetiye/') + '</td></tr>' +
+      '<tr><td>Eğitimler</td><td>Yapay zekâ araçlarıyla gündelik işi hızlandırmak; ekran başında, uygulamalı.</td><td>' + link('/egitim/','/egitim/') + '</td></tr>' +
+      '</tbody></table><span class="dim">Web sitesi de yapıyorum. Bu sayfa gibi.</span>'); },
+    projeler: function(a){
+      var m = a.match(/--detay\s+(\S+)/);
+      if (m){ var p = PROJ[m[1].toLowerCase()]; if (!p) return out('<span class="r">projeler: "' + esc(m[1]) + '" bulunamadı.</span> Seçenekler: ' + Object.keys(PROJ).join(', '));
+        return out('<h2>' + p.ad + '</h2><dl class="kv"><dt>stack</dt><dd class="bl">' + p.stack + '</dd><dt>sorun</dt><dd>' + p.sorun + '</dd><dt>çözüm</dt><dd>' + p.cozum + '</dd><dt>durum</dt><dd class="a">' + p.durum + '</dd><dt>sayfa</dt><dd>' + link('/yazilim/projeler/' + p.slug + '/', '/yazilim/projeler/' + p.slug + '/') + '</dd></dl>'); }
+      return out('<table class="t"><thead><tr><th>kısa ad</th><th>proje</th><th>stack</th></tr></thead><tbody>' + Object.keys(PROJ).map(function(k){ var p = PROJ[k]; return '<tr><td>' + k + '</td><td>' + link('/yazilim/projeler/' + p.slug + '/', p.ad) + '</td><td class="dim">' + p.stack + '</td></tr>'; }).join('') + '</tbody></table><span class="dim">Ayrıntı için: </span><span class="y">projeler --detay crm</span>');
+    },
+    davetiye: function(){ window.open('/davetiye/', '_blank', 'noopener'); return out('Açılıyor: ' + link('/davetiye/','/davetiye/') + ' <span class="dim">(açılmadıysa linke tıklayın)</span>'); },
+    egitim: function(){ window.open('/egitim/', '_blank', 'noopener'); return out('Açılıyor: ' + link('/egitim/','/egitim/') + ' <span class="dim">(açılmadıysa linke tıklayın)</span>'); },
+    araclar: function(){ return out('<ul class="ls"><li>Hesap makinesi, KDV ve yüzde hesapları</li><li>PDF birleştirme, bölme, sıkıştırma</li><li>Görsel dönüştürme ve boyutlandırma</li></ul><span class="dim">Hepsi tarayıcıda çalışır, dosya sunucuya gitmez. </span>' + link('/yazilim/projeler/ucretsiz-arac-sitesi/','araç sitesi hakkında')); },
+    icerik: function(){ return out('<table class="t"><thead><tr><th>platform</th><th>hesap</th><th>ne var</th></tr></thead><tbody>' +
+      '<tr><td>YouTube</td><td>' + link('https://www.youtube.com/@ermisfaruk','@ermisfaruk',1) + '</td><td>Uzun anlatımlar, ekran başında denemeler</td></tr>' +
+      '<tr><td>Instagram</td><td>' + link('https://www.instagram.com/labfaruk','@labfaruk',1) + '</td><td>Kaydedilip dönülen karuseller</td></tr>' +
+      '<tr><td>Threads</td><td>' + link('https://www.threads.com/@labfaruk','@labfaruk',1) + '</td><td>Sorular, gözlemler, sohbet</td></tr>' +
+      '<tr><td>TikTok</td><td>' + link('https://www.tiktok.com/@omerfarukermis','@omerfarukermis',1) + '</td><td>Kısa ipuçları, ücretsiz araçlar</td></tr></tbody></table><span class="dim">15 yıldır içerik üretiyorum. Takipçi sayısı yazmıyorum; profillere bakabilirsiniz.</span>'); },
+    istatistik: function(){ var bar = function(n, max){ var w = Math.round(n / max * 30); return '█'.repeat(w) + '░'.repeat(30 - w); };
+      return out('<div class="bars"><span>içerik üretimi</span><span class="b">' + bar(15,15) + ' 15 yıl</span><span>yazılım</span><span class="b">' + bar(15,15) + ' canlıda</span><span>bu sitedeki örnek</span><span class="b">' + bar(1,15) + ' 03/15</span></div><span class="dim">Uydurma sayı yok: yalnızca yıllar.</span>'); },
+    yontem: function(){ return out('<ol style="margin:0;padding-left:22px"><li><span class="y">Dinlerim.</span> İş bugün nasıl yürüyor, kim hangi ekranı açıyor?</li><li><span class="y">Prototip.</span> Yapay zekâyla birkaç günde tıklanabilir taslak.</li><li><span class="y">Geliştir, test et.</span> Her değişikliği okurum, gerçek veriyle denerim.</li><li><span class="y">Teslim ve destek.</span> Yayına alırım, kullanılırken düzeltirim.</li></ol>'); },
+    iletisim: function(a){
+      if (/--whatsapp|-w\b/.test(a)){ window.open(WA, '_blank', 'noopener'); return out('WhatsApp açılıyor… ' + link(WA, 'açılmadıysa buraya tıklayın', 1)); }
+      if (/--eposta|--mail|-e\b/.test(a)){ location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Siteden geliyorum'); return out('E-posta istemciniz açılıyor: ' + link('mailto:' + MAIL, MAIL)); }
+      return out('<dl class="kv"><dt>whatsapp</dt><dd>' + link(WA, '0553 584 62 63', 1) + ' <span class="dim">(iletisim --whatsapp)</span></dd><dt>e-posta</dt><dd>' + link('mailto:' + MAIL, MAIL) + ' <span class="dim">(iletisim --eposta)</span></dd><dt>github</dt><dd>' + link('https://github.com/omer-faruk-ermis','omer-faruk-ermis',1) + '</dd></dl>'); },
+    claude: function(a){ var q = (a.match(/"([^"]*)"/) || [,a])[1] || 'merhaba';
+      return out('<span class="o">claude ›</span> "' + esc(q) + '"\n<span class="dim">Yazarım. Ama önce üç soru: kim için, ne satıyor, ziyaretçi sayfada ne yapsın?\nBu soruları Ömer daha iyi sorar; ben de onun promptuyla daha iyi yazarım.</span>\n<span class="y">iletisim --whatsapp</span>'); },
+    ajan: function(a){ var q = (a.match(/"([^"]*)"/) || [,'web sitesi yap'])[1] || 'web sitesi yap'; return agent(q); },
+    gui: function(){ setGui(true); return null; },
+    clear: function(){ log.innerHTML = ''; return null; },
+    history: function(){ return out(hist.map(function(c,i){ return '  ' + (i+1) + '  ' + esc(c); }).join('\n') || '<span class="dim">boş</span>'); },
+    ls: function(){ return out('<span class="bl">hizmetler/</span>  <span class="bl">projeler/</span>  <span class="bl">icerik/</span>  hakkimda.txt  yontem.md  iletisim.vcf\n<span class="dim">Dosya açmak yerine komutları kullanın: help</span>'); },
+    sudo: function(){ return out('<span class="r">omer kullanıcısı sudoers dosyasında değil. Bu olay rapor edilecek.</span>\n<span class="dim">Şaka. Ama karar yetkisi hâlâ bende.</span>'); },
+    whoami: function(){ return out('ziyaretçi. Ben ise Ömer: <span class="y">hakkimda</span>'); },
+    exit: function(){ return out('Bağlantı kapanmaz; bir iş konuşalım: <span class="y">iletisim --whatsapp</span>'); }
+  };
+  var ALIAS = {yardim:'help','yardım':'help','hakkımda':'hakkimda','eğitim':'egitim','araçlar':'araclar','içerik':'icerik','yöntem':'yontem','iletişim':'iletisim',cls:'clear',kanallar:'icerik'};
+  var NAMES = Object.keys(C).concat(['projeler --detay ','iletisim --whatsapp','iletisim --eposta','ajan "web sitesi yap"','claude "bana site yap"']);
+
+  function agent(task){
+    var steps = [
+      ['Plan','"' + task + '" → 4 adım: brief oku, iskelet, stil, ekran testi'],
+      ['Read','brief.md · 42 satır (müşteri, hedef, ton)'],
+      ['Bash','ls assets/  →  logo.svg  foto-01.jpg  menu.pdf'],
+      ['Write','index.html  (+214 satır)'],
+      ['Edit','style.css  renkler ve tipografi  (+38 −6)'],
+      ['Bash','node shot.cjs  →  1440px ve 390px ekran görüntüsü'],
+      ['Ömer','inceledi: "mobilde menü taşıyor, CTA belirsiz" → 2 düzeltme'],
+      ['Edit','index.html  CTA: "WhatsApp\'tan yaz"  (+3 −3)'],
+      ['Bash','yatay taşma yok · konsol hatası yok'],
+      ['Ömer','onayladı → yayına alındı']
+    ];
+    var w = out(h('div', {'class':'tool-wrap'})), wrap = w.firstChild; busy = true;
+    var i = 0;
+    function next(){
+      if (i >= steps.length){ var e = h('p', {'class':'line', html:'\n<span class="a">✓ bitti.</span> Kodu ajan yazdı; neyin yayına çıkacağına ben karar verdim.\n<span class="dim">Sizin işiniz için:</span> <span class="y">iletisim --whatsapp</span>'}); wrap.appendChild(e); busy = false; scroll(); return; }
+      var s = steps[i++]; wrap.appendChild(h('div', {'class':'tool', html:'<b class="' + s[0] + '">' + (s[0] === 'Ömer' ? '● Ömer' : '⏺ ' + s[0]) + '</b><span>' + esc(s[1]) + '</span>'})); scroll();
+      reduce ? next() : setTimeout(next, s[0] === 'Ömer' ? 650 : 280);
+    }
+    next(); return w;
+  }
+
+  function run(raw){
+    var c = raw.trim(); echo(c); if (!c){ scroll(); return; }
+    hist.push(c); hi = hist.length;
+    var name = c.split(/\s+/)[0].toLocaleLowerCase('tr'), args = c.slice(name.length);
+    name = ALIAS[name] || name;
+    if (C[name]) C[name](args);
+    else out('<span class="r">' + esc(name) + ': komut bulunamadı.</span> <span class="dim">Yazım hatası olabilir; </span><span class="y">help</span>');
+    scroll();
+  }
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); if (busy) return; var v = input.value; input.value = ''; run(v); });
+  input.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowUp'){ if (hi > 0){ hi--; input.value = hist[hi]; } e.preventDefault(); }
+    else if (e.key === 'ArrowDown'){ if (hi < hist.length - 1){ hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } e.preventDefault(); }
+    else if (e.key === 'Tab'){ var v = input.value; if (!v) return; var m = NAMES.filter(function(n){ return n.indexOf(v) === 0; });
+      if (m.length === 1){ input.value = m[0]; e.preventDefault(); } else if (m.length > 1){ echo(v); out('<span class="dim">' + m.join('   ') + '</span>'); scroll(); e.preventDefault(); } }
+    else if (e.key === 'l' && e.ctrlKey){ log.innerHTML = ''; e.preventDefault(); }
+  });
+  document.getElementById('term').addEventListener('click', function(e){ if (!e.target.closest('a,button') && !getSelection().toString()) input.focus({preventScroll:true}); });
+  document.querySelectorAll('#chips button').forEach(function(b){ b.addEventListener('click', function(){ if (busy) return; run(b.getAttribute('data-c')); if (matchMedia('(hover:hover)').matches) input.focus({preventScroll:true}); }); });
+
+  // gui toggle
+  var wt = document.getElementById('w-term'), wg = document.getElementById('w-gui');
+  function setGui(on){ R.classList.toggle('gui', on); wt.setAttribute('aria-pressed', !on); wg.setAttribute('aria-pressed', on); if (on){ scrollTo(0,0); document.getElementById('back').focus(); } else { input.focus(); scroll(); } }
+  wt.addEventListener('click', function(){ setGui(false); }); wg.addEventListener('click', function(){ setGui(true); });
+  document.getElementById('back').addEventListener('click', function(){ setGui(false); });
+
+  // MOTD (the only typed thing)
+  var motd = 'Son giriş: ' + new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date()) + ' · bağlantı: ziyaretçi';
+  var p = h('p', {'class':'line dim'}); log.appendChild(p);
+  function rest(){
+    var top = h('div', {'class':'top'}); top.appendChild(h('div', {'class':'banner', html:'<span>ÖMER FARUK</span><span class="y">ERMİŞ</span>'}));
+    top.appendChild(h('dl', {'class':'fetch', 'aria-label':'Sistem bilgisi', html:'<dt>konum</dt><dd>Ankara, TR</dd><dt>kabuk</dt><dd>operatör yazılımcı</dd><dt>çalışma</dt><dd>15 yıl içerik · yazılım + yapay zekâ</dd><dt>stack</dt><dd>Laravel · Filament · Spring · Remotion</dd><dt>model</dt><dd>yapay zekâ yazar, Ömer karar verir</dd><dt>paketler</dt><dd>4 hizmet · 6 proje</dd><dd class="sw" aria-hidden="true"><i style="background:#FB4934"></i><i style="background:#B8BB26"></i><i style="background:#FABD2F"></i><i style="background:#83A598"></i><i style="background:#D3869B"></i><i style="background:#8EC07C"></i><i style="background:#EBDBB2"></i></dd>'}));
+    log.appendChild(top);
+    echo('cat merhaba.txt');
+    log.appendChild(h('p', {'class':'hero', text:'Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.'}));
+    log.appendChild(h('p', {'class':'line dim', text:'Ankara · CRM ve yapay zekâ servisleri · kodu yapay zekâya yazdırıp yöneten operatör yazılımcı · 15 yıldır içerik'}));
+    log.appendChild(h('p', {'class':'line', html:'\nBaşlamak için <span class="y">help</span> yazın, aşağıdaki komutlara dokunun ya da düz sayfa için <span class="y">gui</span>.\n '}));
+    if (matchMedia('(hover:hover)').matches) input.focus({preventScroll:true});
+  }
+  if (reduce){ p.textContent = motd; rest(); }
+  else { var i = 0; (function t(){ i += 2; p.textContent = motd.slice(0, i); if (i < motd.length) setTimeout(t, 16); else rest(); })(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Döviz Çevirici – Dolar, Euro, Sterlin TL Hesaplama</title>
+<meta name="description" content="Güncel kurla döviz çevirici: dolar, euro, sterlin, frank, riyal ve 30'dan fazla para birimini TL'ye çevirin. ECB referans kuru, çevrimdışı son kur.">
+<link rel="canonical" href="https://www.omerfarukermis.com/doviz-cevirici/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ücretsiz Araçlar · omerfarukermis.com">
+<meta property="og:title" content="Döviz Çevirici – Dolar, Euro, Sterlin TL Hesaplama">
+<meta property="og:description" content="Güncel kurla döviz çevirici: dolar, euro, sterlin, frank, riyal ve 30'dan fazla para birimini TL'ye çevirin. ECB referans kuru, çevrimdışı son kur.">
+<meta property="og:url" content="https://www.omerfarukermis.com/doviz-cevirici/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/doviz-cevirici.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/conv.css">
+<link rel="stylesheet" href="/assets/css/hesap-tools.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Döviz Çevirici","url":"https://www.omerfarukermis.com/doviz-cevirici/","description":"Güncel kurla döviz çevirici: dolar, euro, sterlin, frank, riyal ve 30'dan fazla para birimini TL'ye çevirin. ECB referans kuru, çevrimdışı son kur.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://www.omerfarukermis.com/araclar/"},{"@type":"ListItem","position":2,"name":"Çevirici araçlar","item":"https://www.omerfarukermis.com/cevirici-araclar/"},{"@type":"ListItem","position":3,"name":"Döviz çevirici","item":"https://www.omerfarukermis.com/doviz-cevirici/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Döviz çeviricideki kur güncel mi?","acceptedAnswer":{"@type":"Answer","text":"Kurlar Avrupa Merkez Bankası'nın her iş günü yayımladığı referans kurlarıdır. Sayfa her açıldığında yeniden alınır; hafta sonu ve tatillerde son iş gününün kuru gösterilir."}},{"@type":"Question","name":"Bu kurla bankadan döviz alabilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Hayır, gösterilen kur referans (orta) kurdur. Bankalar satışta bunun üstünde, alışta altında fiyat verir; aradaki makas genellikle yüzde 0,5 ile 3 arasındadır."}},{"@type":"Question","name":"İnternet yokken döviz çevirici çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Kurlar daha önce bir kez alındıysa evet. Son alınan kurlar tarayıcında saklanır ve bağlantı yokken bu kurlarla hesap yapılır; kurun tarihi ekranda yazar."}},{"@type":"Question","name":"Riyal kaç TL nasıl hesaplanır?","acceptedAnswer":{"@type":"Answer","text":"Çevrilecek para birimi olarak SAR (Suudi riyali), hedef olarak TRY seçin ve tutarı yazın. Riyal kuru ECB listesinde olmadığı için ExchangeRate-API'den alınır."}}]}]}</script>
+</head>
+<body>
+<!--@header-tools-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header site-header--tools">
+  <div class="container">
+    <a class="brand" href="/araclar/" aria-label="Ücretsiz online araçlar"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar<br><small>Ömer Faruk Ermiş</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Araç menüsü">
+      <a href="/pdf-araclari/">PDF</a>
+      <a href="/resim-araclari/">Resim</a>
+      <a href="/hesaplama-araclari/">Hesaplama</a>
+      <a href="/metin-araclari/">Metin</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/araclar/">Tüm araçlar</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/egitim/">AI Eğitimleri</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-tools-->
+<main id="main">
+  <div class="container">
+    <section class="tool-hero">
+      <ol class="breadcrumb"><li><a href="/araclar/">Araçlar</a></li><li><a href="/cevirici-araclar/">Çevirici araçlar</a></li><li>Döviz çevirici</li></ol>
+      <h1>Döviz çevirici</h1>
+      <p class="lead">Tutarı yaz, para birimlerini seç. Kurlar Avrupa Merkez Bankası'nın günlük referans kurudur ve son alınan kur cihazında saklanır, internet yokken de çalışır.</p>
+    </section>
+
+    <div class="tool-shell">
+      <div class="tool-main">
+        <div class="panel" data-tool="doviz-cevirici">
+<div class="dv" id="fx">
+            <div class="field">
+              <label for="fxAmt">Tutar</label>
+              <input class="input input--lg fx-amount" id="fxAmt" inputmode="decimal" autocomplete="off" value="100">
+            </div>
+            <div class="uc-pair">
+              <div class="uc-side"><label class="label" for="fxFrom">Çevrilecek</label><select class="select" id="fxFrom"></select></div>
+              <button type="button" class="uc-swap" id="fxSwap" aria-label="Para birimlerini yer değiştir" title="Yer değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16M7 4 3 8M7 4l4 4M17 20V4m0 16-4-4m4 4 4-4"/></svg></button>
+              <div class="uc-side"><label class="label" for="fxTo">Hedef</label><select class="select" id="fxTo"></select></div>
+            </div>
+            <div class="fx-quick" role="group" aria-label="Hazır tutarlar"><button type="button" data-amt="1">1</button><button type="button" data-amt="100">100</button><button type="button" data-amt="500">500</button><button type="button" data-amt="1000">1.000</button><button type="button" data-amt="10000">10.000</button></div>
+            <div class="fx-result" aria-live="polite">
+              <span class="result-label" id="fxLabel">Sonuç</span>
+              <span class="result-value" id="fxOut">—</span>
+              <p class="fx-rate" id="fxRate"></p>
+            </div>
+            <div class="row between">
+              <div class="fx-status" id="fxStatus"><span><i class="fx-dot is-old"></i>Kurlar yükleniyor…</span></div>
+              <div class="row"><button type="button" class="btn btn--ghost btn--sm" id="fxCopy">Sonucu kopyala</button><button type="button" class="btn btn--ghost btn--sm" id="fxReload">Kurları yenile</button></div>
+            </div>
+            <p class="cv-note">Gösterilen kur, bankalar arası piyasaya yakın <b>referans (orta) kurdur</b>. Banka ve döviz bürolarının alış-satış kuru bundan farklıdır; gerçek işlemde makas ve komisyon eklenir.</p>
+          </div>
+          <div class="hc-section" style="margin-top:22px;display:grid;gap:12px">
+            <h2 style="font-size:var(--fs-xl);margin:0">Güncel kurlar (TL karşılığı)</h2>
+            <div class="hc-table-wrap" role="region" tabindex="0" aria-label="Döviz kurları tablosu"><table class="hc-table fx-table" id="fxTable"><thead><tr><th scope="col">Para birimi</th><th scope="col">1 birim</th><th scope="col">100 TL</th></tr></thead><tbody></tbody></table></div>
+            <p class="cv-note" id="fxSrc"></p>
+          </div>
+        </div>
+
+        <div data-ad="banner" data-ad-context="hesap"></div>
+
+        <article class="prose">
+<h2>Döviz çevirici nasıl kullanılır?</h2>
+          <ol>
+            <li>Çevirmek istediğin tutarı yaz. 1.250,50 gibi Türkçe yazım da, 1250.50 da olur.</li>
+            <li>"Çevrilecek" listesinden elindeki para birimini, "Hedef" listesinden karşılığını görmek istediğini seç.</li>
+            <li>Sonuç kutusu tutarın karşılığını ve birim kuru gösterir. Ortadaki ok düğmesi yönü değiştirir.</li>
+            <li>Alttaki tablodan bir satıra dokunursan o para birimi TL'ye çevrilecek şekilde seçilir.</li>
+          </ol>
+
+          <h2>Kurlar nereden geliyor?</h2>
+          <p>Ana kaynak, Avrupa Merkez Bankası'nın (ECB) her iş günü Orta Avrupa saatiyle 16:00 civarında yayımladığı <b>referans kurlarıdır</b>. Bu veri <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a> üzerinden alınır. ECB listesinde olmayan Suudi riyali, BAE dirhemi, Rus rublesi, Azerbaycan manatı, Kuveyt dinarı, Katar riyali ve Gürcü larisi için <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> kullanılır. Hafta sonu ve tatillerde ECB yeni kur yayımlamadığı için son iş gününün kuru görünür.</p>
+          <p>Kurlar alındığı anda tarayıcının yerel deposuna kaydedilir. Bir sonraki ziyarette internet yoksa ya da kaynaklar yanıt vermezse son kaydedilen kurla hesaplamaya devam edersin; durum satırı kurun hangi tarihe ait olduğunu söyler.</p>
+
+          <h2>Referans kur ile banka kuru farkı</h2>
+          <p>Burada gördüğün kur alış ve satışın ortasına yakın teorik bir değerdir. Banka sana dolar satarken bu kurun üstünde, senden dolar alırken altında fiyat verir. Aradaki farka <b>makas</b> denir ve genellikle %0,5 ile %3 arasındadır; döviz bürolarında daha dar, havalimanlarında çok daha geniş olabilir. Örneğin referans kur 50,00 TL iken banka satış kuru 50,90 TL olabilir. 1.000 dolarlık bir alımda bu 900 TL fark eder.</p>
+          <p>Resmi işlemlerde, faturada ve vergi beyanında Türkiye Cumhuriyet Merkez Bankası'nın ilan ettiği döviz alış kuru esas alınır. Bu araç bilgi ve tahmin amaçlıdır.</p>
+
+          <h2>Dövizi TL'ye çevirme formülü</h2>
+          <p>Hesap basit bir çarpmadır: <b>TL karşılığı = döviz tutarı × kur</b>. Tersi için böl: <b>döviz karşılığı = TL tutarı ÷ kur</b>. İki yabancı para arasında çeviri yaparken (ör. euro → dolar) önce ikisinin TL kuru bulunur, sonra oranlanır: 1 EUR = EUR/TRY ÷ USD/TRY dolar. Araç bunu senin yerine yapar.</p>
+          <p>Yurt dışı alışverişte kart ekstresine yansıyacak tutar için bankanın kartlı işlem kurunu ve varsa yurt dışı işlem komisyonunu ekle. Maaş ya da fiyatın yüzde değişimini hesaplamak istersen <a href="/yuzde-hesaplama/">yüzde hesaplama</a>, KDV için <a href="/kdv-hesaplama/">KDV hesaplama</a> aracına bakabilirsin. Ölçü birimleri içinse <a href="/birim-cevirici/">birim çevirici</a> var.</p>
+          <h2>Kurlar ne sıklıkla değişir?</h2>
+          <p>Döviz piyasası hafta içi 24 saat açıktır ve fiyatlar her saniye değişir. Referans kur ise günde bir kez belirlenen sabit bir fotoğraftır; gün içindeki dalgalanmayı göstermez. Anlık işlem için bankanın mobil uygulamasındaki canlı kura bakmak gerekir.</p>
+        </article>
+
+        <section aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            <details><summary>Döviz çeviricideki kur güncel mi?</summary><p>Kurlar Avrupa Merkez Bankası'nın her iş günü yayımladığı referans kurlarıdır. Sayfa her açıldığında yeniden alınır; hafta sonu ve tatillerde son iş gününün kuru gösterilir.</p></details>
+            <details><summary>Bu kurla bankadan döviz alabilir miyim?</summary><p>Hayır, gösterilen kur referans (orta) kurdur. Bankalar satışta bunun üstünde, alışta altında fiyat verir; aradaki makas genellikle yüzde 0,5 ile 3 arasındadır.</p></details>
+            <details><summary>İnternet yokken döviz çevirici çalışır mı?</summary><p>Kurlar daha önce bir kez alındıysa evet. Son alınan kurlar tarayıcında saklanır ve bağlantı yokken bu kurlarla hesap yapılır; kurun tarihi ekranda yazar.</p></details>
+            <details><summary>Riyal kaç TL nasıl hesaplanır?</summary><p>Çevrilecek para birimi olarak SAR (Suudi riyali), hedef olarak TRY seçin ve tutarı yazın. Riyal kuru ECB listesinde olmadığı için ExchangeRate-API'den alınır.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-aside">
+<div class="panel">
+          <h2 class="panel-title">Hızlı çiftler</h2>
+          <div class="aside-links" id="fxPairs">
+            <a href="?from=USD&amp;to=TRY" data-pair="USD-TRY">Dolar → TL<span>USD</span></a>
+            <a href="?from=EUR&amp;to=TRY" data-pair="EUR-TRY">Euro → TL<span>EUR</span></a>
+            <a href="?from=GBP&amp;to=TRY" data-pair="GBP-TRY">Sterlin → TL<span>GBP</span></a>
+            <a href="?from=EUR&amp;to=USD" data-pair="EUR-USD">Euro → Dolar<span>EUR/USD</span></a>
+            <a href="?from=SAR&amp;to=TRY" data-pair="SAR-TRY">Riyal → TL<span>SAR</span></a>
+            <a href="?from=TRY&amp;to=USD" data-pair="TRY-USD">TL → Dolar<span>TRY</span></a>
+          </div>
+        </div>
+        <div data-ad="card" data-ad-context="hesap"></div>
+      </aside>
+    </div>
+
+    <section class="section--tight">
+      <h2>Diğer çeviriciler</h2>
+      <!--@related:donusturucu-->
+<div class="tool-grid"><a class="tool-card" href="/birim-cevirici/" data-k="dönüştür ölçü"><span class="ti">⇄</span><span><b>Birim çevirici</b><span>Uzunluk, ağırlık, alan, dönüm, veri</span></span></a><a class="tool-card" href="/metrekare-donum-cevirme/"><span class="ti">m²</span><span><b>Metrekare dönüm çevirme</b><span>1 dönüm = 1.000 m², evlek, ar, hektar</span></span></a><a class="tool-card" href="/cm-inc-cevirme/"><span class="ti">in</span><span><b>Cm inç çevirme</b><span>İnç kaç cm, TV ve jant tablosu</span></span></a><a class="tool-card" href="/kg-lb-cevirme/"><span class="ti">lb</span><span><b>Kg lb çevirme</b><span>Pound (libre) kaç kg, spor tablosu</span></span></a><a class="tool-card" href="/mb-gb-cevirme/"><span class="ti">GB</span><span><b>MB GB çevirme</b><span>1 GB kaç MB, 1024 ve 1000 farkı</span></span></a><a class="tool-card" href="/fahrenheit-celsius-cevirme/"><span class="ti">°F</span><span><b>Fahrenheit Celsius</b><span>°F kaç °C, fırın ve ateş tablosu</span></span></a><a class="tool-card" href="/brut-net-maas-hesaplama/" data-k="maaş bordro asgari ücret net"><span class="ti">₺</span><span><b>Brüt net maaş 2026</b><span>Brütten nete, netten brüte 12 ay bordro</span></span></a><a class="tool-card" href="/hesap-makinesi/"><span class="ti">±</span><span><b>Hesap makinesi</b><span>Basit ve bilimsel mod, işlem geçmişi</span></span></a></div>
+<!--/@related:donusturucu-->
+    </section>
+  </div>
+</main>
+<!--@footer-tools-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/araclar/"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar</span></a>
+        <p style="margin-top:14px;max-width:40ch">Kayıt yok, yükleme yok. Tüm araçlar dosyalarını tarayıcında işler; hiçbir dosya sunucuya gönderilmez. Hazırlayan: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener">Ömer Faruk Ermiş</a>.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Popüler araçlar</h4>
+        <ul>
+          <li><a href="/brut-net-maas-hesaplama/">Brüt net maaş 2026</a></li>
+          <li><a href="/hesap-makinesi/">Hesap makinesi</a></li>
+          <li><a href="/yuzde-hesaplama/">Yüzde hesaplama</a></li>
+          <li><a href="/kidem-tazminati-hesaplama/">Kıdem tazminatı</a></li>
+          <li><a href="/jpg-to-pdf/">JPG to PDF</a></li>
+          <li><a href="/kdv-hesaplama/">KDV hesaplama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Öğren</h4>
+        <ul>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/yazilim/">Özel yazılım</a></li>
+          <li><a data-wa="Merhaba, araçlar sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp ile yaz</a></li>
+          <li><a href="/araclar/#oneri">Araç öner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> omerfarukermis.com · Tüm araçlar ücretsiz</span><span>Sonuçlar bilgi amaçlıdır; resmî işlemlerde ilgili kurumla doğrulayın.</span></div>
+  </div>
+</footer>
+
+<!--/@footer-tools-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+var $ = function (s) { return document.querySelector(s); };
+  var EXTRA = ["SAR", "AED", "RUB", "AZN", "KWD", "QAR", "GEL"];
+  var ORDER = ["TRY", "USD", "EUR", "GBP", "CHF", "JPY", "SAR", "AED", "RUB", "AZN", "CAD", "AUD", "CNY", "KWD", "QAR", "GEL", "SEK", "NOK", "DKK", "PLN", "RON", "HUF", "CZK", "BGN", "ILS", "INR", "KRW", "BRL", "MXN", "ZAR", "HKD", "SGD", "NZD", "THB", "IDR", "MYR", "PHP", "ISK"];
+  var TABLE = ["USD", "EUR", "GBP", "CHF", "JPY", "SAR", "AED", "RUB", "AZN", "CAD", "AUD", "CNY", "KWD", "QAR", "SEK", "NOK", "DKK", "PLN"];
+  var NAMES = { TRY: "Türk lirası", USD: "ABD doları", EUR: "Euro", GBP: "İngiliz sterlini", CHF: "İsviçre frangı", JPY: "Japon yeni", SAR: "Suudi riyali", AED: "BAE dirhemi", RUB: "Rus rublesi", AZN: "Azerbaycan manatı", CAD: "Kanada doları", AUD: "Avustralya doları", CNY: "Çin yuanı", KWD: "Kuveyt dinarı", QAR: "Katar riyali", GEL: "Gürcü larisi", SEK: "İsveç kronu", NOK: "Norveç kronu", DKK: "Danimarka kronu", PLN: "Polonya zlotisi", RON: "Rumen leyi", HUF: "Macar forinti", CZK: "Çek korunası", BGN: "Bulgar levası", ILS: "İsrail şekeli", INR: "Hindistan rupisi", KRW: "Güney Kore wonu", BRL: "Brezilya reali", MXN: "Meksika pesosu", ZAR: "Güney Afrika randı", HKD: "Hong Kong doları", SGD: "Singapur doları", NZD: "Yeni Zelanda doları", THB: "Tayland bahtı", IDR: "Endonezya rupisi", MYR: "Malezya ringgiti", PHP: "Filipin pesosu", ISK: "İzlanda kronu" };
+  var KEY = "fx-cache-v1", data = null, used = false;
+  var amt = $("#fxAmt"), from = $("#fxFrom"), to = $("#fxTo");
+  var q = new URLSearchParams(location.search);
+  function num(v) {
+    var s = String(v || "").replace(/[\s\u00a0]/g, ""); if (!s) return NaN;
+    if (s.indexOf(",") > -1) s = s.replace(/\./g, "").replace(",", "."); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    return /^\d*\.?\d+$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function f(n, d) { if (!isFinite(n)) return "—"; if (d == null) d = Math.abs(n) >= 100 ? 2 : Math.abs(n) >= 1 ? 4 : 6; return new Intl.NumberFormat("tr-TR", { minimumFractionDigits: Math.min(2, d), maximumFractionDigits: d }).format(n); }
+  function opts(sel, val) {
+    var list = ORDER.filter(function (c) { return !data || data.rates[c]; });
+    sel.innerHTML = list.map(function (c) { return '<option value="' + c + '">' + c + " — " + (NAMES[c] || c) + "</option>"; }).join("");
+    if (list.indexOf(val) > -1) sel.value = val;
+  }
+  function rate(a, b) { return data.rates[b] / data.rates[a]; } /* 1 a = ? b  (rates: 1 TRY = x) */
+  function calc() {
+    if (!data) return;
+    var v = num(amt.value), a = from.value, b = to.value;
+    if (amt.value.trim() !== "" && !isFinite(v)) amt.setAttribute("aria-invalid", "true"); else amt.removeAttribute("aria-invalid");
+    var r = rate(a, b);
+    $("#fxLabel").textContent = (isFinite(v) ? f(v, 2) : "—") + " " + a + " =";
+    $("#fxOut").innerHTML = isFinite(v) ? f(v * r, 2) + " <small>" + b + "</small>" : "—";
+    $("#fxRate").textContent = "1 " + a + " = " + f(r) + " " + b + "  ·  1 " + b + " = " + f(1 / r) + " " + a;
+    try { history.replaceState(null, "", "?from=" + a + "&to=" + b + (isFinite(v) ? "&tutar=" + String(v).replace(".", ",") : "")); } catch (e) {}
+    if (!used && isFinite(v) && window.UI) { used = true; setTimeout(function () { UI.track("tool_use", { tool: "doviz-cevirici" }); }, 1200); }
+  }
+  function table() {
+    var tb = $("#fxTable tbody");
+    tb.innerHTML = TABLE.filter(function (c) { return data.rates[c]; }).map(function (c) {
+      var unit = c === "JPY" || c === "HUF" ? 100 : 1, tl = unit / data.rates[c];
+      return '<tr data-cur="' + c + '"><th scope="row"><span class="fx-code">' + c + '</span><span class="fx-name">' + (NAMES[c] || c) + (data.extra && data.extra.indexOf(c) > -1 ? " *" : "") + "</span></th><td>" + (unit > 1 ? unit + " " + c + " = " : "") + f(tl, 4) + " TL</td><td>" + f(100 * data.rates[c], 2) + " " + c + "</td></tr>";
+    }).join("");
+  }
+  function fdate(iso) { var p = String(iso).slice(0, 10).split("-"); return p.length === 3 ? new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : iso; }
+  function status(kind, extraText) {
+    var cls = kind === "live" ? "" : kind === "cache" ? " is-old" : " is-err";
+    var t = kind === "live" ? "Güncel kur" : kind === "cache" ? "Çevrimdışı: kayıtlı kur" : "Kur alınamadı";
+    var when = data ? " · " + fdate(data.date) + " tarihli · alındı " + new Date(data.fetched).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+    $("#fxStatus").innerHTML = '<span><i class="fx-dot' + cls + '"></i>' + t + when + "</span>" + (extraText ? "<span>" + extraText + "</span>" : "");
+    if (data) $("#fxSrc").innerHTML = (data.source === "ecb" ? "Kaynak: Avrupa Merkez Bankası referans kurları (frankfurter.dev)." + (data.extra && data.extra.length ? " * işaretli kurlar: <a href=\"https://www.exchangerate-api.com\" target=\"_blank\" rel=\"noopener\">Rates by Exchange Rate API</a>." : "") : "Kaynak: <a href=\"https://www.exchangerate-api.com\" target=\"_blank\" rel=\"noopener\">Rates by Exchange Rate API</a> (ECB kaynağına ulaşılamadı).") + " Kurlar bilgi amaçlıdır.";
+  }
+  function apply(d, kind) {
+    var a = from.value || q.get("from") || "USD", b = to.value || q.get("to") || "TRY";
+    data = d; opts(from, a); opts(to, b);
+    if (from.value === to.value) to.value = from.value === "TRY" ? "USD" : "TRY";
+    table(); calc(); status(kind);
+  }
+  function getJSON(u) { return fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function load() {
+    $("#fxReload").disabled = true;
+    Promise.allSettled([getJSON("https://api.frankfurter.dev/v1/latest?base=TRY"), getJSON("https://open.er-api.com/v6/latest/TRY")]).then(function (res) {
+      var a = res[0].status === "fulfilled" && res[0].value && res[0].value.rates ? res[0].value : null;
+      var b = res[1].status === "fulfilled" && res[1].value && res[1].value.result === "success" ? res[1].value : null;
+      var d = null;
+      if (a) {
+        d = { source: "ecb", date: a.date, rates: Object.assign({ TRY: 1 }, a.rates), extra: [], fetched: Date.now() };
+        if (b) EXTRA.forEach(function (c) { if (b.rates[c] && !d.rates[c]) { d.rates[c] = b.rates[c]; d.extra.push(c); } });
+      } else if (b) {
+        d = { source: "er", date: new Date(b.time_last_update_unix * 1000).toISOString().slice(0, 10), rates: Object.assign({}, b.rates, { TRY: 1 }), extra: [], fetched: Date.now() };
+      }
+      $("#fxReload").disabled = false;
+      if (d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} apply(d, "live"); return; }
+      var c = cached();
+      if (c) apply(c, "cache");
+      else { status("err", "İnternet bağlantını kontrol edip tekrar dene."); $("#fxOut").textContent = "—"; }
+    });
+  }
+  function cached() { try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); return c && c.rates ? c : null; } catch (e) { return null; } }
+
+  opts(from, q.get("from") || "USD"); opts(to, q.get("to") || "TRY");
+  if (q.get("tutar")) amt.value = q.get("tutar");
+  var c0 = cached(); if (c0) apply(c0, "cache");
+  load();
+  amt.addEventListener("input", calc);
+  from.addEventListener("change", calc); to.addEventListener("change", calc);
+  $("#fxSwap").addEventListener("click", function () { var x = from.value; from.value = to.value; to.value = x; calc(); });
+  $("#fxReload").addEventListener("click", load);
+  $("#fxCopy").addEventListener("click", function () { if (data) UI.copy($("#fxLabel").textContent + " " + $("#fxOut").textContent + " (" + $("#fxRate").textContent.split("·")[0].trim() + ", " + fdate(data.date) + ")"); });
+  document.querySelector(".fx-quick").addEventListener("click", function (e) { var b = e.target.closest("[data-amt]"); if (b) { amt.value = b.textContent; calc(); } });
+  $("#fxTable").addEventListener("click", function (e) { var r = e.target.closest("[data-cur]"); if (!r) return; from.value = r.dataset.cur; to.value = "TRY"; calc(); amt.focus(); });
+  $("#fxPairs").addEventListener("click", function (e) { var a = e.target.closest("[data-pair]"); if (!a || !data) return; e.preventDefault(); var p = a.dataset.pair.split("-"); from.value = p[0]; to.value = p[1]; calc(); });
+});
+</script>
+</body>
+</html>

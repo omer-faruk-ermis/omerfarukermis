@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ömer Faruk Ermiş · Masaüstü 98 (tasarım örneği 06)</title>
+<meta name="description" content="Ömer Faruk Ermiş'in masaüstü: Not Defteri'nde kim olduğu, Denetim Masası'nda hizmetler, Gezgin'de projeler, Ağ Bağlantıları'nda iletişim. Retro bir işletim sistemi.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#008080">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ömer Faruk Ermiş · Masaüstü">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/98.css@0.1.21/dist/98.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ömer Faruk Ermiş","jobTitle":"Yazılımcı","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"email":"mailto:omerfarukermis171@gmail.com","url":"https://www.omerfarukermis.com/","sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]}</script>
+<style>
+:root{--teal:#008080;--silver:#C0C0C0;--navy:#000080;--white:#fff;--black:#000;
+  --px:"Pixelify Sans",system-ui,sans-serif;--ss:"Silkscreen",var(--px);--vt:"VT323",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--teal);color:#111;font:400 15px/1.35 var(--px);overflow-x:hidden}
+.window,.title-bar,button,input,label,legend,table,textarea,ul.tree-view,select,option{font-family:var(--px)!important;font-size:14px!important;-webkit-font-smoothing:auto!important}
+.title-bar-text{font-family:var(--ss)!important;font-weight:400!important;font-size:12px!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+a{color:#0000EE}
+a:visited{color:#551A8B}
+:focus-visible{outline:1px dotted #000!important;outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#ff0;padding:6px;z-index:9999}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* fallback if 98.css doesn't load */
+.window{background:var(--silver);border:2px outset #fff;}
+.title-bar{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:3px 3px 3px 4px}
+
+/* desktop */
+.desk{position:relative;min-height:100vh;padding:16px 16px 56px}
+.icons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,92px);gap:6px 8px}
+.js .icons{position:absolute;left:10px;top:10px;grid-template-columns:92px;grid-auto-flow:row;max-height:calc(100vh - 60px);grid-template-rows:repeat(auto-fill,86px);grid-auto-flow:column;grid-auto-columns:92px;z-index:1}
+.ic{display:flex;flex-direction:column;align-items:center;gap:4px;width:88px;padding:4px 2px;background:none;border:0;color:#fff;font:400 13px/1.15 var(--px);text-align:center;cursor:default;text-decoration:none;text-shadow:1px 1px 0 #000;min-height:76px}
+.ic{box-shadow:none!important;background:none!important;color:#fff!important;text-shadow:1px 1px 0 #000!important;min-width:0!important;min-height:76px!important;padding:4px 2px!important;font:400 13px/1.15 var(--px)!important}
+.ic:active{box-shadow:none!important}
+.ic svg{width:34px;height:34px;image-rendering:pixelated;flex:none}
+.ic span{padding:1px 3px}
+.ic.sel span,.ic:focus-visible span{background:var(--navy);outline:1px dotted #ff0}
+.ic.sel svg{filter:sepia(1) hue-rotate(190deg) saturate(4) brightness(.7)}
+.ic:focus-visible{outline:none!important}
+.lasso{position:fixed;border:1px dotted #fff;background:rgba(255,255,255,.08);z-index:2;pointer-events:none;display:none}
+
+/* windows */
+.wins{display:grid;gap:20px;max-width:780px;margin:20px auto 0}
+.js .wins{display:block;max-width:none;margin:0}
+.js .window.win{position:absolute;display:none;min-width:260px}
+.js .window.win.open{display:block}
+.window.win{display:flex;flex-direction:column}
+.win .window-body{margin:6px;overflow:auto}
+.js .win .window-body{max-height:calc(100vh - 150px)}
+.title-bar{cursor:default;touch-action:none;user-select:none}
+.js .title-bar{cursor:move}
+.win.min{display:none!important}
+.status-bar{margin:0 4px 4px}
+.status-bar-field{font-size:13px}
+
+/* notepad */
+.np .menu{display:flex;gap:14px;padding:2px 6px;font-size:14px}
+.np .menu u{border:0;text-decoration:underline}
+.np .paper{background:#fff;box-shadow:inset 1px 1px #0a0a0a,inset -1px -1px #dfdfdf,inset 2px 2px grey;padding:12px 14px;font:400 23px/1.18 var(--vt);color:#000;white-space:pre-wrap;margin:0}
+.np .paper h1{font:400 44px/1 var(--vt);margin:0 0 8px}
+.np .paper p{margin:0 0 12px}
+
+/* control panel */
+.cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#fff;padding:10px;box-shadow:inset 1px 1px grey,inset -1px -1px #fff}
+.cp a{display:grid;grid-template-columns:40px 1fr;gap:4px 10px;color:#000;text-decoration:none;padding:8px;align-items:start;border:1px solid transparent}
+.cp a:hover,.cp a:focus-visible{border:1px dotted var(--navy);background:#e8e8ff}
+.cp svg{width:36px;height:36px}
+.cp b{font-weight:600;display:block;color:var(--navy);text-decoration:underline}
+.cp small{display:block;font-size:13.5px;line-height:1.3;color:#222}
+
+/* explorer */
+.ex{display:grid;grid-template-columns:1fr 1.05fr;gap:6px;min-height:280px}
+.ex .list{background:#fff;box-shadow:inset 1px 1px grey,inset -1px -1px #fff;overflow:auto}
+.ex table{width:100%;border-collapse:collapse}
+.ex th{background:var(--silver);font-weight:400;text-align:left;padding:2px 6px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff;position:sticky;top:0}
+.ex td{padding:3px 6px;white-space:nowrap}
+.ex tr.row{cursor:default}
+.ex tr.row:hover td{background:#eef}
+.ex tr.row[aria-selected="true"] td{background:var(--navy);color:#fff}
+.ex td button{all:unset;cursor:default;display:flex;gap:6px;align-items:center;width:100%}
+.ex td svg{width:16px;height:16px;flex:none}
+.ex .det{background:#fff;box-shadow:inset 1px 1px grey,inset -1px -1px #fff;padding:10px 12px;font-size:14.5px;overflow:auto}
+.ex .det h3{font:400 15px/1.25 var(--ss);margin:0 0 8px;color:var(--navy);text-transform:uppercase}
+.ex .det dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.ex .det dt{color:#555}
+.ex .det dd{margin:0}
+.ex .det p{margin:8px 0}
+.addr{display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:14px}
+.addr input{flex:1}
+
+/* media player */
+.mp .screen{background:#000;aspect-ratio:16/9;display:grid;place-items:center;color:#9fd;position:relative;overflow:hidden}
+.mp .screen .viz{position:absolute;inset:auto 0 0 0;height:46%;display:flex;align-items:end;gap:3px;padding:0 10px;opacity:.55}
+.mp .screen .viz i{flex:1;background:linear-gradient(#0f0,#060);height:30%}
+@media (prefers-reduced-motion:no-preference){ .mp .screen .viz i{animation:eq 1.1s ease-in-out infinite alternate} .mp .screen .viz i:nth-child(3n){animation-duration:.7s} .mp .screen .viz i:nth-child(4n+1){animation-duration:1.4s} @keyframes eq{to{height:95%}} }
+.mp .screen p{position:relative;font:400 30px/1.1 var(--vt);text-align:center;margin:0;color:#fff}
+.mp .screen small{display:block;font-size:20px;color:#9fd}
+.mp .ctrl{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.mp .seek{flex:1;height:8px;box-shadow:inset 1px 1px grey,inset -1px -1px #fff;background:#fff;min-width:80px}
+.mp ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+
+/* network */
+.net table{width:100%;border-collapse:collapse;background:#fff;box-shadow:inset 1px 1px grey}
+.net td,.net th{padding:5px 8px;text-align:left;font-size:14.5px}
+.net th{background:var(--silver);font-weight:400}
+.net .ok{color:#060}
+.net .bigbtn{display:inline-flex;margin-top:10px;gap:8px}
+.net .bigbtn a.button{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 14px;background:var(--silver);color:#000;text-decoration:none;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf;font-weight:600}
+.net .bigbtn a.button:active{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey}
+
+/* cmd */
+.cmd .window-body{background:#000;color:#c0c0c0;font:400 20px/1.15 var(--vt);padding:8px;margin:3px;min-height:220px}
+.cmd pre{margin:0;font:inherit;white-space:pre-wrap;background:none!important;box-shadow:none!important;padding:0!important;color:inherit}
+.cmd form{display:flex}
+.cmd input{all:unset;flex:1;font:inherit!important;color:#fff;caret-color:#fff}
+.cmd label{white-space:pre}
+
+/* minesweeper */
+.ms .bar2{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;padding:4px;box-shadow:inset 1px 1px grey,inset -1px -1px #fff}
+.ms .lcd{background:#000;color:#f00;font:400 24px/1 var(--vt);padding:0 4px;min-width:44px;text-align:right}
+.ms .board{display:grid;grid-template-columns:repeat(9,24px);box-shadow:inset 2px 2px grey,inset -2px -2px #fff;padding:3px;width:max-content}
+.ms .c{width:24px;height:24px;min-width:0!important;min-height:0!important;padding:0!important;font:700 14px/1 var(--px)!important;color:transparent}
+.ms .c.r{box-shadow:none;background:#bdbdbd;border:1px solid #9a9a9a;color:#000;text-shadow:none}
+.ms .c.f{color:#c00;text-shadow:none}
+.ms .msg{font-size:14px;margin:6px 0 0;max-width:236px;min-height:2.6em}
+
+/* BSOD + BIOS */
+.bios,.bsod{position:fixed;inset:0;z-index:1000;display:none;cursor:pointer}
+.bios{background:#000;color:#c0c0c0;font:400 22px/1.25 var(--vt);padding:28px 32px}
+.bios pre{margin:0;font:inherit;white-space:pre-wrap;background:none!important;box-shadow:none!important;padding:0!important;color:inherit}
+.bios .skip2{position:absolute;right:24px;bottom:20px;color:#888}
+.bios .logo{color:#fff}
+.bsod{background:#0000AA;color:#fff;font:400 24px/1.3 var(--vt);place-items:center;text-align:center;padding:24px}
+.bsod .k{background:#c0c0c0;color:#0000AA;padding:0 8px}
+.bsod p{max-width:42ch;margin:0 auto 18px;text-align:left}
+
+/* taskbar */
+.task{position:fixed;left:0;right:0;bottom:0;height:40px;background:var(--silver);box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff;display:flex;align-items:center;gap:4px;padding:3px 4px;z-index:900}
+.task .start{font-weight:700!important;display:flex;align-items:center;gap:6px;min-width:0;height:32px;padding:0 8px}
+.task .start svg{width:20px;height:20px}
+.task .start[aria-expanded="true"]{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey}
+.task .tabs{display:flex;gap:3px;flex:1;min-width:0;overflow:hidden}
+.task .tabs button{min-width:0;max-width:170px;flex:1 1 140px;height:32px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.task .tabs button.act{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey;background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px;font-weight:700}
+.tray{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;box-shadow:inset 1px 1px grey,inset -1px -1px #fff;font-size:14px;white-space:nowrap}
+.tray a{display:flex;align-items:center;gap:5px;color:#000;text-decoration:none}
+.tray svg{width:18px;height:18px}
+.startmenu{position:fixed;left:4px;bottom:40px;z-index:950;display:none;width:250px;padding:3px}
+.startmenu.open{display:flex}
+.startmenu .side{background:linear-gradient(0deg,var(--navy),#1084d0);color:#c0c0c0;writing-mode:vertical-rl;transform:rotate(180deg);font:700 20px/1 var(--ss);padding:8px 4px;letter-spacing:.06em}
+.startmenu .side b{color:#fff}
+.startmenu ul{list-style:none;margin:0;padding:2px 0;flex:1}
+.startmenu li button,.startmenu li a{all:unset;display:flex;align-items:center;gap:10px;padding:6px 10px;width:100%;box-sizing:border-box;cursor:default;font:400 15px var(--px);color:#000}
+.startmenu li button:hover,.startmenu li a:hover,.startmenu li button:focus-visible,.startmenu li a:focus-visible{background:var(--navy);color:#fff}
+.startmenu li svg{width:24px;height:24px}
+.startmenu hr{border:0;border-top:1px solid grey;border-bottom:1px solid #fff;margin:3px 2px}
+.chip98{position:fixed;right:8px;top:8px;z-index:899;font:400 13px var(--px);background:#ffffe1;color:#000;border:1px solid #000;padding:4px 8px;text-decoration:none}
+
+/* mobile: Windows CE style, one full-screen app at a time */
+@media (max-width:760px){
+  .js .icons{position:static;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-flow:row;max-height:none;justify-items:center;padding-top:44px}
+  .js .window.win{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:calc(100% - 40px)!important;z-index:500!important}
+  .js .win .window-body{max-height:none;flex:1}
+  .js .window.win.open{display:flex}
+  .js .title-bar{cursor:default}
+  .ex{grid-template-columns:1fr}
+  .cp{grid-template-columns:1fr}
+  .task .tabs button{flex-basis:90px}
+  .tray .wa-t{display:none}
+  .chip98{top:auto;bottom:46px;right:6px;font-size:12px}
+  .np .paper{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#w-notepad">Not Defteri'ne geç</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-note" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#fff" d="M6 3h16l5 5v21H6z"/><path fill="#000" d="M5 2h18v1H5zM5 3h1v27H5zM6 29h22v1H6zM27 8h1v21h-1zM22 3h1v5h5v1h-6z"/><path fill="#00f" d="M9 11h14v1H9zm0 4h14v1H9zm0 4h14v1H9zm0 4h10v1H9z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#000" d="M2 7h11l2 3h15v19H2z"/><path fill="#ffd84a" d="M3 8h9l2 3h15v17H3z"/><path fill="#fff6b0" d="M3 12h26v1H3z"/></symbol>
+    <symbol id="i-cp" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#000" d="M3 5h26v22H3z"/><path fill="#c0c0c0" d="M4 6h24v20H4z"/><path fill="#000080" d="M6 8h9v7H6z"/><path fill="#008000" d="M17 8h9v7h-9z"/><path fill="#800000" d="M6 17h9v7H6z"/><path fill="#808000" d="M17 17h9v7h-9z"/></symbol>
+    <symbol id="i-media" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#000" d="M3 6h26v20H3z"/><path fill="#1084d0" d="M4 7h24v18H4z"/><path fill="#fff" d="M13 11l8 5-8 5z"/></symbol>
+    <symbol id="i-web" viewBox="0 0 32 32" shape-rendering="crispEdges"><circle cx="16" cy="16" r="13" fill="#1084d0" stroke="#000"/><path fill="#3c3" d="M9 9h6v4h-3v5H8v-4zM18 16h6v5h-3v4h-4z"/><path fill="#fff" d="M4 15h24v1H4z" opacity=".5"/></symbol>
+    <symbol id="i-cd" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#d8d8e8" stroke="#000"/><circle cx="16" cy="16" r="9" fill="#c8f0ff"/><circle cx="16" cy="16" r="3" fill="#fff" stroke="#000"/><path d="M8 10a11 11 0 0 1 8-5" stroke="#ff7" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-net" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#000" d="M2 4h14v11H2zM16 17h14v11H16zM8 15h1v6h7v1H8z"/><path fill="#008080" d="M3 5h12v8H3zM17 18h12v8H17z"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#c0c0c0" d="M2 4h28v24H2z"/><path fill="#000080" d="M3 5h26v3H3z"/><path fill="#000" d="M3 8h26v19H3z"/><path fill="#fff" d="M5 11h2v1H5zm2 1h2v1H7zm-2 1h2v1H5zM10 13h5v1h-5z"/></symbol>
+    <symbol id="i-mine" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#c0c0c0" d="M2 2h28v28H2z"/><circle cx="16" cy="16" r="7" fill="#000"/><path fill="#000" d="M15 5h2v22h-2zM5 15h22v2H5z"/><path fill="#fff" d="M13 13h2v2h-2z"/></symbol>
+    <symbol id="i-win" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#f00" d="M4 6h11v9H4z"/><path fill="#0a0" d="M17 6h11v9H17z"/><path fill="#00f" d="M4 17h11v9H4z"/><path fill="#fc0" d="M17 17h11v9H17z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 32 32"><circle cx="16" cy="15" r="12" fill="#2bb741" stroke="#000"/><path d="M8 27l2-6 4 3z" fill="#2bb741" stroke="#000"/><path d="M12 10c0 6 4 10 10 10l1-3-3-1-1 1c-2-1-3-2-4-4l1-1-1-3z" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<div class="desk" id="desk">
+  <ul class="icons" id="icons" aria-label="Masaüstü simgeleri">
+    <li><button class="ic" data-open="notepad" type="button"><svg><use href="#i-note"/></svg><span>Hakkımda.txt</span></button></li>
+    <li><button class="ic" data-open="cp" type="button"><svg><use href="#i-cp"/></svg><span>Hizmetler.exe</span></button></li>
+    <li><button class="ic" data-open="ex" type="button"><svg><use href="#i-folder"/></svg><span>Projeler</span></button></li>
+    <li><button class="ic" data-open="mp" type="button"><svg><use href="#i-media"/></svg><span>Kanal.wmv</span></button></li>
+    <li><a class="ic" href="/davetiye/"><svg><use href="#i-web"/></svg><span>Davetiye.htm</span></a></li>
+    <li><a class="ic" href="/egitim/"><svg><use href="#i-cd"/></svg><span>Eğitim (D:)</span></a></li>
+    <li><button class="ic" data-open="net" type="button"><svg><use href="#i-net"/></svg><span>Ağ Bağlantıları</span></button></li>
+    <li><button class="ic" data-open="cmd" type="button"><svg><use href="#i-cmd"/></svg><span>Komut İstemi</span></button></li>
+    <li><button class="ic" data-open="ms" type="button"><svg><use href="#i-mine"/></svg><span>Mayın Tarlası</span></button></li>
+  </ul>
+  <div class="lasso" id="lasso"></div>
+
+  <main class="wins" id="main">
+    <!-- Notepad: hero -->
+    <section class="window win np" id="w-notepad" data-win="notepad" data-title="Hakkımda.txt" aria-labelledby="t-np" style="left:130px;top:28px;width:600px">
+      <div class="title-bar"><div class="title-bar-text" id="t-np">Hakkımda.txt - Not Defteri</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Maximize" data-act="max"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="menu" aria-hidden="true"><span><u>D</u>osya</span><span>Dü<u>z</u>en</span><span><u>B</u>içim</span><span><u>Y</u>ardım</span></div>
+      <div class="window-body" style="margin:2px 4px 4px">
+        <div class="paper"><h1>Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.</h1><p>Ben Ömer Faruk Ermiş. Ankara'dan çalışıyorum.</p><p>Şirketlere CRM ve yapay zekâ servisleri geliştiriyorum. Kodun çoğunu yapay zekâya yazdırıyorum; ne yazılacağına, neyin yayına çıkacağına ben karar veriyorum. Buna operatör yazılımcılık diyorum.</p><p>15 yıldır da video çekiyorum. Bu masaüstü o yılların hatırına.</p><p>Hizmetler için Hizmetler.exe, işler için Projeler klasörü, iletişim için Ağ Bağlantıları. Ya da sağ alttaki yeşil simge: WhatsApp.</p></div>
+      </div>
+      <div class="status-bar"><p class="status-bar-field">Sat 1, Süt 1</p><p class="status-bar-field">Türkçe (TR)</p></div>
+    </section>
+
+    <!-- Control panel: services -->
+    <section class="window win" id="w-cp" data-win="cp" data-title="Hizmetler" aria-labelledby="t-cp" style="left:770px;top:44px;width:560px">
+      <div class="title-bar"><div class="title-bar-text" id="t-cp">Denetim Masası - Hizmetler</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Maximize" data-act="max"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="window-body">
+        <p style="margin:0 0 8px">Ayarlamak istediğiniz hizmete çift tıklayın. Tek tık da olur.</p>
+        <div class="cp">
+          <a href="/yazilim/"><svg><use href="#i-cp"/></svg><span><b>Özel yazılım &amp; CRM</b><small>Müşteri, teklif, satış ve saha takibini Excel'den çıkarıp işletmenize özel bir panele taşırım.</small></span></a>
+          <a href="/yazilim/#yapay-zeka"><svg><use href="#i-cmd"/></svg><span><b>Yapay zekâ entegrasyonu</b><small>Sisteminize rapor okuyan, belge özetleyen, ilan ve doküman tarayan bir katman eklerim.</small></span></a>
+          <a href="/davetiye/"><svg><use href="#i-web"/></svg><span><b>Dijital davetiye</b><small>Düğün, nişan, etkinlik. Konum, geri sayım, katılım bildirimi. 48 saatte taslak.</small></span></a>
+          <a href="/egitim/"><svg><use href="#i-cd"/></svg><span><b>Eğitimler</b><small>Yapay zekâ araçlarıyla gündelik işi hızlandırmak; ekran başında, uygulamalı.</small></span></a>
+        </div>
+      </div>
+      <div class="status-bar"><p class="status-bar-field">4 nesne</p><p class="status-bar-field">Web sitesi de yapılır, sorun.</p></div>
+    </section>
+
+    <!-- Explorer: projects -->
+    <section class="window win" id="w-ex" data-win="ex" data-title="Projeler" aria-labelledby="t-ex" style="left:690px;top:400px;width:700px">
+      <div class="title-bar"><div class="title-bar-text" id="t-ex">Gezgin - C:\Projeler</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Maximize" data-act="max"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="window-body">
+        <div class="addr"><label for="adr">Adres</label><input id="adr" value="C:\Projeler" readonly></div>
+        <div class="ex">
+          <div class="list"><table><thead><tr><th>Ad</th><th>Tür</th></tr></thead><tbody id="plist">
+            <tr class="row" data-p="0"><td><button type="button"><svg><use href="#i-folder"/></svg>CRM + AI servisi</button></td><td>Laravel</td></tr>
+            <tr class="row" data-p="1"><td><button type="button"><svg><use href="#i-folder"/></svg>SMS API</button></td><td>Java</td></tr>
+            <tr class="row" data-p="2"><td><button type="button"><svg><use href="#i-folder"/></svg>Merkez ajan paneli</button></td><td>Ajan</td></tr>
+            <tr class="row" data-p="3"><td><button type="button"><svg><use href="#i-folder"/></svg>AI video hattı</button></td><td>Video</td></tr>
+            <tr class="row" data-p="4"><td><button type="button"><svg><use href="#i-folder"/></svg>Dijital davetiye</button></td><td>Web</td></tr>
+            <tr class="row" data-p="5"><td><button type="button"><svg><use href="#i-folder"/></svg>Ücretsiz araçlar</button></td><td>Web</td></tr>
+          </tbody></table></div>
+          <div class="det" id="pdet" aria-live="polite">
+            <h3>Şirket içi CRM + yapay zekâ servisi</h3>
+            <p>Saha operasyonu yapan bir B2B firmanın teklif, sözleşme, onay akışı, proje ve personel işleri tek panelde. CRM'in analiz isteklerini ayrı bir servis karşılıyor: rapor analizi ve kamu ihale ilanı taraması.</p>
+            <dl><dt>Stack</dt><dd>Laravel 13, Filament 5, MySQL</dd><dt>Durum</dt><dd>Yayında</dd></dl>
+            <p><a href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/">Proje sayfasını aç</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="status-bar"><p class="status-bar-field">6 nesne</p><p class="status-bar-field">Çift tık: proje sayfası</p></div>
+    </section>
+
+    <!-- Media player: content -->
+    <section class="window win mp" id="w-mp" data-win="mp" data-title="Kanal.wmv" aria-labelledby="t-mp" style="left:760px;top:60px;width:440px">
+      <div class="title-bar"><div class="title-bar-text" id="t-mp">Kanal.wmv - Media Player</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="window-body">
+        <div class="screen"><div class="viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>15 yıldır kayıtta<small>yapay zekâ araçları · ücretsiz siteler · içerik üretimi</small></p></div>
+        <div class="ctrl"><a class="button" href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="me noopener" style="display:inline-flex;align-items:center;min-height:26px;padding:0 10px;background:silver;color:#000;text-decoration:none;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf">▶ Oynat: YouTube</a><div class="seek" aria-hidden="true"></div></div>
+        <ul>
+          <li>YouTube: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="me noopener">@ermisfaruk</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/labfaruk" target="_blank" rel="me noopener">@labfaruk</a> · Threads: <a href="https://www.threads.com/@labfaruk" target="_blank" rel="me noopener">@labfaruk</a></li>
+          <li>TikTok: <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="me noopener">@omerfarukermis</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Network: contact -->
+    <section class="window win net" id="w-net" data-win="net" data-title="Ağ Bağlantıları" aria-labelledby="t-net" style="left:380px;top:210px;width:500px">
+      <div class="title-bar"><div class="title-bar-text" id="t-net">Ağ Bağlantıları - İletişim</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="window-body">
+        <table><thead><tr><th>Bağlantı</th><th>Durum</th></tr></thead><tbody>
+          <tr><td><a href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum.">WhatsApp · 0553 584 62 63</a></td><td class="ok">Bağlı, aynı gün döner</td></tr>
+          <tr><td><a href="mailto:omerfarukermis171@gmail.com?subject=Siteden%20geliyorum">omerfarukermis171@gmail.com</a></td><td class="ok">Bağlı</td></tr>
+          <tr><td><a href="https://github.com/omer-faruk-ermis" target="_blank" rel="me noopener">GitHub · omer-faruk-ermis</a></td><td>Açık</td></tr>
+        </tbody></table>
+        <div class="bigbtn"><a class="button" href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum.">WhatsApp'tan yaz</a><a class="button" href="mailto:omerfarukermis171@gmail.com?subject=Siteden%20geliyorum">E-posta gönder</a></div>
+      </div>
+    </section>
+
+    <!-- Command prompt -->
+    <section class="window win cmd" id="w-cmd" data-win="cmd" data-title="Komut İstemi" aria-labelledby="t-cmd" style="left:240px;top:260px;width:520px">
+      <div class="title-bar"><div class="title-bar-text" id="t-cmd">Komut İstemi</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="window-body"><pre id="cmdout">Microsoft(R) Windows 98, Ömer sürümü
+"yardim" yazın.
+
+</pre><form id="cmdf" autocomplete="off"><label for="cmdi">C:\OMER&gt;</label><input id="cmdi" spellcheck="false"></form></div>
+    </section>
+
+    <!-- Minesweeper -->
+    <section class="window win ms" id="w-ms" data-win="ms" data-title="Mayın Tarlası" aria-labelledby="t-ms" style="left:560px;top:120px;width:auto">
+      <div class="title-bar"><div class="title-bar-text" id="t-ms">Mayın Tarlası</div>
+        <div class="title-bar-controls"><button aria-label="Minimize" data-act="min"></button><button aria-label="Close" data-act="close"></button></div></div>
+      <div class="window-body">
+        <div class="bar2"><span class="lcd" id="msm">010</span><button type="button" id="msnew" style="min-width:0">Yeni</button><button type="button" id="msai" style="min-width:0">AI çözsün</button></div>
+        <div class="board" id="board" role="grid" aria-label="Mayın tarlası 9 x 9"></div>
+        <p class="msg" id="msmsg">Sağ tık bayrak koyar.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="task" role="toolbar" aria-label="Görev çubuğu">
+  <button class="start" type="button" id="start" aria-expanded="false" aria-controls="smenu"><svg><use href="#i-win"/></svg>Başlat</button>
+  <div class="tabs" id="tabs"></div>
+  <div class="tray"><a href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum." title="WhatsApp'tan yaz"><svg><use href="#i-wa"/></svg><span class="wa-t">Yaz</span></a><span id="clock">--:--</span></div>
+</div>
+<div class="window startmenu" id="smenu" role="menu" aria-label="Başlat menüsü">
+  <div class="side" aria-hidden="true"><b>Ömer</b>98</div>
+  <ul>
+    <li><button type="button" role="menuitem" data-open="notepad"><svg><use href="#i-note"/></svg>Hakkımda</button></li>
+    <li><button type="button" role="menuitem" data-open="cp"><svg><use href="#i-cp"/></svg>Hizmetler</button></li>
+    <li><button type="button" role="menuitem" data-open="ex"><svg><use href="#i-folder"/></svg>Projeler</button></li>
+    <li><button type="button" role="menuitem" data-open="mp"><svg><use href="#i-media"/></svg>Kanal ve içerik</button></li>
+    <li><a role="menuitem" href="/davetiye/"><svg><use href="#i-web"/></svg>Dijital davetiye</a></li>
+    <li><a role="menuitem" href="/egitim/"><svg><use href="#i-cd"/></svg>Eğitimler</a></li>
+    <li><button type="button" role="menuitem" data-open="net"><svg><use href="#i-net"/></svg>İletişim</button></li>
+    <li><hr></li>
+    <li><button type="button" role="menuitem" id="shut"><svg><use href="#i-win"/></svg>Bilgisayarı kapat…</button></li>
+  </ul>
+</div>
+<a class="chip98" href="/portfolyo/ornekler/">Tasarım örneği 06/15 · Tümünü gör</a>
+
+<div class="bios" id="bios" aria-hidden="true"><pre id="biost"></pre><span class="skip2">Esc ya da tıklama: atla</span></div>
+<div class="bsod" id="bsod" role="alertdialog" aria-labelledby="bsod-t" tabindex="-1">
+  <div><p id="bsod-t"><span class="k">Windows</span></p><p>Bilgisayarı kapatmak şu an güvenli değil. Ömer'e henüz yazmadınız.</p><p>* Devam etmek için herhangi bir tuşa basın ya da tıklayın.<br>* WhatsApp'tan yazmak için W tuşuna basın.</p></div>
+</div>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, mobile = function(){ return innerWidth <= 760; };
+  var WA = 'https://wa.me/905535846263?text=' + encodeURIComponent('Merhaba Ömer, siteni gördüm. Bir iş için konuşmak istiyorum.');
+  var wins = {}, z = 10, tabs = document.getElementById('tabs');
+  [].forEach.call(document.querySelectorAll('.win'), function(w){ wins[w.dataset.win] = w; });
+
+  function tabFor(id){ return tabs.querySelector('[data-t="' + id + '"]'); }
+  function focusWin(id){ var w = wins[id]; w.style.zIndex = ++z; [].forEach.call(document.querySelectorAll('.win .title-bar'), function(t){ t.classList.add('inactive'); }); w.querySelector('.title-bar').classList.remove('inactive');
+    [].forEach.call(tabs.children, function(b){ b.classList.toggle('act', b.dataset.t === id); }); }
+  function openWin(id){ var w = wins[id]; if (!w) return; w.classList.add('open'); w.classList.remove('min');
+    if (!tabFor(id)){ var b = document.createElement('button'); b.type = 'button'; b.dataset.t = id; b.textContent = w.dataset.title; b.addEventListener('click', function(){ if (w.classList.contains('min') ) { w.classList.remove('min'); focusWin(id); } else if (b.classList.contains('act')) { w.classList.add('min'); b.classList.remove('act'); } else focusWin(id); }); tabs.appendChild(b); }
+    if (!mobile()) clampWin(w); focusWin(id); }
+  function closeWin(id){ var w = wins[id]; w.classList.remove('open'); var t = tabFor(id); if (t) t.remove(); }
+  function clampWin(w){ var r = w.getBoundingClientRect(); var x = parseFloat(w.style.left) || 0, y = parseFloat(w.style.top) || 0;
+    var maxX = innerWidth - Math.min(r.width, innerWidth) - 4, maxY = innerHeight - 44 - 40; w.style.left = Math.max(110, Math.min(x, maxX)) + 'px'; w.style.top = Math.max(4, Math.min(y, maxY)) + 'px'; }
+  window.__open = openWin;
+
+  // title bar controls + drag
+  Object.keys(wins).forEach(function(id){ var w = wins[id], tb = w.querySelector('.title-bar');
+    w.addEventListener('pointerdown', function(){ focusWin(id); });
+    w.querySelectorAll('[data-act]').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); var a = b.dataset.act;
+      if (a === 'close') closeWin(id); else if (a === 'min'){ w.classList.add('min'); var t = tabFor(id); if (t) t.classList.remove('act'); }
+      else if (a === 'max'){ if (w.dataset.prev){ var p = JSON.parse(w.dataset.prev); w.style.left = p[0]; w.style.top = p[1]; w.style.width = p[2]; delete w.dataset.prev; } else { w.dataset.prev = JSON.stringify([w.style.left, w.style.top, w.style.width]); w.style.left = '0px'; w.style.top = '0px'; w.style.width = innerWidth + 'px'; } } }); });
+    var sx, sy, ox, oy, dragging = false;
+    tb.addEventListener('pointerdown', function(e){ if (mobile() || e.target.closest('button')) return; dragging = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop; tb.setPointerCapture(e.pointerId); });
+    tb.addEventListener('pointermove', function(e){ if (!dragging) return; w.style.left = Math.max(-w.offsetWidth + 80, Math.min(innerWidth - 80, ox + e.clientX - sx)) + 'px'; w.style.top = Math.max(0, Math.min(innerHeight - 70, oy + e.clientY - sy)) + 'px'; });
+    tb.addEventListener('pointerup', function(){ dragging = false; });
+    tb.addEventListener('dblclick', function(){ var m = w.querySelector('[data-act="max"]'); if (m) m.click(); });
+  });
+
+  // icons: single click selects, double click / Enter opens (mobile: single tap)
+  var icons = [].slice.call(document.querySelectorAll('.ic'));
+  icons.forEach(function(ic){
+    ic.addEventListener('click', function(e){ icons.forEach(function(o){ o.classList.remove('sel'); }); ic.classList.add('sel');
+      if (ic.tagName === 'A'){ if (!mobile() && e.detail === 1){ e.preventDefault(); } return; }
+      if (mobile() || e.detail === 0) openWin(ic.dataset.open); });
+    ic.addEventListener('dblclick', function(){ if (ic.tagName === 'A') location.href = ic.href; else openWin(ic.dataset.open); });
+  });
+
+  // lasso
+  var desk = document.getElementById('desk'), las = document.getElementById('lasso'), L = null;
+  desk.addEventListener('pointerdown', function(e){ if (mobile() || e.target !== desk && e.target.id !== 'icons' && e.target.id !== 'main') return; icons.forEach(function(o){ o.classList.remove('sel'); }); L = {x:e.clientX, y:e.clientY}; las.style.display = 'block'; las.style.left = L.x + 'px'; las.style.top = L.y + 'px'; las.style.width = las.style.height = '0px'; desk.setPointerCapture(e.pointerId); closeStart(); });
+  desk.addEventListener('pointermove', function(e){ if (!L) return; var x = Math.min(L.x, e.clientX), y = Math.min(L.y, e.clientY), w = Math.abs(e.clientX - L.x), h = Math.abs(e.clientY - L.y);
+    las.style.left = x + 'px'; las.style.top = y + 'px'; las.style.width = w + 'px'; las.style.height = h + 'px';
+    icons.forEach(function(ic){ var r = ic.getBoundingClientRect(); ic.classList.toggle('sel', r.left < x + w && r.right > x && r.top < y + h && r.bottom > y); }); });
+  desk.addEventListener('pointerup', function(){ L = null; las.style.display = 'none'; });
+
+  // start menu
+  var st = document.getElementById('start'), sm = document.getElementById('smenu');
+  function closeStart(){ sm.classList.remove('open'); st.setAttribute('aria-expanded', 'false'); }
+  st.addEventListener('click', function(e){ e.stopPropagation(); var o = !sm.classList.contains('open'); sm.classList.toggle('open', o); st.setAttribute('aria-expanded', o); if (o) sm.querySelector('button,a').focus(); });
+  sm.querySelectorAll('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openWin(b.dataset.open); closeStart(); }); });
+  document.addEventListener('click', function(e){ if (!sm.contains(e.target) && e.target !== st) closeStart(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && sm.classList.contains('open')){ closeStart(); st.focus(); } });
+
+  // BSOD
+  var bs = document.getElementById('bsod');
+  document.getElementById('shut').addEventListener('click', function(){ closeStart(); bs.style.display = 'grid'; bs.focus(); });
+  function hideB(e){ if (bs.style.display !== 'grid') return; if (e.key === 'w' || e.key === 'W') location.href = WA; bs.style.display = 'none'; st.focus(); }
+  bs.addEventListener('click', hideB); bs.addEventListener('keydown', hideB);
+
+  // clock
+  var ck = document.getElementById('clock'); function tick(){ try{ ck.textContent = new Intl.DateTimeFormat('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date()); }catch(e){} } tick(); setInterval(tick, 20000);
+
+  // explorer
+  var P = [
+    ['Şirket içi CRM + yapay zekâ servisi','Saha operasyonu yapan bir B2B firmanın teklif, sözleşme, onay akışı, proje ve personel işleri tek panelde. CRM\'in analiz isteklerini ayrı bir servis karşılıyor: rapor analizi ve kamu ihale ilanı taraması.','Laravel 13, Filament 5, MySQL','Yayında','crm-ve-yapay-zeka-servisi'],
+    ['SMS yönetim API\'si','Referans mimari. Numara E.164 kuralıyla doğrulanır, her alıcının durumu ayrı tutulur; sağlayıcı bir arayüzün arkasında, bugün mock. JWT, kuyruk ve webhook planlı.','Java 21, Spring Boot 4, JPA, MySQL, Flyway','Referans mimari','sms-api-servisi'],
+    ['Merkez ajan / sosyal medya paneli','Birden çok hesabın içerik havuzu, paylaşım saatleri ve durumu tek tabloda. Taslağı yapay zekâ yazar; kopya metni ve art arda aynı konuyu kod yakalar.','Node, JSON havuz, denetim kuralları','Kendi hesaplarımda','sosyal-medya-ajan-paneli'],
+    ['Yapay zekâ video üretim hattı','Senaryo, seslendirme (TTS), kelime zamanlaması, görsel, Remotion ile altyazı ve 1080×1920 dikey render. Yayın kararı insanda.','Node.js, Remotion, FFmpeg, LLM/TTS','Birden çok kanalda','ai-video-uretim-hatti'],
+    ['Dijital davetiye platformu','Düğün ve nişan davetiyesi bir link: konum, geri sayım, katılım bildirimi, müzik.','Statik HTML, CSS, JS','Satışta','dijital-davetiye-platformu'],
+    ['Ücretsiz araçlar sitesi','Hesap, PDF ve görsel araçları tarayıcıda çalışır. Üyelik yok, dosya sunucuya gitmez.','Statik sayfalar','Yayında','ucretsiz-arac-sitesi']];
+  var det = document.getElementById('pdet'), rows = [].slice.call(document.querySelectorAll('#plist .row'));
+  function showP(i){ var p = P[i]; rows.forEach(function(r){ r.setAttribute('aria-selected', r.dataset.p == i); });
+    det.innerHTML = '<h3>' + p[0] + '</h3><p>' + p[1] + '</p><dl><dt>Stack</dt><dd>' + p[2] + '</dd><dt>Durum</dt><dd>' + p[3] + '</dd></dl><p><a href="/yazilim/projeler/' + p[4] + '/">Proje sayfasını aç</a></p>';
+    document.getElementById('adr').value = 'C:\\Projeler\\' + p[0].split(' ')[0]; }
+  rows.forEach(function(r){ var b = r.querySelector('button'); b.addEventListener('click', function(){ showP(+r.dataset.p); }); b.addEventListener('dblclick', function(){ location.href = '/yazilim/projeler/' + P[+r.dataset.p][4] + '/'; }); });
+  showP(0);
+
+  // command prompt
+  var co = document.getElementById('cmdout'), cf = document.getElementById('cmdf'), ci = document.getElementById('cmdi');
+  var CM = {yardim:'hakkimda  hizmetler  projeler  iletisim  dir  ver  cls  whatsapp',
+    hakkimda:'Ömer Faruk Ermiş. Ankara. CRM ve yapay zekâ servisleri.\nKodu yapay zekâ yazar, kararı Ömer verir. 15 yıldır içerik.',
+    hizmetler:'Özel yazılım & CRM ........ /yazilim/\nYapay zekâ entegrasyonu .... /yazilim/#yapay-zeka\nDijital davetiye ........... /davetiye/\nEğitimler .................. /egitim/',
+    projeler:'CRM+AI  SMS-API  AJAN  VIDEO  DAVETIYE  ARACLAR\n"Projeler" klasörünü açmak için: start projeler',
+    iletisim:'WhatsApp 0553 584 62 63\nomerfarukermis171@gmail.com',
+    dir:' C sürücüsündeki birimin etiketi OMER\n\nHAKKIMDA TXT      1.024  06.11.26\nPROJELER     <DIR>        06.11.26\nKANAL    WMV  15 yıl     06.11.26\n        3 dosya',
+    ver:'Windows 98 [Ömer sürümü 15.0]'};
+  cf.addEventListener('submit', function(e){ e.preventDefault(); var v = ci.value.trim(), k = v.toLocaleLowerCase('tr').replace('ı','i'); ci.value = '';
+    var o = 'C:\\OMER>' + v + '\n';
+    if (k === 'cls'){ co.textContent = ''; return; }
+    if (k === 'whatsapp'){ open(WA, '_blank', 'noopener'); o += 'WhatsApp açılıyor...\n'; }
+    else if (k.indexOf('start ') === 0){ var t = {projeler:'ex',hizmetler:'cp',hakkimda:'notepad',iletisim:'net',kanal:'mp'}[k.slice(6)]; if (t){ openWin(t); o += 'Açıldı.\n'; } else o += 'Bulunamadı.\n'; }
+    else o += (CM[k] || (v ? '"' + v + '" iç ya da dış komut olarak tanınmıyor.' : '')) + '\n';
+    co.textContent += o + '\n'; co.parentNode.scrollTop = 1e6; });
+
+  // minesweeper
+  var N = 9, MN = 10, cells, mines, opened, over, board = document.getElementById('board'), msg = document.getElementById('msmsg'), lcd = document.getElementById('msm'), flags;
+  var COL = ['','#00f','#080','#f00','#008','#800','#088','#000','#888'];
+  function init(){ board.innerHTML = ''; cells = []; mines = new Set(); opened = 0; over = false; flags = 0; lcd.textContent = '010'; msg.textContent = 'Sağ tık bayrak koyar.';
+    while (mines.size < MN) mines.add(Math.floor(Math.random()*N*N));
+    for (var i = 0; i < N*N; i++){ var b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.setAttribute('aria-label', 'Kare ' + (i+1)); b.dataset.i = i;
+      b.addEventListener('click', function(){ reveal(+this.dataset.i); }); b.addEventListener('contextmenu', function(e){ e.preventDefault(); flag(+this.dataset.i); });
+      board.appendChild(b); cells.push(b); } }
+  function nb(i){ var r = Math.floor(i/N), c = i%N, o = []; for (var dr=-1; dr<=1; dr++) for (var dc=-1; dc<=1; dc++){ if (!dr && !dc) continue; var rr = r+dr, cc = c+dc; if (rr>=0 && rr<N && cc>=0 && cc<N) o.push(rr*N+cc); } return o; }
+  function count(i){ return nb(i).filter(function(j){ return mines.has(j); }).length; }
+  function flag(i){ var b = cells[i]; if (over || b.classList.contains('r')) return; var f = b.classList.toggle('f'); b.textContent = f ? '⚑' : ''; flags += f ? 1 : -1; lcd.textContent = String(MN - flags).padStart(3, '0'); }
+  function reveal(i){ var b = cells[i]; if (over || b.classList.contains('r') || b.classList.contains('f')) return;
+    if (mines.has(i)){ over = true; b.style.background = '#f00'; mines.forEach(function(m){ cells[m].classList.add('r'); cells[m].textContent = '●'; }); msg.textContent = 'Mayına bastınız. "AI çözsün" bir dahaki sefere.'; return; }
+    b.classList.add('r'); opened++; var n = count(i); if (n){ b.textContent = n; b.style.color = COL[n]; } else nb(i).forEach(reveal);
+    if (opened === N*N - MN){ over = true; msg.textContent = 'Kazandınız. Bunu yapay zekâ olmadan yaptınız.'; } }
+  document.getElementById('msnew').addEventListener('click', init);
+  document.getElementById('msai').addEventListener('click', function(){ if (over) init(); var order = []; for (var i = 0; i < N*N; i++) if (!mines.has(i)) order.push(i);
+    msg.textContent = 'AI çözüyor…'; var k = 0;
+    (function step(){ for (var s = 0; s < 3 && k < order.length; s++, k++) reveal(order[k]); if (k < order.length && !reduce) setTimeout(step, 30); else if (k < order.length) step(); else { mines.forEach(function(m){ if (!cells[m].classList.contains('f')) flag(m); }); over = true; msg.textContent = 'AI çözdü. Hangi oyunu oynayacağına yine siz karar verdiniz.'; } })(); });
+  init();
+
+  // initial layout
+  function initial(){ if (mobile()) { openWin('notepad'); return; } openWin('ex'); openWin('cp'); openWin('notepad'); }
+  // BIOS boot, once per session
+  var bios = document.getElementById('bios'), seen = false;
+  try { seen = sessionStorage.getItem('boot98') === '1'; } catch(e){}
+  if (reduce || seen){ initial(); return; }
+  try { sessionStorage.setItem('boot98', '1'); } catch(e){}
+  var lines = ['ERMİŞ BIOS v15.0   (C) 2011-2026 Ömer Faruk Ermiş', '', 'İşlemci : Operatör Yazılımcı @ Ankara', 'Bellek testi : 15 yıl içerik ............ OK', 'Yazılım : 6 canlı sistem .................. OK', 'Yardımcı işlemci : yapay zekâ ........ algılandı', 'Karar birimi : Ömer .................... OK', 'Sabit disk : 6 proje, 4 hizmet', '', 'Windows 98 başlatılıyor...'];
+  var bt = document.getElementById('biost'), li = 0, done = false; bios.style.display = 'block';
+  function finish(){ if (done) return; done = true; bios.style.display = 'none'; removeEventListener('keydown', esc); initial(); }
+  function esc(e){ if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); }
+  addEventListener('keydown', esc); bios.addEventListener('click', finish);
+  (function next(){ if (done) return; if (li < lines.length){ bt.textContent += lines[li++] + '\n'; setTimeout(next, li === 1 ? 300 : 190); } else setTimeout(finish, 450); })();
+})();
+</script>
+</body>
+</html>

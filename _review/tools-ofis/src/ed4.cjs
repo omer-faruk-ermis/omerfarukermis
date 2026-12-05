@@ -1,0 +1,4 @@
+const fs=require("fs");
+let s=fs.readFileSync("p-word-to-pdf.cjs","utf8");s=s.replace(".wp-sheet.is-land .wp-doc{max-width:297mm}",".wp-sheet.is-land .wp-doc{max-width:297mm}.wp-doc>:first-child{margin-top:0}");fs.writeFileSync("p-word-to-pdf.cjs",s);
+s=fs.readFileSync("p-excel-to-pdf.cjs","utf8");s=s.replace("<p><b>Taşabilir</b> seçeneğinde","<p>Otomatik yön seçeneği, tabloda 6'dan fazla sütun varsa sayfayı kendiliğinden yatay yapar; çoğu rapor için ayrıca bir şey seçmen gerekmez.</p>\n          <p><b>Taşabilir</b> seçeneğinde");
+s=s.replace("Her sayfanın üstünde sayfa adı, altında sayfa numarası yer alır.</p>","Her sayfanın üstünde sayfa adı, altında sayfa numarası yer alır. Gizli satır ve sütunlar da PDF'ye girer; çıkmasını istemediğin verileri Excel'de silip dosyayı yeniden kaydet.</p>");fs.writeFileSync("p-excel-to-pdf.cjs",s);

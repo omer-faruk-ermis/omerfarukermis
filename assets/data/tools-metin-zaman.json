@@ -1,0 +1,13 @@
+[
+{"slug":"cark-cevir","name":"Çark çevir","desc":"İsimli şans çarkı, ağırlık ve renk ayarı","cat":"eglence","icon":"◔","popular":true,"rank":3},
+{"slug":"kronometre","name":"Kronometre","desc":"Turlu, salise hassasiyetinde saniye ölçer","cat":"zaman","icon":"⏱","popular":true,"rank":5},
+{"slug":"kelime-sayaci","name":"Kelime sayacı","desc":"Kelime, cümle, okuma süresi, yoğunluk","cat":"metin","icon":"Wc","popular":true,"rank":7},
+{"slug":"kura-cekme","name":"Kura çekme","desc":"İsimden kura, takım ve Instagram çekilişi","cat":"eglence","icon":"🎟","popular":true,"rank":9},
+{"slug":"geri-sayim","name":"Geri sayım","desc":"Alarmlı zamanlayıcı ve tarihe geri sayım","cat":"zaman","icon":"⏳","popular":false,"rank":20},
+{"slug":"karakter-sayaci","name":"Karakter sayacı","desc":"X, Instagram, meta ve SMS sınırları","cat":"metin","icon":"Aa","popular":false,"rank":21},
+{"slug":"yazi-tura","name":"Yazı tura","desc":"3D para atma, geçmiş ve istatistik","cat":"eglence","icon":"◐","popular":false,"rank":22},
+{"slug":"rastgele-sayi-uretici","name":"Rastgele sayı üretici","desc":"Aralıktan tekrarsız sayı, loto ve zar","cat":"eglence","icon":"#?","popular":false,"rank":23},
+{"slug":"sayiyi-yaziya-cevirme","name":"Sayıyı yazıya çevirme","desc":"Tutarı lira ve kuruşla yazıyla yaz","cat":"metin","icon":"1→a","popular":false,"rank":24},
+{"slug":"sifre-olusturucu","name":"Şifre oluşturucu","desc":"Güçlü şifre ve Türkçe parola cümlesi","cat":"metin","icon":"***","popular":false,"rank":25},
+{"slug":"buyuk-kucuk-harf-cevirme","name":"Büyük küçük harf çevirme","desc":"Türkçe İ/ı uyumlu harf dönüştürücü","cat":"metin","icon":"Iİ","popular":false,"rank":26}
+]

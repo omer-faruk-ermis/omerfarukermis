@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs><pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="2" fill="#f2a98a" opacity=".25"/></pattern>
+<symbol id="body" viewBox="0 0 160 190"><path d="M40 8c8 14 22 20 40 20s32-6 40-20l34 22-16 34-18-10v86c0 18-14 22-24 22l-6 18H66l-6-18c-10 0-24-4-24-22V54L18 64 2 30z" stroke="#3c3a5a" stroke-width="4" stroke-linejoin="round"/></symbol></defs>
+<rect width="800" height="800" fill="#fffaf2"/><rect width="800" height="800" fill="url(#d)"/>
+<circle cx="640" cy="160" r="70" fill="#fff0b8"/>
+<path d="M40 230q360 90 720 0" fill="none" stroke="#3c3a5a" stroke-width="3"/>
+<g transform="translate(78 236) rotate(4)"><use href="#body" width="160" height="190" fill="#cfe7da"/><path d="M58 92l22 14 22-14" fill="none" stroke="#3c3a5a" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(300 262) rotate(1)"><use href="#body" width="170" height="200" fill="#fff0b8"/><g fill="#f29e7b"><circle cx="70" cy="110" r="6"/><circle cx="100" cy="96" r="6"/><circle cx="96" cy="130" r="6"/></g></g>
+<g transform="translate(530 240) rotate(-5)"><use href="#body" width="160" height="190" fill="#ffd8c4"/><path d="M60 100c10-14 30-14 40 0c-10 16-30 16-40 0z" fill="#fffaf2" stroke="#3c3a5a" stroke-width="3"/></g>
+<g fill="#3c3a5a"><rect x="148" y="226" width="10" height="28" rx="3"/><rect x="200" y="232" width="10" height="28" rx="3"/><rect x="372" y="252" width="10" height="28" rx="3"/><rect x="420" y="254" width="10" height="28" rx="3"/><rect x="590" y="240" width="10" height="28" rx="3"/><rect x="640" y="232" width="10" height="28" rx="3"/></g>
+<g fill="none" stroke="#3c3a5a" stroke-width="3" stroke-linecap="round"><path d="M120 600q20-30 40 0t40 0 40 0"/><path d="M560 640q20-30 40 0t40 0"/></g>
+<g fill="#f29e7b"><path d="M380 600l8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z"/><path d="M640 520l6 12 13 2-9 9 2 13-12-7-12 7 2-13-9-9 13-2z" fill="#cfe7da"/><path d="M200 500l6 12 13 2-9 9 2 13-12-7-12 7 2-13-9-9 13-2z" fill="#fff0b8" stroke="#3c3a5a" stroke-width="2"/></g>
+<text x="400" y="730" font-family="Arial Rounded MT Bold, Verdana" font-size="40" fill="#3c3a5a" text-anchor="middle">0-3 ay</text>
+</svg>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /_plan/
+Disallow: /_partials/
+Disallow: /_scripts/
+Disallow: /_review/
+
+Sitemap: https://www.omerfarukermis.com/sitemap.xml

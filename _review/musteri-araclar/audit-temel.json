@@ -1,0 +1,622 @@
+[
+ {
+  "title": "Ücretsiz Online Araçlar — PDF, Resim, Hesaplama, Metin",
+  "titleLen": 54,
+  "desc": "Kayıt ve yükleme gerektirmeyen ücretsiz online araçlar: JPG'den PDF'e, PDF birleştirme, resim küçültme, maaş ve KDV hesaplama, kelime sayacı ve fazlası.",
+  "canon": "https://www.omerfarukermis.com/araclar/",
+  "h1": [
+   "İşini gör, sekmeyi kapat."
+  ],
+  "h2": [
+   "Hesaplama araçları\n1",
+   "Aradığın araç yok mu?",
+   "Neden bu araçlar?",
+   "Sık sorulan sorular"
+  ],
+  "hero": null,
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 818,
+    "bottom": 950,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   }
+  ],
+  "ld": [
+   "WebSite,CollectionPage,FAQPage"
+  ],
+  "proseWords": 91,
+  "mainWords": 211,
+  "faq": 3,
+  "internal": 9,
+  "internalUniq": 9,
+  "docH": 2964,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "araclar",
+  "desc_len": 152,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 16356,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 16356 /araclar/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Ücretsiz PDF Araçları — Birleştir, Böl, Sıkıştır, Çevir",
+  "titleLen": 55,
+  "desc": "PDF birleştirme, bölme, sıkıştırma, JPG'den PDF'e ve PDF'ten JPG'ye çevirme. Ücretsiz, kayıtsız; dosyan sunucuya yüklenmeden tarayıcında işlenir.",
+  "canon": "https://www.omerfarukermis.com/pdf-araclari/",
+  "h1": [
+   "PDF araçları"
+  ],
+  "h2": [
+   "PDF'i yüklemeden düzenlemek mümkün mü?",
+   "Hangi araç ne işe yarar?",
+   "Telefonda çalışıyor mu?",
+   "Sık sorulan sorular"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 389,
+    "bottom": 541,
+    "h": 151,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   },
+   {
+    "type": "card",
+    "top": 1810,
+    "bottom": 2107,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "CollectionPage,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 147,
+  "mainWords": 223,
+  "faq": 3,
+  "internal": 9,
+  "internalUniq": 9,
+  "docH": 2916,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "pdf-araclari",
+  "desc_len": 145,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 11936,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 11936 /pdf-araclari/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Ücretsiz Resim Araçları — Küçült, Boyutlandır, Dönüştür",
+  "titleLen": 55,
+  "desc": "Resim küçültme, boyutlandırma, PNG/JPG/WebP/HEIC dönüştürme, arka plan silme ve QR kod oluşturma. Ücretsiz, kayıtsız, fotoğrafların cihazından çıkmaz.",
+  "canon": "https://www.omerfarukermis.com/resim-araclari/",
+  "h1": [
+   "Resim araçları"
+  ],
+  "h2": [
+   "Fotoğraf boyutu neden önemli?",
+   "Hangi formatı seçmeliyim?",
+   "Arka plan silme nasıl çalışıyor?",
+   "Sık sorulan sorular"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 313,
+    "bottom": 424,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 1593,
+    "bottom": 1890,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   }
+  ],
+  "ld": [
+   "CollectionPage,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 122,
+  "mainWords": 194,
+  "faq": 3,
+  "internal": 8,
+  "internalUniq": 8,
+  "docH": 2699,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "resim-araclari",
+  "desc_len": 150,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 11717,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 11717 /resim-araclari/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Hesaplama Araçları 2026 — Maaş, KDV, Tazminat, Yüzde",
+  "titleLen": 52,
+  "desc": "2026 parametreleriyle brüt-net maaş, kıdem ve ihbar tazminatı, KDV, kredi, kira artışı, yüzde, not ortalaması ve sağlık hesaplamaları. Ücretsiz ve anında.",
+  "canon": "https://www.omerfarukermis.com/hesaplama-araclari/",
+  "h1": [
+   "Hesaplama araçları"
+  ],
+  "h2": [
+   "2026 parametreleri",
+   "Çalışanlar için",
+   "Günlük hesaplar",
+   "Sık sorulan sorular"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 389,
+    "bottom": 541,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 1756,
+    "bottom": 2053,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "CollectionPage,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 139,
+  "mainWords": 223,
+  "faq": 3,
+  "internal": 9,
+  "internalUniq": 9,
+  "docH": 2862,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "hesaplama-araclari",
+  "desc_len": 154,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 12058,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 12058 /hesaplama-araclari/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Ücretsiz Metin Araçları — Kelime Sayacı, Harf Çevirme",
+  "titleLen": 53,
+  "desc": "Kelime ve karakter sayacı, Türkçe uyumlu büyük-küçük harf çevirme, sayıyı yazıya çevirme ve güçlü şifre oluşturucu. Ücretsiz, kayıtsız, anında.",
+  "canon": "https://www.omerfarukermis.com/metin-araclari/",
+  "h1": [
+   "Metin araçları"
+  ],
+  "h2": [
+   "Türkçe karakterler neden sorun çıkarır?",
+   "Kim kullanır?",
+   "Metnim kaydediliyor mu?",
+   "Sık sorulan sorular"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 745,
+    "bottom": 896,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 1960,
+    "bottom": 2257,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   }
+  ],
+  "ld": [
+   "CollectionPage,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 93,
+  "mainWords": 219,
+  "faq": 3,
+  "internal": 13,
+  "internalUniq": 13,
+  "docH": 3066,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "metin-araclari",
+  "desc_len": 143,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 12431,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 12431 /metin-araclari/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Zaman Araçları — Kronometre, Geri Sayım, Gün Hesaplama",
+  "titleLen": 54,
+  "desc": "Online kronometre, geri sayım sayacı, iki tarih arası gün hesaplama ve yaş hesaplama. Tam ekran, alarm sesli, ücretsiz ve kayıtsız.",
+  "canon": "https://www.omerfarukermis.com/zaman-araclari/",
+  "h1": [
+   "Zaman araçları"
+  ],
+  "h2": [
+   "Sınıfta, sahnede, mutfakta",
+   "Tarih hesapları",
+   "Sekme arka plandayken",
+   "Sık sorulan sorular"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 478,
+    "bottom": 589,
+    "h": 111,
+    "txt": "REKLAM YOUTUBE · @ERMİSFARUK Ücretsiz araçlar, AI taktikleri Bu siteyi nasıl kur"
+   },
+   {
+    "type": "card",
+    "top": 1625,
+    "bottom": 1923,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "CollectionPage,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 97,
+  "mainWords": 190,
+  "faq": 3,
+  "internal": 9,
+  "internalUniq": 9,
+  "docH": 2732,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "zaman-araclari",
+  "desc_len": 131,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 11667,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 11667 /zaman-araclari/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Çark Çevir, Kura Çekme, Yazı Tura — Karar Araçları",
+  "titleLen": 50,
+  "desc": "Çarkıfelek çevir, isim listesinden kura çek, yazı tura at, rastgele sayı üret. Instagram çekilişleri ve sınıf etkinlikleri için ücretsiz araçlar.",
+  "canon": "https://www.omerfarukermis.com/eglence-araclari/",
+  "h1": [
+   "Eğlence ve karar araçları"
+  ],
+  "h2": [
+   "Çekilişler için adil mi?",
+   "Sınıfta ve toplantıda",
+   "Listeyi paylaş",
+   "Sık sorulan sorular"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 308,
+   "h": 244
+  },
+  "shell": null,
+  "firstCtl": null,
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 692,
+    "bottom": 803,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 1787,
+    "bottom": 2085,
+    "h": 297,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   }
+  ],
+  "ld": [
+   "CollectionPage,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 80,
+  "mainWords": 193,
+  "faq": 3,
+  "internal": 11,
+  "internalUniq": 11,
+  "docH": 2894,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "eglence-araclari",
+  "desc_len": 145,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 217884,
+   "document": 11972,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 11972 /eglence-araclari/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Hesap Makinesi — Online Bilimsel Hesap Makinesi (Ücretsiz)",
+  "titleLen": 58,
+  "desc": "Ücretsiz online hesap makinesi. Basit ve bilimsel mod, işlem geçmişi, klavye desteği, yüzde, kök, üs, sin/cos/tan. Kurulum yok, reklamsız hız.",
+  "canon": "https://www.omerfarukermis.com/hesap-makinesi/",
+  "h1": [
+   "Hesap makinesi"
+  ],
+  "h2": [
+   "Online hesap makinesi nasıl kullanılır?",
+   "Sık sorulan sorular",
+   "GEÇMİŞ",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": {
+   "top": 273,
+   "bottom": 793,
+   "h": 520
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 295,
+   "bottom": 333,
+   "h": 38
+  },
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 813,
+    "bottom": 924,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 2625,
+    "bottom": 2922,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 174,
+  "mainWords": 295,
+  "faq": 3,
+  "internal": 6,
+  "internalUniq": 6,
+  "docH": 3783,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Basit",
+   "Bilimsel",
+   "copy",
+   "clearHist"
+  ],
+  "headerH": 64,
+  "slug": "hesap-makinesi",
+  "desc_len": 142,
+  "bytes": {
+   "script": 19532,
+   "stylesheet": 46894,
+   "font": 236928,
+   "document": 26700,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 26700 /hesap-makinesi/",
+   "stylesheet 25388 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 19044 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ }
+]

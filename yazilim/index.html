@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="tr" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Özel Yazılım, CRM ve Yapay Zekâ Entegrasyonu · Ankara</title>
+<meta name="description" content="Özel web yazılımı, CRM/ERP entegrasyonu, chatbot ve yapay zekâ otomasyonu. 2 haftalık sprintler, kaynak kod sizde. Maliyeti hesaplayın, ücretsiz görüşelim.">
+<link rel="canonical" href="https://www.omerfarukermis.com/yazilim/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ömer Faruk Ermiş">
+<meta property="og:title" content="Özel Yazılım, CRM ve Yapay Zekâ Entegrasyonu">
+<meta property="og:description" content="Excel'le dönen işi panele, tekrar eden işi otomasyona, gelen kutusunu yapay zekâya taşıyalım. Proje maliyetini sayfada hesaplayın.">
+<meta property="og:url" content="https://www.omerfarukermis.com/yazilim/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/yazilim.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Özel Yazılım, CRM ve Yapay Zekâ Entegrasyonu">
+<meta name="twitter:description" content="Panel, CRM entegrasyonu, chatbot ve otomasyon. 2 haftalık sprintler, kaynak kod sizde.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/yazilim/style.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://www.omerfarukermis.com/#person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/","jobTitle":"Yazılım geliştirici","email":"mailto:omerfarukermis171@gmail.com","telephone":"+90 553 584 62 63","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]},
+{"@type":"Service","@id":"https://www.omerfarukermis.com/yazilim/#service","name":"Özel yazılım, CRM ve yapay zekâ entegrasyonu","serviceType":"Özel yazılım geliştirme","description":"İşletmelere özel web yazılımı, yönetim paneli, CRM/ERP entegrasyonu, yapay zekâ entegrasyonu (chatbot, belge okuma, otomatik raporlama, ajanlar), iş süreçleri otomasyonu, kurumsal web sitesi ve bakım/destek.","provider":{"@id":"https://www.omerfarukermis.com/#person"},"areaServed":{"@type":"Country","name":"Türkiye"},"availableLanguage":"tr","url":"https://www.omerfarukermis.com/yazilim/","hasOfferCatalog":{"@id":"https://www.omerfarukermis.com/yazilim/#paketler"}},
+{"@type":"OfferCatalog","@id":"https://www.omerfarukermis.com/yazilim/#paketler","name":"Yazılım paketleri","itemListElement":[
+{"@type":"Offer","name":"Landing / kurumsal web sitesi","description":"Tek sayfa tanıtım ya da 8 sayfaya kadar kurumsal site, temel SEO, form ve WhatsApp bağlantısı.","priceSpecification":{"@type":"PriceSpecification","minPrice":"25000","priceCurrency":"TRY","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Kurumsal web sitesi"}},
+{"@type":"Offer","name":"MVP / yönetim paneli","description":"Rol ve yetkili kullanıcılar, 3-4 modül, raporlar, Excel içe/dışa aktarım, test ortamı ve kaynak kod.","priceSpecification":{"@type":"PriceSpecification","minPrice":"120000","priceCurrency":"TRY","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Özel web yazılımı ve yönetim paneli"}},
+{"@type":"Offer","name":"Yapay zekâ entegrasyonu","description":"Bir kullanım senaryosu: chatbot, belge okuma, mesaj sınıflandırma veya otomatik rapor; mevcut sisteme API ile bağlama, maliyet limiti ve kayıt paneli.","priceSpecification":{"@type":"PriceSpecification","minPrice":"60000","priceCurrency":"TRY","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Yapay zekâ entegrasyonu"}},
+{"@type":"Offer","name":"Aylık bakım ve destek","description":"Güncelleme, yedek, izleme ve ayda 6 saate kadar küçük geliştirme.","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":"7500","priceCurrency":"TRY","unitText":"ay","valueAddedTaxIncluded":false},"itemOffered":{"@type":"Service","name":"Yazılım bakım ve destek"}}
+]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://www.omerfarukermis.com/"},{"@type":"ListItem","position":2,"name":"Yazılım","item":"https://www.omerfarukermis.com/yazilim/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Özel yazılımın fiyatı neye göre belirleniyor?","acceptedAnswer":{"@type":"Answer","text":"Modül sayısına, entegrasyonlara, kullanıcı rollerine ve yapay zekâ özelliklerine göre. Keşif görüşmesinden sonra kapsamı yazıya döküp sabit fiyatlı teklif veriyorum. Kapsam değişirse yeni iş ayrıca fiyatlanır; sürpriz fatura çıkmaz."}},
+{"@type":"Question","name":"Bir proje ne kadar sürede teslim ediliyor?","acceptedAnswer":{"@type":"Answer","text":"Kurumsal site 1-3 hafta, 3-4 modüllü bir yönetim paneli 6-8 hafta, tek senaryolu yapay zekâ entegrasyonu 3-5 hafta sürüyor. İş 2 haftalık sprintlere bölünüyor ve her sprint sonunda çalışan sürümü test ortamında görüyorsunuz."}},
+{"@type":"Question","name":"Kaynak kod ve veriler kime ait olur?","acceptedAnswer":{"@type":"Answer","text":"Size. Kod sizin Git deposunuzda, sunucu ve alan adı sizin hesabınızda durur. Yapay zekâ API anahtarları da şirketinizin hesabına açılır. Birlikte çalışmayı bıraksak bile sistem sizde çalışmaya devam eder."}},
+{"@type":"Question","name":"Yapay zekâya yazdırılan kod güvenli mi?","acceptedAnswer":{"@type":"Answer","text":"Kodun büyük kısmını yapay zekâ yazıyor, mimariyi, veri modelini ve güvenlik kararlarını ben veriyorum. Her değişiklik okunuyor, test ortamında deneniyor ve yetki, girdi doğrulama, yedekleme kontrolleri yapılmadan yayına alınmıyor."}},
+{"@type":"Question","name":"Verilerimiz yapay zekâ şirketlerine gönderilir mi?","acceptedAnswer":{"@type":"Answer","text":"Yalnızca gereken alan gönderilir. Kişisel veriler mümkünse maskelenir, model sağlayıcısının eğitimde kullanmama seçeneği açık olan kurumsal API'si kullanılır ve her istek kayda geçer. KVKK gereği hangi verinin hangi amaçla işlendiği projenin başında birlikte belirlenir. Yapay zekâ sağlayıcıları yurt dışında olduğu için bu bir yurt dışına veri aktarımıdır; KVKK'nın öngördüğü standart sözleşme ve aydınlatma metni projede hazırlanır. Gerekirse işe başlamadan gizlilik sözleşmesi (NDA) imzalarım."}},
+{"@type":"Question","name":"Mevcut ERP, muhasebe programı veya Excel dosyalarımızla çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Çoğu zaman evet. Programın API'si varsa onunla, yoksa veritabanı görünümü, dışa aktarılan dosya ya da zamanlanmış içe aktarma ile bağlanıyoruz. Excel'deki geçmiş veriler temizlenip yeni sisteme taşınıyor; bu iş teklifte ayrı kalem olarak yazılıyor."}},
+{"@type":"Question","name":"Ödeme nasıl yapılıyor?","acceptedAnswer":{"@type":"Answer","text":"Başlangıçta yüzde 30, kalanı sprint teslimlerine bölünerek ödeniyor. İlk sprint sonunda gidişattan memnun değilseniz o ana kadar yapılan işin bedelini ödeyip projeyi kodla birlikte teslim alabilirsiniz."}},
+{"@type":"Question","name":"Proje bittikten sonra destek veriyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Yayından sonraki ilk 30 gün hata düzeltmeleri ücretsiz. Sonrası için aylık bakım paketi var: güncellemeler, yedekler, izleme ve ayda 6 saate kadar küçük geliştirmeler."}},
+{"@type":"Question","name":"Yüz yüze görüşebilir miyiz?","acceptedAnswer":{"@type":"Answer","text":"Ankara'dayım; Ankara içindeki firmalarla keşif görüşmesini yüz yüze yapabiliyoruz. Diğer şehirlerle görüntülü görüşme ve WhatsApp üzerinden ilerliyoruz, gerekirse kritik toplantılar için gidiyorum."}},
+{"@type":"Question","name":"Fatura kesiyor musunuz?","acceptedAnswer":{"@type":"Answer","text":"Evet, faturalı çalışıyorum. Fiyatlara KDV dahil değildir; ödeme takvimi ve fatura bilgileri yazılı teklifte yer alır."}},
+{"@type":"Question","name":"Sizin başınıza bir şey gelirse sistem ne olur?","acceptedAnswer":{"@type":"Answer","text":"Kod sizin Git deponuzda, kurulum belgesiyle teslim edilir. Laravel ve Spring Boot gibi yaygın teknolojiler kullandığım için başka bir geliştirici devralabilir. Bakım paketinde aylık yedek ve geri yükleme testi var."}}
+]}
+]}
+</script>
+</head>
+<body class="yz">
+<!--@header-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Ömer Faruk Ermiş ana sayfa"><span class="brand-mark">ÖF</span><span>Ömer Faruk Ermiş<br><small>yazılım · yapay zekâ · içerik</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="/yazilim/">Yazılım</a>
+      <a href="/davetiye/">Dijital Davetiye</a>
+      <a href="/egitim/">Eğitimler</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/#iletisim">İletişim</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--wa btn--sm" data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8m8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg> WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-->
+<main id="main">
+
+  <!-- HERO -->
+  <section class="yz-hero">
+    <div class="container yz-hero-grid">
+      <div>
+        <ol class="breadcrumb"><li><a href="/">Ana sayfa</a></li><li>Yazılım</li></ol>
+        <span class="eyebrow">Özel yazılım · CRM · Yapay zekâ</span>
+        <h1>Özel yazılım, CRM ve <span class="hl">yapay zekâ</span> entegrasyonu</h1>
+        <p class="lead">Excel'le dönen işi panele, tekrar eden işi otomasyona, dolup taşan gelen kutusunu yapay zekâya taşıyorum. Şirket içi bir CRM'i ve yanındaki yapay zekâ servisini sıfırdan yazdım; sizin projenizi de 2 haftalık parçalar hâlinde, her parçayı çalışır görerek kuruyoruz.</p>
+        <div class="row">
+          <a class="btn btn--primary btn--lg" data-wa="Merhaba Ömer, yazılım projemiz için ücretsiz 30 dakikalık keşif görüşmesi planlamak istiyorum." href="https://wa.me/905535846263">Ücretsiz 30 dk keşif görüşmesi</a>
+          <a class="btn btn--ghost btn--lg" href="#hesaplayici">Maliyeti hesapla</a>
+        </div>
+        <ul class="facts">
+          <li><b>2 haftada</b>ilk çalışan ekranlar test ortamında</li>
+          <li><b>Sabit fiyat</b>yazılı kapsam, sürpriz fatura yok</li>
+          <li><b>Kod sizde</b>depo, sunucu, API anahtarı sizin hesabınızda</li>
+          <li><b>Tek muhatap</b>analiz, kod ve destek aynı kişide</li>
+        </ul>
+        <p class="price-anchor">Kurumsal site 25.000 TL'den · Yönetim paneli 120.000 TL'den · <a href="#paketler">Tüm fiyatlar</a></p>
+      </div>
+
+      <!-- interactive demo -->
+      <details class="demo-wrap" open>
+      <summary>Canlı demo: gelen mesajı yapay zekâ sınıflandırsın</summary>
+      <div class="win" id="demo" aria-label="Yapay zekâ ile mesaj sınıflandırma demosu">
+        <div class="win-bar"><i></i><i></i><i></i><span>gelen-kutusu · ai-siniflandirici</span><span class="win-r"><span class="live-dot"></span>demo</span></div>
+        <div class="demo">
+          <div class="demo-inbox">
+            <div class="demo-h"><span>Gelen kutusu</span><span id="demoCount">5 yeni</span></div>
+            <ul class="msg-list" id="msgList">
+              <li><button class="msg" type="button" data-i="0" aria-pressed="true"><span class="msg-top">A. K. <small>WhatsApp · 09:12</small></span><p>Merhaba, geçen hafta verdiğimiz siparişin faturası iki kez kesilmiş, ikisi de kartımdan çekildi. Birini iade eder misiniz?</p></button></li>
+              <li><button class="msg" type="button" data-i="1" aria-pressed="false"><span class="msg-top">M. Y. <small>E-posta · 09:40</small></span><p>40 kişilik bir firmayız. Excel'de tuttuğumuz müşteri ve teklif takibini bir panele taşımak istiyoruz. Süre ve fiyat bilgisi alabilir miyiz?</p></button></li>
+              <li><button class="msg" type="button" data-i="2" aria-pressed="false"><span class="msg-top">Destek formu <small>Web · 10:05</small></span><p>Uygulamaya giriş yapamıyorum, şifre sıfırlama maili gelmiyor. Spam klasörüne de baktım.</p></button></li>
+              <li><button class="msg" type="button" data-i="3" aria-pressed="false"><span class="msg-top">@musteri <small>Instagram · 10:31</small></span><p>3. kez yazıyorum, kargom 10 gündür aynı şubede bekliyor. Kimse dönüş yapmıyor!</p></button></li>
+              <li><button class="msg" type="button" data-i="4" aria-pressed="false"><span class="msg-top">S. D. <small>Web formu · 11:02</small></span><p>Bayilik şartlarınız nedir? İzmir'de iki mağazamız var, ürünlerinizi satmak istiyoruz.</p></button></li>
+            </ul>
+            <form class="demo-own" id="ownForm">
+              <label for="ownMsg">Kendi mesajınızı deneyin</label>
+              <textarea class="textarea" id="ownMsg" rows="2" maxlength="400" placeholder="Örn: Faturam yanlış kesilmiş, düzeltir misiniz?"></textarea>
+              <button class="btn btn--sm" type="submit">Sınıflandır</button>
+            </form>
+          </div>
+          <div class="demo-out" aria-live="polite">
+            <div class="ai-status" id="aiStatus"><span class="live-dot"></span>Analiz tamam · 0,8 sn</div>
+            <blockquote class="ai-quote" id="aiQuote">Merhaba, geçen hafta verdiğimiz siparişin faturası iki kez kesilmiş, ikisi de kartımdan çekildi. Birini iade eder misiniz?</blockquote>
+            <div class="ai-fields">
+              <div class="ai-f"><span>Kategori</span><b id="aiCat"><span class="chip chip--b">Fatura / iade</span></b></div>
+              <div class="ai-f"><span>Öncelik</span><b id="aiPri"><span class="chip chip--a">Yüksek</span></b></div>
+              <div class="ai-f"><span>Yönlendir</span><b id="aiDep">Muhasebe</b></div>
+            </div>
+            <div class="conf"><span>güven</span><div class="progress"><i id="aiConf" style="--p:94%"></i></div><span id="aiConfT">%94</span></div>
+            <div class="ai-sum"><span>Özet</span><p id="aiSum">Müşteri aynı sipariş için iki fatura ve iki tahsilat bildiriyor, birinin iadesini istiyor. Ton: rahatsız ama kibar.</p></div>
+            <div class="ai-draft"><span>Yanıt taslağı · onayınızı bekler</span><p id="aiDraft">Merhaba, bildiriminiz için teşekkür ederiz. Siparişinizi kontrol ettik; mükerrer tahsilatın iadesini bugün başlatıyoruz, 3-5 iş günü içinde kartınıza yansır. İade dekontunu bu yazışmaya ekleyeceğiz.</p></div>
+            <div class="demo-actions">
+              <button class="btn btn--primary btn--sm" type="button" id="aiApprove">Onayla ve gönder</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="aiJsonBtn" aria-expanded="false" aria-controls="aiJson">JSON çıktısı</button>
+            </div>
+            <pre class="json-view" id="aiJson" hidden></pre>
+            <p class="demo-note">Bu demo tarayıcınızda hazır örneklerle ve basit kurallarla çalışır, hiçbir şey gönderilmez. Gerçek kurulumda aynı çıktıyı bir dil modeli üretir, yanıt insan onayından sonra gider.</p>
+          </div>
+        </div>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="container">
+      <b>Bu sitede çalışan işler</b>
+      <a href="/davetiye/">Dijital davetiye platformu</a>
+      <a href="/araclar/">Ücretsiz online araçlar</a>
+      <a href="/yazilim/projeler/">Tüm vaka çalışmaları</a>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="hizmetler">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <span class="eyebrow">Hizmetler</span>
+          <h2>Ne yapıyorum?</h2>
+        </div>
+        <p>Hazır paket programın size uymadığı, Excel'in artık yetmediği ya da aynı işi her gün elle yaptığınız yerlerde işe yarıyorum.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc">
+          <span class="num">01</span>
+          <h3>Özel web yazılımı ve paneller</h3>
+          <p>Şirketinizin iş akışına göre yazılmış yönetim paneli: kayıt, onay, takip, rapor.</p>
+          <ul><li>Rol ve yetki tanımlı kullanıcılar</li><li>Teklif, sipariş, stok, saha takibi</li><li>PDF çıktı, Excel içe/dışa aktarım</li></ul>
+          <div class="svc-foot"><span>6-8 hafta</span><b>120.000 TL'den</b></div>
+        </article>
+        <article class="svc">
+          <span class="num">02</span>
+          <h3>CRM ve ERP entegrasyonları</h3>
+          <p>Müşteri, teklif ve sözleşme takibi tek yerde; muhasebe ve ERP ile veri elle taşınmaz.</p>
+          <ul><li>Satış hunisi, teklif sürümleri, hatırlatmalar</li><li>ERP/muhasebe API'si ya da veritabanı bağlantısı</li><li>WhatsApp, SMS, e-posta bildirimleri</li></ul>
+          <div class="svc-foot"><span>4-10 hafta</span><b>90.000 TL'den</b></div>
+        </article>
+        <article class="svc svc--ai">
+          <span class="num">03</span>
+          <h3>Yapay zekâ entegrasyonu</h3>
+          <p>Chatbot, belge okuma, otomatik raporlama ve ajanlar; mevcut sisteminize bağlı, kontrollü.</p>
+          <ul><li>Mesajları sınıflandırma, özetleme, yanıt taslağı</li><li>Faturadan, sözleşmeden veri çekme</li><li>Maliyet limiti ve insan onayı</li></ul>
+          <div class="svc-foot"><span>3-5 hafta</span><b>60.000 TL'den</b></div>
+        </article>
+        <article class="svc">
+          <span class="num">04</span>
+          <h3>İş süreçleri otomasyonu</h3>
+          <p>Her gün elle yapılan kopyala-yapıştır işlerini zamanlanmış görevlere çevirme.</p>
+          <ul><li>Form → tablo → bildirim akışları</li><li>Günlük/haftalık otomatik raporlar</li><li>Web'den veri toplama, ihale/duyuru takibi</li></ul>
+          <div class="svc-foot"><span>1-4 hafta</span><b>30.000 TL'den</b></div>
+        </article>
+        <article class="svc">
+          <span class="num">05</span>
+          <h3>Kurumsal web siteleri ve landing</h3>
+          <p>Hızlı açılan, Google'da bulunan, formu doğrudan WhatsApp'a ve e-postaya düşen siteler.</p>
+          <ul><li>Statik altyapı: düşük barındırma maliyeti</li><li>Teknik SEO, şema, sayfa hızı</li><li>Teklif formu, randevu, WhatsApp butonu</li></ul>
+          <div class="svc-foot"><span>1-3 hafta</span><b>25.000 TL'den</b></div>
+        </article>
+        <article class="svc">
+          <span class="num">06</span>
+          <h3>Bakım ve destek</h3>
+          <p>Yayındaki sistemin güncel, yedekli ve izleniyor olması. Başkasının yazdığı projeleri de devralırım.</p>
+          <ul><li>Güvenlik güncellemeleri, günlük yedek</li><li>Hata izleme, kesinti bildirimi</li><li>Ayda 6 saate kadar küçük geliştirme</li></ul>
+          <div class="svc-foot"><span>Aylık</span><b>7.500 TL/ay'dan</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="section" id="yapay-zeka">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Yapay zekâ entegrasyonu</span>
+        <h2>Yapay zekâ, işin sıkıcı kısmında</h2>
+        <p>"Bize de bir yapay zekâ lazım" yerine şu soruyla başlıyoruz: ekibiniz her gün hangi işi okuyup, ayıklayıp, bir yere yazıyor? Yapay zekâ en çok orada para kazandırıyor.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="ai-uses">
+          <article class="ai-use">
+            <span class="num">CHATBOT</span>
+            <h3>Site ve WhatsApp asistanı</h3>
+            <p>Sizin ürün, fiyat ve SSS belgelerinizden cevap veren, bilmediğinde insana devreden asistan.</p>
+            <div class="eg">ör. "Kargom nerede?" → sipariş no sorar, kargo API'sinden durumu okur</div>
+          </article>
+          <article class="ai-use">
+            <span class="num">BELGE OKUMA</span>
+            <h3>Fatura, sözleşme, form</h3>
+            <p>PDF ya da fotoğraftan tutar, tarih, vergi no, madde gibi alanları çekip sisteme yazar.</p>
+            <div class="eg">ör. tedarikçi faturası → muhasebe kaydı taslağı, şüpheli tutar işaretli</div>
+          </article>
+          <article class="ai-use">
+            <span class="num">RAPOR</span>
+            <h3>Otomatik raporlama</h3>
+            <p>Günlük verileri okuyup yöneticinin bakacağı 5 satırlık özeti hazırlar, sapmaları öne çıkarır.</p>
+            <div class="eg">ör. her sabah 08:00'de satış ve saha özeti e-postayla</div>
+          </article>
+          <article class="ai-use">
+            <span class="num">AJAN</span>
+            <h3>Çok adımlı görevler</h3>
+            <p>Araştır, karşılaştır, taslak hazırla, onaya sun. Her adımı kayda geçen, sınırları belli ajanlar.</p>
+            <div class="eg">ör. ihale ilanlarını tara → uygun olanları özetle → ilgili kişiye ata</div>
+          </article>
+        </div>
+        <div>
+          <h3 style="font-size:var(--fs-lg);margin-bottom:14px">Kontrollü kurulum: altı kural</h3>
+          <ul class="guard">
+            <li><span class="gi">01</span><div><b>İnsan onayı</b><span>Müşteriye giden her yanıt, ilk aylarda onaydan geçer. Güven oturdukça otomatik kısım genişler.</span></div></li>
+            <li><span class="gi">02</span><div><b>En az veri</b><span>Modele yalnızca gereken alan gider; TC no, telefon gibi veriler maskelenir.</span></div></li>
+            <li><span class="gi">03</span><div><b>Maliyet tavanı</b><span>Günlük ve aylık harcama limiti; aşılırsa sistem durur, size haber verir.</span></div></li>
+            <li><span class="gi">04</span><div><b>Her istek kayıtlı</b><span>Ne soruldu, ne cevap geldi, kim onayladı: geriye dönük izlenebilir.</span></div></li>
+            <li><span class="gi">05</span><div><b>Sağlayıcıdan bağımsız</b><span>Sağlayıcı bir adaptörün arkasında durur; başka modele geçmek iş kuralına dokunmadan yapılır.</span></div></li>
+            <li><span class="gi">06</span><div><b>Ölçerek büyütme</b><span>Önce 50-100 gerçek örnekle doğruluk ölçülür, sonra canlıya çıkılır.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projeler">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div>
+          <span class="eyebrow">Seçili projeler</span>
+          <h2>Kendi kurduğum sistemler</h2>
+        </div>
+        <p>Müşteri adı ve gizli veri yok; mimari, kararlar ve ne işe yaradığı var. Arayüz görselleri temsili veriyle yeniden çizildi.</p>
+      </div>
+      <div class="proj-grid">
+        <a class="proj" href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-split"><div><span class="ln ln--acc"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span></div><div class="mini-body"><div class="mini-kpis"><div><b>42</b><span class="ln" style="--w:70%"></span></div><div><b>7</b><span class="ln ln--amb" style="--w:40%"></span></div><div><b>18</b><span class="ln ln--acc" style="--w:85%"></span></div></div><div class="mini-rows"><div><span class="ln" style="--w:80%"></span><span class="pip"></span><span class="ln ln--hi"></span></div><div><span class="ln" style="--w:60%"></span><span class="pip pip--a"></span><span class="ln ln--hi"></span></div><div><span class="ln" style="--w:72%"></span><span class="pip"></span><span class="ln ln--hi"></span></div><div><span class="ln" style="--w:50%"></span><span class="pip pip--r"></span><span class="ln ln--hi"></span></div></div></div></div></div></div>
+          <div class="proj-body"><div class="proj-tags"><span class="tag">Laravel</span><span class="tag">Filament</span><span class="tag tag--accent">LLM</span></div><h3>Kurumsal CRM + yapay zekâ servisi</h3><p>Teklif, sözleşme, onay akışı ve proje takibi tek panelde; yanında CRM'in çağırdığı ayrı bir yapay zekâ servisi.</p><span class="link-arrow">Vaka çalışması</span></div>
+        </a>
+        <a class="proj" href="/yazilim/projeler/sosyal-medya-ajan-paneli/">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-body"><div class="mini-cal"><span>PZT</span><span>SAL</span><span>ÇAR</span><span>PER</span><span>CUM</span><span>CMT</span><span>PAZ</span><div><i></i><i style="--c:var(--warn)"></i></div><div><i style="--c:#7cb7ff"></i></div><div><i></i><i style="--c:#7cb7ff"></i><i style="--c:var(--warn)"></i></div><div><i style="--c:var(--warn)"></i></div><div><i></i><i></i></div><div><i style="--c:#7cb7ff"></i></div><div></div><div><i style="--c:#7cb7ff"></i></div><div><i></i><i style="--c:var(--warn)"></i></div><div><i></i></div><div><i style="--c:#7cb7ff"></i><i></i></div><div><i style="--c:var(--warn)"></i></div><div><i></i></div><div><i style="--c:#7cb7ff"></i></div></div><div class="mini-rows"><div><span class="ln" style="--w:70%"></span><span class="pip"></span><span class="ln ln--hi"></span></div><div><span class="ln" style="--w:55%"></span><span class="pip pip--a"></span><span class="ln ln--hi"></span></div></div></div></div></div>
+          <div class="proj-body"><div class="proj-tags"><span class="tag">Yerel ajan</span><span class="tag">Zamanlama</span><span class="tag tag--accent">Çoklu kanal</span></div><h3>“Merkez” sosyal medya ajan paneli</h3><p>Birden çok hesabın içerik planı, zamanlaması ve ajan görevleri tek ekranda; canlı ve test ortamı ayrı.</p><span class="link-arrow">Vaka çalışması</span></div>
+        </a>
+        <a class="proj" href="/yazilim/projeler/ai-video-uretim-hatti/">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-body" style="gap:12px"><div class="mini-pipe"><div class="ok">✓<span>senaryo</span></div><em>›</em><div class="ok">✓<span>ses</span></div><em>›</em><div class="ok">✓<span>görsel</span></div><em>›</em><div class="run">●<span>anim</span></div><em>›</em><div>○<span>render</span></div></div><div class="mini-rows"><div><span class="ln" style="--w:76%"></span><span class="pip"></span><span class="ln ln--hi"></span></div><div><span class="ln" style="--w:64%"></span><span class="pip pip--a"></span><span class="ln ln--hi"></span></div><div><span class="ln" style="--w:58%"></span><span class="pip"></span><span class="ln ln--hi"></span></div></div></div></div></div>
+          <div class="proj-body"><div class="proj-tags"><span class="tag">Remotion</span><span class="tag">TTS</span><span class="tag tag--accent">Pipeline</span></div><h3>Yapay zekâ video üretim hattı</h3><p>Senaryodan dikey shorts render'ına kadar adım adım çalışan, birden çok kanala üretim yapan hat.</p><span class="link-arrow">Vaka çalışması</span></div>
+        </a>
+        <a class="proj" href="/yazilim/projeler/dijital-davetiye-platformu/">
+          <div class="thumb" aria-hidden="true" style="display:flex;justify-content:center;gap:14px"><div class="mini" style="width:118px;border-radius:18px 18px 0 0;background:#1d1a16;border-color:#3a342c"><div style="padding:22px 12px;display:grid;gap:8px;justify-items:center;text-align:center"><span style="font:500 8px/1 var(--f-mono);letter-spacing:.2em;color:#c9b48a">DAVETLİSİNİZ</span><span style="font:600 20px/1 Georgia,serif;color:#f4e9d6">E &amp; D</span><span class="ln" style="--w:60%;background:#3a342c"></span><div style="display:flex;gap:4px"><span style="font:700 10px/1 var(--f-mono);color:#f4e9d6;border:1px solid #3a342c;padding:5px 4px;border-radius:4px">24</span><span style="font:700 10px/1 var(--f-mono);color:#f4e9d6;border:1px solid #3a342c;padding:5px 4px;border-radius:4px">08</span><span style="font:700 10px/1 var(--f-mono);color:#f4e9d6;border:1px solid #3a342c;padding:5px 4px;border-radius:4px">31</span></div><span style="font:600 8px/1 var(--f-mono);color:#1d1a16;background:#c9b48a;padding:6px 8px;border-radius:99px">KONUMU AÇ</span></div></div><div class="mini" style="width:118px;border-radius:18px 18px 0 0;margin-top:22px"><div style="padding:14px 10px;display:grid;gap:7px"><span class="ln ln--acc" style="--w:50%"></span><span class="ln"></span><span class="ln" style="--w:80%"></span><div style="height:40px;border-radius:6px;background:var(--surface-2)"></div><span class="ln" style="--w:70%"></span><span class="ln" style="--w:40%"></span></div></div></div>
+          <div class="proj-body"><div class="proj-tags"><span class="tag">Statik</span><span class="tag">Mobil</span><span class="tag tag--accent">Yayında</span></div><h3>Dijital davetiye platformu</h3><p>Müzikli, geri sayımlı, konumlu davetiyeler; tek link, uygulama indirme yok, sunucu masrafı yok.</p><span class="link-arrow">Vaka çalışması</span></div>
+        </a>
+        <a class="proj" href="/yazilim/projeler/ucretsiz-arac-sitesi/">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-body"><span class="ln ln--hi" style="--w:45%;height:9px"></span><div class="mini-tools"><div><b>PDF</b><span class="ln"></span></div><div><b>JPG</b><span class="ln"></span></div><div><b>%</b><span class="ln"></span></div><div><b>KDV</b><span class="ln"></span></div><div><b>QR</b><span class="ln"></span></div><div><b>TXT</b><span class="ln"></span></div><div><b>₺</b><span class="ln"></span></div><div><b>{ }</b><span class="ln"></span></div><div><b>⏱</b><span class="ln"></span></div></div></div></div></div>
+          <div class="proj-body"><div class="proj-tags"><span class="tag">SEO</span><span class="tag">Tarayıcı içi</span><span class="tag tag--accent">Yayında</span></div><h3>Ücretsiz online araçlar sitesi</h3><p>80'den fazla araç; dosyayı sunucuya göndermeden tarayıcıda işleyen, aramadan trafik alan statik site.</p><span class="link-arrow">Vaka çalışması</span></div>
+        </a>
+        <a class="proj" href="/yazilim/projeler/sms-api-servisi/">
+          <div class="thumb" aria-hidden="true"><div class="mini"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-term"><span class="c">$ curl -X POST /api/sms</span>
+{ <span class="k">"recipients"</span>: [<span class="s">"+90555..."</span>],
+  <span class="k">"text"</span>: <span class="s">"Siparişiniz yolda"</span> }
+<span class="c">← 200 OK</span>
+{ <span class="k">"id"</span>: 1842, <span class="k">"messages"</span>: [
+  { <span class="k">"status"</span>: <span class="s">"SENT"</span> } ] }</div></div></div>
+          <div class="proj-body"><div class="proj-tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag tag--accent">REST API</span></div><h3>SMS gönderim API servisi</h3><p>Doğrulama, durum takibi, sayfalı listeleme ve sağlayıcıdan bağımsız gateway katmanı olan REST API.</p><span class="link-arrow">Vaka çalışması</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="surec">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Süreç</span>
+        <h2>İlk görüşmeden yayına</h2>
+        <p>Büyük bir şartname yazıp aylarca beklemek yok. Kısa döngüler, her döngü sonunda tıklanabilir bir sürüm.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Keşif görüşmesi</h3><p>30 dakika, ücretsiz. Şu anki akışınızı, nerede vakit kaybettiğinizi ve ne istediğinizi konuşuyoruz.</p><span class="dur">30 dk · görüntülü ya da yüz yüze</span></li>
+        <li><h3>Yazılı teklif</h3><p>Kapsam, ekran listesi, sprint planı ve sabit fiyat. Neyin dahil olmadığı da yazılı.</p><span class="dur">2-3 iş günü</span></li>
+        <li><h3>2 haftalık sprintler</h3><p>Her sprint sonunda test ortamında çalışan sürüm ve kısa bir demo. Önceliği siz belirlersiniz.</p><span class="dur">sprint başına 2 hafta</span></li>
+        <li><h3>Yayın</h3><p>Veri taşıma, kullanıcı eğitimi, kısa kullanım kılavuzu. Sunucu ve alan adı sizin hesabınızda.</p><span class="dur">1 hafta</span></li>
+        <li><h3>Destek</h3><p>İlk 30 gün hata düzeltmeleri ücretsiz. Sonrası isteğe bağlı aylık bakım.</p><span class="dur">30 gün + aylık paket</span></li>
+      </ol>
+
+      <div class="gantt" aria-label="Örnek proje takvimi">
+        <div class="gantt-head">
+          <div><span class="kicker">ÖRNEK TAKVİM · 4 MODÜLLÜ YÖNETİM PANELİ</span><h3>Yapay zekâ destekli akış nereden zaman kazandırıyor?</h3></div>
+          <div class="gantt-legend"><span><i style="background:var(--surface-2);border:1px dashed var(--line-strong)"></i>Klasik planlama</span><span><i style="background:var(--accent)"></i>Benim planım</span></div>
+        </div>
+        <div class="g-axis"><span></span><div><span>H1</span><span>H2</span><span>H3</span><span>H4</span><span>H5</span><span>H6</span><span>H7</span><span>H8</span><span>H9</span><span>H10</span><span>H11</span><span>H12</span></div></div>
+        <div class="g-rows">
+          <div class="g-row"><span>Analiz ve tasarım<em class="mob"> · klasik 3 hafta</em></span><div class="g-track"><i class="g-bar g-bar--old" style="grid-column:1 / 4">3 hafta</i></div></div>
+          <div class="g-row"><span><em class="mob hl">benim planım: 1 hafta</em></span><div class="g-track"><i class="g-bar g-bar--new" style="grid-column:1 / 2">1 hafta</i></div></div>
+          <div class="g-row"><span>Geliştirme<em class="mob"> · klasik 7 hafta</em></span><div class="g-track"><i class="g-bar g-bar--old" style="grid-column:4 / 11">7 hafta</i></div></div>
+          <div class="g-row"><span><em class="mob hl">benim planım: 3 sprint, 6 hafta</em></span><div class="g-track"><i class="g-bar g-bar--new" style="grid-column:2 / 8">3 sprint · 6 hafta</i></div></div>
+          <div class="g-row"><span>Test ve yayın<em class="mob"> · klasik 2 hafta</em></span><div class="g-track"><i class="g-bar g-bar--old" style="grid-column:11 / 13">2 hafta</i></div></div>
+          <div class="g-row"><span><em class="mob hl">benim planım: 1 hafta</em></span><div class="g-track"><i class="g-bar g-bar--new" style="grid-column:8 / 9">1 hafta</i></div></div>
+        </div>
+        <div class="ai-speed">
+          <div><h4 class="hl">Yapay zekâ hızlandırıyor</h4><ul><li>Tekrarlayan kod: form, liste, filtre, CRUD ekranları</li><li>Test senaryoları ve örnek veri</li><li>Veri taşıma betikleri, Excel dönüşümleri</li><li>Dokümantasyon ve kullanım kılavuzu</li></ul></div>
+          <div><h4 style="color:var(--warn)">Hızlandırmıyor, kısaltmıyoruz</h4><ul><li>İş kurallarını sizinle netleştirmek</li><li>Yetki, güvenlik ve yedek kararları</li><li>Gerçek kullanıcıyla test</li><li>Canlıya geçiş günü</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="section" id="teknoloji">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div><span class="eyebrow">Teknoloji</span><h2>Kullandığım araçlar</h2></div>
+        <p>Moda olanı değil, ekibinizin ya da sonraki geliştiricinin devralabileceği yaygın teknolojileri seçiyorum.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-grp"><h3>Backend</h3><div><span class="tag">PHP 8 · Laravel</span><span class="tag">Filament</span><span class="tag">Java 21 · Spring Boot</span><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">Kuyruk / iş zamanlayıcı</span></div></div>
+        <div class="stack-grp"><h3>Veri</h3><div><span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Flyway migration</span><span class="tag">Excel / CSV aktarım</span></div></div>
+        <div class="stack-grp"><h3>Arayüz</h3><div><span class="tag">HTML · CSS · JS</span><span class="tag">Blade / Livewire</span><span class="tag">React</span><span class="tag">Remotion</span><span class="tag">Erişilebilir formlar</span></div></div>
+        <div class="stack-grp"><h3>Yapay zekâ</h3><div><span class="tag tag--accent">OpenAI API</span><span class="tag tag--accent">Claude API</span><span class="tag tag--accent">Gemini API</span><span class="tag">Yapılandırılmış JSON çıktı</span><span class="tag">Belge arama (RAG)</span><span class="tag">Ses → metin</span></div></div>
+        <div class="stack-grp"><h3>Entegrasyon</h3><div><span class="tag">WhatsApp Business</span><span class="tag">SMS sağlayıcıları</span><span class="tag">iyzico / PayTR</span><span class="tag">Google Workspace</span><span class="tag">Webhook</span><span class="tag">ERP / muhasebe API</span></div></div>
+        <div class="stack-grp"><h3>Altyapı</h3><div><span class="tag">Linux VPS</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">GitHub Actions</span><span class="tag">GitHub Pages</span><span class="tag">Günlük yedek</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section" id="paketler">
+    <div class="container">
+      <div class="sec-head sec-head--split">
+        <div><span class="eyebrow">Paketler</span><h2>Başlangıç fiyatları</h2></div>
+        <p>Fiyatı saklamıyorum. Aşağıdakiler en küçük makul kapsamın fiyatı; sizin projeniz için kesin rakam yazılı teklifte.</p>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg">
+          <h3>Landing / kurumsal site</h3>
+          <p class="for">Tanıtım, teklif toplama, Google'da görünme.</p>
+          <div class="price"><small>başlangıç fiyatı</small><b>25.000 <span>TL</span></b><em>1-3 hafta</em></div>
+          <ul><li>Tek sayfa ya da 8 sayfaya kadar site</li><li>Mobil öncelikli, hızlı statik altyapı</li><li>Temel SEO, şema, site haritası</li><li>Form → WhatsApp ve e-posta</li><li>30 gün ücretsiz düzeltme</li></ul>
+          <a class="btn btn--ghost btn--block" data-wa="Merhaba Ömer, kurumsal site / landing paketi için bilgi almak istiyorum." href="https://wa.me/905535846263">Bu paketi sor</a>
+        </article>
+        <article class="pkg pkg--hot">
+          <span class="pkg-badge">Önerilen başlangıç</span>
+          <h3>MVP / yönetim paneli</h3>
+          <p class="for">Excel'den kurtulmak, ekibi tek sisteme toplamak.</p>
+          <div class="price"><small>başlangıç fiyatı</small><b>120.000 <span>TL</span></b><em>6-8 hafta · 3 sprint</em></div>
+          <ul><li>Rol ve yetkili kullanıcı girişi</li><li>3-4 modül (ör. müşteri, teklif, iş, rapor)</li><li>Excel içe/dışa aktarım, PDF çıktı</li><li>Test ve canlı ortam ayrı</li><li>Kaynak kod ve kurulum belgesi</li></ul>
+          <a class="btn btn--primary btn--block" data-wa="Merhaba Ömer, MVP / yönetim paneli paketi için görüşmek istiyorum." href="https://wa.me/905535846263">Bu paketi sor</a>
+        </article>
+        <article class="pkg">
+          <h3>Yapay zekâ entegrasyonu</h3>
+          <p class="for">Mevcut sisteme tek, ölçülebilir bir AI özelliği.</p>
+          <div class="price"><small>başlangıç fiyatı</small><b>60.000 <span>TL</span></b><em>3-5 hafta</em></div>
+          <ul><li>Bir senaryo: chatbot, belge okuma, sınıflandırma ya da rapor</li><li>Gerçek örneklerle doğruluk ölçümü</li><li>İnsan onayı, kayıt, maliyet tavanı</li><li>Mevcut sisteme API ile bağlama</li><li>Model ücreti sizin hesabınızdan</li></ul>
+          <a class="btn btn--ghost btn--block" data-wa="Merhaba Ömer, yapay zekâ entegrasyonu paketi için bilgi almak istiyorum." href="https://wa.me/905535846263">Bu paketi sor</a>
+        </article>
+        <article class="pkg">
+          <h3>Aylık bakım ve destek</h3>
+          <p class="for">Yayındaki sistemin sorunsuz kalması.</p>
+          <div class="price"><small>başlangıç fiyatı</small><b>7.500 <span>TL/ay</span></b><em>3 ay taahhüt</em></div>
+          <ul><li>Güvenlik ve bağımlılık güncellemeleri</li><li>Günlük yedek, aylık geri yükleme testi</li><li>Kesinti ve hata izleme</li><li>Ayda 6 saate kadar geliştirme</li><li>1 iş günü içinde dönüş</li></ul>
+          <a class="btn btn--ghost btn--block" data-wa="Merhaba Ömer, aylık bakım ve destek paketi için bilgi almak istiyorum." href="https://wa.me/905535846263">Bu paketi sor</a>
+        </article>
+      </div>
+      <p class="pkg-note">Faturalı çalışıyorum; fiyatlara KDV dahil değildir. Sunucu, alan adı ve yapay zekâ API kullanımı gibi üçüncü taraf ücretleri doğrudan sizin hesabınıza yansır; tahmini aylık tutarı teklifte ayrıca yazıyorum.</p>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR -->
+  <section class="section" id="hesaplayici">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Proje maliyeti hesaplayıcı</span>
+        <h2>Projeniz kabaca ne tutar?</h2>
+        <p>Beş soruyu işaretleyin, tahmini fiyat aralığını ve süreyi görün. Sonucu tek tuşla WhatsApp'tan ya da e-postayla gönderebilirsiniz; görüşmeye hazırlıklı başlarız.</p>
+      </div>
+      <div class="est">
+        <form class="panel est-form" id="est" novalidate>
+          <fieldset class="est-q">
+            <legend><span class="num">01</span>Proje türü</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="type" value="site" checked><span>Kurumsal site / landing<small>tanıtım, teklif formu</small></span></label>
+              <label class="opt"><input type="radio" name="type" value="panel"><span>Web yazılımı / panel<small>kayıt, onay, rapor</small></span></label>
+              <label class="opt"><input type="radio" name="type" value="crm"><span>CRM / ERP entegrasyonu<small>müşteri, teklif, muhasebe</small></span></label>
+              <label class="opt"><input type="radio" name="type" value="ai"><span>Yapay zekâ entegrasyonu<small>mevcut sisteme AI</small></span></label>
+              <label class="opt"><input type="radio" name="type" value="auto"><span>Süreç otomasyonu<small>zamanlanmış görevler</small></span></label>
+            </div>
+          </fieldset>
+          <div class="est-q">
+            <label class="label" for="size"><span class="num">02</span><span id="sizeLabel">Sayfa sayısı</span></label>
+            <div class="range-row"><input type="range" id="size" name="size" min="1" max="20" value="5" aria-describedby="sizeHint"><output id="sizeOut" for="size">5</output></div>
+            <div class="range-ticks"><span>1</span><span id="sizeHint">ana sayfa, hizmetler, iletişim…</span><span>20</span></div>
+          </div>
+          <fieldset class="est-q">
+            <legend><span class="num">03</span>Entegrasyonlar</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="int" value="pay"><span>Online ödeme<small>iyzico, PayTR</small></span></label>
+              <label class="opt"><input type="checkbox" name="int" value="msg"><span>WhatsApp / SMS<small>bildirim, doğrulama</small></span></label>
+              <label class="opt"><input type="checkbox" name="int" value="erp"><span>ERP / muhasebe<small>stok, cari, fatura</small></span></label>
+              <label class="opt"><input type="checkbox" name="int" value="mail"><span>E-posta servisi<small>toplu, işlemsel</small></span></label>
+              <label class="opt"><input type="checkbox" name="int" value="api"><span>Harici API<small>kargo, banka, pazaryeri</small></span></label>
+              <label class="opt"><input type="checkbox" name="int" value="excel"><span>Excel veri taşıma<small>geçmiş kayıtlar</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="est-q">
+            <legend><span class="num">04</span>Yapay zekâ özellikleri</legend>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="ai" value="bot"><span>Chatbot<small>site / WhatsApp asistanı</small></span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="doc"><span>Belge okuma<small>fatura, sözleşme, form</small></span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="cls"><span>Sınıflandırma / özet<small>gelen mesaj, talep</small></span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="rep"><span>Otomatik rapor<small>günlük özet, sapma</small></span></label>
+              <label class="opt"><input type="checkbox" name="ai" value="agent"><span>Ajan<small>çok adımlı görev</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="est-q">
+            <legend><span class="num">05</span>Ne zaman lazım?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="urg" value="flex"><span>Esnek<small>uygun takvimde, %5 indirim</small></span></label>
+              <label class="opt"><input type="radio" name="urg" value="normal" checked><span>Normal<small>standart plan</small></span></label>
+              <label class="opt"><input type="radio" name="urg" value="rush"><span>Acil<small>öncelikli, +%30</small></span></label>
+            </div>
+          </fieldset>
+          <a class="est-peek" href="#estOut"><span>Tahmin</span><b id="estPeek">—</b><em>Sonuç ↓</em></a>
+        </form>
+
+        <aside class="est-out" id="estOut" aria-live="polite">
+          <div class="panel">
+            <h3 class="panel-title">Tahmini aralık</h3>
+            <div class="result">
+              <div class="result-label">Proje bedeli · KDV hariç</div>
+              <div class="result-value" id="estRange">—</div>
+            </div>
+            <div class="est-meta" style="margin-top:10px">
+              <div class="stat"><b id="estWeeks">—</b><span>tahmini süre</span></div>
+              <div class="stat"><b id="estSprints">—</b><span>2 haftalık sprint</span></div>
+            </div>
+            <ul class="est-break" id="estBreak" style="margin-top:14px"></ul>
+            <p class="est-run" style="margin:14px 0 0" id="estRun"></p>
+            <div class="cta-actions" style="margin-top:14px">
+              <a class="btn btn--wa btn--lg" id="estWa" href="https://wa.me/905535846263" target="_blank" rel="noopener">WhatsApp ile gönder</a>
+              <a class="btn btn--ghost" id="estMail" href="mailto:omerfarukermis171@gmail.com">E-posta ile gönder</a>
+            </div>
+            <p class="hint" style="margin:12px 0 0">Ön tahmindir. Kesin fiyat, keşif görüşmesinden sonra yazılı teklifle verilir.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT / SEO -->
+  <section class="section" id="rehber">
+    <div class="container">
+      <article class="prose">
+        <span class="eyebrow">Rehber</span>
+        <h2>Özel yazılım mı, hazır program mı?</h2>
+        <p>Her işletmenin özel yazılıma ihtiyacı yok. 5 kişilik bir ekip için aylık abonelikli hazır bir CRM çoğu zaman daha mantıklı. Özel yazılım şu durumlarda kendini öder:</p>
+        <ul>
+          <li><b>Kullanıcı sayısı büyüdüğünde.</b> Hazır CRM'lerde kullanıcı başı aylık ücret var; 20-30 kişide yıllık lisans tek başına özel bir panelin bedeline yaklaşıyor.</li>
+          <li><b>İş akışınız standart dışıysa.</b> Onay zinciri, teklif sürümleri, saha formları gibi adımlar hazır programa sıkıştırılınca ekip yine Excel'e dönüyor.</li>
+          <li><b>Birden çok sistemi konuşturmak gerekiyorsa.</b> Muhasebe, ERP, e-ticaret ve WhatsApp arasında veri elle taşınıyorsa küçük bir entegrasyon büyük zaman kazandırır.</li>
+          <li><b>Veri sizde kalmalıysa.</b> Sunucu, veritabanı ve yedekler sizin hesabınızda durur.</li>
+        </ul>
+        <h3>Yapay zekâ entegrasyonu nereden başlamalı?</h3>
+        <p>İlk proje olarak tek bir dar senaryo seçmenizi öneririm: gelen talepleri sınıflandırmak, faturalardan veri çekmek ya da her sabahki raporu otomatik hazırlamak. Bunlar 3-5 haftada canlıya çıkar, 50-100 gerçek örnekle doğruluğu ölçülür ve kazandırdığı saat açıkça görülür. Genel amaçlı "her şeyi bilen asistan" ile başlayan projeler ise genelde demo aşamasında kalır.</p>
+        <h3>Teklif alırken nelere bakmalısınız?</h3>
+        <table>
+          <tr><th>Soru</th><th>Neden önemli</th></tr>
+          <tr><td>Kaynak kod ve sunucu kimde kalacak?</td><td>Geliştiriciyle yollarınız ayrılırsa sistemin çalışmaya devam etmesi için.</td></tr>
+          <tr><td>Kapsam dışı olan ne?</td><td>Sürpriz ek faturanın en sık nedeni yazılmamış varsayımlar.</td></tr>
+          <tr><td>Ne sıklıkla çalışan sürüm göreceğim?</td><td>Aylarca ekran görmeden ilerleyen proje en riskli projedir.</td></tr>
+          <tr><td>Aylık işletme maliyeti ne olacak?</td><td>Sunucu, SMS, yapay zekâ API'si gibi kalemler bütçeye baştan girmeli.</td></tr>
+          <tr><td>Veri taşıma kimde?</td><td>Toplam maliyetin ciddi kısmı eski verinin temizlenip aktarılmasından çıkabilir.</td></tr>
+        </table>
+        <p>Bu sorulara nasıl cevap verdiğimi <a href="/yazilim/projeler/">vaka çalışmalarında</a> görebilirsiniz. Kendi kurduğum <a href="/araclar/">ücretsiz araçlar sitesi</a> ve <a href="/davetiye/">dijital davetiye platformu</a> da bu sitede çalışıyor.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="sss">
+    <div class="container container--narrow">
+      <div class="sec-head"><span class="eyebrow">SSS</span><h2>Sık sorulan sorular</h2></div>
+      <div class="faq">
+        <details><summary>Özel yazılımın fiyatı neye göre belirleniyor?</summary><p>Modül sayısına, entegrasyonlara, kullanıcı rollerine ve yapay zekâ özelliklerine göre. Keşif görüşmesinden sonra kapsamı yazıya döküp sabit fiyatlı teklif veriyorum. Kapsam değişirse yeni iş ayrıca fiyatlanır; sürpriz fatura çıkmaz.</p></details>
+        <details><summary>Bir proje ne kadar sürede teslim ediliyor?</summary><p>Kurumsal site 1-3 hafta, 3-4 modüllü bir yönetim paneli 6-8 hafta, tek senaryolu yapay zekâ entegrasyonu 3-5 hafta sürüyor. İş 2 haftalık sprintlere bölünüyor ve her sprint sonunda çalışan sürümü test ortamında görüyorsunuz.</p></details>
+        <details><summary>Kaynak kod ve veriler kime ait olur?</summary><p>Size. Kod sizin Git deposunuzda, sunucu ve alan adı sizin hesabınızda durur. Yapay zekâ API anahtarları da şirketinizin hesabına açılır. Birlikte çalışmayı bıraksak bile sistem sizde çalışmaya devam eder.</p></details>
+        <details><summary>Yapay zekâya yazdırılan kod güvenli mi?</summary><p>Kodun büyük kısmını yapay zekâ yazıyor, mimariyi, veri modelini ve güvenlik kararlarını ben veriyorum. Her değişiklik okunuyor, test ortamında deneniyor ve yetki, girdi doğrulama, yedekleme kontrolleri yapılmadan yayına alınmıyor.</p></details>
+        <details><summary>Verilerimiz yapay zekâ şirketlerine gönderilir mi?</summary><p>Yalnızca gereken alan gönderilir. Kişisel veriler mümkünse maskelenir, model sağlayıcısının eğitimde kullanmama seçeneği açık olan kurumsal API'si kullanılır ve her istek kayda geçer. KVKK gereği hangi verinin hangi amaçla işlendiği projenin başında birlikte belirlenir. Yapay zekâ sağlayıcıları yurt dışında olduğu için bu bir yurt dışına veri aktarımıdır; KVKK'nın öngördüğü standart sözleşme ve aydınlatma metni projede hazırlanır. Gerekirse işe başlamadan gizlilik sözleşmesi (NDA) imzalarım.</p></details>
+        <details><summary>Mevcut ERP, muhasebe programı veya Excel dosyalarımızla çalışır mı?</summary><p>Çoğu zaman evet. Programın API'si varsa onunla, yoksa veritabanı görünümü, dışa aktarılan dosya ya da zamanlanmış içe aktarma ile bağlanıyoruz. Excel'deki geçmiş veriler temizlenip yeni sisteme taşınıyor; bu iş teklifte ayrı kalem olarak yazılıyor.</p></details>
+        <details><summary>Ödeme nasıl yapılıyor?</summary><p>Başlangıçta yüzde 30, kalanı sprint teslimlerine bölünerek ödeniyor. İlk sprint sonunda gidişattan memnun değilseniz o ana kadar yapılan işin bedelini ödeyip projeyi kodla birlikte teslim alabilirsiniz.</p></details>
+        <details><summary>Proje bittikten sonra destek veriyor musunuz?</summary><p>Yayından sonraki ilk 30 gün hata düzeltmeleri ücretsiz. Sonrası için aylık bakım paketi var: güncellemeler, yedekler, izleme ve ayda 6 saate kadar küçük geliştirmeler.</p></details>
+        <details><summary>Yüz yüze görüşebilir miyiz?</summary><p>Ankara'dayım; Ankara içindeki firmalarla keşif görüşmesini yüz yüze yapabiliyoruz. Diğer şehirlerle görüntülü görüşme ve WhatsApp üzerinden ilerliyoruz, gerekirse kritik toplantılar için gidiyorum.</p></details>
+        <details><summary>Fatura kesiyor musunuz?</summary><p>Evet, faturalı çalışıyorum. Fiyatlara KDV dahil değildir; ödeme takvimi ve fatura bilgileri yazılı teklifte yer alır.</p></details>
+        <details><summary>Sizin başınıza bir şey gelirse sistem ne olur?</summary><p>Kod sizin Git deponuzda, kurulum belgesiyle teslim edilir. Laravel ve Spring Boot gibi yaygın teknolojiler kullandığım için başka bir geliştirici devralabilir. Bakım paketinde aylık yedek ve geri yükleme testi var.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band yz-cta">
+        <div>
+          <span class="eyebrow">Keşif görüşmesi</span>
+          <h2>Ücretsiz 30 dakika, satış konuşması yok</h2>
+          <p class="lead">İşinizi anlatın, ben de yapılabilir mi, kabaca ne tutar, nereden başlanır, açıkça söyleyeyim. Gerekmiyorsa "gerek yok" da derim.</p>
+          <ul><li>Yapılabilirlik ve riskler</li><li>Kaba maliyet ve süre aralığı</li><li>İlk sprint için somut öneri</li></ul>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--wa btn--lg" data-wa="Merhaba Ömer, ücretsiz 30 dakikalık keşif görüşmesi için uygun bir zaman ayarlayabilir miyiz? Kısaca projemiz: " href="https://wa.me/905535846263">WhatsApp'tan yaz</a>
+          <a class="btn btn--ghost btn--lg" data-mail="Keşif görüşmesi talebi — yazılım projesi" href="mailto:omerfarukermis171@gmail.com">E-posta gönder</a>
+          <p class="hint center" style="margin:4px 0 0">0553 584 62 63 · hafta içi aynı gün dönmeye çalışıyorum</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark">ÖF</span><span>Ömer Faruk Ermiş</span></a>
+        <p style="margin-top:14px;max-width:38ch">Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum. Ankara'dan, tüm Türkiye'ye.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+          <a href="https://github.com/omer-faruk-ermis" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/yazilim/">Özel yazılım &amp; CRM</a></li>
+          <li><a href="/yazilim/#yapay-zeka">Yapay zekâ entegrasyonu</a></li>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/davetiye/ornekler/">Davetiye örnekleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Eğitimler</h4>
+        <ul>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul>
+          <li><a data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp: 0553 584 62 63</a></li>
+          <li><a data-mail="Web sitesi üzerinden" href="mailto:omerfarukermis171@gmail.com">omerfarukermis171@gmail.com</a></li>
+          <li>Ankara, Türkiye</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Ömer Faruk Ermiş</span><span>Kodun çoğunu yapay zekâ yazdı, kararları ben verdim.</span></div>
+  </div>
+</footer>
+<a class="wa-float" data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263" aria-label="WhatsApp ile yaz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8m8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg><span>Hemen yaz</span></a>
+
+<!--/@footer-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/yazilim/yazilim.js" defer></script>
+</body>
+</html>

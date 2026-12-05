@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ömer Faruk Ermiş · Ankara üzerinde pencereler</title>
+<meta name="description" content="Ömer Faruk Ermiş: Ankara'da CRM ve yapay zekâ servisleri geliştiren yazılımcı. Hizmetler, seçili işler, kanallar ve iletişim tek bir mekânda.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#2B3A67">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ömer Faruk Ermiş">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ömer Faruk Ermiş","jobTitle":"Yazılımcı","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"email":"mailto:omerfarukermis171@gmail.com","url":"https://www.omerfarukermis.com/","sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]}</script>
+<style>
+:root{--sky-top:#2B3A67;--sky-bottom:#E8A87C;--glass:rgba(255,255,255,.14);--glass-edge:rgba(255,255,255,.35);--text:#FFFFFF;--deep:#10162B;--soft:rgba(255,255,255,.78)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--text);font-family:"Instrument Sans",ui-sans-serif,sans-serif;font-size:17px;line-height:1.55;background:var(--deep);min-height:100svh;overflow-x:hidden}
+a{color:inherit}
+::selection{background:rgba(255,255,255,.35)}
+:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px;border-radius:12px;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--deep);padding:8px 12px;border-radius:12px;z-index:99}
+
+/* the place */
+.sky{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--sky-top) 0%,#4E4E7E 38%,#A8708A 64%,var(--sky-bottom) 86%);overflow:hidden}
+.sky::before{content:"";position:absolute;left:50%;bottom:10%;width:70vmax;height:28vmax;translate:-50% 0;background:radial-gradient(closest-side,rgba(255,214,170,.55),rgba(255,214,170,0));pointer-events:none}
+.stars{position:absolute;inset:0 0 50% 0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 31% 8%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 58% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 77% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 26%,#fff 50%,transparent 51%);opacity:.55}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;min-height:220px}
+
+/* spatial stage */
+.stage{position:relative;z-index:1;padding:48px 16px 140px;display:grid;gap:56px;justify-items:center}
+.js .stage{position:fixed;inset:0;padding:0;display:block;perspective:1200px;perspective-origin:50% 40%}
+.scene{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .2s linear}
+html:not(.js) .scene{display:grid;gap:56px;justify-items:center}
+
+.win{width:min(760px,100%);border-radius:30px;position:relative;color:var(--text);
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06)),rgba(16,22,43,.5);
+  border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 40px 80px -30px rgba(10,12,30,.55)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .win{-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06)),rgba(16,22,43,.38)}
+}
+.win::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.14),transparent 60%);opacity:var(--gz,0);transition:opacity .3s}
+.win-in{padding:30px 36px 32px;max-height:inherit;overflow:auto;border-radius:inherit;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+.grab{display:block;width:64px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);margin:12px auto -6px}
+.wtitle{font-size:13px;font-weight:600;color:var(--soft);font-variation-settings:"wdth" 90;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}
+.wclose{font:inherit;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer;display:none;line-height:1}
+.js .wclose{display:inline-grid;place-items:center}
+.js .win[data-id="merhaba"] .wclose{display:none}
+
+/* JS-driven depth */
+.js .win{position:absolute;left:50%;top:46%;max-height:min(72svh,700px);display:flex;flex-direction:column;transform-origin:50% 50%;
+  transform:translate(-50%,-50%) translate3d(0,40px,-600px) scale(.9);opacity:0;pointer-events:none;
+  transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease}
+.js .win.d0{transform:translate(-50%,-50%) translate3d(0,0,0);opacity:1;pointer-events:auto;z-index:3}
+.js .win.d1{transform:translate(-50%,-50%) translate3d(-14%,-12%,-260px) rotateY(9deg);opacity:.55;pointer-events:auto;cursor:pointer;z-index:2;filter:saturate(.8)}
+.js .win.d2{transform:translate(-50%,-50%) translate3d(16%,-20%,-480px) rotateY(-8deg);opacity:.28;pointer-events:auto;cursor:pointer;z-index:1;filter:saturate(.7)}
+.js .win.d1 .win-in,.js .win.d2 .win-in{overflow:hidden;pointer-events:none}
+.js .win.d1 .win-in{filter:blur(1.5px)}
+.js .win.d2 .win-in{filter:blur(3px)}
+.js .win.note{width:min(380px,calc(100% - 24px));left:auto;right:24px;top:24px}
+.js .win.note.d0{transform:translate3d(0,0,60px)}
+.js .win.note:not(.d0){transform:translate3d(0,-30px,-200px)}
+
+/* hero */
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.bio{margin-top:18px;font-size:18px;color:var(--soft);max-width:48ch}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.who .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#F3C7A0,#B97B86);display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:20px;color:var(--deep);border:1px solid rgba(255,255,255,.6)}
+.who b{display:block;font-size:16px}.who span{font-size:14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);transition:background .2s,transform .2s}
+.pill:hover{background:rgba(255,255,255,.28)}
+.pill.solid{background:#FFFFFF;color:var(--deep);border-color:#fff}
+.pill.solid:hover{background:#FFE7D3}
+
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.05;margin-bottom:6px}
+.lead{color:var(--soft);margin-bottom:20px;max-width:52ch}
+.rows{list-style:none;display:grid;gap:8px}
+.rows a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-decoration:none;transition:background .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.rows a:hover{background:rgba(255,255,255,.16);transform:translateZ(0) scale(1.01)}
+.rows b{font-size:19px;font-weight:600}
+.rows span{grid-column:1;color:var(--soft);font-size:16px}
+.rows i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+
+/* projects carousel */
+.car{position:relative;perspective:900px;height:330px;margin-top:8px}
+html:not(.js) .car{height:auto;display:grid;gap:12px}
+.pj{position:absolute;left:50%;top:0;width:min(420px,78%);height:310px;border-radius:22px;padding:22px 22px 20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);display:flex;flex-direction:column;gap:8px;transform:translateX(-50%);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s;text-decoration:none}
+html:not(.js) .pj{position:static;transform:none;width:100%;height:auto}
+.pj.cur{background:rgba(24,30,60,.82)}
+.pj small{font-size:13px;color:var(--soft);font-weight:600}
+.pj b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.05}
+.pj p{font-size:15.5px;color:var(--soft);flex:1}
+.pj .tech{font-size:13.5px;font-weight:600;color:#fff}
+.pj .more{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.car-nav{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:6px}
+.car-nav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;font-size:18px}
+.car-nav button:hover{background:rgba(255,255,255,.25)}
+.car-nav span{font-size:14px;color:var(--soft);min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+html:not(.js) .car-nav{display:none}
+
+.fifteen{display:flex;align-items:baseline;gap:16px;margin:4px 0 18px}
+.fifteen b{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(4.5rem,9vw,7rem);line-height:.8}
+.fifteen span{color:var(--soft);max-width:30ch}
+.handles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none}
+.handles a{display:block;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-decoration:none}
+.handles a:hover{background:rgba(255,255,255,.16)}
+.handles b{display:block;font-size:17px}.handles span{font-size:14px;color:var(--soft)}
+
+.quote{font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin:4px 0 16px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.steps li{counter-increment:s;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14.5px;color:var(--soft)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);font-weight:700;color:#fff;margin-bottom:8px;font-size:14px}
+.steps b{display:block;color:#fff;font-size:16px}
+
+.note .win-in{padding:18px 20px 20px}
+.nt{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.nt .ic{width:38px;height:38px;border-radius:10px;background:#25D366;display:grid;place-items:center}
+.nt b{display:block;font-size:15px}.nt span{font-size:13px;color:var(--soft)}
+.note p{font-size:15.5px}
+.note .acts{margin-top:14px;gap:8px}
+.note .pill{min-height:42px;font-size:15px;padding:8px 16px}
+
+/* ornament */
+.orn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));translate:-50% 0;z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08)),rgba(16,22,43,.5);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.orn{-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.08)),rgba(16,22,43,.32)}}
+.orn a,.orn button{font:inherit;font-size:15px;font-weight:600;color:#fff;text-decoration:none;background:none;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:44px}
+.orn a:hover,.orn button:hover{background:rgba(255,255,255,.14)}
+.orn [aria-pressed="true"],.orn [aria-pressed="true"]:hover{background:#fff;color:var(--deep)}
+.hint{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));translate:-50% 0;z-index:5;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(16,22,43,.6);display:none;white-space:nowrap}
+.js .hint{display:block}
+.chip{position:fixed;left:12px;top:12px;z-index:30;font-size:12.5px;font-weight:600;color:#fff;text-decoration:none;padding:6px 12px;border-radius:999px;background:rgba(16,22,43,.55);border:1px solid rgba(255,255,255,.3)}
+.chip:hover{background:rgba(16,22,43,.85)}
+
+@media (max-width:700px){
+  .win-in{padding:24px 20px 24px}
+  .js .win{top:calc(50% - 30px);max-height:calc(100svh - 170px);width:calc(100% - 20px)}
+  .js .win.d1{transform:translate(-50%,-50%) translate3d(-4%,-7%,-200px);}
+  .js .win.d2{transform:translate(-50%,-50%) translate3d(4%,-13%,-380px);}
+  .js .win.note{right:10px;top:56px;width:calc(100% - 20px)}
+  .steps{grid-template-columns:1fr 1fr}
+  .handles{grid-template-columns:1fr}
+  .rows a{grid-template-columns:1fr}
+  .rows i{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}
+  .orn a,.orn button{padding:10px 9px;font-size:14px}
+  .orn a[data-open="merhaba"]{display:none}
+  .hint{display:none!important}
+  .car{height:376px}
+  .pj{width:88%;height:360px;padding:18px 18px 16px}
+  .pj b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .win,.pj,.scene{transition:opacity .2s ease!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#merhaba">İçeriğe geç</a>
+<div class="sky" aria-hidden="true"><div class="stars"></div><svg class="city" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300 C 160 250, 300 270, 440 240 C 600 205, 760 250, 900 228 C 1060 200, 1240 240, 1440 215 V400 H0Z" fill="#6B5F86" opacity=".55"/><g fill="#2C2E55"><rect x="0" y="241" width="58" height="159"/><rect x="62" y="290" width="29" height="110"/><rect x="93" y="256" width="68" height="144"/><rect x="167" y="282" width="66" height="118"/><rect x="235" y="327" width="58" height="73"/><rect x="297" y="287" width="39" height="113"/><rect x="342" y="340" width="26" height="60"/><rect x="374" y="330" width="72" height="70"/><rect x="453" y="330" width="39" height="70"/><rect x="497" y="338" width="29" height="62"/><rect x="529" y="309" width="69" height="91"/><rect x="605" y="306" width="68" height="94"/><rect x="679" y="334" width="41" height="66"/><rect x="724" y="275" width="54" height="125"/><rect x="785" y="276" width="52" height="124"/><rect x="840" y="259" width="64" height="141"/><rect x="908" y="273" width="58" height="127"/><rect x="972" y="329" width="42" height="71"/><rect x="1017" y="310" width="61" height="90"/><rect x="1080" y="338" width="70" height="62"/><rect x="1153" y="303" width="74" height="97"/><rect x="1233" y="237" width="41" height="163"/><rect x="1277" y="319" width="44" height="81"/><rect x="1325" y="286" width="30" height="114"/><rect x="1359" y="277" width="75" height="123"/><path d="M372 400 V 318 H 388 A 32 32 0 0 1 452 318 H 468 V 400Z"/><rect x="352" y="222" width="8" height="178"/><path d="M350 222 L356 196 L362 222Z"/><rect x="480" y="222" width="8" height="178"/><path d="M478 222 L484 196 L490 222Z"/><rect x="336" y="262" width="7" height="138"/><path d="M334 262 L339 242 L345 262Z"/><rect x="497" y="262" width="7" height="138"/><path d="M495 262 L500 242 L506 262Z"/><rect x="972" y="170" width="18" height="230"/><path d="M948 168 Q 981 132 1014 168 Q 981 184 948 168Z"/><rect x="979" y="104" width="4" height="40"/></g><g fill="#FFD9A0" opacity=".8"><rect x="14" y="251" width="3" height="4"/><rect x="5" y="293" width="3" height="4"/><rect x="23" y="293" width="3" height="4"/><rect x="50" y="307" width="3" height="4"/><rect x="5" y="321" width="3" height="4"/><rect x="32" y="321" width="3" height="4"/><rect x="14" y="391" width="3" height="4"/><rect x="67" y="314" width="3" height="4"/><rect x="76" y="314" width="3" height="4"/><rect x="67" y="370" width="3" height="4"/><rect x="107" y="266" width="3" height="4"/><rect x="134" y="280" width="3" height="4"/><rect x="152" y="294" width="3" height="4"/><rect x="98" y="308" width="3" height="4"/><rect x="116" y="322" width="3" height="4"/><rect x="134" y="322" width="3" height="4"/><rect x="125" y="336" width="3" height="4"/><rect x="152" y="336" width="3" height="4"/><rect x="98" y="350" width="3" height="4"/><rect x="125" y="350" width="3" height="4"/><rect x="208" y="292" width="3" height="4"/><rect x="181" y="306" width="3" height="4"/><rect x="190" y="306" width="3" height="4"/><rect x="190" y="334" width="3" height="4"/><rect x="208" y="334" width="3" height="4"/><rect x="181" y="348" width="3" height="4"/><rect x="181" y="362" width="3" height="4"/><rect x="199" y="362" width="3" height="4"/><rect x="190" y="390" width="3" height="4"/><rect x="226" y="390" width="3" height="4"/><rect x="267" y="365" width="3" height="4"/><rect x="249" y="379" width="3" height="4"/><rect x="258" y="379" width="3" height="4"/><rect x="267" y="379" width="3" height="4"/><rect x="311" y="339" width="3" height="4"/><rect x="320" y="353" width="3" height="4"/><rect x="356" y="378" width="3" height="4"/><rect x="388" y="340" width="3" height="4"/><rect x="415" y="340" width="3" height="4"/><rect x="424" y="340" width="3" height="4"/><rect x="433" y="340" width="3" height="4"/><rect x="379" y="368" width="3" height="4"/><rect x="433" y="368" width="3" height="4"/><rect x="433" y="382" width="3" height="4"/><rect x="467" y="340" width="3" height="4"/><rect x="458" y="368" width="3" height="4"/><rect x="502" y="390" width="3" height="4"/><rect x="511" y="390" width="3" height="4"/><rect x="588" y="319" width="3" height="4"/><rect x="543" y="333" width="3" height="4"/><rect x="561" y="333" width="3" height="4"/><rect x="534" y="347" width="3" height="4"/><rect x="561" y="361" width="3" height="4"/><rect x="543" y="375" width="3" height="4"/><rect x="570" y="375" width="3" height="4"/><rect x="534" y="389" width="3" height="4"/><rect x="570" y="389" width="3" height="4"/><rect x="646" y="316" width="3" height="4"/><rect x="655" y="330" width="3" height="4"/><rect x="655" y="344" width="3" height="4"/><rect x="628" y="372" width="3" height="4"/><rect x="610" y="386" width="3" height="4"/><rect x="684" y="344" width="3" height="4"/><rect x="702" y="358" width="3" height="4"/><rect x="711" y="358" width="3" height="4"/><rect x="756" y="285" width="3" height="4"/><rect x="738" y="313" width="3" height="4"/><rect x="747" y="313" width="3" height="4"/><rect x="747" y="327" width="3" height="4"/><rect x="756" y="341" width="3" height="4"/><rect x="747" y="369" width="3" height="4"/><rect x="765" y="383" width="3" height="4"/><rect x="799" y="314" width="3" height="4"/><rect x="808" y="342" width="3" height="4"/><rect x="817" y="356" width="3" height="4"/><rect x="826" y="370" width="3" height="4"/><rect x="826" y="384" width="3" height="4"/><rect x="854" y="283" width="3" height="4"/><rect x="881" y="325" width="3" height="4"/><rect x="854" y="381" width="3" height="4"/><rect x="863" y="381" width="3" height="4"/><rect x="913" y="297" width="3" height="4"/><rect x="922" y="311" width="3" height="4"/><rect x="913" y="325" width="3" height="4"/><rect x="931" y="325" width="3" height="4"/><rect x="958" y="325" width="3" height="4"/><rect x="913" y="353" width="3" height="4"/><rect x="949" y="353" width="3" height="4"/><rect x="958" y="353" width="3" height="4"/><rect x="931" y="367" width="3" height="4"/><rect x="958" y="367" width="3" height="4"/><rect x="958" y="381" width="3" height="4"/><rect x="977" y="353" width="3" height="4"/><rect x="986" y="353" width="3" height="4"/><rect x="1031" y="320" width="3" height="4"/><rect x="1040" y="320" width="3" height="4"/><rect x="1067" y="320" width="3" height="4"/><rect x="1067" y="348" width="3" height="4"/><rect x="1049" y="362" width="3" height="4"/><rect x="1121" y="348" width="3" height="4"/><rect x="1139" y="348" width="3" height="4"/><rect x="1139" y="362" width="3" height="4"/><rect x="1103" y="376" width="3" height="4"/><rect x="1139" y="376" width="3" height="4"/><rect x="1103" y="390" width="3" height="4"/><rect x="1112" y="390" width="3" height="4"/><rect x="1176" y="327" width="3" height="4"/><rect x="1167" y="341" width="3" height="4"/><rect x="1265" y="289" width="3" height="4"/><rect x="1247" y="303" width="3" height="4"/><rect x="1256" y="303" width="3" height="4"/><rect x="1256" y="331" width="3" height="4"/><rect x="1238" y="345" width="3" height="4"/><rect x="1265" y="359" width="3" height="4"/><rect x="1247" y="387" width="3" height="4"/><rect x="1265" y="387" width="3" height="4"/><rect x="1282" y="357" width="3" height="4"/><rect x="1282" y="385" width="3" height="4"/><rect x="1300" y="385" width="3" height="4"/><rect x="1339" y="324" width="3" height="4"/><rect x="1348" y="324" width="3" height="4"/><rect x="1330" y="352" width="3" height="4"/><rect x="1330" y="366" width="3" height="4"/><rect x="1348" y="380" width="3" height="4"/><rect x="1427" y="301" width="3" height="4"/><rect x="1382" y="329" width="3" height="4"/><rect x="1391" y="329" width="3" height="4"/><rect x="1409" y="343" width="3" height="4"/><rect x="1364" y="357" width="3" height="4"/><rect x="1391" y="357" width="3" height="4"/><rect x="1400" y="385" width="3" height="4"/><rect x="960" y="163" width="42" height="3"/></g><g fill="#141933"><rect x="-20" y="359" width="95" height="41"/><rect x="75" y="336" width="110" height="64"/><rect x="185" y="356" width="55" height="44"/><rect x="240" y="356" width="123" height="44"/><rect x="363" y="372" width="61" height="28"/><rect x="424" y="357" width="113" height="43"/><rect x="537" y="353" width="40" height="47"/><rect x="577" y="336" width="91" height="64"/><rect x="668" y="331" width="50" height="69"/><rect x="718" y="334" width="57" height="66"/><rect x="775" y="362" width="51" height="38"/><rect x="826" y="361" width="75" height="39"/><rect x="901" y="333" width="112" height="67"/><rect x="1013" y="333" width="59" height="67"/><rect x="1072" y="380" width="40" height="20"/><rect x="1112" y="332" width="57" height="68"/><rect x="1169" y="332" width="57" height="68"/><rect x="1226" y="372" width="65" height="28"/><rect x="1291" y="364" width="101" height="36"/><rect x="1392" y="343" width="74" height="57"/></g></svg></div>
+<a class="chip" href="/portfolyo/ornekler/">Tasarım örneği 14/15 · Tümünü gör</a>
+
+<main class="stage" id="main">
+ <div class="scene">
+  <section class="win" id="merhaba" data-id="merhaba" aria-labelledby="h1" tabindex="-1">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="win-in">
+      <div class="who"><span class="av" aria-hidden="true">Ö</span><span><b>Ömer Faruk Ermiş</b><span>Yazılımcı, Ankara</span></span></div>
+      <h1 id="h1">Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.</h1>
+      <p class="bio">CRM ve yapay zekâ servisleri geliştiriyorum; kodu yapay zekâya yazdırıp yönetiyorum. 15 yıldır da içerik üretiyorum. Arkadaki şehir Ankara; pencereler benim işlerim.</p>
+      <div class="acts">
+        <a class="pill solid" href="#isler" data-open="isler">İşlerimi aç</a>
+        <a class="pill" href="#iletisim" data-open="iletisim">İletişime geç</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="hizmetler" data-id="hizmetler" aria-labelledby="h-hiz" tabindex="-1">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="win-in">
+      <div class="wtitle"><span>Hizmetler</span><button class="wclose" type="button" data-close aria-label="Pencereyi kapat">×</button></div>
+      <h2 id="h-hiz">Dört iş, tek masa</h2>
+      <p class="lead">Hepsinin arkasında aynı yöntem var: işi dinlemek, hızlı bir ilk sürüm, gerçek veriyle deneme.</p>
+      <ul class="rows">
+        <li><a href="/yazilim/"><b>Özel yazılım &amp; CRM</b><span>Müşteri, teklif ve saha takibini işinize göre yazılmış bir panele taşırım.</span><i>Yazılım</i></a></li>
+        <li><a href="/yazilim/#yapay-zeka"><b>Yapay zekâ entegrasyonu</b><span>Rapor analiz eden, ilan tarayan, doküman özetleyen bir servis eklerim.</span><i>Örnekler</i></a></li>
+        <li><a href="/davetiye/"><b>Dijital davetiye</b><span>Düğün, nişan ve kına için müzikli, geri sayımlı, haritalı, galerili tek link.</span><i>Davetiyeler</i></a></li>
+        <li><a href="/egitim/"><b>Eğitimler</b><span>Yapay zekâyla günlük işi hızlandırmanın uygulamalı hali.</span><i>Program</i></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="win" id="isler" data-id="isler" aria-labelledby="h-is" tabindex="-1">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="win-in">
+      <div class="wtitle"><span>İşler</span><button class="wclose" type="button" data-close aria-label="Pencereyi kapat">×</button></div>
+      <h2 id="h-is">Seçili altı iş</h2>
+      <div class="car" data-car aria-roledescription="karusel">
+        <a class="pj" href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/"><small>Kurumsal, CRM canlıda</small><b>CRM ve yapay zekâ servisi</b><p>Saha operasyonu olan bir B2B şirketin teklif, sözleşme, onay, proje ve personel süreçleri tek panelde. Yapay zekâ ayrı bir serviste: rapor analizi ve ilan tarama.</p><span class="tech">Laravel, Filament, MySQL</span><span class="more">Vaka sayfası</span></a>
+        <a class="pj" href="/yazilim/projeler/sms-api-servisi/"><small>Backend, referans mimari</small><b>SMS API servisi</b><p>Numara doğrulama, mesaj durum takibi, rehber ve değiştirilebilir sağlayıcı katmanı olan bir REST API. Sağlayıcı şimdilik taklit (mock).</p><span class="tech">Java 21, Spring Boot, JPA, MySQL</span><span class="more">Vaka sayfası</span></a>
+        <a class="pj" href="/yazilim/projeler/sosyal-medya-ajan-paneli/"><small>İç araç, günlük kullanımda</small><b>Merkez: ajan paneli</b><p>Beş kanalın içerik planı, zamanlama ve ajan görevleri tek ekranda. Ajanlar taslak hazırlar, onay bende.</p><span class="tech">Node.js, yerel web paneli, LLM</span><span class="more">Vaka sayfası</span></a>
+        <a class="pj" href="/yazilim/projeler/ai-video-uretim-hatti/"><small>Otomasyon, üretimde</small><b>Video üretim hattı</b><p>Senaryodan dikey videoya: seslendirme, kelime kelime altyazı, Remotion animasyonu ve render ayrı adımlar. Yayın kararı bende.</p><span class="tech">Node.js, Remotion, FFmpeg, LLM/TTS</span><span class="more">Vaka sayfası</span></a>
+        <a class="pj" href="/yazilim/projeler/dijital-davetiye-platformu/"><small>Ürün, satışta</small><b>Dijital davetiye platformu</b><p>Müzikli, geri sayımlı, haritalı ve galerili davetiye tek linkte. Sunucu yok, barındırma maliyeti neredeyse sıfır.</p><span class="tech">Statik HTML/CSS/JS, GitHub Pages</span><span class="more">Vaka sayfası</span></a>
+        <a class="pj" href="/yazilim/projeler/ucretsiz-arac-sitesi/"><small>Web, yayında, büyüyor</small><b>Ücretsiz araçlar sitesi</b><p>PDF birleştirme, görsel küçültme, KDV ve maaş hesabı gibi araçlar. Dosya sunucuya gitmez, her şey tarayıcıda.</p><span class="tech">Statik HTML, vanilla JS, Node derleyici</span><span class="more">Vaka sayfası</span></a>
+      </div>
+      <div class="car-nav"><button type="button" data-prev aria-label="Önceki iş">‹</button><span data-pos aria-live="polite">1 / 6</span><button type="button" data-next aria-label="Sonraki iş">›</button></div>
+    </div>
+  </section>
+
+  <section class="win" id="kanallar" data-id="kanallar" aria-labelledby="h-ka" tabindex="-1">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="win-in">
+      <div class="wtitle"><span>Kanallar</span><button class="wclose" type="button" data-close aria-label="Pencereyi kapat">×</button></div>
+      <h2 id="h-ka">Kameranın önünde</h2>
+      <div class="fifteen"><b>15</b><span>yıldır içerik üretiyorum. Kısa videolarda yapay zekâ araçlarını, ücretsiz siteleri ve içerik üretimini anlatıyorum.</span></div>
+      <ul class="handles">
+        <li><a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener"><b>YouTube</b><span>@ermisfaruk</span></a></li>
+        <li><a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener"><b>Instagram</b><span>@labfaruk</span></a></li>
+        <li><a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener"><b>Threads</b><span>@labfaruk</span></a></li>
+        <li><a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener"><b>TikTok</b><span>@omerfarukermis</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="win" id="yaklasim" data-id="yaklasim" aria-labelledby="h-ya" tabindex="-1">
+    <span class="grab" aria-hidden="true"></span>
+    <div class="win-in">
+      <div class="wtitle"><span>Yaklaşım</span><button class="wclose" type="button" data-close aria-label="Pencereyi kapat">×</button></div>
+      <h2 id="h-ya">Operatör yazılımcı</h2>
+      <p class="lead">Kodun çoğunu yapay zekâ yazıyor. Ben işi tarif ediyor, çıkanı okuyor, çalıştırıp deniyor ve sorumluluğunu alıyorum.</p>
+      <p class="quote">Kod ucuzladı. Doğru soru pahalılaştı.</p>
+      <ol class="steps">
+        <li><b>Dinlerim</b>İşin bugün nasıl döndüğünü öğrenirim.</li>
+        <li><b>Taslak</b>Birkaç günde tıklanabilir ilk sürüm.</li>
+        <li><b>Geliştir, dene</b>Gerçek veriyle, kırılanı düzelterek.</li>
+        <li><b>Teslim</b>Yayına alırım, sonra da ulaşılabilirim.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="win note" id="iletisim" data-id="iletisim" aria-labelledby="h-il" tabindex="-1">
+    <div class="win-in">
+      <div class="nt"><span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span><span><b id="h-il">Ömer Faruk Ermiş</b><span>WhatsApp, şimdi</span></span><button class="wclose" type="button" data-close aria-label="Bildirimi kapat" style="margin-left:auto">×</button></div>
+      <p>Bir iş, bir davetiye ya da bir eğitim sorusu varsa yazın. İlk mesaj hazır geliyor.</p>
+      <div class="acts">
+        <a class="pill solid" href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20sitende%20g%C3%B6rd%C3%BCm%2C%20bir%20i%C5%9F%20i%C3%A7in%20yaz%C4%B1yorum.">WhatsApp'tan yaz</a>
+        <a class="pill" href="mailto:omerfarukermis171@gmail.com?subject=Merhaba%20%C3%96mer">E-posta</a>
+        <button class="pill" type="button" data-copy="omerfarukermis171@gmail.com">Adresi kopyala</button>
+      </div>
+    </div>
+  </section>
+ </div>
+</main>
+
+<p class="hint" aria-hidden="true">Arkadaki pencereye tıklayınca öne gelir. Esc ile geri dönülür.</p>
+<nav class="orn" aria-label="Pencereler">
+  <a href="#merhaba" data-open="merhaba">Merhaba</a>
+  <a href="#hizmetler" data-open="hizmetler">Hizmetler</a>
+  <a href="#isler" data-open="isler">İşler</a>
+  <a href="#kanallar" data-open="kanallar">Kanallar</a>
+  <a href="#yaklasim" data-open="yaklasim">Yaklaşım</a>
+  <a href="#iletisim" data-open="iletisim">İletişim</a>
+</nav>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wins = {}; [].forEach.call(document.querySelectorAll('.win'), function(w){ wins[w.dataset.id] = w; });
+  var order = ['merhaba'];
+  var links = [].slice.call(document.querySelectorAll('[data-open]'));
+  var orn = [].slice.call(document.querySelectorAll('.orn [data-open]'));
+
+  function layout(){
+    var main = order.filter(function(id){ return id !== 'iletisim'; });
+    var top = order[order.length - 1];
+    Object.keys(wins).forEach(function(id){
+      var w = wins[id]; w.classList.remove('d0','d1','d2');
+      var depth;
+      if (id === 'iletisim') depth = top === 'iletisim' ? 0 : -1;
+      else { var i = main.lastIndexOf(id); depth = i < 0 ? -1 : main.length - 1 - i; if (top === 'iletisim' && depth === 0) depth = 1; else if (top === 'iletisim' && depth > 0) depth++; }
+      if (depth >= 0 && depth <= 2) w.classList.add('d' + depth);
+      var active = depth === 0;
+      w.inert = !active && depth !== 1 && depth !== 2 ? true : false;
+      w.setAttribute('aria-hidden', active ? 'false' : 'true');
+      if (!active && depth > 0) w.querySelectorAll('a,button').forEach(function(x){ x.tabIndex = -1; });
+      else w.querySelectorAll('a,button').forEach(function(x){ x.removeAttribute('tabindex'); });
+    });
+    orn.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.open === top ? 'true' : 'false'); });
+    if (window.__place) window.__place();
+  }
+  function open(id, from){
+    if (!wins[id]) return;
+    order = order.filter(function(x){ return x !== id; }); order.push(id);
+    if (order.length > 4) order.shift();
+    var w = wins[id], inner = w;
+    layout();
+    // grow out of the button that opened it (FLIP on the content box)
+    if (from && !reduce && w.animate){
+      var a = from.getBoundingClientRect(), b = w.getBoundingClientRect();
+      var dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+      w.querySelector('.win-in').animate([{ transform:'translate(' + dx * .6 + 'px,' + dy * .6 + 'px) scale(.6)', opacity:0 }, { transform:'none', opacity:1 }], { duration:520, easing:'cubic-bezier(.2,.8,.2,1)' });
+    }
+    if (location.hash !== '#' + id) history.replaceState(null, '', id === 'merhaba' ? location.pathname : '#' + id);
+    setTimeout(function(){ w.focus({ preventScroll:true }); }, 30);
+  }
+  function back(){
+    if (order.length > 1){ order.pop(); var id = order[order.length - 1]; layout(); history.replaceState(null, '', id === 'merhaba' ? location.pathname : '#' + id); wins[id].focus({ preventScroll:true }); }
+  }
+  links.forEach(function(l){ l.addEventListener('click', function(e){ e.preventDefault(); open(l.dataset.open, l); }); });
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ var id = b.closest('.win').dataset.id; order = order.filter(function(x){ return x !== id; }); if (!order.length) order = ['merhaba']; layout(); var t = order[order.length - 1]; wins[t].focus({ preventScroll:true }); }); });
+  Object.keys(wins).forEach(function(id){ wins[id].addEventListener('click', function(e){ if (!wins[id].classList.contains('d0') && (wins[id].classList.contains('d1') || wins[id].classList.contains('d2'))){ e.preventDefault(); open(id); } }, true); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') back(); });
+  var start = location.hash.slice(1);
+  layout(); if (start && wins[start] && start !== 'merhaba') open(start);
+
+  // parallax: the whole room tilts a little with the pointer
+  var scene = document.querySelector('.scene'), rx = 0, ry = 0, tx = 0, ty = 0;
+  if (!reduce){
+    addEventListener('pointermove', function(e){ ty = (e.clientX / innerWidth - .5) * 8; tx = -(e.clientY / innerHeight - .5) * 6; }, { passive:true });
+    addEventListener('deviceorientation', function(e){ if (e.gamma == null) return; ty = Math.max(-4, Math.min(4, e.gamma / 8)); tx = Math.max(-4, Math.min(4, (e.beta - 45) / 10)); });
+    (function loop(){ rx += (tx - rx) * .06; ry += (ty - ry) * .06; scene.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)'; requestAnimationFrame(loop); })();
+  }
+  // gaze highlight
+  document.querySelectorAll('.win').forEach(function(w){
+    w.addEventListener('pointermove', function(e){ var r = w.getBoundingClientRect(); w.style.setProperty('--mx', (e.clientX - r.left) + 'px'); w.style.setProperty('--my', (e.clientY - r.top) + 'px'); w.style.setProperty('--gz', 1); });
+    w.addEventListener('pointerleave', function(){ w.style.setProperty('--gz', 0); });
+  });
+
+  // project carousel: center large, neighbours step back in z
+  var car = document.querySelector('[data-car]'), cards = [].slice.call(car.querySelectorAll('.pj')), ci = 0, pos = document.querySelector('[data-pos]');
+  function place(){
+    cards.forEach(function(c, i){
+      var o = i - ci, ab = Math.abs(o);
+      c.style.transform = 'translateX(calc(-50% + ' + (o * 80) + '%)) translateZ(' + (-ab * 180) + 'px) rotateY(' + (-o * 18) + 'deg)';
+      c.style.opacity = ab > 2 ? 0 : ab === 0 ? 1 : ab === 1 ? .4 : .14; c.classList.toggle('cur', ab === 0);
+      c.style.zIndex = 10 - ab; c.style.pointerEvents = ab > 1 ? 'none' : 'auto';
+      c.tabIndex = ab === 0 ? 0 : -1; c.setAttribute('aria-hidden', ab === 0 ? 'false' : 'true');
+    });
+    pos.textContent = (ci + 1) + ' / ' + cards.length;
+  }
+  function step(d){ ci = (ci + d + cards.length) % cards.length; place(); }
+  document.querySelector('[data-prev]').addEventListener('click', function(){ step(-1); });
+  document.querySelector('[data-next]').addEventListener('click', function(){ step(1); });
+  cards.forEach(function(c, i){ c.addEventListener('click', function(e){ if (i !== ci){ e.preventDefault(); ci = i; place(); } }); });
+  car.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight'){ step(1); cards[ci].focus(); } if (e.key === 'ArrowLeft'){ step(-1); cards[ci].focus(); } });
+  window.__place = place; place();
+
+  document.querySelectorAll('[data-copy]').forEach(function(b){ b.addEventListener('click', function(){ var o = b.textContent; var ok = function(){ b.textContent = 'Kopyalandı'; setTimeout(function(){ b.textContent = o; }, 1600); }; if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(ok, function(){ b.textContent = b.dataset.copy; }); else b.textContent = b.dataset.copy; }); });
+})();
+</script>
+</body>
+</html>

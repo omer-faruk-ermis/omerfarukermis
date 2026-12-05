@@ -1,0 +1,1160 @@
+[
+ {
+  "title": "Kelime Sayacı – Online Kelime ve Cümle Sayma",
+  "titleLen": 44,
+  "desc": "Metninizi yapıştırın; kelime, karakter, cümle, paragraf sayısını ve tahmini okuma süresini anında görün. Ödev, makale ve SEO yazıları için ideal.",
+  "canon": "https://www.omerfarukermis.com/kelime-sayaci/",
+  "h1": [
+   "Kelime sayacı"
+  ],
+  "h2": [
+   "En sık geçen kelimeler",
+   "Kelime sayacı nasıl kullanılır?",
+   "Kelimeler nasıl sayılıyor?",
+   "Okuma ve konuşma süresi",
+   "Ödev, makale ve SEO yazılarında kelime sınırı",
+   "Karakter sınırı olan yerler için",
+   "Sık sorulan sorular",
+   "HEDEF KELİME SAYISI",
+   "AYRINTILAR",
+   "Diğer metin araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1204,
+   "h": 903
+  },
+  "firstCtl": {
+   "tag": "BUTTON#sample.btn",
+   "top": 342,
+   "bottom": 376,
+   "h": 34
+  },
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1224,
+    "bottom": 1335,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 4890,
+    "bottom": 5187,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 414,
+  "mainWords": 679,
+  "faq": 5,
+  "internal": 16,
+  "internalUniq": 13,
+  "docH": 6807,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "sample",
+   "open",
+   "copy",
+   "clear",
+   "kwStop",
+   "kwShort",
+   "300",
+   "500",
+   "1000",
+   "2000"
+  ],
+  "headerH": 64,
+  "slug": "kelime-sayaci",
+  "desc_len": 145,
+  "bytes": {
+   "script": 31755,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 24741,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 24741 /kelime-sayaci/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 6841 /kelime-sayaci/sayac.js",
+   "script 5382 /kelime-sayaci/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Karakter Sayacı – Boşluklu ve Boşluksuz Sayma",
+  "titleLen": 45,
+  "desc": "Metindeki karakter sayısını boşluklu ve boşluksuz sayın. X (Twitter), Instagram, meta açıklama ve SMS karakter sınırlarını tek ekranda kontrol edin.",
+  "canon": "https://www.omerfarukermis.com/karakter-sayaci/",
+  "h1": [
+   "Karakter sayacı"
+  ],
+  "h2": [
+   "SMS hesabı",
+   "Karakter sayacı ne işe yarar?",
+   "Boşluklu ve boşluksuz karakter farkı",
+   "Platformlara göre karakter sınırları",
+   "SMS'te Türkçe karakter neden sorun?",
+   "İlgili araçlar",
+   "Karakter sınırına sığdırmak için ipuçları",
+   "Sık sorulan sorular",
+   "KARAKTER DAĞILIMI",
+   "KENDİ SINIRIN",
+   "Diğer metin araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1752,
+   "h": 1450
+  },
+  "firstCtl": {
+   "tag": "BUTTON#copy.btn",
+   "top": 318,
+   "bottom": 352,
+   "h": 34
+  },
+  "prim": null,
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1772,
+    "bottom": 1904,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 5629,
+    "bottom": 5926,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 425,
+  "mainWords": 744,
+  "faq": 5,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 7547,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "copy",
+   "clear"
+  ],
+  "headerH": 64,
+  "slug": "karakter-sayaci",
+  "desc_len": 148,
+  "bytes": {
+   "script": 32459,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 23890,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23890 /karakter-sayaci/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 6841 /kelime-sayaci/sayac.js",
+   "script 6086 /karakter-sayaci/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Büyük Küçük Harf Çevirme – Türkçe İ/ı Uyumlu",
+  "titleLen": 44,
+  "desc": "Metni BÜYÜK HARF, küçük harf, Cümle düzeni veya Her Kelime Baş Harfi biçimine çevirin. Türkçe İ, ı, Ş, Ğ harfleriyle doğru çalışır; anında kopyalayın.",
+  "canon": "https://www.omerfarukermis.com/buyuk-kucuk-harf-cevirme/",
+  "h1": [
+   "Büyük küçük harf çevirme"
+  ],
+  "h2": [
+   "Büyük küçük harf çevirme nasıl yapılır?",
+   "Türkçede İ ve ı sorunu",
+   "Dönüşüm biçimleri",
+   "Kesme işaretli kelimeler",
+   "Programlarda neden yanlış çıkıyor?",
+   "Sık sorulan sorular",
+   "NEDEN TÜRKÇE KURAL?",
+   "HANGİSİ NE ZAMAN?",
+   "Diğer metin araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 308,
+   "h": 244
+  },
+  "shell": {
+   "top": 308,
+   "bottom": 1270,
+   "h": 962
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 325,
+   "bottom": 373,
+   "h": 48
+  },
+  "prim": {
+   "tag": "BUTTON#copy.btn btn--sm btn--primary",
+   "top": 859,
+   "bottom": 893,
+   "h": 34
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1290,
+    "bottom": 1441,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 4796,
+    "bottom": 5094,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 406,
+  "mainWords": 667,
+  "faq": 4,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 6714,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "clear",
+   "copy",
+   "Türkçe kural",
+   "İngilizce kural",
+   "swap",
+   "dl"
+  ],
+  "headerH": 64,
+  "slug": "buyuk-kucuk-harf-cevirme",
+  "desc_len": 150,
+  "bytes": {
+   "script": 25044,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 22881,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22881 /buyuk-kucuk-harf-cevirme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 3168 /buyuk-kucuk-harf-cevirme/harf.js",
+   "script 2344 /buyuk-kucuk-harf-cevirme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Sayıyı Yazıya Çevirme – Rakamı Yazıyla Yaz",
+  "titleLen": 42,
+  "desc": "Rakamla yazılan tutarı Türkçe yazıya çevirin. Çek, senet ve fatura için lira ve kuruş destekli, \"yalnız ... TL\" formatında, trilyona kadar doğru yazım.",
+  "canon": "https://www.omerfarukermis.com/sayiyi-yaziya-cevirme/",
+  "h1": [
+   "Sayıyı yazıya çevirme"
+  ],
+  "h2": [
+   "Sayıyı yazıya çevirme nasıl yapılır?",
+   "Türkçede sayıların yazımı",
+   "Çek, senet ve faturada tutar yazımı",
+   "Ne kadar büyük sayıları çevirir?",
+   "Kuruş nasıl yazılır?",
+   "Sık sorulan sorular",
+   "ÖRNEKLER",
+   "ÇEK YAZARKEN",
+   "Diğer metin araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1111,
+   "h": 809
+  },
+  "firstCtl": {
+   "tag": "INPUT#num.input",
+   "top": 347,
+   "bottom": 415,
+   "h": 68
+  },
+  "prim": {
+   "tag": "BUTTON#.btn btn--sm btn--primary",
+   "top": 728,
+   "bottom": 762,
+   "h": 34
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1131,
+    "bottom": 1263,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   },
+   {
+    "type": "card",
+    "top": 4692,
+    "bottom": 4990,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 424,
+  "mainWords": 720,
+  "faq": 4,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 6610,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Para",
+   "Sayı",
+   "kurus",
+   "upper",
+   "Kopyala",
+   "Kopyala",
+   "Kopyala",
+   "12.500\nçek",
+   "150,75\nkuruşlu",
+   "1.000\nbin"
+  ],
+  "headerH": 64,
+  "slug": "sayiyi-yaziya-cevirme",
+  "desc_len": 151,
+  "bytes": {
+   "script": 29843,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 22146,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22146 /sayiyi-yaziya-cevirme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 5701 /sayiyi-yaziya-cevirme/yazi.js",
+   "script 4610 /sayiyi-yaziya-cevirme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Şifre Oluşturucu – Güçlü ve Güvenli Şifre Üret",
+  "titleLen": 46,
+  "desc": "Uzunluk ve karakter türlerini seçin; tarayıcınızda kriptografik olarak güvenli, güçlü şifreler ve Türkçe parola cümleleri üretin. Hiçbir yere gönderilmez.",
+  "canon": "https://www.omerfarukermis.com/sifre-olusturucu/",
+  "h1": [
+   "Şifre oluşturucu"
+  ],
+  "h2": [
+   "Güçlü şifre nasıl oluşturulur?",
+   "Şifreler gerçekten rastgele mi?",
+   "Parola cümlesi nedir?",
+   "Güç ölçer ve kırılma süresi",
+   "Şifreyi nerede saklamalı?",
+   "Sık sorulan sorular",
+   "TOPLU ÜRET",
+   "ŞİFRENİ TEST ET",
+   "Diğer metin araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1038,
+   "h": 737
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 323,
+   "bottom": 362,
+   "h": 38
+  },
+  "prim": {
+   "tag": "OUTPUT#pw.pw-out",
+   "top": 400,
+   "bottom": 458,
+   "h": 58
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1058,
+    "bottom": 1169,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 4676,
+    "bottom": 4973,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 425,
+  "mainWords": 663,
+  "faq": 4,
+  "internal": 13,
+  "internalUniq": 13,
+  "docH": 6593,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Şifre",
+   "Parola cümlesi",
+   "len",
+   "upper",
+   "lower",
+   "digits",
+   "symbols",
+   "ambig",
+   "excl",
+   "bulkGo"
+  ],
+  "headerH": 64,
+  "slug": "sifre-olusturucu",
+  "desc_len": 154,
+  "bytes": {
+   "script": 36915,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 25034,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 25034 /sifre-olusturucu/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 3742 /rastgele-sayi-uretici/rastgele.js",
+   "script 7843 /sifre-olusturucu/sifre.js",
+   "script 5798 /sifre-olusturucu/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Kronometre – Online Turlu Saniye Ölçer",
+  "titleLen": 38,
+  "desc": "Tarayıcıda çalışan, tur kaydı tutan, salise hassasiyetinde ücretsiz online kronometre. Tam ekran modu, klavye kısayolları ve CSV dışa aktarma.",
+  "canon": "https://www.omerfarukermis.com/kronometre/",
+  "h1": [
+   "Kronometre"
+  ],
+  "h2": [
+   "Turlar",
+   "Online kronometre nasıl kullanılır?",
+   "Tur süresi ve ara süre farkı",
+   "Ne kadar hassas?",
+   "Kronometre ile zamanlayıcı farkı",
+   "Sık sorulan sorular",
+   "TUR İSTATİSTİĞİ",
+   "KLAVYE KISAYOLLARI",
+   "Diğer tarih ve zaman araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 774,
+   "h": 473
+  },
+  "firstCtl": {
+   "tag": "BUTTON#fs.icon-btn",
+   "top": 331,
+   "bottom": 365,
+   "h": 34
+  },
+  "prim": {
+   "tag": "BUTTON#startBtn.btn btn--lg btn--primary",
+   "top": 541,
+   "bottom": 601,
+   "h": 60
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 794,
+    "bottom": 892,
+    "h": 98,
+    "txt": "REKLAM TİKTOK · @OMERFARUKERMİS Bilmediğin ücretsiz siteler 60 saniyede bir araç"
+   },
+   {
+    "type": "card",
+    "top": 4074,
+    "bottom": 4371,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 405,
+  "mainWords": 616,
+  "faq": 4,
+  "internal": 13,
+  "internalUniq": 12,
+  "docH": 5991,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "fs",
+   "copyLaps",
+   "csvLaps"
+  ],
+  "headerH": 64,
+  "slug": "kronometre",
+  "desc_len": 142,
+  "bytes": {
+   "script": 26134,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 23941,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23941 /kronometre/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 6602 /kronometre/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Geri Sayım Sayacı – Online Alarmlı Zamanlayıcı",
+  "titleLen": 46,
+  "desc": "Dakika ve saniye girin, alarmlı geri sayımı başlatın ya da bir tarihe kaç gün kaldığını sayın. Sınav, yemek ve sunumlar için paylaşılabilir sayaç.",
+  "canon": "https://www.omerfarukermis.com/geri-sayim/",
+  "h1": [
+   "Geri sayım sayacı"
+  ],
+  "h2": [
+   "Geri sayım sayacı nasıl kullanılır?",
+   "Bir tarihe kaç gün kaldı?",
+   "Sayacı link ile paylaş",
+   "Ekran kapanırsa ne olur?",
+   "Pomodoro tekniği",
+   "Sık sorulan sorular",
+   "PAYLAŞILABİLİR LİNK",
+   "ALARM",
+   "Diğer tarih ve zaman araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1245,
+   "h": 943
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 323,
+   "bottom": 362,
+   "h": 38
+  },
+  "prim": {
+   "tag": "BUTTON#startBtn.btn btn--lg btn--primary",
+   "top": 769,
+   "bottom": 827,
+   "h": 58
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1265,
+    "bottom": 1363,
+    "h": 98,
+    "txt": "REKLAM TİKTOK · @OMERFARUKERMİS Bilmediğin ücretsiz siteler 60 saniyede bir araç"
+   },
+   {
+    "type": "card",
+    "top": 4464,
+    "bottom": 4761,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 402,
+  "mainWords": 630,
+  "faq": 4,
+  "internal": 12,
+  "internalUniq": 11,
+  "docH": 6382,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Zamanlayıcı",
+   "Tarihe geri sayım",
+   "soundBtn",
+   "fsBtn",
+   "testBtn",
+   "shareBtn",
+   "autoStart",
+   "shareCopy",
+   "vol"
+  ],
+  "headerH": 64,
+  "slug": "geri-sayim",
+  "desc_len": 146,
+  "bytes": {
+   "script": 33582,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 26115,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 26115 /geri-sayim/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 14050 /geri-sayim/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Çark Çevir – İsimli Şans Çarkı (Online)",
+  "titleLen": 39,
+  "desc": "İsimleri veya seçenekleri yazın, çarkı çevirin, rastgele kazananı belirleyin. Çekiliş, sınıf etkinliği ve karar vermek için ücretsiz online şans çarkı.",
+  "canon": "https://www.omerfarukermis.com/cark-cevir/",
+  "h1": [
+   "Çark çevir"
+  ],
+  "h2": [
+   "Çark çevir nasıl kullanılır?",
+   "Kazanan nasıl belirleniyor? Gerçekten rastgele mi?",
+   "Ağırlık, renk ve kazananı çıkarma",
+   "Çarkı paylaşmak ve tam ekran",
+   "Çarkla adil çekiliş için ipuçları",
+   "Sık sorulan sorular",
+   "SONUÇLAR",
+   "Diğer eğlence ve çekiliş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 330,
+   "h": 266
+  },
+  "shell": {
+   "top": 330,
+   "bottom": 1393,
+   "h": 1063
+  },
+  "firstCtl": {
+   "tag": "INPUT#title.wh-title",
+   "top": 345,
+   "bottom": 381,
+   "h": 36
+  },
+  "prim": {
+   "tag": "BUTTON#addBtn.btn btn--primary",
+   "top": 830,
+   "bottom": 878,
+   "h": 48
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1413,
+    "bottom": 1546,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   },
+   {
+    "type": "card",
+    "top": 4598,
+    "bottom": 4896,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 428,
+  "mainWords": 676,
+  "faq": 5,
+  "internal": 15,
+  "internalUniq": 12,
+  "docH": 6544,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "title",
+   "fsBtn",
+   "shareBtn",
+   "soundBtn",
+   "shuffleBtn",
+   "sortBtn",
+   "bulkBtn",
+   "clearBtn",
+   "autoRemove",
+   "histClear"
+  ],
+  "headerH": 64,
+  "slug": "cark-cevir",
+  "desc_len": 151,
+  "bytes": {
+   "script": 44800,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 29888,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 29888 /cark-cevir/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 3742 /rastgele-sayi-uretici/rastgele.js",
+   "script 21526 /cark-cevir/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Kura Çekme – Online İsimden Kura ve Çekiliş",
+  "titleLen": 43,
+  "desc": "İsim listesinden rastgele kazanan seçin, takım oluşturun ya da Instagram yorumlarından çekiliş yapın. Tekrarsız, adil ve ücretsiz online kura çekme aracı.",
+  "canon": "https://www.omerfarukermis.com/kura-cekme/",
+  "h1": [
+   "Kura çekme"
+  ],
+  "h2": [
+   "Sonuç",
+   "Online kura çekme nasıl yapılır?",
+   "Takım oluşturma",
+   "Instagram çekilişi nasıl yapılır?",
+   "Çekiliş tutanağı",
+   "Kaç yedek seçmeliyim?",
+   "Sık sorulan sorular",
+   "ÇEKİLİŞ TUTANAĞI",
+   "ŞEFFAF ÇEKİLİŞ İÇİN",
+   "Diğer eğlence ve çekiliş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 330,
+   "h": 266
+  },
+  "shell": {
+   "top": 330,
+   "bottom": 1000,
+   "h": 670
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 352,
+   "bottom": 391,
+   "h": 38
+  },
+  "prim": {
+   "tag": "BUTTON#go.btn btn--primary btn--lg go",
+   "top": 925,
+   "bottom": 983,
+   "h": 58
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1020,
+    "bottom": 1118,
+    "h": 98,
+    "txt": "REKLAM TİKTOK · @OMERFARUKERMİS Bilmediğin ücretsiz siteler 60 saniyede bir araç"
+   },
+   {
+    "type": "card",
+    "top": 4275,
+    "bottom": 4572,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 418,
+  "mainWords": 657,
+  "faq": 4,
+  "internal": 13,
+  "internalUniq": 12,
+  "docH": 6221,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Kazanan seç",
+   "Takım oluştur",
+   "Instagram çekilişi",
+   "clearList",
+   "dedupe",
+   "copyRec"
+  ],
+  "headerH": 64,
+  "slug": "kura-cekme",
+  "desc_len": 154,
+  "bytes": {
+   "script": 38330,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 26424,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 26424 /kura-cekme/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 3742 /rastgele-sayi-uretici/rastgele.js",
+   "script 5397 /kura-cekme/kura.js",
+   "script 9659 /kura-cekme/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Rastgele Sayı Üretici – Aralıktan Sayı Seç",
+  "titleLen": 42,
+  "desc": "Belirlediğiniz aralıkta tekrarsız veya tekrarlı rastgele sayılar üretin. Çekiliş, loto ve oyunlar için ücretsiz rastgele sayı seçici; zar atma modu da var.",
+  "canon": "https://www.omerfarukermis.com/rastgele-sayi-uretici/",
+  "h1": [
+   "Rastgele sayı üretici"
+  ],
+  "h2": [
+   "Rastgele sayı üretici nasıl kullanılır?",
+   "Sayılar gerçekten rastgele mi?",
+   "Loto ve şans oyunları için kupon",
+   "Sanal zar",
+   "Örnek kullanımlar",
+   "Sık sorulan sorular",
+   "GEÇMİŞ",
+   "Diğer eğlence ve çekiliş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 273,
+   "h": 209
+  },
+  "shell": {
+   "top": 273,
+   "bottom": 1023,
+   "h": 751
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 295,
+   "bottom": 333,
+   "h": 38
+  },
+  "prim": {
+   "tag": "BUTTON#go.btn btn--primary btn--lg go",
+   "top": 750,
+   "bottom": 808,
+   "h": 58
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1043,
+    "bottom": 1195,
+    "h": 151,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   },
+   {
+    "type": "card",
+    "top": 4158,
+    "bottom": 4455,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 401,
+  "mainWords": 619,
+  "faq": 4,
+  "internal": 16,
+  "internalUniq": 13,
+  "docH": 6104,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "Sayı",
+   "Zar",
+   "uniq",
+   "sort",
+   "1-10",
+   "1-100",
+   "1-1000",
+   "Sayısal Loto 6/90",
+   "Süper Loto 6/60",
+   "Şans Topu 5/34+1/14"
+  ],
+  "headerH": 64,
+  "slug": "rastgele-sayi-uretici",
+  "desc_len": 155,
+  "bytes": {
+   "script": 32232,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 25898,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 25898 /rastgele-sayi-uretici/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 3742 /rastgele-sayi-uretici/rastgele.js",
+   "script 8958 /rastgele-sayi-uretici/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Yazı Tura At – Online Para Atma",
+  "titleLen": 31,
+  "desc": "Tek tıkla sanal parayı atın, yazı mı tura mı öğrenin. Kriptografik adil rastgelelik, 3D animasyon, istatistik sayacı ve aynı anda 10 paraya kadar atış.",
+  "canon": "https://www.omerfarukermis.com/yazi-tura/",
+  "h1": [
+   "Yazı tura at"
+  ],
+  "h2": [
+   "Online yazı tura nasıl atılır?",
+   "Online yazı tura adil mi?",
+   "İstatistik ve seriler",
+   "Ne zaman yazı tura atılır?",
+   "Birden fazla para atmak",
+   "Telefonda kullanım",
+   "Sık sorulan sorular",
+   "İSTATİSTİK",
+   "Diğer eğlence ve çekiliş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 830,
+   "h": 528
+  },
+  "firstCtl": {
+   "tag": "SELECT#count.select",
+   "top": 318,
+   "bottom": 363,
+   "h": 44
+  },
+  "prim": {
+   "tag": "BUTTON#flip.btn btn--primary btn--lg",
+   "top": 755,
+   "bottom": 813,
+   "h": 58
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 850,
+    "bottom": 982,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 3908,
+    "bottom": 4184,
+    "h": 276,
+    "txt": "REKLAM TİKTOK · @OMERFARUKERMİS Bilmediğin ücretsiz siteler 60 saniyede bir araç"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 404,
+  "mainWords": 615,
+  "faq": 4,
+  "internal": 14,
+  "internalUniq": 11,
+  "docH": 5832,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "soundBtn"
+  ],
+  "headerH": 64,
+  "slug": "yazi-tura",
+  "desc_len": 151,
+  "bytes": {
+   "script": 31355,
+   "stylesheet": 46997,
+   "font": 217884,
+   "document": 23226,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23226 /yazi-tura/",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 3742 /rastgele-sayi-uretici/rastgele.js",
+   "script 8081 /yazi-tura/app.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+<filter id="h" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a3a"/><stop offset="1" stop-color="#4a4a52"/></linearGradient>
+<radialGradient id="in"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e3a650"/></radialGradient>
+</defs>
+<rect width="800" height="800" fill="url(#sk)"/>
+<g fill="#f3e6cc"><circle cx="90" cy="90" r="2"/><circle cx="200" cy="160" r="1.6"/><circle cx="320" cy="70" r="2.2"/><circle cx="470" cy="130" r="1.6"/><circle cx="580" cy="60" r="2"/><circle cx="700" cy="150" r="2.4"/><circle cx="740" cy="60" r="1.4"/><circle cx="140" cy="250" r="1.4"/><circle cx="640" cy="260" r="1.6"/></g>
+<circle cx="640" cy="130" r="38" fill="#f3e6cc"/><circle cx="626" cy="120" r="38" fill="#1f2c3c"/>
+<path d="M0 560q200-80 400-40t400-30v310H0z" fill="#2f3a2a"/>
+<path d="M0 620q200-50 400-20t400-10v210H0z" fill="#3c4a30"/>
+<g filter="url(#h)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M200 640L400 300l200 340z" fill="#efe2c6" stroke="#3b2a1a" stroke-width="5"/>
+<path d="M400 300l-70 340h140z" fill="url(#in)" stroke="#3b2a1a" stroke-width="4"/>
+<path d="M400 300l-120 340M400 300l120 340" fill="none" stroke="#3b2a1a" stroke-width="3"/>
+<path d="M400 300v-40M392 262l8-14 8 14" fill="none" stroke="#3b2a1a" stroke-width="4"/>
+<path d="M60 380q170 120 340-80q170 200 340 80" fill="none" stroke="#2a2018" stroke-width="3"/>
+<path d="M200 640l-60 30M600 640l60 30" stroke="#3b2a1a" stroke-width="4"/>
+</g>
+<g fill="#ffd98a"><circle cx="100" cy="405" r="7"/><circle cx="160" cy="430" r="7"/><circle cx="230" cy="432" r="7"/><circle cx="300" cy="400" r="7"/><circle cx="360" cy="342" r="7"/><circle cx="440" cy="342" r="7"/><circle cx="500" cy="400" r="7"/><circle cx="570" cy="432" r="7"/><circle cx="640" cy="430" r="7"/><circle cx="700" cy="405" r="7"/></g>
+<g fill="#ffd98a" opacity=".35"><circle cx="100" cy="405" r="16"/><circle cx="230" cy="432" r="16"/><circle cx="360" cy="342" r="16"/><circle cx="500" cy="400" r="16"/><circle cx="640" cy="430" r="16"/></g>
+<g fill="#ffd98a" opacity=".5"><ellipse cx="400" cy="700" rx="150" ry="16"/></g>
+</svg>

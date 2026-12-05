@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="tr" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sosyal Medya Ajan Paneli “Merkez” — Vaka Çalışması</title>
+<meta name="description" content="Birden çok hesabın içerik planını, zamanlamasını ve yapay zekâ ajan görevlerini tek ekranda yöneten yerel panelin mimarisi, test ortamı ve kararları.">
+<link rel="canonical" href="https://www.omerfarukermis.com/yazilim/projeler/sosyal-medya-ajan-paneli/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ömer Faruk Ermiş">
+<meta property="og:title" content="Sosyal Medya Ajan Paneli “Merkez” — Vaka Çalışması">
+<meta property="og:description" content="Birden çok hesabın içerik planını, zamanlamasını ve yapay zekâ ajan görevlerini tek ekranda yöneten yerel panelin mimarisi, test ortamı ve kararları.">
+<meta property="og:url" content="https://www.omerfarukermis.com/yazilim/projeler/sosyal-medya-ajan-paneli/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/yazilim-projeler-sosyal-medya-ajan-paneli.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/yazilim/style.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":["Article","CreativeWork"],"@id":"https://www.omerfarukermis.com/yazilim/projeler/sosyal-medya-ajan-paneli/#article","headline":"“Merkez”: içerik planı, zamanlama ve ajan görevleri tek ekranda","name":"“Merkez” sosyal medya ajan paneli","description":"Birden çok hesabın içerik planını, zamanlamasını ve yapay zekâ ajan görevlerini tek ekranda yöneten yerel panelin mimarisi, test ortamı ve kararları.","inLanguage":"tr","datePublished":"2026-11-06","dateModified":"2026-11-06","author":{"@type":"Person","@id":"https://www.omerfarukermis.com/#person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"},"publisher":{"@type":"Person","@id":"https://www.omerfarukermis.com/#person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"},"mainEntityOfPage":"https://www.omerfarukermis.com/yazilim/projeler/sosyal-medya-ajan-paneli/","url":"https://www.omerfarukermis.com/yazilim/projeler/sosyal-medya-ajan-paneli/","image":"https://www.omerfarukermis.com/assets/og/yazilim-projeler-sosyal-medya-ajan-paneli.png","about":["Sosyal medya yönetimi","Yapay zekâ ajanları","İş süreçleri otomasyonu"],"keywords":"Yerel ajan, Zamanlama, Çoklu kanal","isPartOf":{"@type":"CollectionPage","@id":"https://www.omerfarukermis.com/yazilim/projeler/","name":"Yazılım vaka çalışmaları"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yazılım","item":"https://www.omerfarukermis.com/yazilim/"},{"@type":"ListItem","position":2,"name":"Projeler","item":"https://www.omerfarukermis.com/yazilim/projeler/"},{"@type":"ListItem","position":3,"name":"“Merkez” sosyal medya ajan paneli","item":"https://www.omerfarukermis.com/yazilim/projeler/sosyal-medya-ajan-paneli/"}]}]}
+</script>
+</head>
+<body class="yz">
+<!--@header-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Ömer Faruk Ermiş ana sayfa"><span class="brand-mark">ÖF</span><span>Ömer Faruk Ermiş<br><small>yazılım · yapay zekâ · içerik</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="/yazilim/">Yazılım</a>
+      <a href="/davetiye/">Dijital Davetiye</a>
+      <a href="/egitim/">Eğitimler</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/#iletisim">İletişim</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--wa btn--sm" data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8m8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg> WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-->
+<main id="main">
+  <section class="cs-hero">
+    <div class="container">
+      <ol class="breadcrumb"><li><a href="/yazilim/">Yazılım</a></li><li><a href="/yazilim/projeler/">Projeler</a></li><li>“Merkez” sosyal medya ajan paneli</li></ol>
+      <span class="eyebrow">Vaka çalışması · Ajan + otomasyon</span>
+      <h1>“Merkez”: içerik planı, zamanlama ve ajan görevleri tek ekranda</h1>
+      <p class="lead">Birden çok sosyal medya hesabını yönetirken her kanal için ayrı tablo, ayrı not, ayrı hatırlatıcı tutmak sürdürülemez oldu. Kendi bilgisayarımda çalışan bir yönetim paneli ve ona bağlı yapay zekâ ajanları kurdum: plan, metin, görsel ve paylaşım takibi tek yerde.</p>
+      <div class="row" style="margin-top:22px">
+        <a class="btn btn--primary" data-wa="Merhaba Ömer, sosyal medya ajan paneli (Merkez) vaka çalışmasını inceledim. Şirketimiz için benzer bir panel istiyoruz." href="https://wa.me/905535846263">Benzerini istiyorum</a>
+        <a class="btn btn--ghost" href="#mimari">Mimariye git</a>
+      </div>
+      <dl class="cs-meta">
+        <div><dt>Rol</dt><dd>Tasarım ve geliştirme</dd></div>
+        <div><dt>Kullanım</dt><dd>Kendi kanallarım</dd></div>
+        <div><dt>Yığın</dt><dd>Node.js · yerel web paneli · LLM</dd></div>
+        <div><dt>Durum</dt><dd>Günlük kullanımda</dd></div>
+      </dl>
+    </div>
+  </section>
+<section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>localhost · Merkez / İçerik takvimi</span><span class="win-r"><span class="live-dot"></span>3 ajan çalışıyor</span></div>
+          <div class="ui">
+            <aside class="ui-side" aria-hidden="true">
+              <div class="ui-logo"><i>M</i><span>Merkez</span></div>
+              <div class="ui-nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Takvim</span></div>
+              <div class="ui-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>İçerik havuzu</span><em>412</em></div>
+              <div class="ui-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Ajan görevleri</span><em>3</em></div>
+              <div class="ui-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span>Onay kuyruğu</span><em>9</em></div>
+              <div class="ui-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span>Görseller</span></div>
+              <div class="ui-sec">Kanallar</div>
+              <div class="ui-nav"><span class="av" style="width:18px;height:18px;font-size:8px">X</span><span>X</span></div>
+              <div class="ui-nav"><span class="av" style="width:18px;height:18px;font-size:8px">TH</span><span>Threads</span></div>
+              <div class="ui-nav"><span class="av" style="width:18px;height:18px;font-size:8px">IN</span><span>LinkedIn</span></div>
+              <div class="ui-nav"><span class="av" style="width:18px;height:18px;font-size:8px">IG</span><span>Instagram</span></div>
+              <div class="ui-nav"><span class="av" style="width:18px;height:18px;font-size:8px">TT</span><span>TikTok</span></div>
+              <div class="ui-user"><span class="av av--a">TS</span><span>Ortam: test</span></div>
+            </aside>
+            <div class="ui-main">
+              <div class="ui-top">
+                <div><div class="crumb">Takvim / 2. hafta</div><h4>9 – 15 Kasım</h4></div>
+                <div class="row" style="gap:8px"><div class="seg" style="padding:3px"><button type="button" tabindex="-1" style="padding:5px 10px;font-size:11px">Canlı</button><button type="button" tabindex="-1" aria-pressed="true" style="padding:5px 10px;font-size:11px">Test</button></div><span class="ui-btn ui-btn--p">+ Görev ver</span></div>
+              </div>
+              <div class="panel-ui">
+                <table class="tbl cal">
+                  <thead><tr><th>Kanal</th><th>Pzt</th><th>Sal</th><th>Çar</th><th>Per</th><th class="hide-sm">Cum</th><th class="hide-sm">Cmt</th><th class="hide-sm">Paz</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>X</b></td><td><span class="post p-ok">tek ×12</span><span class="post p-sch">flood</span></td><td><span class="post p-sch">tek ×14</span></td><td><span class="post p-sch">tek ×13</span><span class="post p-dr">anket</span></td><td><span class="post p-dr">tek ×14</span></td><td class="hide-sm"><span class="post p-dr">tek ×12</span><span class="post p-dr">flood</span></td><td class="hide-sm"><span class="post p-dr">tek ×10</span></td><td class="hide-sm"><span class="post p-dr">tek ×8</span></td></tr>
+                    <tr><td><b>Threads</b></td><td><span class="post p-ok">soru ×9</span></td><td><span class="post p-sch">soru ×10</span></td><td><span class="post p-sch">tek ×11</span></td><td><span class="post p-dr">tek ×10</span></td><td class="hide-sm"><span class="post p-dr">tek ×9</span></td><td class="hide-sm"><span class="post p-dr">soru ×8</span></td><td class="hide-sm"><span class="post p-dr">tek ×7</span></td></tr>
+                    <tr><td><b>LinkedIn</b></td><td><span class="post p-ok">görselli</span></td><td><span class="post p-sch">metin</span></td><td><span class="post p-sch">görselli</span></td><td><span class="post p-dr">metin</span></td><td class="hide-sm"><span class="post p-dr">görselli</span></td><td class="hide-sm"></td><td class="hide-sm"></td></tr>
+                    <tr><td><b>Instagram</b></td><td><span class="post p-ok">karusel</span></td><td><span class="post p-sch">hikâye</span><span class="post p-sch">karusel</span></td><td><span class="post p-sch">tek görsel</span></td><td><span class="post p-dr">karusel</span></td><td class="hide-sm"><span class="post p-dr">hikâye</span></td><td class="hide-sm"><span class="post p-dr">karusel</span></td><td class="hide-sm"><span class="post p-dr">hikâye</span></td></tr>
+                    <tr><td><b>TikTok</b></td><td><span class="post p-ok">foto 6</span></td><td><span class="post p-sch">foto 5</span></td><td><span class="post p-sch">foto 6</span></td><td><span class="post p-dr">foto 4</span></td><td class="hide-sm"><span class="post p-dr">foto 5</span></td><td class="hide-sm"><span class="post p-dr">foto 6</span></td><td class="hide-sm"><span class="post p-dr">foto 5</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row" style="gap:14px;font:500 10.5px/1 var(--f-mono);color:var(--muted)"><span><span class="post p-ok" style="margin:0">paylaşıldı</span></span><span><span class="post p-sch" style="margin:0">zamanlandı</span></span><span><span class="post p-dr" style="margin:0">taslak</span></span><span class="hide-sm">Denetim: <b style="color:var(--accent)">temiz</b> · 0 tekrar · 0 sınır aşımı</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="shot-cap">İçerik takvimi · temsili veri, test ortamı açık</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cs-cols">
+      <div>
+        <span class="eyebrow">Problem</span>
+        <h2>Beş kanal, beş ayrı tablo, sıfır görünürlük</h2>
+        <p>Her platformun formatı farklı: X'te kısa metin ve flood, Threads'te sohbet, LinkedIn'de profesyonel ton, Instagram'da karusel ve hikâye, TikTok'ta foto-anlatım. Bunları ayrı dosyalarda planlamak hem tekrar eden içeriğe hem de unutulan paylaşımlara yol açıyordu.</p>
+        <ul>
+          <li>Hangi metnin hangi kanalda paylaşıldığı belirsiz</li>
+          <li>Karakter sınırı, link kuralı gibi platform kuralları elle kontrol ediliyor</li>
+          <li>Yapay zekâyla üretilen taslaklar sohbet geçmişinde kayboluyor</li>
+          <li>Deneme yaparken canlı plana dokunma riski</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Yaklaşım</span>
+        <h2>Tek havuz, kurallı dağıtım, onaylı ajanlar</h2>
+        <p>Tüm içerik tek bir yapılandırılmış havuzda duruyor: her kaydın kanalı, türü, metni, görseli, tarihi, saati ve durumu var. Dağıtıcı, günlük kotaya ve saat bantlarına göre havuzu takvime yayıyor; denetçi her çalıştırmada tekrarları, karakter sınırlarını ve yasaklı konuları kontrol ediyor.</p>
+        <p>Yapay zekâ ajanları metin taslağı, görsel ve kanal uyarlaması üretiyor ama hiçbir şeyi kendiliğinden yayınlamıyor. Her çıktı onay kuyruğuna düşüyor. Panel yerel çalışıyor; test ortamı canlı havuzun kopyasıyla çalıştığı için yeni bir ajan ya da kural canlıyı bozmadan denenebiliyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mimari">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Mimari</span><h2>Yerel panel, havuz ve ajanlar</h2><p>Yayın kararı insanda. Sistem planlar, üretir, denetler ve durumu takip eder.</p></div>
+      <figure class="arch" style="margin:0">
+        <div class="arch-scroll">
+          <svg viewBox="0 0 960 400" role="img" aria-labelledby="arch2t">
+            <title id="arch2t">Merkez sosyal medya ajan panelinin mimari diyagramı</title>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-acc"/></marker></defs>
+            <rect class="zone" x="200" y="24" width="540" height="356" rx="16"/><text x="220" y="48" class="t-s">YEREL BİLGİSAYAR · localhost</text>
+            <rect class="n" x="20" y="150" width="150" height="70" rx="10"/><text x="34" y="176" class="t-h">Yönetici</text><text x="34" y="196" class="t-s">görev verir, onaylar</text>
+            <rect class="n-acc" x="220" y="66" width="230" height="64" rx="10"/><text x="234" y="92" class="t-h">Merkez paneli</text><text x="234" y="112" class="t-s">takvim · havuz · onay kuyruğu</text>
+            <rect class="n" x="480" y="66" width="240" height="64" rx="10"/><text x="494" y="92" class="t-h">Ortam anahtarı</text><text x="494" y="112" class="t-s">canlı havuz ↔ test kopyası</text>
+            <rect class="n" x="220" y="160" width="230" height="64" rx="10"/><text x="234" y="186" class="t-h">Görev yöneticisi</text><text x="234" y="206" class="t-s">kuyruk · zaman aşımı · tekrar</text>
+            <rect class="n-amb" x="480" y="160" width="240" height="64" rx="10"/><text x="494" y="186" class="t-h">Ajanlar</text><text x="494" y="206" class="t-s">yazı · görsel · uyarlama · doğrulama</text>
+            <rect class="n" x="220" y="256" width="150" height="64" rx="10"/><text x="234" y="282" class="t-h">İçerik havuzu</text><text x="234" y="302" class="t-s">yapılandırılmış kayıt</text>
+            <rect class="n" x="390" y="256" width="160" height="64" rx="10"/><text x="404" y="282" class="t-h">Dağıtıcı</text><text x="404" y="302" class="t-s">kota · saat bandı</text>
+            <rect class="n" x="570" y="256" width="150" height="64" rx="10"/><text x="584" y="282" class="t-h">Denetçi</text><text x="584" y="302" class="t-s">tekrar · sınır · konu</text>
+            <rect class="n-amb" x="780" y="160" width="160" height="64" rx="10"/><text x="794" y="186" class="t-h">LLM / görsel API</text><text x="794" y="206" class="t-s">dış sağlayıcı</text>
+            <rect class="n" x="780" y="270" width="160" height="90" rx="10"/><text x="794" y="296" class="t-h">Platformlar</text><text x="794" y="316" class="t-s">X · Threads · LinkedIn</text><text x="794" y="334" class="t-s">Instagram · TikTok</text><text x="794" y="352" class="t-s">kendi zamanlayıcıları</text>
+            <path class="e" d="M170 185H196V98H218" marker-end="url(#ah)"/>
+            <path class="e" d="M450 98H478" marker-end="url(#ah)"/>
+            <path class="e" d="M335 130V158" marker-end="url(#ah)"/>
+            <path class="e-acc flow" d="M450 192H478" marker-end="url(#aha)"/>
+            <path class="e" d="M720 192H778" marker-end="url(#ah)"/>
+            <path class="e" d="M600 224V240H295V254" marker-end="url(#ah)"/><text x="610" y="238" class="t-l">taslak</text>
+            <path class="e" d="M370 288H388" marker-end="url(#ah)"/>
+            <path class="e" d="M550 288H568" marker-end="url(#ah)"/>
+            <path class="e" d="M645 320V350H170V222" marker-end="url(#ah)" stroke-dasharray="4 4"/><text x="300" y="344" class="t-l">onay kuyruğu → yönetici</text>
+            <path class="e-acc" d="M720 300H778" marker-end="url(#aha)"/><text x="726" y="292" class="t-l">onaylı</text>
+          </svg>
+        </div>
+        <p class="arch-hint">← Diyagramı yana kaydırın →</p>
+        <div class="arch-stack"><div class="nd"><b>Yönetici</b><span>görev verir, onaylar</span></div><div class="ar">↓</div><div class="zone-h">Yerel bilgisayar · localhost</div><div class="zone-b"><div class="nd nd--acc"><b>Merkez paneli</b><span>takvim · havuz · onay kuyruğu</span></div><div class="nd"><b>Ortam anahtarı</b><span>canlı havuz ↔ test kopyası</span></div><div class="ar">↓</div><div class="nd"><b>Görev yöneticisi</b><span>kuyruk · zaman aşımı · tekrar</span></div><div class="ar">↓</div><div class="nd nd--amb"><b>Ajanlar</b><span>yazı · görsel · uyarlama · doğrulama → LLM / görsel API</span></div><div class="ar">↓ taslak</div><div class="nd"><b>İçerik havuzu</b><span>yapılandırılmış kayıt</span></div><div class="ar">↓</div><div class="row2"><div class="nd"><b>Dağıtıcı</b><span>kota · saat bandı</span></div><div class="nd"><b>Denetçi</b><span>tekrar · sınır · konu</span></div></div></div><div class="ar">↓ onay kuyruğu → yönetici onayı</div><div class="nd"><b>Platformlar</b><span>X · Threads · LinkedIn · Instagram · TikTok, kendi zamanlayıcıları</span></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Öne çıkan özellikler</span><h2>Panelde neler var?</h2></div>
+      <div class="feat-grid">
+        <div class="feat"><span class="num">01</span><h3>Çoklu kanal takvimi</h3><p>Kanal × gün görünümü; her hücrede tür, adet ve durum. Boş gün ve aşırı yoğunluk ilk bakışta görünür.</p></div>
+        <div class="feat"><span class="num">02</span><h3>Kurallı dağıtım</h3><p>Havuz günlük kotaya ve saat bantlarına göre yayılır; aynı havuz daha uzun döneme tek komutla yeniden dağıtılır.</p></div>
+        <div class="feat"><span class="num">03</span><h3>Otomatik denetim</h3><p>Tekrar eden metin, karakter sınırı, link kuralı ve kaçınılan konular her çalıştırmada kontrol edilir.</p></div>
+        <div class="feat"><span class="num">04</span><h3>Ajan görevleri</h3><p>"Bu hafta için 5 karusel hazırla" gibi görevler kuyruğa girer; ilerleme, hata ve maliyet panelde izlenir.</p></div>
+        <div class="feat"><span class="num">05</span><h3>Canlı / test ortamı</h3><p>Yeni bir kural ya da ajan önce test kopyasında çalışır; sonuç beğenilirse canlıya geçer.</p></div>
+        <div class="feat"><span class="num">06</span><h3>Durum takibi</h3><p>Taslak → zamanlandı → paylaşıldı / iptal. Haber içeriklerinde kaynak linki ve "paylaşmadan önce doğrula" işareti.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>localhost · Merkez / Ajan görevleri</span><span class="win-r">test</span></div>
+          <div class="ui ui-split">
+            <div class="ui-pane">
+              <div class="tabs-ui"><span class="on">Görevler</span><span>Onay kuyruğu · 9</span><span class="hide-sm">Geçmiş</span></div>
+              <ul class="list-ui">
+                <li><span class="av av--g">YZ</span><div class="grow"><b>Haftalık kısa metin havuzu üret</b><span>yazı ajanı · 64 / 98 taslak</span><div class="meter" style="margin-top:6px"><i style="--w:65%"></i></div></div><span class="r st st--b">Çalışıyor</span></li>
+                <li><span class="av av--a">GÖ</span><div class="grow"><b>Karusel görsellerini çiz</b><span>görsel ajanı · 5 karusel, 34 slayt</span><div class="meter meter--a" style="margin-top:6px"><i style="--w:40%"></i></div></div><span class="r st st--b">Çalışıyor</span></li>
+                <li><span class="av">DO</span><div class="grow"><b>Haber içeriklerini doğrula</b><span>doğrulama ajanı · 6 kaynak linki</span></div><span class="r st st--a">Onay</span></li>
+                <li><span class="av">UY</span><div class="grow"><b>Threads sorularını hikâye anketine çevir</b><span>uyarlama ajanı · 7 kayıt</span></div><span class="r st">Kuyrukta</span></li>
+                <li><span class="av">YZ</span><div class="grow"><b>LinkedIn haftalık 5 gönderi</b><span>yazı ajanı · tamamlandı</span></div><span class="r st st--g">Bitti</span></li>
+              </ul>
+            </div>
+            <div class="ui-main">
+              <div class="ui-top"><div><div class="crumb">Onay kuyruğu · 3 / 9</div><h4>Instagram karusel · 6 slayt</h4></div><span class="st st--a">Onay bekliyor</span></div>
+              <div class="carousel-prev" aria-hidden="true">
+                <div class="slide s1"><small>01</small><b>Ücretsiz ama işe yarayan 5 yapay zekâ aracı</b></div>
+                <div class="slide"><small>02</small><b>1 · Not alma</b><i></i><i></i></div>
+                <div class="slide"><small>03</small><b>2 · Sunum</b><i></i><i></i></div>
+              </div>
+              <div class="panel-ui"><ul class="list-ui">
+                <li><div class="grow"><b>Kanal · tür</b><span>Instagram · karusel · Salı 19:30</span></div></li>
+                <li><div class="grow"><b>Denetim</b><span>karakter ✓ · tekrar ✓ · görsel oranı 4:5 ✓</span></div><span class="r st st--g">temiz</span></li>
+              </ul></div>
+              <div class="row" style="gap:8px"><span class="ui-btn ui-btn--p">Onayla → zamanla</span><span class="ui-btn">Düzelt</span><span class="ui-btn">İptal</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="shot-cap">Ajan görevleri ve onay kuyruğu · temsili veri</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Teknoloji</span><h2>Kullanılan yığın</h2></div>
+      <div class="stack-grid">
+        <div class="stack-grp"><h3>Panel</h3><div><span class="tag">Node.js</span><span class="tag">Yerel web arayüzü</span><span class="tag">Görev kuyruğu</span></div></div>
+        <div class="stack-grp"><h3>Veri</h3><div><span class="tag">Yapılandırılmış JSON havuz</span><span class="tag">Git ile sürüm</span><span class="tag">Dağıtım + denetim betiği</span></div></div>
+        <div class="stack-grp"><h3>Yapay zekâ</h3><div><span class="tag tag--accent">LLM API</span><span class="tag">Görsel üretim</span><span class="tag">Ajan talimat dosyaları</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Bu proje neyi gösteriyor?</span><h2>Sizin projeniz için anlamı</h2></div>
+      <div class="shows">
+        <div><h3>Ajanı işe koşmak, başıboş bırakmamak</h3><p>Ajan üretir, insan onaylar. Pazarlama, satış ya da destek ekibinizde aynı model uygulanabilir.</p></div>
+        <div><h3>Kural motoru + yapay zekâ</h3><p>Yaratıcı kısım modelde, kontrol kısmı (sınır, tekrar, takvim) deterministik kodda. İkisi birlikte güvenilir.</p></div>
+        <div><h3>Güvenli deneme ortamı</h3><p>Canlı veriyi bozmadan yeni fikri test etmek, her kurumsal sistemde olması gereken bir alışkanlık.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Sonuç</span><h2>Ne değişti?</h2></div>
+      <div class="result-box">
+        <p>İki haftalık çok kanallı bir plan artık tek oturumda üretilip, denetlenip takvime yayılıyor. Her gün "bugün ne paylaşıyorum" diye düşünmek yerine sadece onay kuyruğuna bakıyorum.</p>
+        <ul>
+          <li>Tekrar eden ve sınırı aşan içerik yayına çıkmadan yakalanıyor.</li>
+          <li>Yeni kanal ya da içerik türü eklemek havuza yeni bir alan eklemek kadar kolay.</li>
+          <li>Bilinçli sınır: paylaşımın kendisi platformların kendi zamanlayıcılarıyla, onaydan sonra yapılıyor. Hesap güvenliği ve platform kuralları için tam otomatik yayın tercih etmedim.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="cta-band yz-cta">
+        <div>
+          <span class="eyebrow">Benzerini istiyorum</span>
+          <h2>Sizin işiniz için benzerini kuralım</h2>
+          <p class="lead">Ücretsiz 30 dakikalık keşif görüşmesinde mevcut akışınızı konuşalım; yapılabilirlik, kaba maliyet ve ilk sprint önerisiyle dönerim.</p>
+          <ul><li>Yazılı kapsam ve sabit fiyat</li><li>2 haftada ilk çalışan sürüm</li><li>Kaynak kod ve sunucu sizde</li></ul>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--wa btn--lg" data-wa="Merhaba Ömer, sosyal medya ajan paneli (Merkez) vaka çalışmasını inceledim. Şirketimiz için benzer bir panel istiyoruz." href="https://wa.me/905535846263">WhatsApp'tan yaz</a>
+          <a class="btn btn--ghost btn--lg" data-mail="Benzerini istiyorum: “Merkez” sosyal medya ajan paneli" href="mailto:omerfarukermis171@gmail.com">E-posta gönder</a>
+          <a class="btn btn--ghost" href="/yazilim/#hesaplayici">Önce maliyeti hesapla</a>
+          <a class="link-arrow" href="/yazilim/" style="justify-self:center">Özel yazılım ve CRM hizmetleri</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="container">
+      <div class="row between" style="margin-bottom:16px"><h2 style="margin:0;font-size:var(--fs-xl)">Diğer vaka çalışmaları</h2><a class="link-arrow" href="/yazilim/projeler/">Tümü</a></div>
+      <nav class="next-nav" aria-label="Diğer projeler">
+        <a href="/yazilim/projeler/ai-video-uretim-hatti/"><small>Remotion · TTS · Pipeline</small><b>Yapay zekâ video üretim hattı</b></a>
+        <a href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/"><small>Laravel · Filament · LLM</small><b>Kurumsal CRM + yapay zekâ servisi</b></a>
+        <a href="/yazilim/projeler/sms-api-servisi/"><small>Java 21 · Spring Boot · REST API</small><b>SMS gönderim API servisi</b></a>
+      </nav>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark">ÖF</span><span>Ömer Faruk Ermiş</span></a>
+        <p style="margin-top:14px;max-width:38ch">Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum. Ankara'dan, tüm Türkiye'ye.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+          <a href="https://github.com/omer-faruk-ermis" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/yazilim/">Özel yazılım &amp; CRM</a></li>
+          <li><a href="/yazilim/#yapay-zeka">Yapay zekâ entegrasyonu</a></li>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/davetiye/ornekler/">Davetiye örnekleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Eğitimler</h4>
+        <ul>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>İletişim</h4>
+        <ul>
+          <li><a data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp: 0553 584 62 63</a></li>
+          <li><a data-mail="Web sitesi üzerinden" href="mailto:omerfarukermis171@gmail.com">omerfarukermis171@gmail.com</a></li>
+          <li>Ankara, Türkiye</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> Ömer Faruk Ermiş</span><span>Kodun çoğunu yapay zekâ yazdı, kararları ben verdim.</span></div>
+  </div>
+</footer>
+<a class="wa-float" data-wa="Merhaba Ömer, web sitenden ulaşıyorum." href="https://wa.me/905535846263" aria-label="WhatsApp ile yaz"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8m8.4-18.2A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg><span>Hemen yaz</span></a>
+
+<!--/@footer-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+</body>
+</html>

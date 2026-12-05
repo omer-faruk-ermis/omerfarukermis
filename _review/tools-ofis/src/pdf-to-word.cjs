@@ -1,0 +1,16 @@
+module.exports=async(H)=>{const {p,FX}=H;
+ await H.shot("empty");
+ await p.setInputFiles("#drop input[type=file]",FX+"/taranmis.pdf");
+ await p.waitForFunction(()=>document.querySelector("#st").textContent.length>5&&!/okunuyor/.test(document.querySelector("#st").textContent),null,{timeout:30000});
+ console.log("scanned:",await p.textContent("#st"),"| warn:",(await p.textContent("#warn")).slice(0,60));
+ await p.click("#clear");
+ await p.setInputFiles("#drop input[type=file]",FX+"/metin.pdf");
+ await p.waitForFunction(()=>/hazır/.test(document.querySelector("#st").textContent),null,{timeout:30000});
+ console.log("text:",await p.textContent("#st"));
+ const f=await H.dl(()=>p.click("#go"));
+ const z=await H.JSZip.loadAsync(H.fs.readFileSync(f));const x=await z.file("word/document.xml").async("string");
+ const txt=x.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+ console.log("docx ok:",/Kira Sözleşmesi/.test(txt),/Ğ ş ı İ ö ç ü/.test(txt),"paras",(x.match(/<w:p[ >]/g)||[]).length,"pagebreaks",(x.match(/pageBreakBefore/g)||[]).length,"bold",(x.match(/<w:b\/>/g)||[]).length,"heading",/Heading1/.test(x));
+ console.log(txt.slice(0,400));
+ await p.waitForTimeout(400);await H.shot("done");
+};

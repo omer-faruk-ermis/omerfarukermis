@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mezuniyet Davetiyesi Örneği — Mezuniyet Partisi Davetiyesi</title>
+<meta name="description" content="Kep atma animasyonlu mezuniyet töreni ve partisi davetiyesi örneği: iddialı tipografi, program, geri sayım, konum, takvime ekle ve WhatsApp ile LCV.">
+<link rel="canonical" href="https://www.omerfarukermis.com/davetiye/ornekler/mezuniyet/">
+<meta name="theme-color" content="#1b2cc1">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Dijital Davetiye · omerfarukermis.com">
+<meta property="og:title" content="Mezuniyet Davetiyesi Örneği — Kep Atma Animasyonlu">
+<meta property="og:description" content="Kepini fırlat, davetiye açılsın. Tören ve parti programı, geri sayım, konum ve LCV tek linkte. Mezuniyet davetiyesi örneği.">
+<meta property="og:url" content="https://www.omerfarukermis.com/davetiye/ornekler/mezuniyet/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/davetiye-ornekler-mezuniyet.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,800;1,400&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/davetiye/assets/demo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Mezuniyet Davetiyesi Örneği — Kep Atma Animasyonlu","url":"https://www.omerfarukermis.com/davetiye/ornekler/mezuniyet/","inLanguage":"tr","isPartOf":{"@type":"WebSite","name":"omerfarukermis.com","url":"https://www.omerfarukermis.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dijital Davetiye","item":"https://www.omerfarukermis.com/davetiye/"},{"@type":"ListItem","position":2,"name":"Örnekler","item":"https://www.omerfarukermis.com/davetiye/ornekler/"},{"@type":"ListItem","position":3,"name":"Mezuniyet","item":"https://www.omerfarukermis.com/davetiye/ornekler/mezuniyet/"}]}
+]}
+</script>
+<style>
+  :root {
+    --blue: #1b2cc1; --blue-2: #3446d6; --ink: #101010; --acid: #e8ff3a; --coral: #ff5a3c; --paper: #f4f1ea; --mut: #5a5a66;
+    --disp: "Anton", Impact, sans-serif; --body: "Archivo", system-ui, sans-serif; --mono: "Space Mono", ui-monospace, monospace;
+    --dv-font: var(--body); --dv-bar-bg: rgba(16, 16, 16, .94); --dv-bar-accent: #e8ff3a; --dv-bar-accent-ink: #101010; --dv-lb-bg: rgba(10, 14, 60, .95);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--paper); }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; background: var(--paper); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .wrap { width: min(1200px, 100% - 36px); margin-inline: auto; }
+  .mono { font: 700 13px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 850; }
+
+  /* ---- açılış: kep ---- */
+  .sp { position: fixed; inset: 0; z-index: 800; display: grid; place-items: center; text-align: center; color: var(--paper); background: var(--blue); overflow: hidden; transition: transform 1s cubic-bezier(.7,0,.2,1) .9s, visibility 0s 2s; }
+  .sp-yr { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font: 400 min(52vw, 640px)/.8 var(--disp); color: transparent; -webkit-text-stroke: 2px rgba(244,241,234,.16); white-space: nowrap; pointer-events: none; }
+  .sp-in { position: relative; padding: 20px; }
+  .sp .mono { color: var(--acid); }
+  .sp h2, .sp .sp-h { margin: 8px 0 0; font: 400 clamp(56px, 12vw, 120px)/.9 var(--disp); text-transform: uppercase; letter-spacing: .01em; }
+  .cap { width: min(220px, 50vw); height: auto; margin: 18px auto 10px; display: block; overflow: visible; }
+  .cap .tas { transform-origin: 120px 52px; animation: tassel 1.8s ease-in-out infinite alternate; }
+  @keyframes tassel { from { rotate: -6deg; } to { rotate: 8deg; } }
+  .toss { min-height: 58px; padding: 0 30px; border: 3px solid var(--ink); border-radius: 0; background: var(--acid); color: var(--ink); font: 400 24px/1 var(--disp); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; box-shadow: 6px 6px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  .toss:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); }
+  .sp-opt { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; font: 400 14px var(--mono); color: #c9cdf5; }
+  .sp-opt input { accent-color: var(--acid); width: 17px; height: 17px; }
+  html.is-opening .cap { animation: fly 1.1s cubic-bezier(.3,.1,.5,1) forwards; }
+  @keyframes fly { 30% { transform: translateY(-40px) rotate(-30deg) scale(1.1); } 100% { transform: translateY(-120vh) rotate(-540deg) scale(.7); } }
+  html.is-opening .sp, html.is-open .sp { transform: translateY(-101%); }
+  html.is-open .sp { visibility: hidden; }
+  html.is-open [data-splash] { opacity: 1; }
+
+  .mbtn { position: fixed; top: 14px; right: 14px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border: 2.5px solid var(--ink); background: var(--acid); color: var(--ink); font: 700 13px/1 var(--mono); text-transform: uppercase; box-shadow: 3px 3px 0 var(--ink); }
+
+  /* ---- hero ---- */
+  .hero { position: relative; background: var(--blue); color: var(--paper); overflow: hidden; padding: 92px 0 0; }
+  .hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .hero-top .mono { color: var(--acid); }
+  h1 { margin: clamp(26px, 4vw, 54px) 0 0; font-weight: 400; position: relative; z-index: 2; }
+  .bigcap { position: absolute; right: 5%; top: 150px; width: min(400px, 32vw); rotate: -14deg; z-index: 1; filter: drop-shadow(14px 18px 0 rgba(0,0,0,.25)); animation: hover 5s ease-in-out infinite alternate; }
+  @keyframes hover { to { translate: 0 -18px; rotate: -8deg; } }
+  @media (max-width: 900px) { .bigcap { display: none; } }
+  h1 .l1 { display: block; font: 400 clamp(84px, 16vw, 250px)/.82 var(--disp); text-transform: uppercase; letter-spacing: -.005em; }
+  h1 .l2 { display: block; font: 400 clamp(84px, 16vw, 250px)/.82 var(--disp); text-transform: uppercase; color: var(--acid); }
+  h1 .l2 span { color: transparent; -webkit-text-stroke: 3px var(--paper); }
+  .hero-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin: 26px 0 40px; position: relative; z-index: 2; }
+  .hero-row p { margin: 0; font-size: 21px; max-width: 34ch; color: #dfe2fb; }
+  .hero-row p b { color: var(--paper); }
+  .stamp { width: 150px; height: 150px; border-radius: 50%; background: var(--coral); color: var(--ink); display: grid; place-items: center; text-align: center; font: 400 22px/1 var(--disp); text-transform: uppercase; rotate: -10deg; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+  .stamp b { display: block; font-size: 52px; line-height: .9; }
+  .flyers { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .flyers svg { position: absolute; width: 80px; height: auto; bottom: -100px; animation: arc 6.5s cubic-bezier(.25,.6,.4,1) infinite; opacity: .95; }
+  @keyframes arc { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(var(--dx), -78vh) rotate(var(--r)); } 100% { transform: translate(calc(var(--dx) * 1.6), 10vh) rotate(calc(var(--r) * 2)); opacity: 0; } }
+  .tape { position: relative; z-index: 3; background: var(--acid); color: var(--ink); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); overflow: hidden; white-space: nowrap; font: 400 30px/1 var(--disp); text-transform: uppercase; padding: 12px 0; }
+  .tape span { display: inline-block; animation: mq 22s linear infinite; padding-right: 40px; }
+  @keyframes mq { to { transform: translateX(-100%); } }
+  @media (max-width: 720px) { .hero-row { grid-template-columns: 1fr; } .stamp { width: 120px; height: 120px; font-size: 18px; justify-self: end; margin-top: -10px; } .stamp b { font-size: 42px; } h1 .l2 span { -webkit-text-stroke-width: 2px; } }
+  @media (prefers-reduced-motion: reduce) { .flyers, .cap .tas { display: none; animation: none; } .tape span { animation: none; } }
+
+  section.s { padding: clamp(64px, 8vw, 110px) 0; }
+  .sh { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 44px); border-bottom: 3px solid var(--ink); padding-bottom: 14px; }
+  .sh h2 { margin: 0; font: 400 clamp(48px, 8vw, 110px)/.86 var(--disp); text-transform: uppercase; }
+  .sh .mono { color: var(--blue); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 3px solid var(--ink); background: #fff; }
+  .stats div { padding: 24px 20px; }
+  .stats div + div { border-left: 3px solid var(--ink); }
+  .stats b { display: block; font: 400 clamp(48px, 6vw, 84px)/.9 var(--disp); }
+  .stats div:nth-child(2) b { color: var(--blue); } .stats div:nth-child(3) b { color: var(--coral); }
+  .stats span { font: 700 13px/1.3 var(--mono); text-transform: uppercase; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } .stats div:nth-child(3) { border-left: 0; } .stats div:nth-child(n+3) { border-top: 3px solid var(--ink); } }
+
+  .evs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .ev { border: 3px solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); }
+  .ev header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 3px solid var(--ink); background: var(--acid); }
+  .ev:nth-child(2) header { background: var(--coral); }
+  .ev h3 { margin: 0; font: 400 40px/1 var(--disp); text-transform: uppercase; }
+  .ev ol { list-style: none; margin: 0; padding: 6px 20px 14px; }
+  .ev li { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1.5px dashed rgba(16,16,16,.25); }
+  .ev li:last-child { border-bottom: 0; }
+  .ev time { font: 700 18px/1.4 var(--mono); }
+  .ev li b { display: block; font-weight: 800; font-size: 19px; }
+  .ev li span { color: var(--mut); font-size: 16px; }
+  .ev .where { padding: 12px 20px; border-top: 3px solid var(--ink); font: 700 14px/1.4 var(--mono); }
+  @media (max-width: 820px) { .evs { grid-template-columns: 1fr; } }
+
+  .cdw { background: var(--ink); color: var(--paper); padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; }
+  .cdw h2 { margin: 0; font: 400 clamp(40px, 6vw, 80px)/.9 var(--disp); text-transform: uppercase; color: var(--acid); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cd div { background: var(--blue); padding: 16px 8px 12px; text-align: center; border: 2px solid var(--paper); }
+  .cd b { display: block; font: 400 clamp(40px, 6vw, 88px)/.9 var(--disp); font-variant-numeric: tabular-nums; }
+  .cd span { font: 700 12px/1.3 var(--mono); text-transform: uppercase; color: var(--acid); }
+  @media (max-width: 860px) { .cdw { grid-template-columns: 1fr; } }
+  .again { margin-top: 18px; min-height: 48px; padding: 0 20px; border: 2.5px solid var(--paper); background: transparent; color: var(--paper); font: 700 14px var(--mono); text-transform: uppercase; cursor: pointer; }
+  .again:hover { background: var(--paper); color: var(--ink); }
+
+  .gal { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(140px, 16vw, 220px); gap: 12px; }
+  .gal button { all: unset; cursor: zoom-in; position: relative; overflow: hidden; border: 3px solid var(--ink); background: var(--blue); }
+  .gal button:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  .gal button:hover img { transform: scale(1.05); }
+  .gal figcaption { position: absolute; left: 0; bottom: 0; background: var(--acid); border-top: 3px solid var(--ink); border-right: 3px solid var(--ink); padding: 4px 10px; font: 700 12px/1.4 var(--mono); text-transform: uppercase; }
+  .gal .g1 { grid-column: span 3; grid-row: span 2; } .gal .g2, .gal .g3 { grid-column: span 3; } .gal .g4, .gal .g5, .gal .g6 { grid-column: span 2; }
+  @media (max-width: 700px) { .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; } .gal .g1 { grid-column: span 2; grid-row: span 2; } .gal .g2, .gal .g3, .gal .g6 { grid-column: span 2; } .gal .g4, .gal .g5 { grid-column: span 1; } }
+
+  .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .notes div { border: 3px solid var(--ink); padding: 22px; background: #fff; }
+  .notes h3 { margin: 0 0 6px; font: 400 30px/1 var(--disp); text-transform: uppercase; }
+  .notes p { margin: 0; color: var(--mut); font-size: 17px; }
+  .notes .tag { display: inline-block; margin-bottom: 10px; padding: 3px 8px; background: var(--ink); color: var(--acid); font: 700 12px var(--mono); text-transform: uppercase; }
+  @media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+
+  .loc { display: grid; grid-template-columns: 1fr 1.3fr; border: 3px solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--blue); }
+  .loc-t { padding: clamp(24px, 4vw, 44px); }
+  .loc-t h3 { margin: 10px 0 10px; font: 400 48px/.95 var(--disp); text-transform: uppercase; }
+  .loc-t p { margin: 0 0 20px; color: var(--mut); }
+  .map { min-height: 340px; border-left: 3px solid var(--ink); }
+  .map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; filter: grayscale(.6) contrast(1.1); }
+  @media (max-width: 800px) { .loc { grid-template-columns: 1fr; } .map { border-left: 0; border-top: 3px solid var(--ink); } }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .b { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 3px solid var(--ink); background: #fff; color: var(--ink); font: 400 20px/1 var(--disp); letter-spacing: .03em; text-transform: uppercase; text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  .b:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .b--fill { background: var(--acid); }
+  .b--blue { background: var(--blue); color: var(--paper); }
+
+  .card { display: grid; grid-template-columns: .8fr 1.2fr; border: 3px solid var(--ink); background: #fff; box-shadow: 10px 10px 0 var(--ink); }
+  .card-h { background: var(--coral); padding: clamp(24px, 4vw, 44px); border-right: 3px solid var(--ink); }
+  .card-h h2 { margin: 24px 0 0; font: 400 clamp(52px, 7vw, 96px)/.88 var(--disp); text-transform: uppercase; }
+  .card-f { padding: clamp(24px, 4vw, 44px); }
+  @media (max-width: 820px) { .card { grid-template-columns: 1fr; } .card-h { border-right: 0; border-bottom: 3px solid var(--ink); } }
+  form { display: grid; gap: 18px; }
+  .fld label, .fld legend { display: block; font: 700 13px/1.3 var(--mono); text-transform: uppercase; margin-bottom: 6px; padding: 0; }
+  .fld input[type=text], .fld input[type=number], .fld textarea { width: 100%; min-height: 52px; padding: 10px 14px; border: 2.5px solid var(--ink); border-radius: 0; background: var(--paper); font: 500 18px var(--body); color: var(--ink); }
+  .fld textarea { min-height: 90px; resize: vertical; }
+  .fld input:focus, .fld textarea:focus { outline: none; background: #fff; box-shadow: 4px 4px 0 var(--blue); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .pick { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pick label { position: relative; }
+  .pick input { position: absolute; opacity: 0; }
+  .pick span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border: 2.5px solid var(--ink); cursor: pointer; font: 600 16px var(--body); background: #fff; }
+  .pick input:checked + span { background: var(--ink); color: var(--acid); }
+  .pick input:focus-visible + span { outline: 3px solid var(--coral); outline-offset: 2px; }
+  .twof { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 520px) { .twof { grid-template-columns: 1fr; } }
+  .hint { font-size: 15px; color: var(--mut); margin: 0; }
+  .ok { background: var(--acid); border: 2.5px solid var(--ink); padding: 12px 16px; margin: 16px 0 0; }
+
+  footer { background: var(--blue); color: var(--paper); padding: 70px 0 140px; overflow: hidden; }
+  footer h2 { margin: 0; font: 400 clamp(72px, 15vw, 230px)/.82 var(--disp); text-transform: uppercase; }
+  footer h2 span { color: var(--acid); }
+  footer .btns { margin-top: 30px; }
+  .seo { max-width: 760px; margin-top: 56px; font-size: 15px; color: #c9cdf5; }
+  .seo a { color: var(--acid); }
+  .seo details { margin-top: 14px; border-top: 2px solid rgba(244,241,234,.25); padding-top: 12px; }
+  .seo summary { cursor: pointer; color: var(--paper); font-weight: 700; }
+  .seo blockquote { margin: 12px 0; padding: 12px 16px; border-left: 4px solid var(--acid); background: rgba(0,0,0,.18); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="kep" viewBox="0 0 240 200"><path d="M120 0l120 52-120 52L0 52z" fill="#101010"/><path d="M50 74v44q70 34 140 0V74l-70 30z" fill="#101010"/><path d="M120 6l104 46-104 46L16 52z" fill="none" stroke="#2c2c2c" stroke-width="3"/><circle cx="120" cy="52" r="8" fill="#e8ff3a"/><g class="tas"><path d="M120 52l92 30v74" stroke="#e8ff3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M202 154h20l-3 40h-14z" fill="#e8ff3a"/></g></symbol>
+</defs></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="sp" data-splash data-splash-ms="1700" role="dialog" aria-label="Davetiyeyi aç">
+  <div class="sp-yr" aria-hidden="true">2027</div>
+  <div class="sp-in">
+    <span class="mono">Mimarlık · Sınıf 2027</span>
+    <p class="sp-h"><span data-pv="nameA">İpek</span> mezun!</p>
+    <svg class="cap" viewBox="0 0 240 200" aria-hidden="true"><use href="#kep"/></svg>
+    <button class="toss" type="button" data-open>Kepi fırlat</button>
+    <label class="sp-opt"><input type="checkbox" data-open-music checked> Müzikle aç</label>
+  </div>
+</div>
+
+<button class="mbtn" type="button" data-music aria-pressed="false"><span class="dv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-music-label>Müziği aç</span></button>
+
+<main id="main">
+  <section class="hero">
+    <div class="flyers" aria-hidden="true">
+      <svg viewBox="0 0 240 200" style="left:8%;--dx:40px;--r:-200deg"><use href="#kep"/></svg>
+      <svg viewBox="0 0 240 200" style="left:30%;--dx:-30px;--r:260deg;animation-delay:-2.2s;width:60px"><use href="#kep"/></svg>
+      <svg viewBox="0 0 240 200" style="left:62%;--dx:50px;--r:-300deg;animation-delay:-4s;width:70px"><use href="#kep"/></svg>
+      <svg viewBox="0 0 240 200" style="left:84%;--dx:-60px;--r:220deg;animation-delay:-1.2s"><use href="#kep"/></svg>
+    </div>
+    <svg class="bigcap" viewBox="0 0 240 200" aria-hidden="true"><use href="#kep"/></svg>
+    <div class="wrap">
+      <div class="hero-top"><span class="mono">Mezuniyet töreni + parti</span><span class="mono"><span data-pv="date" data-pv-fmt="{DD}.{MM}.{YYYY}">25.06.2027</span> · <span data-pv="address">İzmir</span></span></div>
+      <h1><span class="l1" data-pv="nameA">İpek</span><span class="l2">mezun <span>oluyor</span></span></h1>
+      <div class="hero-row">
+        <p data-pv="message"><b>Beş yıl, sayısız jüri ve gece yarısı maketleri bitti.</b> Sabah kepimizi atıyoruz, akşam Kordon'da kutluyoruz. Sen de gel.</p>
+        <div class="stamp"><span><span data-pv="date" data-pv-fmt="{dddd}">Cuma</span><b data-pv="date" data-pv-fmt="{D}">25</b><span data-pv="date" data-pv-fmt="{MMMM}">Haziran</span></span></div>
+      </div>
+    </div>
+    <div class="tape" aria-hidden="true"><span>Mimarlık '27 ★ Kepler havaya ★ Jüri bitti ★ Diploma geldi ★ Kordon'da parti ★ Mimarlık '27 ★ Kepler havaya ★ Jüri bitti ★ Diploma geldi ★ Kordon'da parti ★</span><span>Mimarlık '27 ★ Kepler havaya ★ Jüri bitti ★ Diploma geldi ★ Kordon'da parti ★ Mimarlık '27 ★ Kepler havaya ★ Jüri bitti ★ Diploma geldi ★ Kordon'da parti ★</span></div>
+  </section>
+
+  <section class="s" aria-labelledby="h-say">
+    <div class="wrap">
+      <div class="sh"><h2 id="h-say">5 yılın özeti</h2><span class="mono">Tamamen dürüst rakamlar</span></div>
+      <div class="stats">
+        <div data-reveal><b>214</b><span>Pafta çizildi</span></div>
+        <div data-reveal style="--d:.08s"><b>38</b><span>Maket yapıldı</span></div>
+        <div data-reveal style="--d:.16s"><b>1.460</b><span>Kahve içildi</span></div>
+        <div data-reveal style="--d:.24s"><b>1</b><span>Diploma alındı</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-prog" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="h-prog">Program</h2><span class="mono" data-pv="date" data-pv-fmt="{D} {MMMM}, {dddd}">25 Haziran, Cuma</span></div>
+      <div class="evs">
+        <article class="ev" data-reveal>
+          <header><h3>Tören</h3><span class="mono">Sabah</span></header>
+          <ol>
+            <li><time>09.30</time><div><b>Kep ve cübbe</b><span>Aile fotoğrafı, fakülte önü</span></div></li>
+            <li><time>10.00</time><div><b>Mezuniyet töreni</b><span>İsim okuma ve kep atma</span></div></li>
+            <li><time>12.30</time><div><b>Aile yemeği</b><span>Yalnız yakın aile, Bornova'da</span></div></li>
+          </ol>
+          <div class="where">Kampüs Açıkhava Tiyatrosu · Bornova</div>
+        </article>
+        <article class="ev" data-reveal style="--d:.1s">
+          <header><h3>Parti</h3><span class="mono">Akşam</span></header>
+          <ol>
+            <li><time>20.30</time><div><b>Gün batımı</b><span>Teras, hafif atıştırmalık</span></div></li>
+            <li><time>21.30</time><div><b>Konuşma (kısa, söz)</b><span>Jüriye son bir teşekkür</span></div></li>
+            <li><time>22.00</time><div><b>DJ ve dans</b><span>Gece yarısına kadar</span></div></li>
+          </ol>
+          <div class="where"><span data-pv="venue">Kordon Teras</span> · <span data-pv="address">Alsancak</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-cd" style="padding-top:0">
+    <div class="wrap">
+      <div class="cdw" data-reveal>
+        <div><h2 id="h-cd">Kep<br>atmaya<br>kalan</h2><button class="again" type="button" id="again">Bir kep daha at</button></div>
+        <div>
+          <div class="cd" data-countdown><div><b data-cd="d">—</b><span>gün</span></div><div><b data-cd="h">—</b><span>saat</span></div><div><b data-cd="m">—</b><span>dk</span></div><div><b data-cd="s">—</b><span>sn</span></div></div>
+          <p data-cd-done hidden style="margin:16px 0 0;font:700 15px var(--mono);color:var(--acid)">Kepler atıldı. Gelen herkese teşekkürler!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-gal" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="h-gal">Kareler</h2><span class="mono">Dokun, büyüt</span></div>
+      <div class="gal" data-gallery>
+        <button class="g1" data-reveal data-full="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1600&q=72&auto=format" data-alt="Cübbeli mezunlar keplerini havaya atıyor" data-caption="Kepler havada" aria-label="Büyüt: kepler havada"><img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&h=700&fit=crop&q=65&auto=format" width="900" height="700" alt="Cübbeli mezunlar keplerini havaya atıyor" loading="lazy"><figcaption>Kepler havada</figcaption></button>
+        <button class="g2" data-reveal data-full="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?w=1600&q=72&auto=format" data-alt="Tarihi bina önünde kep atan mezunlar" data-caption="Fakülte önü" aria-label="Büyüt: fakülte önü"><img src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?w=900&h=400&fit=crop&q=65&auto=format" width="900" height="400" alt="Tarihi bina önünde kep atan mezunlar" loading="lazy"><figcaption>Fakülte önü</figcaption></button>
+        <button class="g3" data-reveal data-full="art/diploma.svg" data-alt="Kurdeleli diploma ve kep illüstrasyonu" data-caption="Bitti!" aria-label="Büyüt: diploma"><img src="art/diploma.svg" width="800" height="800" alt="Kurdeleli diploma ve kep illüstrasyonu" loading="lazy" style="object-position:50% 45%"><figcaption>Bitti!</figcaption></button>
+        <button class="g4" data-reveal data-full="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=1600&q=72&auto=format" data-alt="Büyük camlı, aydınlık bir kütüphane" data-caption="Kütüphane yılları" aria-label="Büyüt: kütüphane"><img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=600&h=500&fit=crop&q=65&auto=format" width="600" height="500" alt="Büyük camlı, aydınlık bir kütüphane" loading="lazy"><figcaption>Kütüphane yılları</figcaption></button>
+        <button class="g5" data-reveal data-full="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1600&q=72&auto=format" data-alt="Turkuaz zeminde renkli konfetiler" data-caption="Konfeti hazır" aria-label="Büyüt: konfeti"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=600&h=500&fit=crop&q=65&auto=format" width="600" height="500" alt="Turkuaz zeminde renkli konfetiler" loading="lazy"><figcaption>Konfeti hazır</figcaption></button>
+        <button class="g6" data-reveal data-full="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=72&auto=format" data-alt="Konser ışıkları altında konfeti yağmuru" data-caption="Parti modu" aria-label="Büyüt: parti"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=500&fit=crop&q=65&auto=format" width="600" height="500" alt="Işıklar altında konfeti yağmuru" loading="lazy"><figcaption>Parti modu</figcaption></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-not" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2 id="h-not">Bilmen gerekenler</h2></div>
+      <div class="notes">
+        <div data-reveal><span class="tag">Kıyafet</span><h3>Akşam beyaz</h3><p>Törende rahat şık; partide beyaz bir parça giy. Fotoğraflar için.</p></div>
+        <div data-reveal style="--d:.08s"><span class="tag">Hediye</span><h3>Gerek yok</h3><p>Gerçekten. İstersen portfolyoma bir yorum bırak, en güzel hediye o olur.</p></div>
+        <div data-reveal style="--d:.16s"><span class="tag">Ulaşım</span><h3>Metro + vapur</h3><p>Kampüse metro, Alsancak'a vapur. Akşam araç park yeri az.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-loc" style="padding-top:0">
+    <div class="wrap">
+      <div class="loc" data-reveal>
+        <div class="loc-t">
+          <span class="mono" style="color:var(--blue)">Parti mekânı</span>
+          <h3 id="h-loc" data-pv="venue">Kordon Teras</h3>
+          <p><span data-pv="address">Alsancak, Konak / İzmir</span>. Kordon boyu, deniz tarafı. Tören sabah Bornova kampüsündeki açıkhava tiyatrosunda.</p>
+          <div class="btns">
+            <a class="b b--fill" href="https://www.google.com/maps/search/?api=1&query=Alsancak%20Kordon%2C%20%C4%B0zmir" target="_blank" rel="noopener">Partiye yol</a>
+            <a class="b" href="https://www.google.com/maps/search/?api=1&query=Bornova%2C%20%C4%B0zmir" target="_blank" rel="noopener">Törene yol</a>
+          </div>
+        </div>
+        <div class="map"><iframe title="Parti mekânı haritası: Alsancak, İzmir" src="https://maps.google.com/maps?q=Alsancak%20Kordon%2C%20%C4%B0zmir&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="lcv" aria-labelledby="h-lcv" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <div class="card-h"><span class="mono">LCV · 18 Haziran'a kadar</span><h2 id="h-lcv">Geliyor musun?</h2></div>
+        <div class="card-f">
+          <form data-rsvp>
+            <div class="fld"><label for="ad">Adın soyadın</label><input id="ad" name="ad" type="text" required autocomplete="name" placeholder="Örn. Deniz Kara"></div>
+            <fieldset class="fld"><legend>Durum</legend>
+              <div class="pick"><label><input type="radio" name="katilim" value="Geliyorum" checked required><span>Geliyorum</span></label><label><input type="radio" name="katilim" value="Maalesef gelemiyorum"><span>Gelemiyorum</span></label></div>
+            </fieldset>
+            <fieldset class="fld" data-rsvp-count><legend>Hangisine?</legend>
+              <div class="pick"><label><input type="checkbox" name="etkinlik" value="Tören (10.00)"><span>Tören</span></label><label><input type="checkbox" name="etkinlik" value="Parti (20.30)" checked><span>Parti</span></label></div>
+            </fieldset>
+            <div class="twof">
+              <div class="fld" data-rsvp-count><label for="kisi">Kaç kişi?</label><input id="kisi" name="kisi" type="number" min="1" max="5" value="1" inputmode="numeric"></div>
+              <div class="fld"><label for="sarki">DJ'e şarkı isteğin</label><input id="sarki" name="sarki" type="text" placeholder="Şarkı / sanatçı" data-rsvp-extra="Şarkı isteği"></div>
+            </div>
+            <div class="fld"><label for="not">İpek'e bir not</label><textarea id="not" name="not" placeholder="Tebrikler mimar hanım…"></textarea></div>
+            <button class="b b--blue" type="submit" style="justify-self:start">WhatsApp ile gönder</button>
+            <p class="hint">Bu örnekte mesaj size gösterilir; gerçek davetiyede doğrudan mezuna gider.</p>
+          </form>
+          <p class="ok" data-rsvp-ok hidden>Süper! WhatsApp'ta “Gönder”e dokunman yeterli.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <h2>Görüşürüz<br><span>mezun!</span></h2>
+      <div class="btns">
+        <button class="b b--fill" type="button" data-ics>Takvime ekle</button>
+        <a class="b" data-gcal href="#">Google Takvim</a>
+        <button class="b" type="button" data-share>Paylaş</button>
+      </div>
+      <div class="seo">
+        <p>Bu sayfa <a href="/davetiye/">dijital davetiye</a> hizmetinin “Mezuniyet · Kep Atma” tema örneğidir; isimler ve mekânlar temsilidir. Üniversite, lise ya da yüksek lisans mezuniyet töreni ve mezuniyet partisi için iddialı tipografili, kep atma animasyonlu bir dijital davetiye. Okullar ve sınıf temsilcileri için toplu kullanım da mümkün. <a href="/davetiye/ornekler/">Diğer davetiye örnekleri</a> · <a href="/davetiye/ornekler/kurumsal-lansman/">etkinlik davetiyesi</a>.</p>
+        <details>
+          <summary>Mezuniyet davetiyesi metni örnekleri</summary>
+          <blockquote>“Beş yıl, sayısız jüri ve gece yarısı maketleri bitti. 25 Haziran'da kepimizi atıyoruz; akşam Kordon'da kutluyoruz. Sen de gel!”</blockquote>
+          <blockquote>“Kızımız İpek'in mezuniyet törenine ve ardından vereceğimiz yemeğe sizi de bekleriz. Arslan ailesi.”</blockquote>
+          <blockquote>“Sınıf 2027 mezun oluyor! Mezuniyet balomuz 25 Haziran Cuma akşamı. Katılımını formdan bildir.”</blockquote>
+        </details>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* kep yağmuru: açılışta ve "bir kep daha at" düğmesiyle */
+(function () {
+  var cv = document.getElementById("fx"), ctx = cv.getContext("2d"), parts = [], raf = null, d = window.devicePixelRatio || 1;
+  var cols = ["#e8ff3a", "#ff5a3c", "#f4f1ea", "#1b2cc1"];
+  function size() { cv.width = innerWidth * d; cv.height = innerHeight * d; }
+  size(); addEventListener("resize", size);
+  function burst(n, caps) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var W = cv.width, H = cv.height;
+    for (var i = 0; i < n; i++) {
+      var cap = i < caps;
+      parts.push({ cap: cap, x: W * (.2 + Math.random() * .6), y: H + 20 * d, vx: (Math.random() - .5) * 14 * d, vy: -(20 + Math.random() * 16) * d, s: (cap ? 26 + Math.random() * 18 : 6 + Math.random() * 7) * d, r: Math.random() * 6, vr: (Math.random() - .5) * (cap ? .25 : .4), c: cols[i % cols.length] });
+    }
+    if (!raf) loop();
+  }
+  function drawCap(p) {
+    var s = p.s;
+    ctx.fillStyle = "#101010"; ctx.beginPath(); ctx.moveTo(0, -s * .45); ctx.lineTo(s, 0); ctx.lineTo(0, s * .45); ctx.lineTo(-s, 0); ctx.closePath(); ctx.fill();
+    ctx.fillRect(-s * .55, s * .1, s * 1.1, s * .35);
+    ctx.strokeStyle = "#e8ff3a"; ctx.lineWidth = s * .08; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s * .8, s * .25); ctx.lineTo(s * .8, s * .75); ctx.stroke();
+  }
+  function loop() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(function (p) { return p.y < cv.height + 80 * d || p.vy < 0; });
+    parts.forEach(function (p) {
+      p.vy += .5 * d; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      if (p.cap) drawCap(p); else { ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); }
+      ctx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(loop) : (ctx.clearRect(0, 0, cv.width, cv.height), null);
+  }
+  addEventListener("dv:opening", function () { setTimeout(function () { burst(110, 14); }, 250); });
+  document.getElementById("again").addEventListener("click", function () { burst(90, 10); });
+})();
+</script>
+<script type="application/json" id="davet">{"slug":"mezuniyet","pv":{"a":"İpek","venue":"Kordon Teras"},"rsvpTo":"mezuna","theme":"Mezuniyet · Kep Atma","type":"mezuniyet","title":"İpek'in Mezuniyet Töreni ve Partisi","rsvpTitle":"İpek'in mezuniyeti","start":"2027-06-25T10:00:00+03:00","end":"2027-06-26T00:30:00+03:00","place":"Tören: Kampüs Açıkhava Tiyatrosu, Bornova · Parti: Kordon Teras, Alsancak / İzmir","desc":"İpek'in mezuniyeti. 10.00 tören (Bornova), 20.30 parti (Kordon Teras, Alsancak).","music":"enerji","shareText":"İpek mezun oluyor! Davetiye:"}</script>
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/davetiye/assets/demo.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+</body>
+</html>

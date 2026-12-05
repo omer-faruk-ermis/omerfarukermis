@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mevlüt Davetiyesi Örneği — Hayır Yemeği Davetiyesi</title>
+<meta name="description" content="Yeşil-altın, geometrik desenli mevlüt ve hayır yemeği davetiyesi örneği: sade açılış, program, geri sayım, cami konumu ve WhatsApp ile katılım bildirimi.">
+<link rel="canonical" href="https://www.omerfarukermis.com/davetiye/ornekler/mevlut/">
+<meta name="theme-color" content="#0f3b2e">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Dijital Davetiye · omerfarukermis.com">
+<meta property="og:title" content="Mevlüt ve Hayır Yemeği Davetiyesi Örneği">
+<meta property="og:description" content="Geometrik desenli, sakin ve saygılı bir dijital mevlüt davetiyesi. Program, cami konumu ve katılım bildirimi tek linkte.">
+<meta property="og:url" content="https://www.omerfarukermis.com/davetiye/ornekler/mevlut/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/davetiye-ornekler-mevlut.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="/davetiye/assets/demo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Mevlüt ve Hayır Yemeği Davetiyesi Örneği","url":"https://www.omerfarukermis.com/davetiye/ornekler/mevlut/","inLanguage":"tr","isPartOf":{"@type":"WebSite","name":"omerfarukermis.com","url":"https://www.omerfarukermis.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dijital Davetiye","item":"https://www.omerfarukermis.com/davetiye/"},{"@type":"ListItem","position":2,"name":"Örnekler","item":"https://www.omerfarukermis.com/davetiye/ornekler/"},{"@type":"ListItem","position":3,"name":"Mevlüt","item":"https://www.omerfarukermis.com/davetiye/ornekler/mevlut/"}]}
+]}
+</script>
+<style>
+  :root {
+    --green: #0f3b2e; --green-2: #164a3a; --em: #1f6b52; --gold: #c9a55a; --gold-2: #e7cf96; --ivory: #f6f1e4; --paper: #fbf8f0; --ink: #1b2a24; --mut: #5f6f66; --mut-d: #aec3b7;
+    --disp: "Marcellus", Georgia, serif; --body: "Crimson Pro", Georgia, serif; --ar: "Amiri", serif;
+    --dv-font: var(--body); --dv-bar-bg: rgba(15, 59, 46, .94); --dv-bar-accent: #e7cf96; --dv-bar-accent-ink: #0f3b2e; --dv-lb-bg: rgba(10, 36, 28, .95);
+    --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23c9a55a' stroke-opacity='.16' stroke-width='1.2'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Cpolygon points='40,14.5 65.5,40 40,65.5 14.5,40'/%3E%3Cpath d='M40 0v14.5M40 65.5V80M0 40h14.5M65.5 40H80'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--ivory); }
+  body { margin: 0; color: var(--ink); font: 400 20px/1.7 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; background: var(--ivory); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+  .lb { font: 500 14px/1.3 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--em); }
+  .ros { color: var(--gold); }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--gold); margin: 16px auto 0; }
+  .rule::before, .rule::after { content: ""; width: 80px; height: 1px; background: currentColor; opacity: .6; }
+  .rule svg { width: 18px; height: 18px; }
+
+  /* ---- açılış: kafes kapılar ---- */
+  .sp { position: fixed; inset: 0; z-index: 800; display: grid; place-items: center; text-align: center; overflow: hidden; color: var(--ivory); background: var(--green); transition: opacity .7s 1.1s, visibility 0s 1.8s; }
+  .pan { position: absolute; top: 0; bottom: 0; width: 50.2%; background: var(--tile) 0 0 / 80px 80px, linear-gradient(180deg, #123f31, var(--green)); transition: transform 1.4s cubic-bezier(.6,0,.2,1) .25s; }
+  .pan-l { left: 0; border-right: 1px solid rgba(201,165,90,.5); } .pan-r { right: 0; border-left: 1px solid rgba(201,165,90,.5); }
+  .sp-in { position: relative; z-index: 2; padding: 24px; display: grid; justify-items: center; transition: opacity .6s, transform 1s; }
+  .sp .ros { width: min(230px, 56vw); height: auto; }
+  .sp .ros g * { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 4.2s cubic-bezier(.4,0,.2,1) forwards; }
+  .sp .ros g *:nth-child(2) { animation-delay: .4s; } .sp .ros g *:nth-child(3) { animation-delay: .8s; } .sp .ros g *:nth-child(4) { animation-delay: 1.2s; } .sp .ros g *:nth-child(5) { animation-delay: 1.5s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .sp .ar { font: 400 clamp(26px, 5vw, 34px)/1.4 var(--ar); color: var(--gold-2); margin: 18px 0 4px; direction: rtl; }
+  .sp-t { font: 400 clamp(30px, 6vw, 46px)/1.15 var(--disp); margin: 6px 0 6px; }
+  .sp-s { font: italic 300 21px/1.4 var(--body); color: var(--mut-d); margin: 0 0 22px; }
+  .op { min-height: 52px; padding: 0 30px; border-radius: 4px; border: 1px solid var(--gold); background: transparent; color: var(--gold-2); font: 400 17px/1 var(--disp); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; transition: background .3s, color .3s; }
+  .op:hover { background: var(--gold); color: var(--green); }
+  .sp-opt { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 16px; color: var(--mut-d); }
+  .sp-opt input { accent-color: var(--gold); width: 17px; height: 17px; }
+  html.is-opening .pan-l { transform: translateX(-100%); } html.is-opening .pan-r { transform: translateX(100%); }
+  html.is-opening .sp-in { opacity: 0; transform: scale(1.06); }
+  html.is-opening .sp { background-color: transparent; }
+  html.is-opening .sp, html.is-open .sp { background: transparent; }
+  @media (prefers-reduced-motion: reduce) { .sp .ros g * { animation: none; stroke-dashoffset: 0; } }
+
+  .mbtn { position: fixed; top: 14px; right: 14px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 4px; border: 1px solid rgba(201,165,90,.6); background: rgba(15,59,46,.88); color: var(--gold-2); font: 400 14px/1 var(--body); letter-spacing: .06em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+  /* ---- hero ---- */
+  .hero { position: relative; background: var(--tile) 0 0 / 80px 80px, radial-gradient(900px 700px at 50% 30%, #17503e, var(--green) 70%); color: var(--ivory); padding: 100px 0 90px; overflow: hidden; text-align: center; }
+  .hero .ros.bg { position: absolute; width: min(860px, 150vw); left: 50%; top: 50%; translate: -50% -50%; opacity: .14; animation: turn 240s linear infinite; }
+  @keyframes turn { to { rotate: 360deg; } }
+  .arch { position: relative; max-width: 780px; margin: 0 auto; padding: clamp(60px, 9vw, 96px) clamp(22px, 5vw, 60px) 50px; }
+  .arch svg.frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .hero .ar { font: 400 clamp(30px, 5vw, 44px)/1.5 var(--ar); color: var(--gold-2); margin: 0; direction: rtl; }
+  .hero .ar-tr { font: italic 300 16px/1.4 var(--body); color: var(--mut-d); margin: 0 0 22px; }
+  h1 { margin: 0; font-weight: 400; }
+  h1 .lb { display: block; color: var(--gold); margin-bottom: 14px; }
+  h1 .t { display: block; font: 400 clamp(42px, 7vw, 78px)/1.04 var(--disp); }
+  h1 .t small { display: block; font-size: .5em; color: var(--gold-2); margin-top: 10px; }
+  .who { margin: 26px auto 0; font: 300 21px/1.55 var(--body); color: #dfe8e2; max-width: 34ch; }
+  .who b { font-weight: 500; color: var(--gold-2); }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 30px; border-top: 1px solid rgba(201,165,90,.4); border-bottom: 1px solid rgba(201,165,90,.4); }
+  .meta div { padding: 14px 12px; } .meta div + div { border-left: 1px solid rgba(201,165,90,.4); }
+  .meta small { display: block; font: 500 12px/1.3 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .meta b { font: 400 20px/1.3 var(--disp); display: block; }
+  @media (max-width: 640px) { .meta { grid-template-columns: 1fr; } .meta div + div { border-left: 0; border-top: 1px solid rgba(201,165,90,.3); } .meta div { padding: 10px; } .meta b { font-size: 19px; } }
+  @media (prefers-reduced-motion: reduce) { .hero .ros.bg { animation: none; } }
+
+  section.s { padding: clamp(68px, 9vw, 120px) 0; position: relative; }
+  .sh { text-align: center; margin-bottom: clamp(32px, 5vw, 54px); }
+  .sh h2 { margin: 10px 0 0; font: 400 clamp(34px, 4.6vw, 54px)/1.1 var(--disp); color: var(--green); }
+
+  .letter { max-width: 760px; margin: 0 auto; text-align: center; background: var(--paper); border: 1px solid rgba(201,165,90,.5); padding: clamp(30px, 5vw, 60px); position: relative; }
+  .letter::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(201,165,90,.35); pointer-events: none; }
+  .letter p { margin: 0 0 18px; font-size: 22px; line-height: 1.7; }
+  .letter .sig { margin: 26px 0 0; font: 400 20px/1.5 var(--disp); color: var(--green); }
+  .letter .sig small { display: block; font: italic 300 17px/1.5 var(--body); color: var(--mut); }
+  .letter .dua { font: italic 400 20px/1.5 var(--body); color: var(--em); margin: 0; }
+
+  .prog { list-style: none; margin: 0 auto; padding: 0; max-width: 780px; }
+  .prog li { display: grid; grid-template-columns: 110px 54px 1fr; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 1px solid rgba(31,107,82,.18); }
+  .prog li:last-child { border-bottom: 0; }
+  .prog time { font: 400 32px/1 var(--disp); color: var(--green); text-align: right; }
+  .prog .oct { width: 54px; height: 54px; color: var(--gold); }
+  .prog h3 { margin: 0; font: 600 22px/1.25 var(--body); color: var(--green); }
+  .prog p { margin: 2px 0 0; font-size: 18px; color: var(--mut); }
+  @media (max-width: 560px) { .prog li { grid-template-columns: 40px 1fr; gap: 4px 14px; } .prog .oct { width: 40px; height: 40px; grid-row: 1 / 3; } .prog time { text-align: left; font-size: 24px; grid-column: 2; } .prog li > div { grid-column: 2; } }
+
+  .band { background: var(--tile) 0 0 / 80px 80px, var(--green); color: var(--ivory); text-align: center; padding: clamp(56px, 8vw, 96px) 0; }
+  .band .lb { color: var(--gold); }
+  .band h2 { margin: 10px 0 30px; font: 400 clamp(32px, 4.4vw, 48px)/1.1 var(--disp); }
+  .cd { display: flex; justify-content: center; gap: clamp(8px, 2.6vw, 26px); flex-wrap: wrap; }
+  .cd div { width: clamp(76px, 15vw, 128px); aspect-ratio: 1; display: grid; place-content: center; background: rgba(15,59,46,.6); clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); position: relative; }
+  .cd div::before { content: ""; position: absolute; inset: 0; background: var(--gold); clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%, 0 29%, 2.5% 30%, 2.5% 70%, 30% 97.5%, 70% 97.5%, 97.5% 70%, 97.5% 30%, 70% 2.5%, 30% 2.5%, 2.5% 30%, 0 29%); opacity: .8; }
+  .cd b { font: 400 clamp(28px, 4.8vw, 48px)/1 var(--disp); color: var(--gold-2); font-variant-numeric: tabular-nums; }
+  .cd span { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--mut-d); margin-top: 4px; }
+
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .gal button { all: unset; cursor: zoom-in; position: relative; overflow: hidden; aspect-ratio: 4/5; border-radius: 999px 999px 4px 4px; border: 1px solid rgba(201,165,90,.6); padding: 6px; background: var(--paper); }
+  .gal button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 2px 2px; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .gal button:hover img { transform: scale(1.04); }
+  .gal figcaption { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 30px 12px 12px; text-align: center; font: italic 400 17px/1.3 var(--body); color: #fff; background: linear-gradient(transparent, rgba(10,36,28,.85)); }
+  @media (max-width: 640px) { .gal { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+  .notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid rgba(201,165,90,.45); background: var(--paper); }
+  .notes div { padding: 26px 22px; text-align: center; }
+  .notes div + div { border-left: 1px solid rgba(201,165,90,.35); }
+  .notes svg { width: 34px; height: 34px; color: var(--em); margin: 0 auto 8px; display: block; }
+  .notes h3 { margin: 0 0 6px; font: 400 22px/1.2 var(--disp); color: var(--green); }
+  .notes p { margin: 0; font-size: 17px; color: var(--mut); line-height: 1.55; }
+  @media (max-width: 900px) { .notes { grid-template-columns: 1fr 1fr; } .notes div:nth-child(3) { border-left: 0; } .notes div:nth-child(n+3) { border-top: 1px solid rgba(201,165,90,.35); } }
+  @media (max-width: 520px) { .notes { grid-template-columns: 1fr; } .notes div + div { border-left: 0; border-top: 1px solid rgba(201,165,90,.35); } }
+
+  .loc { display: grid; grid-template-columns: 1fr 1.25fr; border: 1px solid rgba(201,165,90,.5); background: var(--paper); }
+  .loc-t { padding: clamp(28px, 4vw, 50px); }
+  .loc-t h3 { margin: 10px 0 10px; font: 400 36px/1.1 var(--disp); color: var(--green); }
+  .loc-t p { margin: 0 0 22px; color: var(--mut); }
+  .map { min-height: 340px; border-left: 1px solid rgba(201,165,90,.5); }
+  .map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; filter: saturate(.6) sepia(.15) hue-rotate(40deg); }
+  @media (max-width: 800px) { .loc { grid-template-columns: 1fr; } .map { border-left: 0; border-top: 1px solid rgba(201,165,90,.5); } }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .b { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 4px; border: 1px solid var(--green); background: transparent; color: var(--green); font: 400 15px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
+  .b:hover { background: rgba(15,59,46,.07); }
+  .b--fill { background: var(--green); color: var(--gold-2); }
+  .b--fill:hover { background: var(--em); }
+
+  .card { max-width: 700px; margin: 0 auto; background: var(--paper); border: 1px solid rgba(201,165,90,.5); padding: clamp(28px, 5vw, 54px); position: relative; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: var(--tile) 0 0 / 40px 40px, var(--green); }
+  .card h2 { font: 400 clamp(32px, 4.6vw, 46px)/1.1 var(--disp); color: var(--green); margin: 10px 0 24px; }
+  form { display: grid; gap: 18px; }
+  .fld label, .fld legend { display: block; font: 500 14px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--em); margin-bottom: 6px; padding: 0; }
+  .fld input[type=text], .fld input[type=number], .fld select, .fld textarea { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 4px; border: 1px solid rgba(15,59,46,.3); background: #fff; font: 400 19px var(--body); color: var(--ink); }
+  .fld textarea { min-height: 96px; resize: vertical; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { outline: none; border-color: var(--em); box-shadow: 0 0 0 3px rgba(31,107,82,.15); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .pick { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pick label { position: relative; }
+  .pick input { position: absolute; opacity: 0; }
+  .pick span { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 4px; border: 1px solid rgba(15,59,46,.35); cursor: pointer; font-size: 18px; background: #fff; }
+  .pick input:checked + span { background: var(--green); border-color: var(--green); color: var(--gold-2); }
+  .pick input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+  .hint { font-size: 16px; color: var(--mut); margin: 0; font-style: italic; }
+  .ok { background: rgba(31,107,82,.08); padding: 14px 16px; margin: 16px 0 0; }
+
+  footer { text-align: center; padding: 60px 0 130px; }
+  footer .ros { width: 110px; height: 110px; margin: 0 auto 14px; display: block; }
+  footer h2 { margin: 0 0 6px; font: 400 clamp(34px, 5vw, 56px)/1.1 var(--disp); color: var(--green); }
+  footer .s2 { font: italic 300 21px/1.5 var(--body); color: var(--mut); margin: 0 0 26px; }
+  footer .btns { justify-content: center; }
+  .seo { max-width: 700px; margin: 56px auto 0; font-size: 17px; color: var(--mut); text-align: left; }
+  .seo details { margin-top: 14px; border-top: 1px solid rgba(201,165,90,.5); padding-top: 12px; }
+  .seo summary { cursor: pointer; color: var(--green); font-weight: 600; }
+  .seo blockquote { margin: 12px 0; padding: 12px 16px; background: var(--paper); border-left: 3px solid var(--gold); font-style: italic; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ros" viewBox="0 0 300 300"><g id="rosg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></g></symbol>
+  <symbol id="oct" viewBox="0 0 54 54"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="12" y="12" width="30" height="30"/><polygon points="27,5.8 48.2,27 27,48.2 5.8,27"/><circle cx="27" cy="27" r="4" fill="currentColor"/></g></symbol>
+</defs></svg>
+
+<div class="sp" data-splash data-splash-ms="1700" role="dialog" aria-label="Daveti aç">
+  <div class="pan pan-l"></div><div class="pan pan-r"></div>
+  <div class="sp-in">
+    <svg class="ros" viewBox="0 0 300 300" aria-hidden="true"><use href="#ros"/></svg>
+    <p class="ar" lang="ar">بسم الله الرحمن الرحيم</p>
+    <p class="sp-t">Mevlid-i Şerif'e davetlisiniz</p>
+    <p class="sp-s">Aydın ailesi · <span data-pv="date">6 Haziran 2027</span></p>
+    <button class="op" type="button" data-open>Daveti aç</button>
+    <label class="sp-opt"><input type="checkbox" data-open-music> Sakin bir ambiyansla aç</label>
+  </div>
+</div>
+
+<button class="mbtn" type="button" data-music aria-pressed="false" data-label-off="Ambiyans" data-label-on="Ambiyansı kapat"><span class="dv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-music-label>Ambiyans</span></button>
+
+<main id="main">
+  <section class="hero">
+    <svg class="ros bg" viewBox="0 0 300 300" aria-hidden="true"><use href="#ros"/></svg>
+    <div class="arch" data-reveal>
+      <svg class="frame" viewBox="0 0 640 720" preserveAspectRatio="none" aria-hidden="true"><path d="M8 716V250C8 120 170 40 320 6 470 40 632 120 632 250v466z" fill="rgba(10,40,31,.55)" stroke="#c9a55a" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path d="M22 704V256C22 136 176 60 320 24 464 60 618 136 618 256v448z" fill="none" stroke="#c9a55a" stroke-opacity=".45" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      <div style="position:relative">
+        <p class="ar" lang="ar">بسم الله الرحمن الرحيم</p>
+        <p class="ar-tr">Rahmân ve Rahîm olan Allah'ın adıyla</p>
+        <h1><span class="lb">Mevlüt davetiyesi</span><span class="t">Mevlid-i Şerif<small>ve hayır yemeği</small></span></h1>
+        <p class="who">Kıymetli babamız <b>merhum <span data-pv="nameA">Hüseyin Aydın</span></b><span data-pv="nameA" data-pv-fmt="{a:gsuf}">'ın</span> vefatının birinci yılında, ruhuna ithafen</p>
+        <div class="meta"><div><small>Tarih</small><b data-pv="date" data-pv-fmt="{D} {MMMM} {YYYY}, {dddd}">6 Haziran 2027, Pazar</b></div><div><small>Saat</small><b data-pv="time" data-pv-fmt="Saat {HH}.{mm}">Öğle namazından sonra</b></div><div><small>Yer</small><b><span data-pv="venue">Gülbahçe Camii</span> · <span data-pv="address">Talas</span></b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-davet">
+    <div class="wrap">
+      <div class="letter" data-reveal>
+        <span class="lb">Davet</span>
+        <h2 id="h-davet" class="sr-only">Davet metni</h2>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 54 54"><use href="#oct"/></svg></div>
+        <p style="margin-top:22px" data-pv="message">Kıymetli babamız merhum Hüseyin Aydın'ı aramızdan ayrılışının birinci yılında rahmetle anıyoruz. Ruhuna ithafen okutacağımız Mevlid-i Şerif'e ve ardından verilecek hayır yemeğine teşriflerinizi rica ederiz.</p>
+        <p class="dua">Mekânı cennet olsun.</p>
+        <p class="sig">Aydın ailesi<small>Hatice Aydın ve çocukları Murat, Elif, Kemal</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-prog" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="lb">6 Haziran, Pazar</span><h2 id="h-prog">Program</h2><div class="rule" aria-hidden="true"><svg viewBox="0 0 54 54"><use href="#oct"/></svg></div></div>
+      <ol class="prog">
+        <li data-reveal><time>13.10</time><svg class="oct" aria-hidden="true"><use href="#oct"/></svg><div><h3>Öğle namazı</h3><p>Cemaatle kılınacak</p></div></li>
+        <li data-reveal><time>13.40</time><svg class="oct" aria-hidden="true"><use href="#oct"/></svg><div><h3>Kur'an-ı Kerim tilaveti</h3><p>Yâsin-i Şerif ve aşr-ı şerif</p></div></li>
+        <li data-reveal><time>14.00</time><svg class="oct" aria-hidden="true"><use href="#oct"/></svg><div><h3>Mevlid-i Şerif</h3><p>Süleyman Çelebi'nin Vesîletü'n-Necât'ı, mevlidhan hafızlarımızdan</p></div></li>
+        <li data-reveal><time>15.00</time><svg class="oct" aria-hidden="true"><use href="#oct"/></svg><div><h3>Dua, gülsuyu ve şeker ikramı</h3><p>Mevlidin sonunda</p></div></li>
+        <li data-reveal><time>15.15</time><svg class="oct" aria-hidden="true"><use href="#oct"/></svg><div><h3>Hayır yemeği</h3><p>Cami bahçesinde: etli pilav, nohut, ayran ve zerde</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-cd">
+    <div class="wrap">
+      <span class="lb">Geri sayım</span>
+      <h2 id="h-cd">Mevlide kalan süre</h2>
+      <div class="cd" data-countdown data-reveal>
+        <div><b data-cd="d">—</b><span>gün</span></div><div><b data-cd="h">—</b><span>saat</span></div><div><b data-cd="m">—</b><span>dakika</span></div><div><b data-cd="s">—</b><span>saniye</span></div>
+      </div>
+      <p data-cd-done hidden style="margin:24px 0 0;font:italic 300 22px var(--body);color:var(--gold-2)">Mevlidimiz okundu. Katılan ve dua eden herkese teşekkür ederiz.</p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-gal">
+    <div class="wrap">
+      <div class="sh"><span class="lb">Hazırlık</span><h2 id="h-gal">Sofra ve dua</h2></div>
+      <div class="gal" data-gallery>
+        <button data-reveal data-full="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=1600&q=72&auto=format" data-alt="Gün batımında kubbeleri ve minareleriyle bir cami" data-caption="İkindi vakti" aria-label="Büyüt: cami"><img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=640&h=800&fit=crop&q=65&auto=format" width="640" height="800" alt="Kubbeleri ve minareleriyle bir cami" loading="lazy"><figcaption>İkindi vakti</figcaption></button>
+        <button data-reveal style="--d:.08s" data-full="art/kandil.svg" data-alt="Yeşil camlı, altın işlemeli kandil illüstrasyonu" data-caption="Kandil" aria-label="Büyüt: kandil"><img src="art/kandil.svg" width="800" height="800" alt="Yeşil camlı, altın işlemeli kandil illüstrasyonu" loading="lazy"><figcaption>Kandil</figcaption></button>
+        <button data-reveal style="--d:.16s" data-full="art/gulsuyu.svg" data-alt="Gülabdan, şeker tabağı ve gül illüstrasyonu" data-caption="Gülsuyu ve şeker" aria-label="Büyüt: gülsuyu ve şeker"><img src="art/gulsuyu.svg" width="800" height="800" alt="Gülabdan, şeker tabağı ve gül illüstrasyonu" loading="lazy"><figcaption>Gülsuyu ve şeker</figcaption></button>
+        <button data-reveal data-full="art/desen.svg" data-alt="Yeşil zemin üzerinde altın geometrik yıldız deseni" data-caption="Geometrik desen" aria-label="Büyüt: geometrik desen"><img src="art/desen.svg" width="800" height="800" alt="Altın geometrik yıldız deseni" loading="lazy"><figcaption>Geometrik desen</figcaption></button>
+        <button data-reveal style="--d:.08s" data-full="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=1600&q=72&auto=format" data-alt="Kâsede demlenmiş çay ve baharatlar" data-caption="Çay ikramı" aria-label="Büyüt: çay ikramı"><img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=640&h=800&fit=crop&q=65&auto=format" width="640" height="800" alt="Kâsede demlenmiş çay" loading="lazy"><figcaption>Çay ikramı</figcaption></button>
+        <button data-reveal style="--d:.16s" data-full="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=1600&q=72&auto=format" data-alt="Akşam ışığında cami kubbeleri ve minareler" data-caption="Akşam ezanı" aria-label="Büyüt: akşam ezanı"><img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=640&h=800&fit=crop&q=65&auto=format" width="640" height="800" alt="Akşam ışığında cami kubbeleri" loading="lazy"><figcaption>Akşam ezanı</figcaption></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-not" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="lb">Bilgi</span><h2 id="h-not">Gelmeden önce</h2></div>
+      <div class="notes">
+        <div data-reveal><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 7 3 7 8v9H5v-9c0-5 3-8 7-8Zm-4 9h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><h3>Başörtüsü</h3><p>Hanım misafirlerimiz için girişte başörtüsü bulunur.</p></div>
+        <div data-reveal style="--d:.08s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><h3>Hanımlar mahfili</h3><p>Üst katta, asansörle de çıkılabilir.</p></div>
+        <div data-reveal style="--d:.16s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7.5" cy="17.5" r="1.5" fill="currentColor"/><circle cx="16.5" cy="17.5" r="1.5" fill="currentColor"/></svg><h3>Ulaşım</h3><p>Cami otoparkı küçük; Talas tramvay durağı 4 dakika.</p></div>
+        <div data-reveal style="--d:.24s"><svg viewBox="0 0 54 54" aria-hidden="true"><use href="#oct"/></svg><h3>Çocuklar</h3><p>Minik misafirlere mevlit şekeri ve lokum hazır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-loc" style="padding-top:0">
+    <div class="wrap">
+      <div class="loc" data-reveal>
+        <div class="loc-t">
+          <span class="lb">Yer</span>
+          <h3 id="h-loc" data-pv="venue">Gülbahçe Camii</h3>
+          <p><span data-pv="address">Talas / Kayseri</span>. Hayır yemeği caminin bahçesinde, gölgelik altında verilecek; hava yağışlı olursa alt kattaki salonda.</p>
+          <div class="btns">
+            <a class="b b--fill" href="https://www.google.com/maps/search/?api=1&query=Talas%2C%20Kayseri" target="_blank" rel="noopener">Yol tarifi</a>
+            <a class="b" href="https://maps.apple.com/?q=Talas%2C%20Kayseri" target="_blank" rel="noopener">Apple Haritalar</a>
+          </div>
+        </div>
+        <div class="map"><iframe title="Konum haritası: Talas, Kayseri" src="https://maps.google.com/maps?q=Talas%2C%20Kayseri&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="lcv" aria-labelledby="h-lcv" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <span class="lb">Katılım bildirimi</span>
+        <h2 id="h-lcv">Yemek için sayımızı bilelim</h2>
+        <form data-rsvp>
+          <div class="fld"><label for="ad">Adınız soyadınız</label><input id="ad" name="ad" type="text" required autocomplete="name" placeholder="Örn. Ali Yılmaz"></div>
+          <fieldset class="fld"><legend>Katılım</legend>
+            <div class="pick"><label><input type="radio" name="katilim" value="Geleceğim" checked required><span>Geleceğim</span></label><label><input type="radio" name="katilim" value="Maalesef katılamayacağım"><span>Katılamayacağım</span></label></div>
+          </fieldset>
+          <div class="two" data-rsvp-count>
+            <div class="fld"><label for="kisi">Kişi sayısı</label><input id="kisi" name="kisi" type="number" min="1" max="12" value="2" inputmode="numeric"></div>
+            <div class="fld"><label for="yemek">Yemeğe kalacak mısınız?</label><select id="yemek" name="yemek" data-rsvp-extra="Yemek"><option>Evet, kalacağız</option><option>Yalnız mevlide katılacağız</option></select></div>
+          </div>
+          <div class="fld"><label for="not">Dua ve notunuz</label><textarea id="not" name="not" placeholder="Allah rahmet eylesin…"></textarea></div>
+          <button class="b b--fill" type="submit" style="justify-self:start">WhatsApp ile bildir</button>
+          <p class="hint">Bu örnekte mesaj size gösterilir; gerçek davetiyede doğrudan aileye gider.</p>
+        </form>
+        <p class="ok" data-rsvp-ok hidden>Teşekkür ederiz. WhatsApp penceresinde “Gönder”e dokunmanız yeterli.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <svg class="ros" viewBox="0 0 300 300" aria-hidden="true"><use href="#ros"/></svg>
+      <h2>Dualarınızı bekleriz</h2>
+      <p class="s2">Aydın ailesi</p>
+      <div class="btns">
+        <button class="b b--fill" type="button" data-ics>Takvime ekle</button>
+        <a class="b" data-gcal href="#">Google Takvim</a>
+        <a class="b" data-share-wa href="#">WhatsApp'ta paylaş</a>
+      </div>
+      <div class="seo">
+        <p>Bu sayfa <a href="/davetiye/">dijital davetiye</a> hizmetinin “Mevlüt · Yeşil ve Altın” tema örneğidir; isimler ve cami temsilidir. Vefat yıl dönümü, kırk ve elli ikinci gece, yeni ev, doğum, hacı dönüşü ya da hatim duası için okutulan mevlütlere uygun, sade ve geometrik desenli bir dijital mevlüt davetiyesi. Müzik varsayılan olarak kapalıdır. <a href="/davetiye/ornekler/">Diğer davetiye örnekleri</a> · <a href="/davetiye/ornekler/sunnet-dugunu/">sünnet davetiyesi</a>.</p>
+        <details>
+          <summary>Mevlüt davetiyesi metni örnekleri</summary>
+          <blockquote>“Kıymetli babamız merhum Hüseyin Aydın'ın vefatının birinci yılında ruhuna ithafen okutacağımız Mevlid-i Şerif'e ve ardından verilecek hayır yemeğine teşriflerinizi rica ederiz.”</blockquote>
+          <blockquote>“Yeni evimizin hayırlı olması için okutacağımız Mevlid-i Şerif'e ve akabinde verilecek yemeğe sizleri de bekleriz.”</blockquote>
+          <blockquote>“Rabbimizin bize lütfettiği evladımız için şükür mevlidi okutuyoruz. Duanızı ve teşrifinizi rica ederiz.”</blockquote>
+        </details>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* geometrik gül (sekiz kollu yıldız düzeni): tek tanım, her yerde <use> */
+(function () {
+  var g = document.getElementById("rosg"); if (!g) return;
+  function star(cx, cy, R, r, n, rot) { var a = []; for (var i = 0; i < 2 * n; i++) { var ang = (rot || 0) + Math.PI * i / n, rr = i % 2 ? r : R; a.push((cx + rr * Math.sin(ang)).toFixed(1) + "," + (cy - rr * Math.cos(ang)).toFixed(1)); } return a.join(" "); }
+  var h = '<circle cx="150" cy="150" r="146"/>';
+  h += '<polygon points="' + star(150, 150, 140, 106, 16) + '"/>';
+  h += '<polygon points="' + star(150, 150, 104, 70, 8, Math.PI / 8) + '"/>';
+  h += '<polygon points="' + star(150, 150, 64, 46, 8) + '"/>';
+  h += '<polygon points="' + star(150, 150, 34, 25, 8, Math.PI / 8) + '" fill="currentColor" fill-opacity=".35"/>';
+  g.innerHTML = h;
+})();
+</script>
+<script type="application/json" id="davet">{"slug":"mevlut","pv":{"a":"Hüseyin Aydın","sur":"Aydın","venue":"Gülbahçe Camii"},"rsvpTo":"aileye","theme":"Mevlüt · Yeşil ve Altın","type":"mevlüt / hayır yemeği","title":"Mevlid-i Şerif ve Hayır Yemeği — Aydın Ailesi","rsvpTitle":"merhum Hüseyin Aydın için okutulacak mevlit","start":"2027-06-06T13:40:00+03:00","end":"2027-06-06T16:30:00+03:00","place":"Gülbahçe Camii, Talas / Kayseri","desc":"Merhum Hüseyin Aydın'ın vefatının 1. yılında Mevlid-i Şerif. 13.40 tilavet, 14.00 mevlit, 15.15 hayır yemeği.","music":"huzur","shareText":"Aydın ailesinin mevlüt davetiyesi:"}</script>
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/davetiye/assets/demo.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+</body>
+</html>

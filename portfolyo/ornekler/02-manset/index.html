@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ömer Faruk Ermiş · Manşet (tasarım örneği 02)</title>
+<meta name="description" content="ERMİŞ gazetesi, tek sayı: Ankara'da CRM ve yapay zekâ servisleri geliştiren yazılımcı Ömer Faruk Ermiş'in işleri, hizmetleri ve içerikleri.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#E8E6E1">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="ERMİŞ · Tek sayı">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Anton&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ömer Faruk Ermiş","jobTitle":"Yazılımcı","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"email":"mailto:omerfarukermis171@gmail.com","url":"https://www.omerfarukermis.com/","sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]}</script>
+<style>
+:root{--paper:#E8E6E1;--ink:#000;--red:#D0021B;--half:#9A9A9A;--soft:#3b3b3b;
+  --masthead:"Old Standard TT",Georgia,serif;--body:"Newsreader",Georgia,serif;--anton:"Anton",Impact,sans-serif}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:#cfccc5;color:var(--ink);font:400 18px/1.5 var(--body);font-variation-settings:"opsz" 12;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#000;color:#fff;padding:8px;z-index:9}
+.sheet{position:relative;max-width:1320px;margin:0 auto;background:var(--paper);padding:22px 40px 40px;
+  background-image:linear-gradient(90deg,transparent calc(50% - 30px),rgba(0,0,0,.045) 50%,transparent calc(50% + 30px)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 20px 50px -30px rgba(0,0,0,.5)}
+
+/* ink printing open: grey proof -> black -> red */
+@media (prefers-reduced-motion:no-preference){
+  .js .sheet{animation:proof .9s cubic-bezier(.5,0,.2,1) both}
+  @keyframes proof{from{filter:grayscale(1) contrast(.35) brightness(1.25)}to{filter:none}}
+  .js .red-ink{animation:redink .5s .75s cubic-bezier(.6,0,.2,1) both}
+  @keyframes redink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
+
+/* künye */
+.kunye{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;font:400 14px/1.3 var(--masthead);padding-bottom:6px}
+.kunye .r{text-align:right}
+.mast{font:700 clamp(68px,13.5vw,196px)/.86 var(--masthead);letter-spacing:-.02em;text-align:center;margin:.22em 0 .14em}
+.mast a{text-decoration:none}
+.strip{background:var(--red);color:#fff;display:flex;justify-content:space-between;gap:16px;padding:6px 14px;font:700 15px/1.2 var(--masthead);letter-spacing:.02em}
+.rule2{border:0;border-top:3px solid #000;border-bottom:1px solid #000;height:5px;margin:4px 0 0}
+
+/* son dakika */
+.flash{display:flex;align-items:stretch;border-bottom:1px solid #000;margin-top:10px;overflow:hidden}
+.flash b{flex:none;background:#000;color:#fff;font:400 16px/1 var(--anton);letter-spacing:.04em;padding:10px 12px;display:flex;align-items:center;z-index:1}
+.ticker{overflow:hidden;flex:1;position:relative}
+.ticker ul{display:flex;gap:48px;list-style:none;margin:0;padding:9px 0 9px 24px;white-space:nowrap;width:max-content;font:600 16px/1.2 var(--body)}
+.ticker li::before{content:"■ ";color:var(--red)}
+@media (prefers-reduced-motion:no-preference){
+  .ticker ul{animation:tick 38s linear infinite}
+  .flash:hover .ticker ul,.flash:focus-within .ticker ul{animation-play-state:paused}
+  @keyframes tick{to{transform:translateX(-50%)}}
+}
+
+/* front page */
+.front{display:grid;grid-template-columns:repeat(12,1fr);gap:0 28px;margin-top:22px}
+.sur{grid-column:1/-1;font:italic 400 clamp(19px,1.9vw,26px)/1.25 var(--masthead);text-align:center;max-width:62ch;margin:0 auto 10px}
+h1.manset{grid-column:1/-1;margin:0;font:400 clamp(72px,14.8vw,232px)/.84 var(--anton);letter-spacing:-.01em;text-transform:uppercase;text-align:center}
+.front-l{grid-column:1/8}
+.spot{font:500 clamp(24px,2.6vw,38px)/1.16 var(--body);font-variation-settings:"opsz" 60;margin:22px 0 0;letter-spacing:-.01em}
+.spot-by{font:400 15px var(--masthead);margin-top:14px}
+.spot-by strong{font-weight:700}
+.photo{grid-column:8/13;margin:22px 0 0}
+.photo .frame{position:relative;aspect-ratio:4/5;background:#d6d3cc;border:1px solid #000;overflow:hidden}
+.photo canvas,.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo figcaption{font:italic 400 14px/1.35 var(--body);margin-top:6px}
+.lead-art{columns:2;column-gap:28px;column-rule:1px solid rgba(0,0,0,.35);margin-top:26px;font-size:17.5px;line-height:1.52;hyphens:auto}
+.lead-art h2{column-span:all;font:700 26px/1.1 var(--masthead);margin:0 0 10px;padding-top:12px;border-top:2px solid #000}
+.lead-art p{margin:0 0 .7em;text-wrap:pretty}
+.lead-art p:first-of-type::first-letter{float:left;font:700 64px/.82 var(--masthead);padding:6px 8px 0 0;color:var(--red)}
+.lead-art .cont{font-style:italic}
+
+/* section header */
+.sect{margin-top:46px;display:flex;align-items:baseline;gap:16px;border-top:6px solid #000;padding-top:8px}
+.sect h2{margin:0;font:700 clamp(26px,3vw,40px)/1 var(--masthead)}
+.sect span{font:italic 400 16px var(--masthead);margin-left:auto}
+
+/* news grid */
+.news{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:14px}
+.news article{padding:4px 18px 18px;border-left:1px solid rgba(0,0,0,.3)}
+.news article:first-child{border-left:0;padding-left:0}
+.news .main{grid-column:span 3;grid-row:span 2;padding-right:28px}
+.news .side{grid-column:span 2}
+.news .row3{grid-column:span 5;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #000;margin-top:4px;padding:0}
+.news .row3 article{border-left:1px solid rgba(0,0,0,.3)}
+.news .row3 article:first-child{border-left:0;padding-left:0}
+.kicker{font:700 13px/1 var(--masthead);color:var(--red);letter-spacing:.06em;text-transform:uppercase;display:block;margin:12px 0 10px}
+.news h3{margin:0 0 8px;font:700 22px/1.08 var(--masthead)}
+.news .main h3{font:400 clamp(38px,4.4vw,62px)/1.13 var(--anton);text-transform:uppercase;letter-spacing:.005em}
+.news .side h3{font-size:26px}
+.news p{margin:0 0 8px;font-size:16.5px;line-height:1.48}
+.news .main p{font-size:18px;columns:2;column-gap:24px}
+.news .tech{font:italic 400 14.5px var(--body);color:var(--soft)}
+.news a.more{font:700 15px var(--masthead);display:inline-block;padding:8px 0;text-underline-offset:3px}
+.boxquote{font:italic 400 24px/1.2 var(--masthead);border-top:1px solid #000;border-bottom:1px solid #000;padding:12px 0;margin:14px 0}
+
+/* lower: ilanlar + dizi + bulmaca */
+.lower{display:grid;grid-template-columns:5fr 4fr 3fr;gap:28px;margin-top:10px}
+.ilan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ilan{border:1px dashed #000;padding:12px 14px;font-size:15.5px;line-height:1.38;position:relative;background:rgba(255,255,255,.18)}
+.ilan:nth-child(1){border:3px double #000}
+.ilan b{font:400 22px/1 var(--anton);letter-spacing:.02em;display:block;margin-bottom:6px;text-transform:uppercase}
+.ilan a{font-weight:700;display:inline-block;padding:6px 0 0}
+.ilan .scissor{position:absolute;top:-11px;right:10px;background:var(--paper);font-size:15px;padding:0 4px}
+.dizi{list-style:none;margin:14px 0 0;padding:0}
+.dizi li{border-bottom:1px solid rgba(0,0,0,.35);padding:10px 0}
+.dizi a{text-decoration:none;display:block}
+.dizi b{font:700 20px/1.1 var(--masthead)}
+.dizi small{display:block;font:italic 400 15px var(--body);margin-top:2px}
+.dizi a:hover b{text-decoration:underline}
+.years{font:400 92px/.8 var(--anton);margin:16px 0 4px}
+.bulmaca{margin-top:14px;border:2px solid #000;padding:12px}
+.grid-cw{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border:1.5px solid #000;max-width:260px;margin:4px 0 12px}
+.grid-cw span{aspect-ratio:1;border:.5px solid #000;font:700 15px/1 var(--masthead);display:grid;place-items:center;position:relative;text-transform:uppercase}
+.grid-cw span.x{background:#000}
+.grid-cw span i{position:absolute;top:1px;left:2px;font:400 8px var(--body);font-style:normal}
+.clues{font-size:15px;line-height:1.4;margin:0;padding-left:18px}
+.clues li{margin-bottom:4px}
+.reveal-btn{font:700 15px var(--masthead);background:#000;color:#fff;border:0;padding:10px 14px;min-height:44px;cursor:pointer;margin-top:6px}
+.cw-hide .grid-cw span:not(.x) b{visibility:hidden}
+
+/* okur hattı */
+.okur{margin-top:46px;display:grid;grid-template-columns:2fr 3fr;gap:32px;border-top:6px solid #000;padding-top:16px;align-items:start}
+.okur h2{font:400 clamp(56px,8vw,120px)/.86 var(--anton);text-transform:uppercase;margin:0}
+.okur p{font-size:19px;max-width:52ch;margin:0 0 16px}
+.lines{display:grid;gap:10px}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid #000;padding:10px 0;text-decoration:none;min-height:44px;flex-wrap:wrap}
+.line b{font:700 clamp(20px,2.2vw,28px)/1.1 var(--masthead)}
+.line span{font:italic 400 16px var(--body)}
+.line.wa{background:var(--red);color:#fff;border:0;padding:16px 16px}
+.line.wa:hover{background:#000}
+.line:not(.wa):hover b{text-decoration:underline}
+.colophon{margin-top:30px;border-top:1px solid #000;padding-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:400 13.5px var(--masthead)}
+
+.chip{position:fixed;right:12px;bottom:12px;z-index:20;background:#000;color:var(--paper);font:700 13px var(--masthead);padding:8px 12px;text-decoration:none;border:1px solid var(--paper)}
+.chip:hover{background:var(--red)}
+
+@media (max-width:1000px){
+  .news{grid-template-columns:1fr 1fr}
+  .news .main,.news .row3{grid-column:1/-1}
+  .news .main{padding-right:0}
+  .news .side{grid-column:span 1}
+  .news .side:nth-of-type(2){padding-left:0;border-left:0}
+  .lower{grid-template-columns:1fr 1fr}
+  .lower>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .sheet{padding:14px 16px 30px}
+  .kunye{grid-template-columns:1fr 1fr;font-size:12.5px}
+  .kunye .c{display:none}
+  .strip{font-size:12.5px;flex-direction:column;gap:2px;text-align:center}
+  .front{display:block}
+  .photo{margin-top:20px}
+  .lead-art{columns:1}
+  .news{display:block}
+  .news article,.news .row3 article{border-left:0;padding:4px 0 16px;border-bottom:1px solid rgba(0,0,0,.3)}
+  .news .row3{display:block}
+  .news .main p{columns:1}
+  .lower{display:block}
+  .lower>div{margin-top:30px}
+  .ilan-grid{grid-template-columns:1fr}
+  .okur{grid-template-columns:1fr}
+  .chip{font-size:11.5px;padding:6px 9px;right:8px;bottom:8px}
+  h1.manset{font-size:clamp(52px,17.2vw,120px)}
+  .mast{font-size:clamp(72px,27vw,140px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="sheet">
+  <header>
+    <div class="kunye"><span>6 Kasım 2026, Cuma · Ankara</span><span class="c">Sayı 1 · Tek baskı</span><span class="r">Fiyatı: Ücretsiz</span></div>
+    <hr class="rule2">
+    <p class="mast"><a href="#main" aria-label="ERMİŞ, ana sayfa">ERMİŞ</a></p>
+    <div class="strip red-ink"><span>Yazılım, yapay zekâ ve içerik üzerine tek kişilik gazete</span><span>Yazı işleri: Ömer Faruk Ermiş</span></div>
+    <div class="flash" aria-label="Son dakika">
+      <b>SON DAKİKA</b>
+      <div class="ticker"><ul>
+        <li>Dijital davetiye siparişleri açık: 48 saatte taslak</li>
+        <li>Yapay zekâ eğitimleri için kayıtlar başladı</li>
+        <li>Ücretsiz araçlar sitesine yeni PDF ve görsel araçları eklendi</li>
+        <li>SMS API vaka çalışması yayında: sağlayıcı değişse kod değişmiyor</li>
+        <li>CRM ve yapay zekâ servisi vaka çalışması yayında</li>
+        <li aria-hidden="true">Dijital davetiye siparişleri açık: 48 saatte taslak</li>
+        <li aria-hidden="true">Yapay zekâ eğitimleri için kayıtlar başladı</li>
+        <li aria-hidden="true">Ücretsiz araçlar sitesine yeni PDF ve görsel araçları eklendi</li>
+        <li aria-hidden="true">SMS API vaka çalışması yayında: sağlayıcı değişse kod değişmiyor</li>
+        <li aria-hidden="true">CRM ve yapay zekâ servisi vaka çalışması yayında</li>
+      </ul></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="front">
+      <p class="sur">Ankara'dan çalışan Ömer Faruk Ermiş kodun çoğunu yapay zekâya yazdırıyor, kararları kendisi veriyor</p>
+      <h1 class="manset" aria-label="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">Yazılımcıyım.</h1>
+      <div class="front-l"><p class="spot">“Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.”</p>
+      <p class="spot-by"><strong>Ömer Faruk Ermiş</strong>, yazılımcı ve 15 yıllık içerik üreticisi · Ankara</p>
+      <div class="lead-art">
+        <h2>Operatör yazılımcı ne iş yapar?</h2>
+        <p>Ömer Faruk Ermiş'in masasında kodu çoğu zaman yapay zekâ yazıyor. Ermiş'in işi neyin yazılacağına karar vermek, çıkan kodu okumak, test etmek ve yayına alıp almamaya karar vermek. Kendisi buna “operatör yazılımcılık” diyor.</p>
+        <p>Bugün saha operasyonu yapan bir B2B firmanın şirket içi CRM'ini ve onun yanında çalışan yapay zekâ servisini geliştiriyor. CRM'den gelen analiz isteklerini servis karşılıyor: raporları yorumluyor, kamu ihale ilanlarından ilgili olanları ayıklıyor.</p>
+        <p>Ermiş 15 yıldır video çekiyor. Kısa videolarında yapay zekâ araçlarını, ücretsiz siteleri ve içerik üretimini anlatıyor. “Videoda gösterdiğim aracı önce kendi işimde deniyorum. Çalışmıyorsa onu da söylüyorum” diyor.</p>
+        <p class="cont">Projeler ve hizmetler iç sayfalarda.</p>
+      </div>
+      </div><figure class="photo">
+        <div class="frame"><canvas id="ht" aria-hidden="true"></canvas>
+          <svg id="ht-fallback" viewBox="0 0 400 500" aria-hidden="true"><defs><pattern id="d" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.2" fill="#000"/></pattern></defs><rect width="400" height="500" fill="#d6d3cc"/><path d="M0 500V380h40v-30h30v40h30v-70h26v60h40v-20h24v-260h8v-24h-14v-26h56v26h-14v24h8v260h24v40h30v-50h34v80h28v-40h30v130z" fill="url(#d)"/></svg>
+        </div>
+        <figcaption>Atakule ve Çankaya silueti, halftone baskı. Yazılımın yazıldığı şehir.</figcaption>
+      </figure>
+      
+    </div>
+
+    <div class="sect"><h2>Haberler: seçili işler</h2><span>Detaylar proje sayfalarında</span></div>
+    <div class="news">
+      <article class="main">
+        <span class="kicker">Kapak haberi · CRM ve yapay zekâ</span>
+        <h3>Saha firmasının raporlarını artık yapay zekâ ön okuyor</h3>
+        <p>Ankaralı yazılımcı Ömer Faruk Ermiş, saha operasyonu yapan bir B2B firma için şirket içi bir CRM geliştirdi. Teklif, sözleşme, onay akışı, proje ve personel tek panelde toplanıyor. Platformun yanında ayrı çalışan bir yapay zekâ servisi var: CRM'den gelen analiz isteklerini karşılıyor, raporları yorumluyor, kamu ihale ilanlarını tarayıp firmayı ilgilendirenleri öne çıkarıyor. Servis CRM'den bağımsız tasarlandı; yarın model değişse panel aynı kalıyor. Sistem yayında ve ekip her gün kullanıyor.</p>
+        <p class="tech">Laravel 13, Filament 5, MySQL, ayrı AI servisi</p>
+        <a class="more" href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/">Haberin devamı, proje sayfası</a>
+      </article>
+      <article class="side">
+        <span class="kicker">Java / Spring</span>
+        <h3>SMS gönderiminde sağlayıcı değişse kod değişmiyor</h3>
+        <p>SMS gönderim API'si numarayı E.164 kuralıyla doğruluyor, toplu gönderimde her alıcının durumunu ayrı tutuyor; sağlayıcı bir arayüzün arkasında, bugün mock. JWT, kuyruk ve teslim raporu webhook'u planlı. Müşteri işi değil; sağlayıcısı mock'lanmış bir referans mimari.</p>
+        <p class="tech">Java 21, Spring Boot 4, JPA, MySQL, Flyway</p>
+        <a class="more" href="/yazilim/projeler/sms-api-servisi/">Proje sayfası</a>
+      </article>
+      <article class="side">
+        <span class="kicker">Ajan</span>
+        <h3>Birden çok hesap, tek tablo</h3>
+        <p>Merkez ajan paneli içerik havuzunu, paylaşım saatlerini ve durumunu tek yerde tutuyor. Taslağı yapay zekâ yazıyor, kopya metni ve art arda aynı konuyu kod yakalıyor.</p>
+        <a class="more" href="/yazilim/projeler/sosyal-medya-ajan-paneli/">Proje sayfası</a>
+      </article>
+      <div class="row3">
+        <article>
+          <span class="kicker">Video</span>
+          <h3>Senaryodan dikey videoya: kurgunun tekrarlayan kısmı hatta</h3>
+          <p>Senaryo, seslendirme, kelime zamanlaması, görsel, Remotion ile altyazı ve 1080×1920 render tek hatta. Yayına yine insan karar veriyor.</p>
+          <a class="more" href="/yazilim/projeler/ai-video-uretim-hatti/">Proje sayfası</a>
+        </article>
+        <article>
+          <span class="kicker">Web</span>
+          <h3>Davetiye artık bir link</h3>
+          <p>Düğün ve nişan davetiyesinde konum, geri sayım ve katılım bildirimi aynı sayfada. 48 saatte taslak, matbaa beklemek yok.</p>
+          <a class="more" href="/yazilim/projeler/dijital-davetiye-platformu/">Proje sayfası</a>
+        </article>
+        <article>
+          <span class="kicker">Araçlar</span>
+          <h3>Üyelik istemeyen araçlar: dosya sunucuya gitmiyor</h3>
+          <p>Hesap, PDF ve görsel araçları tarayıcıda çalışıyor. Her araç tek sayfa, reklamı az, işi net.</p>
+          <a class="more" href="/yazilim/projeler/ucretsiz-arac-sitesi/">Proje sayfası</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div>
+        <div class="sect"><h2>Küçük ilanlar</h2><span>Kesip saklayın</span></div>
+        <div class="ilan-grid">
+          <div class="ilan"><span class="scissor" aria-hidden="true">✂</span><b>Özel yazılım &amp; CRM</b>Excel'de müşteri takibine son. İşletmenize göre yazılmış teklif, satış ve saha paneli. Önce süreci dinlerim, sonra yazarım. <a href="/yazilim/">Yazılım sayfası</a></div>
+          <div class="ilan"><b>Yapay zekâ entegrasyonu</b>Mevcut sisteminize rapor okuyan, belge özetleyen, ilan ve doküman tarayan asistan eklenir. Neyi makineye bırakacağımızı birlikte seçeriz. <a href="/yazilim/#yapay-zeka">Nasıl çalışıyor</a></div>
+          <div class="ilan"><b>Dijital davetiye</b>Düğün, nişan, sünnet, açılış. Konum, geri sayım, katılım bildirimi, müzik. 48 saatte taslak. <a href="/davetiye/">Davetiyeleri gör</a></div>
+          <div class="ilan"><b>Eğitim</b>Yapay zekâ araçlarıyla gündelik işi hızlandırmak isteyenlere uygulamalı eğitim. Slayt değil, ekran başında. <a href="/egitim/">Eğitim programı</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="sect"><h2>Yazı dizisi</h2><span>Her gün</span></div>
+        <p class="years">15 YIL</p>
+        <p style="margin:0;font-size:16.5px">İçerik üretiyor. Dizinin konuları: yapay zekâ araçları, ücretsiz siteler, yazılımcı hayatı ve içerik üretimi.</p>
+        <ul class="dizi">
+          <li><a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="me noopener"><b>YouTube · @ermisfaruk</b><small>Uzun anlatımlar ve ekran başında denemeler</small></a></li>
+          <li><a href="https://www.instagram.com/labfaruk" target="_blank" rel="me noopener"><b>Instagram · @labfaruk</b><small>Kaydedilip sonra dönülen karuseller</small></a></li>
+          <li><a href="https://www.threads.com/@labfaruk" target="_blank" rel="me noopener"><b>Threads · @labfaruk</b><small>Sorular, gözlemler, sohbet</small></a></li>
+          <li><a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="me noopener"><b>TikTok · @omerfarukermis</b><small>Kısa ipuçları ve ücretsiz araçlar</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sect"><h2>Bulmaca</h2></div>
+        <div class="bulmaca cw-hide" id="cw">
+          <div class="grid-cw" aria-hidden="true">
+            <span><i>1</i><b>p</b></span><span><b>d</b></span><span><b>f</b></span><span class="x"></span><span><i>2</i><b>k</b></span><span><b>d</b></span><span><b>v</b></span>
+            <span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span>
+            <span><i>3</i><b>h</b></span><span><b>e</b></span><span><b>s</b></span><span><b>a</b></span><span><b>p</b></span><span class="x"></span><span class="x"></span>
+          </div>
+          <ol class="clues">
+            <li>Birleştirilir, bölünür, sıkıştırılır (3)</li>
+            <li>Fiyata eklenen vergi, hesaplanır (3)</li>
+            <li>Makinesi tarayıcıda, üyeliksiz (5)</li>
+          </ol>
+          <button class="reveal-btn" type="button" id="cwbtn" hidden>Cevapları göster</button>
+          <p style="font-size:15px;margin:10px 0 0">Hepsi ücretsiz araçlar sitesinde. <a href="/yazilim/projeler/ucretsiz-arac-sitesi/" style="font-weight:700">Araçlara git</a></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="okur" aria-labelledby="okur-h">
+      <h2 id="okur-h">Okur hattı</h2>
+      <div>
+        <p>Yaptırmak istediğiniz işi iki cümleyle yazın. Mesajlara aynı gün dönüyorum, ilk görüşme ücretsiz.</p>
+        <div class="lines">
+          <a class="line wa" href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum."><b>WhatsApp'tan yaz</b><span>0553 584 62 63</span></a>
+          <a class="line" href="mailto:omerfarukermis171@gmail.com?subject=Siteden%20geliyorum"><b>E-posta gönder</b><span>omerfarukermis171@gmail.com</span></a>
+          <a class="line" href="https://github.com/omer-faruk-ermis" target="_blank" rel="me noopener"><b>GitHub</b><span>omer-faruk-ermis</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="colophon"><span>ERMİŞ · Sayı 1 · Ankara, 2026</span><span>Bu gazete gerçek bir yayın değildir; Ömer Faruk Ermiş'in kişisel sitesidir.</span></div>
+  </main>
+</div>
+<a class="chip" href="/portfolyo/ornekler/">Tasarım örneği 02/15 · Tümünü gör</a>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // crossword reveal
+  var cw = document.getElementById('cw'), b = document.getElementById('cwbtn');
+  b.hidden = false; b.addEventListener('click', function(){ var h = cw.classList.toggle('cw-hide'); b.textContent = h ? 'Cevapları göster' : 'Cevapları gizle'; });
+  if (!document.getElementById('cw').classList.contains('cw-hide')) {}
+
+  // halftone canvas: procedural Ankara skyline -> dot grid, dots swell near pointer
+  var cv = document.getElementById('ht'); if (!cv.getContext) return;
+  var fb = document.getElementById('ht-fallback');
+  var ctx = cv.getContext('2d'), src = document.createElement('canvas'), sx = src.getContext('2d');
+  var W, H, step = 9, lum = [], cols, rows, mx = -999, my = -999, tx = -999, ty = -999, raf = 0;
+  function paintSource(w, h){
+    src.width = w; src.height = h;
+    var g = sx.createLinearGradient(0,0,0,h); g.addColorStop(0,'#2a2a2a'); g.addColorStop(.55,'#8d8d8d'); g.addColorStop(1,'#e6e6e6');
+    sx.fillStyle = g; sx.fillRect(0,0,w,h);
+    // moon
+    var mg = sx.createRadialGradient(w*.22,h*.18,0,w*.22,h*.18,w*.16); mg.addColorStop(0,'#fff'); mg.addColorStop(.45,'#ddd'); mg.addColorStop(1,'rgba(255,255,255,0)');
+    sx.fillStyle = mg; sx.fillRect(0,0,w,h*.5);
+    sx.fillStyle = '#000';
+    // Atakule
+    var cx = w*.6, base = h*.98;
+    sx.fillRect(cx - w*.028, h*.34, w*.056, base - h*.34);
+    sx.beginPath(); sx.ellipse(cx, h*.30, w*.085, h*.048, 0, 0, Math.PI*2); sx.fill();
+    sx.fillRect(cx - w*.05, h*.255, w*.1, h*.02);
+    sx.fillRect(cx - 2, h*.17, 4, h*.09);
+    // skyline blocks
+    var seed = 7; function r(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+    for (var x = 0; x < w; ){ var bw = w*(.05 + r()*.08), bh = h*(.08 + r()*.22);
+      if (Math.abs(x + bw/2 - cx) < w*.07) { x += bw; continue; }
+      sx.fillRect(x, base - bh, bw - 2, bh); x += bw; }
+    sx.fillRect(0, base - h*.05, w, h*.08);
+    // lit windows
+    sx.fillStyle = '#bbb'; for (var i = 0; i < 70; i++){ var wx = r()*w, wy = base - r()*h*.25; if (Math.abs(wx-cx) > w*.05) sx.fillRect(wx, wy, 3, 3); }
+  }
+  function setup(){
+    var rect = cv.getBoundingClientRect(); var dpr = Math.min(2, devicePixelRatio || 1);
+    W = rect.width; H = rect.height; if (!W) return;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    step = W < 360 ? 7 : 9;
+    paintSource(W, H);
+    var d = sx.getImageData(0,0,W|0,H|0).data; cols = Math.ceil(W/step); rows = Math.ceil(H/step); lum = new Float32Array(cols*rows);
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++){
+      var px = Math.min(W-1, i*step + step/2)|0, py = Math.min(H-1, j*step + step/2)|0, k = (py*(W|0) + px)*4;
+      lum[j*cols+i] = 1 - (d[k]*.3 + d[k+1]*.59 + d[k+2]*.11)/255;
+    }
+    fb.style.display = 'none'; draw();
+  }
+  function draw(){
+    raf = 0; mx += (tx - mx)*.18; my += (ty - my)*.18;
+    ctx.fillStyle = '#d6d3cc'; ctx.fillRect(0,0,W,H); ctx.fillStyle = '#000';
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++){
+      var x = i*step + step/2 + (j%2 ? step/2 : 0), y = j*step + step/2;
+      var v = lum[j*cols+i], dx = x - mx, dy = y - my, near = Math.max(0, 1 - Math.sqrt(dx*dx+dy*dy)/110);
+      var rad = (step*.56) * Math.sqrt(v) * (1 + near*.75);
+      if (rad > .35){ ctx.beginPath(); ctx.arc(x, y, Math.min(rad, step*.82), 0, 6.283); ctx.fill(); }
+    }
+    if (Math.abs(tx - mx) > .5 || Math.abs(ty - my) > .5) raf = requestAnimationFrame(draw);
+  }
+  function move(e){ var r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (mx < -900){ mx = tx; my = ty; } if (!raf && !reduce) raf = requestAnimationFrame(draw); }
+  cv.parentNode.addEventListener('pointermove', move);
+  cv.parentNode.addEventListener('pointerleave', function(){ tx = ty = -999; if (!raf && !reduce) raf = requestAnimationFrame(draw); });
+  setup(); var to; addEventListener('resize', function(){ clearTimeout(to); to = setTimeout(setup, 150); });
+})();
+</script>
+</body>
+</html>

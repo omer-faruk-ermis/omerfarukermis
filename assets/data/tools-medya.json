@@ -1,0 +1,12 @@
+[
+{"slug":"ekran-kaydi","name":"Ekran kaydı","desc":"Sesli ekran kaydı, kurulum ve filigran yok","cat":"medya","icon":"⏺","popular":true,"rank":10},
+{"slug":"internet-hiz-testi","name":"İnternet hız testi","desc":"İndirme, yükleme, ping ve jitter ölç","cat":"medya","icon":"↯","popular":true,"rank":12},
+{"slug":"mikrofon-testi","name":"Mikrofon testi","desc":"Seviye ölçer, spektrum, 5 sn kayıt dinle","cat":"medya","icon":"🎙","popular":false,"rank":30},
+{"slug":"kamera-testi","name":"Kamera testi","desc":"Webcam çözünürlük, fps, ayna ve fotoğraf","cat":"medya","icon":"◉","popular":false,"rank":31},
+{"slug":"ses-kaydedici","name":"Ses kaydedici","desc":"Online ses kaydı, WAV/WebM indir","cat":"medya","icon":"●","popular":false,"rank":32},
+{"slug":"ip-adresim","name":"IP adresim ne?","desc":"IPv4, IPv6, operatör ve tarayıcı bilgisi","cat":"medya","icon":"IP","popular":false,"rank":33},
+{"slug":"yaziyi-sese-cevirme","name":"Yazıyı sese çevirme","desc":"Türkçe metni seslendir, hız ve ton ayarı","cat":"medya","icon":"T»","popular":false,"rank":34},
+{"slug":"sesi-yaziya-cevirme","name":"Sesi yazıya çevirme","desc":"Konuşarak Türkçe yaz, noktalama komutu","cat":"medya","icon":"»T","popular":false,"rank":35},
+{"slug":"klavye-testi","name":"Klavye testi","desc":"Türkçe Q klavyede tuş ve ghosting testi","cat":"medya","icon":"⌨","popular":false,"rank":36},
+{"slug":"olu-piksel-testi","name":"Ölü piksel testi","desc":"Tam ekran renk testi ve piksel düzeltici","cat":"medya","icon":"▦","popular":false,"rank":37}
+]

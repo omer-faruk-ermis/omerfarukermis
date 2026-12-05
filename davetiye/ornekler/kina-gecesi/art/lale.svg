@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <g id="t">
+      <path d="M0 200C-4 120 0 60 0 0" stroke="#3f6b3a" stroke-width="6" fill="none"/>
+      <path d="M0 150C-40 120-70 80-60 30C-30 60-10 100 0 150Z" fill="#3f6b3a"/>
+      <path d="M0 120C36 96 58 60 52 20C26 46 8 80 0 120Z" fill="#4f7d47"/>
+      <path d="M0 10C-34 0-50-40-40-90C-28-70-16-60-8-62C-10-80-6-104 0-120C6-104 10-80 8-62C16-60 28-70 40-90C50-40 34 0 0 10Z" fill="#b3172b"/>
+      <path d="M0 10C-18 2-26-30-20-66M0 10C18 2 26-30 20-66M0 6V-110" stroke="#e2b25a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="800" height="800" fill="#f5e6cf"/>
+  <g fill="none" stroke="#b3172b" stroke-width="2" opacity=".35"><path d="M400 60C520 60 560 180 400 240C240 180 280 60 400 60Z"/></g>
+  <use href="#t" transform="translate(400 470) scale(1.5)"/>
+  <use href="#t" transform="translate(220 520) rotate(-24) scale(1)"/>
+  <use href="#t" transform="translate(580 520) rotate(24) scale(1)"/>
+  <g fill="#e2b25a"><circle cx="400" cy="250" r="6"/><circle cx="300" cy="300" r="4"/><circle cx="500" cy="300" r="4"/><circle cx="160" cy="380" r="4"/><circle cx="640" cy="380" r="4"/></g>
+  <path d="M90 720H710" stroke="#b3172b" stroke-width="3"/><path d="M90 732H710" stroke="#e2b25a" stroke-width="1.5" stroke-dasharray="2 8"/>
+  <rect x="30" y="30" width="740" height="740" rx="6" fill="none" stroke="#b3172b" stroke-width="3"/>
+  <rect x="44" y="44" width="712" height="712" rx="4" fill="none" stroke="#e2b25a" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ses Kaydedici — Online Ses Kaydı Al (MP3, WAV)</title>
+<meta name="description" content="Online ses kaydedici: mikrofonla ses kaydı al, canlı dalgayı izle, duraklat, dinle ve MP3, WAV ya da WebM olarak indir. Kayıt yüklenmez, tarayıcında kalır.">
+<link rel="canonical" href="https://www.omerfarukermis.com/ses-kaydedici/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ücretsiz Araçlar · omerfarukermis.com">
+<meta property="og:title" content="Online ses kaydedici — MP3 ve WAV indir">
+<meta property="og:description" content="Mikrofonla kayıt al, dinle, MP3/WAV indir. Program yok, kayıt cihazından çıkmaz.">
+<meta property="og:url" content="https://www.omerfarukermis.com/ses-kaydedici/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/ses-kaydedici.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/filetools.css">
+<link rel="stylesheet" href="/assets/css/media-tools.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Online Ses Kaydedici","url":"https://www.omerfarukermis.com/ses-kaydedici/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","browserRequirements":"Güncel Chrome, Edge, Firefox veya Safari","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"featureList":["Mikrofon seçimi","Canlı ses dalgası ve seviye ölçer","Duraklat / devam et","Birden çok kayıt","MP3, WAV, WebM/OGG indirme","Gürültü azaltma aç/kapat"],"author":{"@type":"Person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://www.omerfarukermis.com/araclar/"},{"@type":"ListItem","position":2,"name":"Ses ve video araçları","item":"https://www.omerfarukermis.com/ses-video-araclari/"},{"@type":"ListItem","position":3,"name":"Ses kaydedici","item":"https://www.omerfarukermis.com/ses-kaydedici/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Online ses kaydı MP3 olarak indirilebilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Kayıt bittikten sonra MP3 indir düğmesine basın. Dönüştürme tarayıcınızda 128 kbps kaliteyle yapılır; dosya hiçbir sunucuya gönderilmez."}},{"@type":"Question","name":"Ses kaydında süre sınırı var mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Kayıt cihazınızın belleğinde tutulur. Bir saatlik konuşma WebM olarak yaklaşık 60 MB yer kaplar; çok uzun kayıtlarda arada bir kaydı durdurup indirmeniz önerilir."}},{"@type":"Question","name":"Mikrofon izni vermedim, ne yapmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Adres çubuğundaki kilit ya da ayar simgesine tıklayın, Mikrofon iznini İzin ver yapın ve sayfayı yenileyin. Windows'ta Ayarlar › Gizlilik › Mikrofon bölümünde tarayıcının erişimi açık olmalıdır."}},{"@type":"Question","name":"Telefonda ses kaydedici çalışır mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. Android'de Chrome ve Samsung Internet, iPhone'da Safari desteklenir. Kayıt sırasında ekranı kilitlememeniz ve sayfada kalmanız gerekir."}},{"@type":"Question","name":"Kaydım bir yere yükleniyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Kayıt, dönüştürme ve indirme tamamen tarayıcıda yapılır. Sayfayı kapattığınızda indirilmemiş kayıtlar silinir."}}]}]}</script>
+<style>
+.rec-face { display: grid; gap: 12px; padding: clamp(14px, 2.4vw, 22px); border-radius: var(--r-lg); background: var(--bg-sunk); border: 1px solid var(--line); }
+  .rec-face .mt-canvas { background: transparent; border: 0; height: clamp(120px, 22vw, 190px); }
+  .rec-status { display: inline-flex; align-items: center; gap: 8px; font: 600 var(--fs-xs)/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+</style>
+</head>
+<body>
+<!--@header-tools-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header site-header--tools">
+  <div class="container">
+    <a class="brand" href="/araclar/" aria-label="Ücretsiz online araçlar"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar<br><small>Ömer Faruk Ermiş</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Araç menüsü">
+      <a href="/pdf-araclari/">PDF</a>
+      <a href="/resim-araclari/">Resim</a>
+      <a href="/hesaplama-araclari/">Hesaplama</a>
+      <a href="/metin-araclari/">Metin</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/araclar/">Tüm araçlar</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/egitim/">AI Eğitimleri</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-tools-->
+<main id="main">
+  <div class="container">
+    <section class="tool-hero">
+      <ol class="breadcrumb"><li><a href="/araclar/">Araçlar</a></li><li><a href="/ses-video-araclari/">Ses ve video araçları</a></li><li>Ses kaydedici</li></ol>
+      <h1>Ses kaydedici</h1>
+      <p class="lead">Mikrofonla ses kaydı al, kayıt sırasında dalgayı canlı izle, duraklat ve devam et. Bitince dinle, MP3, WAV ya da WebM olarak indir.</p>
+      <ul class="ft-pills" aria-label="Öne çıkanlar"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Kayıt cihazından çıkmaz</li><li>MP3 + WAV</li><li>Süre sınırı yok</li><li>Telefonda da çalışır</li></ul>
+    </section>
+
+    <div class="tool-shell">
+      <div class="tool-main">
+        <div class="panel">
+<div class="mt" id="tool">
+            <div class="rec-face">
+              <div class="mt-head"><span class="rec-status"><i class="mt-dot" id="dot" hidden></i><span id="lbl">Hazır</span></span><span class="mt-timer" id="timer" aria-live="off">00:00,0</span></div>
+              <canvas class="mt-canvas" id="wave" role="img" aria-label="Canlı ses dalgası"></canvas>
+              <div><div class="mt-meter" id="meter"><i></i><b></b></div><div class="mt-scale" aria-hidden="true"><span>-60 dB</span><span>-45</span><span>-30</span><span>-15</span><span>0 dB</span></div></div>
+            </div>
+            <div id="st" hidden></div>
+            <div class="mt-opts" id="opts">
+              <div class="field"><label for="dev">Mikrofon</label><select class="select" id="dev"><option value="">Varsayılan mikrofon</option></select><span class="hint">İzin verince tüm mikrofonlar listelenir.</span></div>
+              <div class="field"><label for="fmt">Kayıt formatı</label><select class="select" id="fmt"></select><span class="hint">MP3 ve WAV'ı kayıttan sonra seçebilirsin.</span></div>
+              <div class="field"><span class="label">İşleme</span><label class="check"><input type="checkbox" id="ns" checked> Gürültü azaltma + yankı engelleme</label><span class="hint">Müzik kaydı için kapat.</span></div>
+            </div>
+            <div class="mt-actions">
+              <button type="button" class="btn btn--primary btn--lg" id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>Kaydı başlat</button>
+              <button type="button" class="btn btn--lg" id="pause" hidden>Duraklat</button>
+              <button type="button" class="btn btn--lg btn--ghost" id="stop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>Durdur</button>
+              <span class="hint">Kısayol: <span class="kbd">Boşluk</span> başlat / duraklat</span>
+            </div>
+            <div id="takesWrap" hidden>
+              <p class="mt-cap"><span>Kayıtların</span><span>Sayfa kapanınca silinir</span></p>
+              <ul class="mt-takes" id="takes"></ul>
+            </div>
+            <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Sesin cihazından çıkmaz.</b> Kayıt ve MP3/WAV dönüştürme tarayıcında yapılır; hiçbir sunucuya ses gönderilmez.</span></p>
+          </div>
+        </div>
+
+        <div data-ad="banner" data-ad-context="video"></div>
+
+        <article class="prose">
+<h2>Online ses kaydı nasıl alınır?</h2>
+          <p>Bu sayfa telefonun ses kayıt uygulaması gibi çalışır ama tarayıcıda. <b>Kaydı başlat</b>'a bastığında tarayıcı mikrofon izni ister; izin verdiğin anda kayıt başlar. Üstteki dalga sesini canlı çizer, altındaki seviye çubuğu ne kadar yüksek konuştuğunu gösterir. Ara vermek için <b>Duraklat</b>, bitirmek için <b>Durdur</b>'a bas. Her kayıt aşağıdaki listeye eklenir; dinleyebilir, istediğin formatta indirebilir ya da silebilirsin. Aynı oturumda istediğin kadar kayıt alabilirsin.</p>
+          <h3>MP3, WAV, WebM: hangisini indirmeliyim?</h3>
+          <table>
+            <tr><th>Format</th><th>Boyut (1 dk)</th><th>Ne için?</th></tr>
+            <tr><td>WebM / OGG (Opus)</td><td>≈ 1 MB</td><td>Hızlı paylaşım, WhatsApp Web, Telegram, arşiv</td></tr>
+            <tr><td>MP3 (128 kbps)</td><td>≈ 1 MB</td><td>Her cihazda açılır; ödev, sesli mesaj, podcast taslağı</td></tr>
+            <tr><td>WAV (16 bit)</td><td>≈ 5-10 MB</td><td>Kurgu programları, seslendirme, kayıpsız düzenleme</td></tr>
+          </table>
+          <p>Tarayıcılar sesi doğrudan Opus kodekiyle (WebM ya da OGG) kaydeder; bu, küçük boyutta yüksek kalite veren modern bir formattır. MP3 ve WAV düğmeleri kaydı yine tarayıcının içinde dönüştürür. MP3 için gereken kodlayıcı (lamejs) yalnız ilk MP3 indirmesinde, birkaç yüz KB olarak yüklenir.</p>
+          <h3>Daha temiz bir ses kaydı için</h3>
+          <ul>
+            <li><b>Mesafe:</b> Mikrofonla ağzın arasında bir karış (15-20 cm) bırak. Çok yaklaşırsan “p” ve “b” harfleri patlar.</li>
+            <li><b>Oda:</b> Halı, perde ve dolu raflar yankıyı azaltır. Boş odada ya da banyoda ses “kova içinden” gibi çıkar.</li>
+            <li><b>Gürültü azaltma:</b> Konuşma kaydında açık kalsın; fan ve klima uğultusunu bastırır. Müzik, enstrüman ya da ortam sesi kaydederken kapat, yoksa sesin bir kısmı kesilir.</li>
+            <li><b>Seviye:</b> Konuşurken çubuk -20 ile -6 dB arasında gezmeli. Hep en solda kalıyorsa mikrofon sesi kısıktır; Windows'ta Ses ayarları › Giriş bölümünden yükselt.</li>
+          </ul>
+          <p>Kayda başlamadan mikrofonunun düzgün çalıştığını görmek istersen <a href="/mikrofon-testi/">mikrofon testi</a> aracında seviye, spektrum ve ortam gürültüsünü kontrol edebilirsin. Ekranı da sesinle birlikte kaydetmek için <a href="/ekran-kaydi/">ekran kaydı</a>, konuşmanı yazıya dökmek için <a href="/sesi-yaziya-cevirme/">sesi yazıya çevirme</a> aracını kullan.</p>
+          <h3>Nerelerde işine yarar?</h3>
+          <p>Hızlı bir ses kaydı sanıldığından daha çok yerde lazım oluyor. Dil ödevi için okuma kaydı, iş başvurusunda istenen kısa tanıtım, toplantıdan sonra kendine bıraktığın sesli not, bir şarkının ilk taslağı ya da video çekmeden önce metni sesli prova etmek bunlardan birkaçı. Seslendirme yapıyorsan aynı metni iki üç kez kaydedip listeden en iyisini seçebilirsin; her kayıt ayrı satırda durur ve birbirine karışmaz.</p>
+          <p>WAV dosyası CapCut, Audacity, Premiere ve DaVinci Resolve gibi programlara doğrudan aktarılır. MP3 ise e-posta ekine, Google Classroom'a ve okul sistemlerine yüklemek için en güvenli seçenek; neredeyse her yer kabul eder.</p>
+          <h3>Telefonda ses kaydı</h3>
+          <p>Araç Android'de Chrome ve Samsung Internet'te, iPhone'da Safari'de çalışır. iPhone kaydı M4A (AAC) biçiminde alır; diğerleri WebM. Kayıt sırasında ekranı kilitlersen ya da başka uygulamaya geçersen bazı telefonlar mikrofonu durdurur, bu yüzden kayıt bitene kadar sayfada kal. Kaydettiğin dosya telefonun <b>İndirilenler</b> klasörüne iner.</p>
+          <h3>Kayıtlarım nereye gidiyor?</h3>
+          <p>Hiçbir yere. Ses mikrofondan tarayıcıya gelir, tarayıcının belleğinde dosyaya dönüşür ve sen indirene kadar orada bekler. Bir sunucuya yüklenmediği için görüşme notu, ders kaydı ya da kişisel bir mesaj kaydederken içerik başkasının eline geçmez. Sekmeyi kapattığında indirilmemiş kayıtlar silinir.</p>
+        </article>
+
+        <section aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            <details><summary>Online ses kaydı MP3 olarak indirilebilir mi?</summary><p>Evet. Kayıt bittikten sonra MP3 indir düğmesine basın. Dönüştürme tarayıcınızda 128 kbps kaliteyle yapılır; dosya hiçbir sunucuya gönderilmez.</p></details>
+            <details><summary>Ses kaydında süre sınırı var mı?</summary><p>Hayır. Kayıt cihazınızın belleğinde tutulur. Bir saatlik konuşma WebM olarak yaklaşık 60 MB yer kaplar; çok uzun kayıtlarda arada bir kaydı durdurup indirmeniz önerilir.</p></details>
+            <details><summary>Mikrofon izni vermedim, ne yapmalıyım?</summary><p>Adres çubuğundaki kilit ya da ayar simgesine tıklayın, Mikrofon iznini İzin ver yapın ve sayfayı yenileyin. Windows'ta Ayarlar › Gizlilik › Mikrofon bölümünde tarayıcının erişimi açık olmalıdır.</p></details>
+            <details><summary>Telefonda ses kaydedici çalışır mı?</summary><p>Evet. Android'de Chrome ve Samsung Internet, iPhone'da Safari desteklenir. Kayıt sırasında ekranı kilitlememeniz ve sayfada kalmanız gerekir.</p></details>
+            <details><summary>Kaydım bir yere yükleniyor mu?</summary><p>Hayır. Kayıt, dönüştürme ve indirme tamamen tarayıcıda yapılır. Sayfayı kapattığınızda indirilmemiş kayıtlar silinir.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-aside">
+        <div class="panel">
+          <h2 class="panel-title">3 adımda</h2>
+          <ol class="ft-steps"><li><span><b>Kaydı başlat</b>'a bas, mikrofon iznini ver.</span></li><li><span>Konuş; dalga ve seviye çubuğu sesi gösterir. Gerekirse duraklat.</span></li><li><span><b>Durdur</b>, dinle ve MP3, WAV ya da WebM indir.</span></li></ol>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Bilmen gerekenler</h2>
+          <ul class="ft-facts"><li>Seviye çubuğu konuşurken yeşil bölgede, ara sıra sarıya değiyorsa ayar iyidir. Kırmızı, sesin bozulduğunu (clipping) gösterir.</li><li>iPhone'da Safari kaydı M4A (AAC) olarak alır; MP3 ve WAV düğmeleri yine çalışır.</li><li>Kayıtlar yalnız bu sekmede tutulur. Sayfayı yenilemeden önce indir.</li></ul>
+        </div>
+        <div data-ad="card" data-ad-context="video"></div>
+      </aside>
+    </div>
+
+    <section class="section--tight">
+      <h2>Diğer ses, video ve cihaz araçları</h2>
+      <!--@related:medya-->
+<div class="related-guides"><span class="eyebrow">İlgili rehber</span><a class="link-arrow" href="/rehber/yapay-zeka-ile-video-yapma/">Seslendirmeyi videoya dönüştürmek</a><a class="link-arrow" href="/rehber/mikrofon-calismiyor-ne-yapmali/">Mikrofon çalışmıyorsa ne yapmalı?</a></div><div class="tool-grid"><a class="tool-card" href="/ekran-kaydi/" data-k="ekran kaydedici video kayıt"><span class="ti">⏺</span><span><b>Ekran kaydı</b><span>Sesli ekran kaydı, kurulum ve filigran yok</span></span></a><a class="tool-card" href="/mp4-to-mp3/" data-k="video ses müzik çevir"><span class="ti">♫</span><span><b>MP4 to MP3</b><span>Videodan sesi ayır, MP3 ya da WAV indir</span></span></a><a class="tool-card" href="/internet-hiz-testi/" data-k="speedtest hız ölç"><span class="ti">↯</span><span><b>İnternet hız testi</b><span>İndirme, yükleme, ping ve jitter ölç</span></span></a><a class="tool-card" href="/mikrofon-testi/"><span class="ti">🎙</span><span><b>Mikrofon testi</b><span>Seviye ölçer, spektrum, 5 sn kayıt dinle</span></span></a><a class="tool-card" href="/kamera-testi/"><span class="ti">◉</span><span><b>Kamera testi</b><span>Webcam çözünürlük, fps, ayna ve fotoğraf</span></span></a><a class="tool-card" href="/ip-adresim/" data-k="ip öğren"><span class="ti">IP</span><span><b>IP adresim ne?</b><span>IPv4, IPv6, operatör ve tarayıcı bilgisi</span></span></a><a class="tool-card" href="/brut-net-maas-hesaplama/" data-k="maaş bordro asgari ücret net"><span class="ti">₺</span><span><b>Brüt net maaş 2026</b><span>Brütten nete, netten brüte 12 ay bordro</span></span></a><a class="tool-card" href="/hesap-makinesi/"><span class="ti">±</span><span><b>Hesap makinesi</b><span>Basit ve bilimsel mod, işlem geçmişi</span></span></a></div>
+<!--/@related:medya-->
+    </section>
+  </div>
+</main>
+<!--@footer-tools-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/araclar/"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar</span></a>
+        <p style="margin-top:14px;max-width:40ch">Kayıt yok, yükleme yok. Tüm araçlar dosyalarını tarayıcında işler; hiçbir dosya sunucuya gönderilmez. Hazırlayan: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener">Ömer Faruk Ermiş</a>.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Popüler araçlar</h4>
+        <ul>
+          <li><a href="/brut-net-maas-hesaplama/">Brüt net maaş 2026</a></li>
+          <li><a href="/hesap-makinesi/">Hesap makinesi</a></li>
+          <li><a href="/yuzde-hesaplama/">Yüzde hesaplama</a></li>
+          <li><a href="/kidem-tazminati-hesaplama/">Kıdem tazminatı</a></li>
+          <li><a href="/jpg-to-pdf/">JPG to PDF</a></li>
+          <li><a href="/kdv-hesaplama/">KDV hesaplama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Öğren</h4>
+        <ul>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/yazilim/">Özel yazılım</a></li>
+          <li><a data-wa="Merhaba, araçlar sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp ile yaz</a></li>
+          <li><a href="/araclar/#oneri">Araç öner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> omerfarukermis.com · Tüm araçlar ücretsiz</span><span>Sonuçlar bilgi amaçlıdır; resmî işlemlerde ilgili kurumla doğrulayın.</span></div>
+  </div>
+</footer>
+
+<!--/@footer-tools-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/media-tools.js" defer></script>
+<script src="/ses-kaydedici/app.js" defer></script>
+</body>
+</html>

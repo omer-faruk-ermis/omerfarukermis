@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+  <defs>
+    <radialGradient id="halo" r="50%"><stop offset="0" stop-color="#fff6e3"/><stop offset=".7" stop-color="#f7dc8f"/><stop offset="1" stop-color="#e2b33c"/></radialGradient>
+    <linearGradient id="cape" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a56c6"/><stop offset="1" stop-color="#142c6b"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#c8962a"/><stop offset=".5" stop-color="#f6d77a"/><stop offset="1" stop-color="#c8962a"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="215" r="170" fill="url(#halo)"/>
+  <g stroke="#e2b33c" stroke-width="2" opacity=".55" fill="none"><circle cx="200" cy="215" r="184" stroke-dasharray="3 9" stroke-linecap="round"/></g>
+  <!-- pelerin -->
+  <path d="M110 300 C 80 360 60 430 50 480 H350 C340 430 320 360 290 300 Z" fill="url(#cape)"/>
+  <path d="M110 300 C 80 360 60 430 50 480" stroke="url(#gold)" stroke-width="9" fill="none"/>
+  <path d="M290 300 C 320 360 340 430 350 480" stroke="url(#gold)" stroke-width="9" fill="none"/>
+  <g fill="#f6d77a"><circle cx="90" cy="380" r="4"/><circle cx="310" cy="380" r="4"/><circle cx="75" cy="440" r="4"/><circle cx="325" cy="440" r="4"/></g>
+  <!-- gövde: beyaz sünnet kıyafeti -->
+  <path d="M140 300 C 140 290 160 278 200 278 C 240 278 260 290 260 300 L270 480 H130 Z" fill="#fffaf0"/>
+  <path d="M200 282 V480" stroke="#e8dcc0" stroke-width="2"/>
+  <g fill="url(#gold)"><circle cx="200" cy="320" r="6"/><circle cx="200" cy="355" r="6"/><circle cx="200" cy="390" r="6"/><circle cx="200" cy="425" r="6"/></g>
+  <path d="M140 300 L 200 345 L 260 300" stroke="#e2b33c" stroke-width="6" fill="none" stroke-linejoin="round"/>
+  <path d="M120 470 Q 200 440 280 470" stroke="#e0533d" stroke-width="16" fill="none"/>
+  <!-- asa -->
+  <path d="M300 470 L 320 300" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="322" cy="290" r="16" fill="url(#gold)"/><circle cx="322" cy="290" r="7" fill="#e0533d"/>
+  <ellipse cx="300" cy="400" rx="18" ry="16" fill="#f2c9a0"/>
+  <!-- boyun ve yüz -->
+  <rect x="186" y="250" width="28" height="34" rx="10" fill="#e8b98c"/>
+  <circle cx="200" cy="215" r="60" fill="#f2c9a0"/>
+  <ellipse cx="140" cy="220" rx="10" ry="14" fill="#eab48a"/><ellipse cx="260" cy="220" rx="10" ry="14" fill="#eab48a"/>
+  <g fill="#2b1d16"><ellipse cx="178" cy="218" rx="6.5" ry="8"/><ellipse cx="222" cy="218" rx="6.5" ry="8"/></g>
+  <g fill="#fff"><circle cx="180" cy="215" r="2.2"/><circle cx="224" cy="215" r="2.2"/></g>
+  <path d="M168 200 q10 -7 20 -1 M212 199 q10 -6 20 1" stroke="#6b4a33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="164" cy="238" rx="11" ry="7" fill="#f29b8a" opacity=".55"/><ellipse cx="236" cy="238" rx="11" ry="7" fill="#f29b8a" opacity=".55"/>
+  <path d="M185 242 q15 14 30 0" stroke="#8a3b2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- kavuk -->
+  <path d="M136 186 C 128 120 160 82 200 82 C 240 82 272 120 264 186 Z" fill="#fffaf0"/>
+  <path d="M146 150 C 170 134 230 134 254 150 M140 172 C 170 156 230 156 260 172 M152 126 C 175 112 225 112 248 126" stroke="#e8dcc0" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M134 186 C 160 176 240 176 266 186 L 266 196 C 240 188 160 188 134 196 Z" fill="#2a56c6"/>
+  <path d="M134 186 C 160 176 240 176 266 186" stroke="url(#gold)" stroke-width="4" fill="none"/>
+  <!-- sorguç -->
+  <path d="M206 112 C 214 70 246 46 262 40 C 252 60 240 84 222 110 Z" fill="#ffffff" stroke="#e8dcc0" stroke-width="2"/>
+  <path d="M214 106 C 226 80 242 60 256 46" stroke="#e8dcc0" stroke-width="2" fill="none"/>
+  <circle cx="204" cy="122" r="15" fill="url(#gold)"/><circle cx="204" cy="122" r="8" fill="#e0533d"/>
+  <g fill="#2ba3b5"><circle cx="186" cy="118" r="4"/><circle cx="222" cy="118" r="4"/></g>
+</svg>

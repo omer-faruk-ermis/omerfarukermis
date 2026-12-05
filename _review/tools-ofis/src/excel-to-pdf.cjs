@@ -1,0 +1,17 @@
+module.exports=async(H)=>{const {p,FX}=H;
+ await H.shot("empty");
+ await p.setInputFiles("#drop input[type=file]",FX+"/satis.xlsx");
+ await p.waitForFunction(()=>/hazır|okunamadı|bulunamadı/.test(document.querySelector("#st").textContent),null,{timeout:30000});
+ console.log("st:",await p.textContent("#st"),"|",await p.textContent("#count"));
+ await H.shot("loaded");
+ let f=await H.dl(()=>p.click("#go"));let t=await H.pdfText(f);console.log("sheet1",t.pages,t.text.slice(0,160));
+ if(H.w<500)await p.click("details.ft-adv summary");await p.selectOption("#sheet","*");
+ f=await H.dl(()=>p.click("#go"));t=await H.pdfText(f);console.log("all",t.pages,"st",await p.textContent("#st"));
+ await p.selectOption("#sheet","1");await p.click('#fit [data-v="flow"]');
+ f=await H.dl(()=>p.click("#go"));t=await H.pdfText(f);console.log("wide flow",t.pages,t.text.slice(0,100));
+ await p.waitForTimeout(300);await H.shot("done");
+ await p.click("#clear");await p.setInputFiles("#drop input[type=file]",FX+"/liste.csv");
+ await p.waitForFunction(()=>/hazır|okunamadı/.test(document.querySelector("#st").textContent),null,{timeout:30000});
+ console.log("csv:",await p.textContent("#count"),(await p.textContent("#prevBody")).slice(0,80));
+ f=await H.dl(()=>p.click("#go"));t=await H.pdfText(f);console.log("csv pdf",t.pages,t.text);
+};

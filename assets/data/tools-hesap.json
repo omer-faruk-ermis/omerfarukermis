@@ -1,0 +1,19 @@
+[
+{"slug":"yuzde-hesaplama","name":"Yüzde hesaplama","desc":"Yüzde kaç, artış, indirim, zam öncesi","cat":"hesaplama","icon":"%","popular":true,"rank":2},
+{"slug":"kdv-hesaplama","name":"KDV hesaplama","desc":"%1, %10, %20 KDV dahil ve hariç","cat":"hesaplama","icon":"KDV","popular":true,"rank":3},
+{"slug":"not-ortalamasi-hesaplama","name":"Not ortalaması","desc":"Üniversite GANO/AGNO ve lise ortalaması","cat":"hesaplama","icon":"4.0","popular":false,"rank":8},
+{"slug":"vize-final-hesaplama","name":"Vize final hesaplama","desc":"Finalden kaç almalıyım?","cat":"hesaplama","icon":"VF","popular":false,"rank":9},
+{"slug":"vucut-kitle-indeksi-hesaplama","name":"Vücut kitle indeksi","desc":"BMI / VKİ ve sağlıklı kilo aralığı","cat":"hesaplama","icon":"VKİ","popular":false,"rank":10},
+{"slug":"ideal-kilo-hesaplama","name":"İdeal kilo hesaplama","desc":"Boya göre ideal kilo, 4 formül","cat":"hesaplama","icon":"kg","popular":false,"rank":12},
+{"slug":"gebelik-hesaplama","name":"Gebelik hesaplama","desc":"Gebelik haftası ve tahmini doğum tarihi","cat":"hesaplama","icon":"40h","popular":false,"rank":11},
+{"slug":"yas-hesaplama","name":"Yaş hesaplama","desc":"Yıl, ay, gün olarak yaş; doğum günü","cat":"hesaplama","icon":"Yaş","popular":false,"rank":6},
+{"slug":"gun-hesaplama","name":"Gün hesaplama","desc":"İki tarih arası gün, iş günü, gün ekle","cat":"hesaplama","icon":"Gün","popular":false,"rank":7},
+{"slug":"brut-net-maas-hesaplama","name":"Brüt net maaş 2026","desc":"Brütten nete, netten brüte 12 ay bordro","cat":"finans","icon":"₺","popular":true,"rank":1},
+{"slug":"kidem-tazminati-hesaplama","name":"Kıdem tazminatı","desc":"2026 tavanıyla brüt ve net kıdem","cat":"finans","icon":"KT","popular":true,"rank":2},
+{"slug":"kredi-hesaplama","name":"Kredi hesaplama","desc":"Taksit, KKDF/BSMV ve ödeme planı","cat":"finans","icon":"Kr","popular":true,"rank":3},
+{"slug":"kira-artis-hesaplama","name":"Kira artış hesaplama","desc":"TÜFE 12 aylık ortalamayla yeni kira","cat":"finans","icon":"Ev","popular":false,"rank":4},
+{"slug":"issizlik-maasi-hesaplama","name":"İşsizlik maaşı","desc":"2026 işsizlik ödeneği ve süresi","cat":"finans","icon":"İŞK","popular":false,"rank":5},
+{"slug":"ihbar-tazminati-hesaplama","name":"İhbar tazminatı","desc":"İhbar süresi ve net tazminat","cat":"finans","icon":"İT","popular":false,"rank":6},
+{"slug":"tapu-harci-hesaplama","name":"Tapu harcı hesaplama","desc":"Alıcı ve satıcı payı, toplam masraf","cat":"finans","icon":"Tap","popular":false,"rank":7},
+{"slug":"yillik-izin-hesaplama","name":"Yıllık izin hesaplama","desc":"14, 20 veya 26 gün izin hakkı","cat":"finans","icon":"14g","popular":false,"rank":8}
+]

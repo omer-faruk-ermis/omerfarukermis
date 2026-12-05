@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kır Düğünü Davetiyesi Örneği — Rustik Dijital Davetiye</title>
+<meta name="description" content="Kraft kâğıt dokulu, ampul ışıklı ve el çizimi kır çiçekli rustik kır düğünü davetiyesi örneği: ip çözme açılışı, program, galeri, konum ve LCV formu.">
+<link rel="canonical" href="https://www.omerfarukermis.com/davetiye/ornekler/kir-dugunu/">
+<meta name="theme-color" content="#d8bb92">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Dijital Davetiye · omerfarukermis.com">
+<meta property="og:title" content="Kır Düğünü Davetiyesi Örneği — Kraft ve Ampul Işıkları">
+<meta property="og:description" content="İpi çözün, ampuller yansın. Kraft kâğıt, el çizimi kır çiçekleri, program, konum ve LCV. Rustik kır düğünü için dijital davetiye.">
+<meta property="og:url" content="https://www.omerfarukermis.com/davetiye/ornekler/kir-dugunu/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/davetiye-ornekler-kir-dugunu.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/davetiye/assets/demo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","name":"Kır Düğünü Davetiyesi Örneği — Kraft ve Ampul Işıkları","url":"https://www.omerfarukermis.com/davetiye/ornekler/kir-dugunu/","inLanguage":"tr","isPartOf":{"@type":"WebSite","name":"omerfarukermis.com","url":"https://www.omerfarukermis.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dijital Davetiye","item":"https://www.omerfarukermis.com/davetiye/"},{"@type":"ListItem","position":2,"name":"Örnekler","item":"https://www.omerfarukermis.com/davetiye/ornekler/"},{"@type":"ListItem","position":3,"name":"Kır Düğünü","item":"https://www.omerfarukermis.com/davetiye/ornekler/kir-dugunu/"}]}
+]}
+</script>
+<style>
+  :root {
+    --kraft: #d8bb92; --kraft-2: #c9a678; --paper: #f7efe1; --ink: #3b2a1a; --mut: #6e5640; --sage: #6f7d4c; --rose: #c98f7a; --wood: #8a5a3b; --bulb: #ffd98a;
+    --disp: "Amatic SC", "Comic Sans MS", cursive; --body: "Lora", Georgia, serif; --type: "Courier Prime", ui-monospace, monospace;
+    --dv-font: var(--body); --dv-bar-bg: rgba(59, 42, 26, .93); --dv-bar-accent: #ffd98a; --dv-bar-accent-ink: #3b2a1a; --dv-lb-bg: rgba(42, 32, 24, .95);
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%235a3d22' stroke-opacity='.13' stroke-width='.8'%3E%3Cpath d='M10 40q40 6 70-4M120 90q30 10 60 0M200 30q30 8 70-6M30 180q50 4 80-8M160 220q40 10 90-2M60 270q30 6 50-4M240 150q20 6 50 0'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--kraft); }
+  body { margin: 0; color: var(--ink); font: 400 18px/1.7 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; background: var(--fiber), var(--noise), var(--kraft); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+  .wrap { width: min(1100px, 100% - 36px); margin-inline: auto; }
+  .ty { font: 700 13px/1.3 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+  .scr { font: 700 clamp(46px, 7vw, 84px)/.95 var(--disp); }
+
+  /* ---- ampul zinciri ---- */
+  .lights { position: absolute; left: 0; right: 0; top: 0; height: 120px; pointer-events: none; z-index: 3; }
+  .lights svg.wire { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .lights i { position: absolute; width: 16px; height: 22px; margin-left: -8px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: #e9dcc0; opacity: .85; transition: background .3s, box-shadow .4s; transition-delay: calc(var(--i) * 70ms + .2s); transform-origin: 50% -6px; animation: sway 4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -300ms); }
+  .lights i::before { content: ""; position: absolute; left: 4px; right: 4px; top: -6px; height: 7px; border-radius: 2px; background: #3b2a1a; }
+  html.is-opening .lights i, html.is-open .lights i { background: var(--bulb); box-shadow: 0 0 10px 3px rgba(255,217,138,.75), 0 0 34px 10px rgba(255,200,110,.35); opacity: 1; }
+  html.is-open .lights i:nth-child(3n) { animation: sway 4s ease-in-out infinite alternate, flick 3.6s steps(1) infinite; animation-delay: calc(var(--i) * -300ms), calc(var(--i) * -.5s); }
+  @keyframes sway { from { rotate: -5deg; } to { rotate: 5deg; } }
+  @keyframes flick { 0%, 92%, 100% { opacity: 1; } 94% { opacity: .55; } 96% { opacity: 1; } 97% { opacity: .7; } }
+  @media (prefers-reduced-motion: reduce) { .lights i { animation: none !important; } }
+
+  /* ---- açılış: kraft etiket ---- */
+  .sp { position: fixed; inset: 0; z-index: 800; display: grid; place-items: center; text-align: center; overflow: hidden; background: var(--fiber), var(--noise), radial-gradient(100% 80% at 50% 40%, #6b4a2d, #2e2016); transition: opacity .8s 1.1s, visibility 0s 1.9s; }
+  .sp-in { position: relative; z-index: 2; padding: 24px; display: grid; justify-items: center; }
+  .tag { position: relative; width: min(330px, 78vw); padding: 70px 26px 34px; background: var(--fiber), var(--noise), var(--kraft); color: var(--ink); clip-path: polygon(22% 0, 78% 0, 100% 12%, 100% 100%, 0 100%, 0 12%); filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); transform-origin: 50% 0; rotate: -3deg; transition: transform 1.1s cubic-bezier(.6,-.3,.4,1) .35s, opacity .6s .7s; }
+  .tag::before { content: ""; position: absolute; left: 50%; top: 18px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #2e2016; box-shadow: 0 0 0 5px #efe2c6; }
+  .tag .ty { color: var(--mut); }
+  .tag .nm { margin: 8px 0 4px; font: 700 clamp(56px, 13vw, 76px)/.9 var(--disp); }
+  .tag .dt { font: 700 15px/1.3 var(--type); letter-spacing: .12em; }
+  .twine { position: absolute; left: 50%; top: -80px; width: 140px; height: 140px; margin-left: -70px; z-index: 3; pointer-events: none; transition: transform .7s cubic-bezier(.5,0,.8,.4), opacity .5s .3s; }
+  .untie { margin-top: 26px; min-height: 52px; padding: 0 28px; border: 2px dashed #efe2c6; border-radius: 999px; background: rgba(239,226,198,.08); color: #f7efe1; font: 700 26px/1 var(--disp); letter-spacing: .06em; cursor: pointer; }
+  .untie:hover { background: rgba(239,226,198,.18); }
+  .sp-opt { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font: 400 14px var(--type); color: #d9c6a6; }
+  .sp-opt input { accent-color: var(--bulb); width: 17px; height: 17px; }
+  html.is-opening .twine { transform: translateY(160px) rotate(40deg); opacity: 0; }
+  html.is-opening .tag { transform: translateY(-130vh) rotate(-24deg); }
+  html.is-opening .untie, html.is-opening .sp-opt { opacity: 0; transition: opacity .3s; }
+  html.is-opening .sp { opacity: 0; }
+
+  .mbtn { position: fixed; top: 14px; right: 14px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; border: 2px dashed var(--ink); background: rgba(247,239,225,.9); color: var(--ink); font: 700 13px/1 var(--type); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ---- hero ---- */
+  .hero { position: relative; min-height: 100svh; padding: 130px 0 70px; display: grid; align-items: center; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px; align-items: center; }
+  h1 { margin: 0; font-weight: 400; }
+  h1 .ty { display: block; margin-bottom: 10px; }
+  h1 .nm { display: block; font: 700 clamp(96px, 15vw, 210px)/.82 var(--disp); }
+  h1 .nm em { font-style: normal; color: var(--rose); font-size: .6em; display: inline-block; rotate: -8deg; margin: 0 .08em; }
+  .label { display: inline-block; margin-top: 18px; padding: 10px 22px 10px 18px; background: var(--paper); font: italic 400 22px/1.3 var(--body); rotate: -1.5deg; box-shadow: 0 10px 20px -14px rgba(0,0,0,.6); position: relative; }
+  .label::before { content: ""; position: absolute; left: -14px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; border: 2px solid var(--ink); background: var(--kraft); }
+  .stamp { margin-top: 28px; display: inline-grid; place-items: center; width: 170px; height: 170px; border-radius: 50%; border: 3px solid rgba(160,60,40,.75); color: rgba(160,60,40,.85); text-align: center; rotate: 8deg; font: 700 14px/1.2 var(--type); letter-spacing: .1em; text-transform: uppercase; box-shadow: inset 0 0 0 6px var(--kraft), inset 0 0 0 7.5px rgba(160,60,40,.6); mix-blend-mode: multiply; }
+  .stamp b { display: block; font: 700 46px/1 var(--disp); letter-spacing: 0; }
+  .hero-row { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+  .hero-row p { margin: 28px 0 0; max-width: 30ch; font-size: 19px; color: var(--mut); }
+  .bq { width: 100%; max-width: 440px; justify-self: center; }
+  .bq img { width: 100%; height: auto; }
+  @media (max-width: 860px) { .hero { min-height: auto; padding-top: 120px; } .hero-grid { grid-template-columns: 1fr; text-align: center; } .bq { max-width: 280px; order: -1; margin-bottom: -20px; } .hero-row { justify-content: center; } .stamp { width: 140px; height: 140px; } .stamp b { font-size: 38px; } }
+
+  section.s { padding: clamp(66px, 8vw, 110px) 0; position: relative; }
+  .sh { text-align: center; margin-bottom: clamp(30px, 5vw, 52px); }
+  .sh h2 { margin: 2px 0 0; font: 700 clamp(56px, 8vw, 92px)/.95 var(--disp); }
+  .sh svg { width: 150px; height: 24px; color: var(--sage); }
+
+  /* hikâye: ipte asılı etiketler */
+  .line { position: relative; padding-top: 34px; }
+  .line::before { content: ""; position: absolute; left: -4%; right: -4%; top: 10px; height: 40px; border-top: 2px solid #8b6a44; border-radius: 50%; }
+  .tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .tags > div { position: relative; background: var(--paper); padding: 46px 24px 26px; text-align: center; box-shadow: 0 18px 30px -22px rgba(0,0,0,.6); clip-path: polygon(14% 0, 86% 0, 100% 10%, 100% 100%, 0 100%, 0 10%); }
+  .tags > div:nth-child(1) { rotate: -2.5deg; } .tags > div:nth-child(2) { rotate: 1.5deg; margin-top: 18px; } .tags > div:nth-child(3) { rotate: -1deg; }
+  .tags > div::before { content: ""; position: absolute; left: 50%; top: 12px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--kraft); box-shadow: 0 0 0 3px #e3d3b4; }
+  .tags b { display: block; font: 700 46px/1 var(--disp); color: var(--rose); }
+  .tags h3 { margin: 4px 0 6px; font: 700 34px/1 var(--disp); }
+  .tags p { margin: 0; font-size: 16px; color: var(--mut); }
+  @media (max-width: 760px) { .tags { grid-template-columns: 1fr; gap: 18px; } .tags > div:nth-child(2) { margin-top: 0; } .line::before { display: none; } }
+
+  /* program: ahşap tabelalar */
+  .posts { display: grid; gap: 14px; max-width: 760px; margin: 0 auto; position: relative; }
+  .posts::before { content: ""; position: absolute; left: 50%; top: -20px; bottom: -40px; width: 22px; margin-left: -11px; background: linear-gradient(90deg, #6b4428, #8a5a3b 40%, #6b4428); border-radius: 4px; }
+  .sign { position: relative; width: 82%; min-height: 86px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 14px 54px 14px 24px; color: #f7efe1; background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 2px, transparent 2px 9px), linear-gradient(#9a6a46, #7c4f31); clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%); }
+  .sign:nth-child(even) { justify-self: end; clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 50%); padding: 14px 24px 14px 54px; }
+  .sign time { font: 700 44px/1 var(--disp); color: var(--bulb); }
+  .sign h3 { margin: 0; font: 700 34px/1 var(--disp); }
+  .sign p { margin: 2px 0 0; font-size: 15px; color: #f0e2c8; }
+  @media (max-width: 600px) { .posts::before { left: 18px; } .sign, .sign:nth-child(even) { width: 100%; justify-self: stretch; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); padding: 12px 40px 12px 44px; } .sign time { font-size: 36px; } .sign h3 { font-size: 30px; } }
+
+  /* geri sayım: bilet */
+  .tix { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+  .tix div { width: clamp(76px, 15vw, 140px); padding: 18px 6px 14px; background: var(--paper); text-align: center; position: relative; -webkit-mask: radial-gradient(9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+  .tix div::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 32px; border-top: 2px dashed rgba(59,42,26,.3); }
+  .tix b { display: block; font: 700 clamp(46px, 7vw, 76px)/1 var(--disp); font-variant-numeric: tabular-nums; }
+  .tix span { font: 700 12px/1 var(--type); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+
+  /* galeri */
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 22px; }
+  .gal button { all: unset; cursor: zoom-in; position: relative; background: var(--paper); padding: 12px 12px 46px; box-shadow: 0 20px 30px -22px rgba(0,0,0,.7); transition: transform .3s; }
+  .gal button:nth-child(3n+1) { rotate: -2deg; } .gal button:nth-child(3n+2) { rotate: 1.4deg; } .gal button:nth-child(3n) { rotate: -.6deg; }
+  .gal button:hover { transform: scale(1.03); }
+  .gal button::before { content: ""; position: absolute; left: 50%; top: -12px; width: 90px; height: 26px; margin-left: -45px; background: rgba(201,143,122,.55); rotate: -4deg; z-index: 2; }
+  .gal button:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
+  .gal img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .gal figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 700 26px/1 var(--disp); }
+  @media (max-width: 640px) { .gal { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .gal button { padding: 8px 8px 36px; } .gal figcaption { font-size: 22px; } }
+
+  .notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .notes div { background: var(--paper); padding: 22px; position: relative; box-shadow: 0 14px 24px -20px rgba(0,0,0,.6); }
+  .notes div::after { content: ""; position: absolute; right: 14px; top: -10px; width: 14px; height: 34px; border-radius: 3px; background: #a77b52; box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); }
+  .notes h3 { margin: 0 0 4px; font: 700 32px/1 var(--disp); }
+  .notes p { margin: 0; font-size: 15.5px; color: var(--mut); line-height: 1.6; }
+  @media (max-width: 900px) { .notes { grid-template-columns: 1fr 1fr; } } @media (max-width: 520px) { .notes { grid-template-columns: 1fr; } }
+
+  .loc { display: grid; grid-template-columns: 1fr 1.2fr; background: var(--paper); box-shadow: 0 30px 50px -36px rgba(0,0,0,.7); }
+  .loc-t { padding: clamp(26px, 4vw, 48px); }
+  .loc-t h3 { margin: 6px 0 10px; font: 700 54px/.95 var(--disp); }
+  .loc-t p { margin: 0 0 22px; color: var(--mut); }
+  .map { min-height: 340px; padding: 10px; }
+  .map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; filter: sepia(.45) saturate(.8); }
+  @media (max-width: 800px) { .loc { grid-template-columns: 1fr; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .b { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 24px/1 var(--disp); letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: background .2s; }
+  .b:hover { background: rgba(59,42,26,.08); }
+  .b--fill { background: var(--ink); color: var(--paper); }
+  .b--fill:hover { background: #57402a; }
+
+  .card { max-width: 720px; margin: 0 auto; background: var(--paper); padding: clamp(28px, 5vw, 56px); position: relative; box-shadow: 0 30px 60px -40px rgba(0,0,0,.8); }
+  .card::before, .card::after { content: ""; position: absolute; top: -12px; width: 110px; height: 28px; background: rgba(111,125,76,.5); }
+  .card::before { left: 30px; rotate: -6deg; } .card::after { right: 30px; rotate: 5deg; }
+  .card h2 { margin: 2px 0 20px; font: 700 clamp(52px, 7vw, 76px)/.95 var(--disp); }
+  form { display: grid; gap: 18px; }
+  .fld label, .fld legend { display: block; font: 700 13px/1.3 var(--type); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); margin-bottom: 6px; padding: 0; }
+  .fld input[type=text], .fld input[type=number], .fld select, .fld textarea { width: 100%; min-height: 50px; padding: 10px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: transparent; font: 400 19px var(--body); color: var(--ink); }
+  .fld textarea { min-height: 90px; resize: vertical; border: 2px solid var(--ink); padding: 10px 12px; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { outline: none; border-color: var(--rose); background: rgba(201,143,122,.08); }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  .pick { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pick label { position: relative; }
+  .pick input { position: absolute; opacity: 0; }
+  .pick span { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ink); cursor: pointer; font: 700 24px/1 var(--disp); }
+  .pick input:checked + span { background: var(--ink); color: var(--paper); }
+  .pick input:focus-visible + span { outline: 2px dashed var(--rose); outline-offset: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+  .chk { display: flex; gap: 10px; align-items: center; font-size: 16px; } .chk input { width: 20px; height: 20px; accent-color: var(--ink); }
+  .hint { font-size: 14.5px; color: var(--mut); margin: 0; font-style: italic; }
+  .ok { background: rgba(111,125,76,.18); padding: 12px 16px; margin: 16px 0 0; }
+
+  footer { text-align: center; padding: 160px 0 130px; position: relative; overflow: hidden; }
+  footer h2 { margin: 0; font: 700 clamp(60px, 9vw, 120px)/.9 var(--disp); }
+  footer .s2 { font: italic 400 21px/1.4 var(--body); color: var(--mut); margin: 10px 0 28px; }
+  footer .btns { justify-content: center; }
+  .seo { max-width: 700px; margin: 56px auto 0; font-size: 15.5px; color: var(--mut); text-align: left; }
+  .seo details { margin-top: 14px; border-top: 2px dashed rgba(59,42,26,.3); padding-top: 12px; }
+  .seo summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+  .seo blockquote { margin: 12px 0; padding: 12px 16px; background: var(--paper); font-style: italic; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="hd" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+  <symbol id="sprig" viewBox="0 0 150 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" filter="url(#hd)"><path d="M4 12c40-6 100-6 142 0"/><path d="M40 11c-4-6-10-8-16-8 2 6 8 9 16 8zM62 10c4-6 10-8 16-8-2 6-8 9-16 8zM88 11c-4 6-10 8-16 8 2-6 8-9 16-8zM110 11c4 6 10 8 16 8-2-6-8-9-16-8z"/></g></symbol>
+</defs></svg>
+
+<div class="sp" data-splash data-splash-ms="1700" role="dialog" aria-label="Davetiyeyi aç">
+  <div class="lights" data-lights="16" aria-hidden="true"></div>
+  <div class="sp-in">
+    <div style="position:relative">
+      <svg class="twine" viewBox="0 0 140 140" aria-hidden="true"><g fill="none" stroke="#c9a46e" stroke-width="5" stroke-linecap="round"><path d="M70 0v86"/><path d="M70 86c-30-30-62-18-50 4s44 6 50-4zM70 86c30-30 62-18 50 4s-44 6-50-4z"/><path d="M68 90l-22 46M72 90l20 44"/></g><g fill="none" stroke="#8b6a44" stroke-width="1.4" stroke-dasharray="3 4"><path d="M70 0v86"/></g></svg>
+      <div class="tag">
+        <span class="ty">Bir kır düğününe davetlisiniz</span>
+        <p class="nm" data-pv="names">Gizem &amp; Onur</p>
+        <span class="dt"><span data-pv="date" data-pv-fmt="{DD} · {MM} · {YYYY}">11 · 09 · 2027</span><br><span data-pv="address">Polonezköy</span></span>
+      </div>
+    </div>
+    <button class="untie" type="button" data-open>İpi çöz</button>
+    <label class="sp-opt"><input type="checkbox" data-open-music checked> Gitarla aç</label>
+  </div>
+</div>
+
+<button class="mbtn" type="button" data-music aria-pressed="false"><span class="dv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-music-label>Müziği aç</span></button>
+
+<main id="main">
+  <section class="hero">
+    <div class="lights" data-lights="18" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="ty">Kır düğünü davetiyesi</span><span class="nm"><span data-pv="nameA">Gizem</span><em>&amp;</em><span data-pv="nameB">Onur</span></span></h1>
+        <span class="label">evleniyoruz, çimenlerin üstünde</span>
+        <div class="hero-row">
+          <div class="stamp"><span><span data-pv="date" data-pv-fmt="{dddd}">Cumartesi</span><b data-pv="date" data-pv-fmt="{D} {MMMM}">11 Eylül</b><span data-pv="date" data-pv-fmt="{YYYY}">2027</span> · <span data-pv="time">16.30</span></span></div>
+          <p data-pv="message">Ihlamur ağaçlarının altında, ampul ışıkları yanarken yanımızda olun. Ayakkabılarınızı rahat seçin.</p>
+        </div>
+      </div>
+      <div class="bq" data-reveal><img src="art/buket-t.svg" width="800" height="800" alt="Kraft kâğıda sarılmış, el çizimi kır çiçeği buketi"></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-hik" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="ty">Kısaca biz</span><h2 id="h-hik">Bir piknikle başladı</h2><svg aria-hidden="true"><use href="#sprig"/></svg></div>
+      <div class="line"><div class="tags">
+        <div data-reveal><b>2020</b><h3>Tanıştık</h3><p>Belgrad Ormanı'nda bir arkadaş pikniği. Onur termosu unutmuştu, Gizem çayını paylaştı.</p></div>
+        <div data-reveal style="--d:.1s"><b>2023</b><h3>Bahçe</h3><p>Şile'de küçük bir bahçe kiraladık. Domatesler tutmadı, biz tuttuk.</p></div>
+        <div data-reveal style="--d:.2s"><b>2027</b><h3>Evet!</h3><p>Ve en sevdiğimiz şeyi yapıyoruz: herkesi çimenlere çağırıyoruz.</p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-prog" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="ty" data-pv="date" data-pv-fmt="{D} {MMMM}, {dddd}">11 Eylül, Cumartesi</span><h2 id="h-prog">Günün yol tabelası</h2><svg aria-hidden="true"><use href="#sprig"/></svg></div>
+      <div class="posts">
+        <div class="sign" data-reveal><time>16.30</time><div><h3>Karşılama</h3><p>Ev yapımı limonata, saman balyaları</p></div></div>
+        <div class="sign" data-reveal><time>17.30</time><div><h3>Nikâh</h3><p>Ihlamurların altında, kır çiçeği yolunda</p></div></div>
+        <div class="sign" data-reveal><time>18.30</time><div><h3>Uzun masa</h3><p>Közde sebze, mangal ve köy ekmeği</p></div></div>
+        <div class="sign" data-reveal><time>20.00</time><div><h3>Işıklar ve dans</h3><p>Canlı akustik, sonra herkes pistte</p></div></div>
+        <div class="sign" data-reveal><time>23.00</time><div><h3>Ateş başı</h3><p>Marshmallow ve son şarkılar</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-cd" style="padding-top:clamp(40px,5vw,70px)">
+    <div class="wrap">
+      <div class="sh"><span class="ty">Geri sayım</span><h2 id="h-cd">Çimenlere kalan</h2></div>
+      <div class="tix" data-countdown data-reveal>
+        <div><b data-cd="d">—</b><span>gün</span></div><div><b data-cd="h">—</b><span>saat</span></div><div><b data-cd="m">—</b><span>dakika</span></div><div><b data-cd="s">—</b><span>saniye</span></div>
+      </div>
+      <p data-cd-done hidden style="text-align:center;margin:22px 0 0;font:700 34px var(--disp)">O gün geldi ve geçti. Gelen herkese kocaman teşekkürler!</p>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-gal" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="ty">Defterimizden</span><h2 id="h-gal">Hazırlık panosu</h2><svg aria-hidden="true"><use href="#sprig"/></svg></div>
+      <div class="gal" data-gallery>
+        <button data-reveal data-full="https://images.unsplash.com/photo-1510076857177-7470076d4098?w=1600&q=72&auto=format" data-alt="Avizeli, ışıklarla süslenmiş ahşap ambar düğün salonu" data-caption="Yağmur olursa: ambar" aria-label="Büyüt: ambar"><img src="https://images.unsplash.com/photo-1510076857177-7470076d4098?w=600&h=600&fit=crop&q=65&auto=format" width="600" height="600" alt="Işıklarla süslenmiş ahşap ambar" loading="lazy"><figcaption>Yağmur planı: ambar</figcaption></button>
+        <button data-reveal data-full="art/kavanoz.svg" data-alt="İçinde ampul ışıkları olan cam kavanoz illüstrasyonu" data-caption="Kavanoz ışıklar" aria-label="Büyüt: kavanoz ışıklar"><img src="art/kavanoz.svg" width="800" height="800" alt="İçinde ampul ışıkları olan cam kavanoz" loading="lazy"><figcaption>Kavanoz ışıklar</figcaption></button>
+        <button data-reveal data-full="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=1600&q=72&auto=format" data-alt="Tepelerde el ele yürüyen gelin ve damat" data-caption="Tepede bir yürüyüş" aria-label="Büyüt: tepede yürüyüş"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=600&h=600&fit=crop&q=65&auto=format" width="600" height="600" alt="Tepelerde el ele yürüyen çift" loading="lazy"><figcaption>Tepede bir yürüyüş</figcaption></button>
+        <button data-reveal data-full="art/cadir.svg" data-alt="Yıldızlı gecede ışıklı çadır illüstrasyonu" data-caption="Konaklama çadırları" aria-label="Büyüt: çadır"><img src="art/cadir.svg" width="800" height="800" alt="Yıldızlı gecede ışıklı çadır" loading="lazy"><figcaption>Kalmak isteyene çadır</figcaption></button>
+        <button data-reveal data-full="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=1600&q=72&auto=format" data-alt="Çiçeklerle süslü beyaz çardak ve sandalyeler" data-caption="Nikâh köşesi" aria-label="Büyüt: nikâh köşesi"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&h=600&fit=crop&q=65&auto=format" width="600" height="600" alt="Çiçeklerle süslü çardak" loading="lazy"><figcaption>Nikâh köşesi</figcaption></button>
+        <button data-reveal data-full="art/buket.svg" data-alt="Kraft kâğıda sarılı kır çiçeği buketi" data-caption="Gelin buketi" aria-label="Büyüt: gelin buketi"><img src="art/buket.svg" width="800" height="800" alt="Kraft kâğıda sarılı kır çiçeği buketi" loading="lazy"><figcaption>Gelin buketi</figcaption></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-not" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><span class="ty">Pratik bilgiler</span><h2 id="h-not">Yanınıza alın</h2></div>
+      <div class="notes">
+        <div data-reveal><h3>Düz ayakkabı</h3><p>Tören çimenlerde. İnce topuk batar, spor ayakkabı serbest.</p></div>
+        <div data-reveal style="--d:.08s"><h3>Bir şal</h3><p>Polonezköy'de eylül akşamları serin olur; battaniyeler de bizden.</p></div>
+        <div data-reveal style="--d:.16s"><h3>Servis</h3><p>15.00'te Kadıköy ve Beşiktaş'tan, gece 00.30'da dönüş.</p></div>
+        <div data-reveal style="--d:.24s"><h3>Konaklama</h3><p>Sabaha kalmak isteyenlere 8 çadır var. Formda işaretleyin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="h-loc" style="padding-top:0">
+    <div class="wrap">
+      <div class="loc" data-reveal>
+        <div class="loc-t">
+          <span class="ty">Mekân</span>
+          <h3 id="h-loc" data-pv="venue">Ihlamur Çiftliği</h3>
+          <p><span data-pv="address">Polonezköy, Beykoz / İstanbul</span>. Kavacık'tan yaklaşık 25 dakika. Çiftlik girişinde ücretsiz otopark var; son 300 metre toprak yol.</p>
+          <div class="btns">
+            <a class="b b--fill" href="https://www.google.com/maps/search/?api=1&query=Polonezk%C3%B6y%2C%20Beykoz%2C%20%C4%B0stanbul" target="_blank" rel="noopener">Yol tarifi al</a>
+            <a class="b" href="https://maps.apple.com/?q=Polonezk%C3%B6y%2C%20Beykoz" target="_blank" rel="noopener">Apple Haritalar</a>
+          </div>
+        </div>
+        <div class="map"><iframe title="Mekân haritası: Polonezköy, Beykoz" src="https://maps.google.com/maps?q=Polonezk%C3%B6y%2C%20Beykoz%2C%20%C4%B0stanbul&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="lcv" aria-labelledby="h-lcv" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" data-reveal>
+        <span class="ty">LCV · 20 Ağustos'a kadar</span>
+        <h2 id="h-lcv">Çimenlerde yerin hazır mı?</h2>
+        <form data-rsvp>
+          <div class="fld"><label for="ad">Adınız soyadınız</label><input id="ad" name="ad" type="text" required autocomplete="name" placeholder="Örn. Melis Arı"></div>
+          <fieldset class="fld"><legend>Katılım</legend>
+            <div class="pick"><label><input type="radio" name="katilim" value="Geliyorum" checked required><span>Geliyorum</span></label><label><input type="radio" name="katilim" value="Maalesef gelemiyorum"><span>Gelemiyorum</span></label></div>
+          </fieldset>
+          <div class="two" data-rsvp-count>
+            <div class="fld"><label for="kisi">Kişi sayısı</label><input id="kisi" name="kisi" type="number" min="1" max="8" value="2" inputmode="numeric"></div>
+            <div class="fld"><label for="menu">Menü</label><select id="menu" name="menu" data-rsvp-extra="Menü"><option>Mangal</option><option>Vejetaryen</option><option>Çocuk menüsü</option></select></div>
+          </div>
+          <label class="chk"><input type="checkbox" name="servis" value="Evet" data-rsvp-extra="Servis"> Servisi kullanacağım</label>
+          <label class="chk"><input type="checkbox" name="cadir" value="Evet, bir çadır ayırın" data-rsvp-extra="Konaklama"> Sabaha kalmak istiyorum (çadır)</label>
+          <div class="fld"><label for="not">Notunuz</label><textarea id="not" name="not" placeholder="Alerji, şarkı isteği, güzel bir dilek…"></textarea></div>
+          <button class="b b--fill" type="submit" style="justify-self:start">WhatsApp ile gönder</button>
+          <p class="hint">Bu örnekte mesaj size gösterilir; gerçek davetiyede doğrudan çifte gider.</p>
+        </form>
+        <p class="ok" data-rsvp-ok hidden>Teşekkürler! WhatsApp'ta “Gönder”e dokunmanız yeterli.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="lights" data-lights="18" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2>Ampuller yanınca<br>görüşmek üzere</h2>
+      <p class="s2">Gizem &amp; Onur</p>
+      <div class="btns">
+        <button class="b b--fill" type="button" data-ics>Takvime ekle</button>
+        <a class="b" data-gcal href="#">Google Takvim</a>
+        <button class="b" type="button" data-share>Paylaş</button>
+      </div>
+      <div class="seo">
+        <p>Bu sayfa <a href="/davetiye/">dijital davetiye</a> hizmetinin “Kır Düğünü · Kraft” tema örneğidir; isimler ve mekân temsilidir. Kraft kâğıt dokusu, el çizimi kır çiçekleri ve yanan ampul ışıklarıyla rustik bir online düğün davetiyesi. Bahçe, çiftlik, bağ ve orman düğünleri için. <a href="/davetiye/ornekler/">Diğer davetiye örnekleri</a> · <a href="/davetiye/ornekler/botanik/">botanik bahçe düğünü</a>.</p>
+        <details>
+          <summary>Kır düğünü davetiyesi metni örnekleri</summary>
+          <blockquote>“Ihlamur ağaçlarının altında, ampul ışıkları yanarken evleniyoruz. 11 Eylül'de çimenlere gelin, ayakkabılarınızı rahat seçin.”</blockquote>
+          <blockquote>“Uzun bir masa, közde sebzeler, akustik şarkılar ve siz. Kır düğünümüzde sizi de aramızda görmek istiyoruz.”</blockquote>
+          <blockquote>“Takım elbise şart değil, gülümseme şart. Gizem ve Onur'un kır düğününe davetlisiniz.”</blockquote>
+        </details>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* ampul zincirleri: sarkan tel + ampuller */
+(function () {
+  Array.prototype.slice.call(document.querySelectorAll("[data-lights]")).forEach(function (el) {
+    var n = Math.min(+el.getAttribute("data-lights") || 16, Math.max(7, Math.round(innerWidth / 72))), sag = innerWidth < 600 ? 46 : 70, top = 14, h = "";
+    el.innerHTML = '<svg class="wire" viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M-10 ' + top + ' Q 500 ' + (top + sag * 2) + ' 1010 ' + top + '" fill="none" stroke="#3b2a1a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    for (var i = 0; i < n; i++) {
+      var t = (i + .5) / n, y = top + 4 * sag * t * (1 - t) * .985;
+      h += '<i style="left:' + (t * 100).toFixed(2) + '%;top:' + (y + 6).toFixed(1) + 'px;--i:' + i + '"></i>';
+    }
+    el.insertAdjacentHTML("beforeend", h);
+  });
+})();
+</script>
+<script type="application/json" id="davet">{"slug":"kir-dugunu","pv":{"a":"Gizem","b":"Onur","venue":"Ihlamur Çiftliği"},"rsvpTo":"çifte","theme":"Kır Düğünü · Kraft","type":"kır düğünü","title":"Gizem & Onur Kır Düğünü","start":"2027-09-11T16:30:00+03:00","end":"2027-09-12T00:30:00+03:00","place":"Ihlamur Çiftliği, Polonezköy, Beykoz / İstanbul","desc":"Gizem & Onur'un kır düğünü. 16.30 karşılama, 17.30 nikâh, 20.00 dans.","music":"gitar","shareText":"Gizem & Onur'un kır düğünü davetiyesi:"}</script>
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/davetiye/assets/demo.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+</body>
+</html>

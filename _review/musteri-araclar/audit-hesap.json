@@ -1,0 +1,1636 @@
+[
+ {
+  "title": "Yüzde Hesaplama – Yüzde Kaç, Artış ve İndirim Hesapla",
+  "titleLen": 53,
+  "desc": "Bir sayının yüzdesini, yüzde artış ve azalışı, iki sayı arasındaki yüzde farkı anında hesaplayın. Ücretsiz, hızlı, kayıt gerektirmez.",
+  "canon": "https://www.omerfarukermis.com/yuzde-hesaplama/",
+  "h1": [
+   "Yüzde hesaplama"
+  ],
+  "h2": [
+   "BİR SAYININ YÜZDESİ",
+   "YÜZDE KAÇI?",
+   "ARTIŞ / AZALIŞ YÜZDESİ",
+   "YÜZDE EKLE (ZAM, KDV)",
+   "YÜZDE İNDİR (İNDİRİM)",
+   "ZAMDAN ÖNCEKİ FİYAT",
+   "Yüzde nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 2093,
+   "h": 1791
+  },
+  "firstCtl": {
+   "tag": "INPUT#a1.input",
+   "top": 361,
+   "bottom": 409,
+   "h": 48
+  },
+  "prim": {
+   "tag": "OUTPUT#o1.",
+   "top": 506,
+   "bottom": 540,
+   "h": 34
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 2113,
+    "bottom": 2224,
+    "h": 111,
+    "txt": "REKLAM YOUTUBE · @ERMİSFARUK Ücretsiz araçlar, AI taktikleri Bu siteyi nasıl kur"
+   },
+   {
+    "type": "card",
+    "top": 4827,
+    "bottom": 5124,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 453,
+  "mainWords": 722,
+  "faq": 3,
+  "internal": 15,
+  "internalUniq": 11,
+  "docH": 6796,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "yuzde-hesaplama",
+  "desc_len": 133,
+  "bytes": {
+   "script": 36677,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 22790,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22790 /yuzde-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "KDV Hesaplama 2026 – %1, %10, %20 KDV Dahil ve Hariç",
+  "titleLen": 52,
+  "desc": "KDV dahil ve KDV hariç tutarı 2026 oranlarıyla (%1, %10, %20) saniyeler içinde hesaplayın. Tersten KDV ve KDV tutarı tek ekranda.",
+  "canon": "https://www.omerfarukermis.com/kdv-hesaplama/",
+  "h1": [
+   "KDV hesaplama 2026"
+  ],
+  "h2": [
+   "Tüm oranlarla karşılaştır",
+   "KDV nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1170,
+   "h": 869
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 323,
+   "bottom": 365,
+   "h": 42
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 587,
+   "bottom": 709,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1190,
+    "bottom": 1341,
+    "h": 151,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   },
+   {
+    "type": "card",
+    "top": 4187,
+    "bottom": 4484,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 431,
+  "mainWords": 684,
+  "faq": 3,
+  "internal": 15,
+  "internalUniq": 13,
+  "docH": 6156,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "kdv-hesaplama",
+  "desc_len": 129,
+  "bytes": {
+   "script": 44904,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 21691,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 21691 /kdv-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Not Ortalaması Hesaplama – Lise ve Üniversite GANO",
+  "titleLen": 50,
+  "desc": "Lise için ders saatine göre ağırlıklı ortalama ve takdir-teşekkür durumu, üniversite için kredili GANO/AGNO ortalamanızı kolayca hesaplayın.",
+  "canon": "https://www.omerfarukermis.com/not-ortalamasi-hesaplama/",
+  "h1": [
+   "Not ortalaması hesaplama"
+  ],
+  "h2": [
+   "Üniversite not ortalaması (AGNO ve GANO) nasıl hesaplanır?",
+   "Lise not ortalaması nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 366,
+   "h": 302
+  },
+  "shell": {
+   "top": 366,
+   "bottom": 1295,
+   "h": 929
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 388,
+   "bottom": 430,
+   "h": 42
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 925,
+   "bottom": 1047,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1315,
+    "bottom": 1466,
+    "h": 151,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   },
+   {
+    "type": "card",
+    "top": 4571,
+    "bottom": 4868,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 441,
+  "mainWords": 722,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 6540,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "add"
+  ],
+  "headerH": 64,
+  "slug": "not-ortalamasi-hesaplama",
+  "desc_len": 140,
+  "bytes": {
+   "script": 36677,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 27380,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 27380 /not-ortalamasi-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Vize Final Hesaplama – Finalden Kaç Almalıyım?",
+  "titleLen": 46,
+  "desc": "Vize ve final yüzdelerini girin; dönem sonu ortalamanızı ve dersi geçmek için finalden almanız gereken en düşük notu anında hesaplayın.",
+  "canon": "https://www.omerfarukermis.com/vize-final-hesaplama/",
+  "h1": [
+   "Vize final hesaplama"
+  ],
+  "h2": [
+   "Hedef ortalamaya göre gereken final",
+   "Vize final ortalaması nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "YAYGIN DAĞILIMLAR",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1595,
+   "h": 1294
+  },
+  "firstCtl": {
+   "tag": "INPUT#vize.input",
+   "top": 347,
+   "bottom": 403,
+   "h": 56
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 630,
+   "bottom": 752,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1615,
+    "bottom": 1767,
+    "h": 151,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   },
+   {
+    "type": "card",
+    "top": 4727,
+    "bottom": 5025,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 429,
+  "mainWords": 726,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 6697,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "vize-final-hesaplama",
+  "desc_len": 135,
+  "bytes": {
+   "script": 36677,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 22626,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22626 /vize-final-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Vücut Kitle İndeksi Hesaplama – BMI Hesapla",
+  "titleLen": 43,
+  "desc": "Boy ve kilonuzu girin; vücut kitle indeksinizi (BMI/VKİ) ve Dünya Sağlık Örgütü sınıflamasına göre kilo durumunuzu anında öğrenin.",
+  "canon": "https://www.omerfarukermis.com/vucut-kitle-indeksi-hesaplama/",
+  "h1": [
+   "Vücut kitle indeksi hesaplama"
+  ],
+  "h2": [
+   "Vücut kitle indeksi nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 337,
+   "h": 273
+  },
+  "shell": {
+   "top": 337,
+   "bottom": 1099,
+   "h": 762
+  },
+  "firstCtl": {
+   "tag": "INPUT#boy.input",
+   "top": 383,
+   "bottom": 439,
+   "h": 56
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 631,
+   "bottom": 754,
+   "h": 123
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1119,
+    "bottom": 1230,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 4029,
+    "bottom": 4326,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 426,
+  "mainWords": 670,
+  "faq": 3,
+  "internal": 15,
+  "internalUniq": 14,
+  "docH": 6016,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "vucut-kitle-indeksi-hesaplama",
+  "desc_len": 130,
+  "bytes": {
+   "script": 36677,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 21250,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 21250 /vucut-kitle-indeksi-hesaplama/",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "İdeal Kilo Hesaplama – Boyuma Göre Kaç Kilo?",
+  "titleLen": 44,
+  "desc": "Boy ve cinsiyetinize göre ideal kilonuzu Devine, Robinson ve BMI yöntemleriyle hesaplayın, sağlıklı kilo aralığınızı öğrenin. Ücretsiz ve anında.",
+  "canon": "https://www.omerfarukermis.com/ideal-kilo-hesaplama/",
+  "h1": [
+   "İdeal kilo hesaplama"
+  ],
+  "h2": [
+   "İdeal kilo nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1060,
+   "h": 759
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 352,
+   "bottom": 392,
+   "h": 40
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 607,
+   "bottom": 729,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1080,
+    "bottom": 1213,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 4105,
+    "bottom": 4402,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 452,
+  "mainWords": 677,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 14,
+  "docH": 6074,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "ideal-kilo-hesaplama",
+  "desc_len": 145,
+  "bytes": {
+   "script": 36677,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 21523,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 21523 /ideal-kilo-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Gebelik Hesaplama – Kaç Haftalık Hamileyim?",
+  "titleLen": 43,
+  "desc": "Son adet tarihinize göre gebelik haftanızı, tahmini doğum tarihinizi ve trimester bilgisini hesaplayın. Ücretsiz hamilelik haftası hesaplama.",
+  "canon": "https://www.omerfarukermis.com/gebelik-hesaplama/",
+  "h1": [
+   "Gebelik hesaplama"
+  ],
+  "h2": [
+   "Gebelik takvimi",
+   "Gebelik haftası nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1999,
+   "h": 1698
+  },
+  "firstCtl": {
+   "tag": "INPUT#sat.input",
+   "top": 347,
+   "bottom": 403,
+   "h": 56
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 676,
+   "bottom": 799,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 2019,
+    "bottom": 2131,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 4762,
+    "bottom": 5059,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 417,
+  "mainWords": 746,
+  "faq": 3,
+  "internal": 15,
+  "internalUniq": 13,
+  "docH": 6750,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "gebelik-hesaplama",
+  "desc_len": 141,
+  "bytes": {
+   "script": 42697,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 21866,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 21866 /gebelik-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 6020 /assets/js/calc/tarih.js",
+   "script 7118 /assets/js/calc/genel.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Yaş Hesaplama – Kaç Yaşındayım? Yıl, Ay, Gün",
+  "titleLen": 44,
+  "desc": "Doğum tarihinizi girin; yaşınızı yıl, ay, gün ve saat olarak, bir sonraki doğum gününüze kalan süreyle birlikte anında öğrenin. Ücretsiz.",
+  "canon": "https://www.omerfarukermis.com/yas-hesaplama/",
+  "h1": [
+   "Yaş hesaplama"
+  ],
+  "h2": [
+   "Yaş nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1176,
+   "h": 875
+  },
+  "firstCtl": {
+   "tag": "INPUT#dogum.input",
+   "top": 347,
+   "bottom": 403,
+   "h": 56
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 561,
+   "bottom": 683,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1196,
+    "bottom": 1329,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 4134,
+    "bottom": 4431,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 410,
+  "mainWords": 648,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 13,
+  "docH": 6104,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "yas-hesaplama",
+  "desc_len": 137,
+  "bytes": {
+   "script": 35579,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 20210,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 20210 /yas-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 6020 /assets/js/calc/tarih.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Gün Hesaplama – İki Tarih Arası Kaç Gün?",
+  "titleLen": 40,
+  "desc": "İki tarih arasındaki gün, hafta, ay ve iş günü sayısını hesaplayın; bir tarihe gün ekleyin veya çıkarın. Hafta sonlarını hariç tutma seçeneğiyle.",
+  "canon": "https://www.omerfarukermis.com/gun-hesaplama/",
+  "h1": [
+   "Gün hesaplama"
+  ],
+  "h2": [
+   "İki tarih arasındaki gün sayısı nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "Diğer hesaplama araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1252,
+   "h": 951
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 323,
+   "bottom": 365,
+   "h": 42
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 618,
+   "bottom": 740,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1272,
+    "bottom": 1383,
+    "h": 111,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   },
+   {
+    "type": "card",
+    "top": 4040,
+    "bottom": 4337,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 409,
+  "mainWords": 672,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 6028,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "checkbox",
+   "checkbox",
+   "checkbox"
+  ],
+  "headerH": 64,
+  "slug": "gun-hesaplama",
+  "desc_len": 145,
+  "bytes": {
+   "script": 43806,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 23577,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23577 /gun-hesaplama/",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6020 /assets/js/calc/tarih.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Brüt Net Maaş Hesaplama 2026 – Aylık Bordro",
+  "titleLen": 43,
+  "desc": "2026 vergi dilimleri, SGK kesintileri ve asgari ücret istisnasıyla brütten nete, netten brüte maaşınızı ay ay hesaplayın. İşveren maliyeti dahil.",
+  "canon": "https://www.omerfarukermis.com/brut-net-maas-hesaplama/",
+  "h1": [
+   "Brüt net maaş hesaplama 2026"
+  ],
+  "h2": [
+   "12 aylık bordro tablosu (2026)",
+   "Brüt maaştan net maaş nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "HIZLI ÖRNEKLER",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 337,
+   "h": 273
+  },
+  "shell": {
+   "top": 337,
+   "bottom": 2185,
+   "h": 1847
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 359,
+   "bottom": 401,
+   "h": 42
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 798,
+   "bottom": 920,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 2205,
+    "bottom": 2337,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 6425,
+    "bottom": 6722,
+    "h": 297,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 526,
+  "mainWords": 1100,
+  "faq": 3,
+  "internal": 16,
+  "internalUniq": 12,
+  "docH": 8394,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "brut-net-maas-hesaplama",
+  "desc_len": 145,
+  "bytes": {
+   "script": 42489,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 29503,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 29503 /brut-net-maas-hesaplama/",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 4703 /assets/js/calc/maas.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Kıdem Tazminatı Hesaplama 2026 – Güncel Tavanla",
+  "titleLen": 47,
+  "desc": "Giriş-çıkış tarihi ve brüt ücretle kıdem tazminatınızı 2026 tavanına göre (73.729,87 TL) hesaplayın. Damga vergisi kesintisi ve net tutar dahil.",
+  "canon": "https://www.omerfarukermis.com/kidem-tazminati-hesaplama/",
+  "h1": [
+   "Kıdem tazminatı hesaplama 2026"
+  ],
+  "h2": [
+   "Kıdem tazminatı nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "İŞTEN AYRILIRKEN",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 337,
+   "h": 273
+  },
+  "shell": {
+   "top": 337,
+   "bottom": 1387,
+   "h": 1050
+  },
+  "firstCtl": {
+   "tag": "INPUT#giris.input",
+   "top": 383,
+   "bottom": 430,
+   "h": 47
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 722,
+   "bottom": 867,
+   "h": 145
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1407,
+    "bottom": 1518,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 5099,
+    "bottom": 5396,
+    "h": 297,
+    "txt": "REKLAM YOUTUBE · @ERMİSFARUK Ücretsiz araçlar, AI taktikleri Bu siteyi nasıl kur"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 455,
+  "mainWords": 804,
+  "faq": 3,
+  "internal": 19,
+  "internalUniq": 13,
+  "docH": 7068,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "checkbox"
+  ],
+  "headerH": 64,
+  "slug": "kidem-tazminati-hesaplama",
+  "desc_len": 144,
+  "bytes": {
+   "script": 46783,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 24705,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 24705 /kidem-tazminati-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6020 /assets/js/calc/tarih.js",
+   "script 2977 /assets/js/calc/tazminat.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "İhbar Tazminatı Hesaplama 2026 – İhbar Süresi",
+  "titleLen": 45,
+  "desc": "Çalışma sürenize göre ihbar sürenizi (2-8 hafta) ve brüt/net ihbar tazminatınızı hesaplayın. Gelir vergisi ve damga vergisi kesintisi dahil.",
+  "canon": "https://www.omerfarukermis.com/ihbar-tazminati-hesaplama/",
+  "h1": [
+   "İhbar tazminatı hesaplama 2026"
+  ],
+  "h2": [
+   "İhbar tazminatı nedir, ne zaman ödenir?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "İŞTEN AYRILIRKEN",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 337,
+   "h": 273
+  },
+  "shell": {
+   "top": 337,
+   "bottom": 1361,
+   "h": 1024
+  },
+  "firstCtl": {
+   "tag": "INPUT#giris.input",
+   "top": 383,
+   "bottom": 430,
+   "h": 47
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 774,
+   "bottom": 897,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1381,
+    "bottom": 1493,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 4918,
+    "bottom": 5215,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · OTOMASYON İçerik üretimini otomatiğe bağla Senaryo, ses, görsel "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 428,
+  "mainWords": 785,
+  "faq": 3,
+  "internal": 18,
+  "internalUniq": 13,
+  "docH": 6887,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "ihbar-tazminati-hesaplama",
+  "desc_len": 140,
+  "bytes": {
+   "script": 46783,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 23873,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23873 /ihbar-tazminati-hesaplama/",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6020 /assets/js/calc/tarih.js",
+   "script 2977 /assets/js/calc/tazminat.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "İşsizlik Maaşı Hesaplama 2026 – Ne Kadar Alırım?",
+  "titleLen": 48,
+  "desc": "Son 4 aylık brüt ücretinize göre 2026 işsizlik maaşınızı ve kaç ay alacağınızı hesaplayın. 2026 brüt taban 13.212 TL, tavan 26.424 TL.",
+  "canon": "https://www.omerfarukermis.com/issizlik-maasi-hesaplama/",
+  "h1": [
+   "İşsizlik maaşı hesaplama 2026"
+  ],
+  "h2": [
+   "İşsizlik maaşı nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "HIZLI ÖRNEKLER",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 308,
+   "h": 244
+  },
+  "shell": {
+   "top": 308,
+   "bottom": 1342,
+   "h": 1033
+  },
+  "firstCtl": {
+   "tag": "INPUT#b1.input",
+   "top": 390,
+   "bottom": 438,
+   "h": 48
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 753,
+   "bottom": 877,
+   "h": 123
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1362,
+    "bottom": 1513,
+    "h": 151,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   },
+   {
+    "type": "card",
+    "top": 4781,
+    "bottom": 5078,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YOUTUBE Kanalını sıfırdan büyüt 15 yıllık içerik tecrübesi: fiki"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 407,
+  "mainWords": 755,
+  "faq": 3,
+  "internal": 15,
+  "internalUniq": 13,
+  "docH": 6750,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "checkbox"
+  ],
+  "headerH": 64,
+  "slug": "issizlik-maasi-hesaplama",
+  "desc_len": 134,
+  "bytes": {
+   "script": 44036,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 23746,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23746 /issizlik-maasi-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6250 /assets/js/calc/finans.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Kira Artış Hesaplama 2026 – Güncel TÜFE Oranı",
+  "titleLen": 45,
+  "desc": "Mevcut kiranızı girin; 12 aylık TÜFE ortalamasına göre yasal üst sınırla yeni kiranızı hesaplayın. 2026 aylık kira artış oranları tablosu.",
+  "canon": "https://www.omerfarukermis.com/kira-artis-hesaplama/",
+  "h1": [
+   "Kira artış hesaplama 2026"
+  ],
+  "h2": [
+   "Aylara göre kira artış oranları",
+   "Kira artış oranı nasıl belirlenir?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 337,
+   "h": 273
+  },
+  "shell": {
+   "top": 337,
+   "bottom": 1918,
+   "h": 1581
+  },
+  "firstCtl": {
+   "tag": "INPUT#kira.input",
+   "top": 383,
+   "bottom": 439,
+   "h": 56
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 729,
+   "bottom": 874,
+   "h": 145
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1938,
+    "bottom": 2049,
+    "h": 111,
+    "txt": "REKLAM YOUTUBE · @ERMİSFARUK Ücretsiz araçlar, AI taktikleri Bu siteyi nasıl kur"
+   },
+   {
+    "type": "card",
+    "top": 5177,
+    "bottom": 5475,
+    "h": 297,
+    "txt": "REKLAM ÖZEL YAZILIM İşine özel CRM, panel, otomasyon Excel'le dönen işi yazılıma"
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 429,
+  "mainWords": 1014,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 11,
+  "docH": 7147,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "kira-artis-hesaplama",
+  "desc_len": 138,
+  "bytes": {
+   "script": 44036,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 23975,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 23975 /kira-artis-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6250 /assets/js/calc/finans.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Kredi Hesaplama – Taksit ve Ödeme Planı",
+  "titleLen": 39,
+  "desc": "Kredi tutarı, vade ve faizle aylık taksiti, toplam geri ödemeyi ve ödeme planını hesaplayın. İhtiyaç, taşıt ve konut kredisi; KKDF ve BSMV dahil.",
+  "canon": "https://www.omerfarukermis.com/kredi-hesaplama/",
+  "h1": [
+   "Kredi hesaplama"
+  ],
+  "h2": [
+   "Ödeme planı",
+   "Kredi taksiti nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1980,
+   "h": 1679
+  },
+  "firstCtl": {
+   "tag": "BUTTON",
+   "top": 323,
+   "bottom": 365,
+   "h": 42
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 790,
+   "bottom": 912,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 2000,
+    "bottom": 2132,
+    "h": 132,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   },
+   {
+    "type": "card",
+    "top": 5181,
+    "bottom": 5479,
+    "h": 297,
+    "txt": "REKLAM INSTAGRAM · @LABFARUK Her gün bir AI ipucu Kaydet, sonra dene. Kısa, işe "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 432,
+  "mainWords": 932,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 11,
+  "docH": 7151,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "kredi-hesaplama",
+  "desc_len": 145,
+  "bytes": {
+   "script": 44036,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 24848,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 24848 /kredi-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6250 /assets/js/calc/finans.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Tapu Harcı Hesaplama 2026 – Alıcı ve Satıcı Payı",
+  "titleLen": 48,
+  "desc": "Satış bedelini girin; 2026 binde 20 + binde 20 oranıyla alıcı ve satıcının ödeyeceği tapu harcını ve toplam tapu masrafını hesaplayın.",
+  "canon": "https://www.omerfarukermis.com/tapu-harci-hesaplama/",
+  "h1": [
+   "Tapu harcı hesaplama 2026"
+  ],
+  "h2": [
+   "Tapu harcı nasıl hesaplanır?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 337,
+   "h": 273
+  },
+  "shell": {
+   "top": 337,
+   "bottom": 1367,
+   "h": 1030
+  },
+  "firstCtl": {
+   "tag": "INPUT#bedel.input",
+   "top": 383,
+   "bottom": 439,
+   "h": 56
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 777,
+   "bottom": 899,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1387,
+    "bottom": 1498,
+    "h": 111,
+    "txt": "REKLAM EĞİTİM · AI İLE YAZILIM Kodu yapay zekâya yazdır Claude Code ile gerçek p"
+   },
+   {
+    "type": "card",
+    "top": 4616,
+    "bottom": 4913,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 404,
+  "mainWords": 722,
+  "faq": 3,
+  "internal": 14,
+  "internalUniq": 12,
+  "docH": 6586,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [],
+  "headerH": 64,
+  "slug": "tapu-harci-hesaplama",
+  "desc_len": 134,
+  "bytes": {
+   "script": 44036,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 22777,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22777 /tapu-harci-hesaplama/",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "stylesheet 25491 /assets/css/core.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6250 /assets/js/calc/finans.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ },
+ {
+  "title": "Yıllık İzin Hesaplama – Kaç Gün İzin Hakkım Var?",
+  "titleLen": 48,
+  "desc": "İşe giriş tarihinize ve yaşınıza göre İş Kanunu'ndaki yıllık ücretli izin gün sayınızı hesaplayın: 14, 20 veya 26 gün. Yıl yıl izin tablosu dahil.",
+  "canon": "https://www.omerfarukermis.com/yillik-izin-hesaplama/",
+  "h1": [
+   "Yıllık izin hesaplama"
+  ],
+  "h2": [
+   "Yıl yıl izin hakkı",
+   "Yıllık izin hakkı kaç gün?",
+   "Sık sorulan sorular",
+   "PARAMETRELER: 2026",
+   "Diğer finans ve maaş araçları"
+  ],
+  "hero": {
+   "top": 64,
+   "bottom": 301,
+   "h": 237
+  },
+  "shell": {
+   "top": 301,
+   "bottom": 1564,
+   "h": 1263
+  },
+  "firstCtl": {
+   "tag": "INPUT#giris.input",
+   "top": 347,
+   "bottom": 396,
+   "h": 50
+  },
+  "prim": {
+   "tag": "DIV#.result result--hero",
+   "top": 691,
+   "bottom": 813,
+   "h": 122
+  },
+  "ads": [
+   {
+    "type": "banner",
+    "top": 1584,
+    "bottom": 1695,
+    "h": 111,
+    "txt": "REKLAM DİJİTAL DAVETİYE Düğününe link ile davetiye Müzikli, geri sayımlı, konuml"
+   },
+   {
+    "type": "card",
+    "top": 4438,
+    "bottom": 4735,
+    "h": 297,
+    "txt": "REKLAM EĞİTİM · YAPAY ZEKÂ Yapay zekâyı işinde kullan ChatGPT, Claude ve Gemini "
+   }
+  ],
+  "ld": [
+   "WebApplication,BreadcrumbList,FAQPage"
+  ],
+  "proseWords": 407,
+  "mainWords": 775,
+  "faq": 3,
+  "internal": 15,
+  "internalUniq": 13,
+  "docH": 6407,
+  "sw": 390,
+  "imgsNoAlt": 0,
+  "smallTargets": [
+   "checkbox"
+  ],
+  "headerH": 64,
+  "slug": "yillik-izin-hesaplama",
+  "desc_len": 146,
+  "bytes": {
+   "script": 50056,
+   "stylesheet": 58779,
+   "font": 217884,
+   "document": 22146,
+   "image": 0,
+   "other": 330
+  },
+  "errs": [],
+  "reqs": [
+   "document 22146 /yillik-izin-hesaplama/",
+   "stylesheet 25491 /assets/css/core.css",
+   "stylesheet 11782 /assets/css/hesap-tools.css",
+   "script 1030 /assets/js/site-config.js",
+   "script 18502 /assets/js/core.js",
+   "script 8227 /assets/js/tr-params-2026.js",
+   "script 6020 /assets/js/calc/tarih.js",
+   "script 6250 /assets/js/calc/finans.js",
+   "script 10027 /assets/js/calc/kit.js",
+   "stylesheet 21506 https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "font 11596 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPx7cwgknk-6nFg.woff2",
+   "font 22320 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
+   "font 18924 https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
+   "font 31340 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+   "font 48432 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+   "font 85272 https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+   "other 330 /assets/img/favicon.svg"
+  ]
+ }
+]

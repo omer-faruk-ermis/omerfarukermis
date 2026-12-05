@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel to PDF — Excel'i PDF'ye Çevir (Ücretsiz, Yüklemesiz)</title>
+<meta name="description" content="Excel (.xlsx, .xls) ya da CSV tablosunu PDF'ye çevir: sayfa seç, yatay/dikey yönü ve sayfaya sığdırmayı ayarla. Dosyan hiçbir sunucuya yüklenmez.">
+<link rel="canonical" href="https://www.omerfarukermis.com/excel-to-pdf/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ücretsiz Araçlar · omerfarukermis.com">
+<meta property="og:title" content="Excel to PDF — tabloyu sayfaya sığdırıp PDF yap">
+<meta property="og:description" content="Excel ve CSV dosyalarını Türkçe karakterleri bozmadan PDF'ye çevir. Dosyan cihazından çıkmaz.">
+<meta property="og:url" content="https://www.omerfarukermis.com/excel-to-pdf/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/excel-to-pdf.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/filetools.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Excel to PDF Dönüştürücü","url":"https://www.omerfarukermis.com/excel-to-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","browserRequirements":"Modern bir web tarayıcısı","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"featureList":["Excel (.xlsx, .xls), ODS ve CSV → PDF","Çalışma sayfası seçimi veya tüm sayfalar","Sayfa genişliğine sığdırma","Dikey, yatay, A4 ve A3","Her sayfada tekrar eden başlık satırı","Türkçe karakter desteği, tarayıcıda çalışır"],"author":{"@type":"Person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://www.omerfarukermis.com/araclar/"},{"@type":"ListItem","position":2,"name":"PDF araçları","item":"https://www.omerfarukermis.com/pdf-araclari/"},{"@type":"ListItem","position":3,"name":"Excel to PDF","item":"https://www.omerfarukermis.com/excel-to-pdf/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excel'i PDF'ye ücretsiz çevirebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Evet. Araç ücretsizdir; kayıt, filigran ya da dosya sınırı yoktur. Dönüştürme tarayıcında yapılır."}},{"@type":"Question","name":"Excel dosyam bir sunucuya yükleniyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Tablo tarayıcında okunur ve PDF bu cihazda oluşturulur. Dosya hiçbir sunucuya gönderilmez."}},{"@type":"Question","name":"Geniş tablo tek sayfaya sığar mı?","acceptedAnswer":{"@type":"Answer","text":"Sayfaya sığdır seçeneği yazı boyutunu küçülterek tüm sütunları sayfa genişliğine sığdırır. Çok geniş tablolarda Yatay yönü ya da A3 kâğıdı seçmek daha okunaklı sonuç verir."}},{"@type":"Question","name":"Türkçe karakterler PDF'de bozulur mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. PDF'ye Türkçe karakterleri destekleyen bir yazı tipi gömülür; ğ, ş, ı, İ, ö, ç ve ü doğru görünür."}},{"@type":"Question","name":"Hücre renkleri ve grafikler aktarılır mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Hücre değerleri Excel'deki biçimiyle aktarılır; renkler, yazı tipleri, birleştirilmiş hücreler, grafikler ve resimler aktarılmaz. Tablo sade bir düzende yeniden çizilir."}}]}]}</script>
+<style>.dz-touch{display:none}@media (hover:none){.dz-desk{display:none}.dz-touch{display:inline}}.xl-prev{display:grid;gap:8px;min-width:0}.xl-scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.xl-scroll table{border-collapse:collapse;font-size:12px;color:#111;min-width:100%;margin:0}.xl-scroll td,.xl-scroll th{border:1px solid #d6d6d6;padding:4px 8px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;color:#111;text-align:left}.xl-scroll th{background:#e8ece4;font-weight:700;position:sticky;top:0}
+.xl-check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:var(--fs-sm);cursor:pointer}.xl-check input{width:20px;height:20px;accent-color:var(--accent)}</style>
+</head>
+<body>
+<!--@header-tools-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header site-header--tools">
+  <div class="container">
+    <a class="brand" href="/araclar/" aria-label="Ücretsiz online araçlar"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar<br><small>Ömer Faruk Ermiş</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Araç menüsü">
+      <a href="/pdf-araclari/">PDF</a>
+      <a href="/resim-araclari/">Resim</a>
+      <a href="/hesaplama-araclari/">Hesaplama</a>
+      <a href="/metin-araclari/">Metin</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/araclar/">Tüm araçlar</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/egitim/">AI Eğitimleri</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-tools-->
+<main id="main">
+  <div class="container">
+    <section class="tool-hero">
+      <ol class="breadcrumb"><li><a href="/araclar/">Araçlar</a></li><li><a href="/pdf-araclari/">PDF araçları</a></li><li>Excel to PDF</li></ol>
+      <h1>Excel to PDF: Excel'i PDF'ye çevir</h1>
+      <p class="lead">Excel ya da CSV dosyanı seç, çalışma sayfasını belirle, tabloyu sayfa genişliğine sığdırıp PDF olarak indir. Türkçe karakterler bozulmaz, dosya hiçbir sunucuya gitmez.</p>
+      <ul class="ft-pills" aria-label="Öne çıkanlar"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Dosyaların cihazından çıkmaz</li><li>Sayfaya sığdır</li><li>Başlık her sayfada</li><li>CSV de olur</li></ul>
+    </section>
+
+    <div class="tool-shell">
+      <div class="tool-main">
+        <div class="panel">
+          <div class="ft" id="tool">
+          <div class="dropzone ft-drop" id="drop" data-single data-touch-title="Excel dosyanı seç" data-touch-hint="Dosyalar uygulamasından · .xlsx, .xls, .csv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <strong><span class="ft-t-main"><span class="dz-desk">Excel dosyasını buraya bırak</span><span class="dz-touch">Excel dosyanı seç</span></span><span class="ft-t-add">+ Dosya ekle</span></strong>
+            <p class="hint">.xlsx, .xls, .ods ya da .csv · tek dosya</p>
+            <span class="btn btn--primary">Excel seç</span>
+          </div>
+            <div id="work" class="ft" hidden>
+              <div class="ft-bar"><span class="ft-count" id="count"></span><div class="row"><button type="button" class="btn btn--sm btn--ghost" id="clear">Başka dosya</button></div></div>
+              <details class="ft-adv" open><summary><span>PDF ayarları</span><span data-sum></span></summary><div class="ft-opts">
+                <div class="field" id="sheetF"><label for="sheet">Çalışma sayfası</label><select class="select" id="sheet"><option value="0">İlk sayfa</option></select></div>
+                <div class="field"><span class="label" id="fitL">Genişlik</span>
+                  <div class="seg" id="fit" role="group" aria-labelledby="fitL"><button data-v="fit" aria-pressed="true">Sayfaya sığdır</button><button data-v="flow" aria-pressed="false">Taşabilir</button></div></div>
+                <div class="field"><span class="label" id="oriL">Yön</span>
+                  <div class="seg" id="ori" role="group" aria-labelledby="oriL"><button data-v="auto" aria-pressed="true">Otomatik</button><button data-v="p" aria-pressed="false">Dikey</button><button data-v="l" aria-pressed="false">Yatay</button></div></div>
+                <div class="field"><label for="size">Kâğıt</label><select class="select" id="size"><option value="a4" selected>A4</option><option value="a3">A3 (geniş tablolar)</option><option value="letter">Letter</option></select></div>
+                <div class="field"><label for="grid">Görünüm</label><select class="select" id="grid"><option value="grid" selected>Kılavuz çizgili</option><option value="striped">Satırlar renkli</option><option value="plain">Çizgisiz</option></select></div>
+                <div class="field"><span class="label">Başlık</span><label class="xl-check"><input type="checkbox" id="head" checked> İlk satır başlık, her sayfada tekrarla</label></div>
+              </div></details>
+              <div class="xl-prev"><span class="eyebrow" id="prevInfo">Önizleme</span><div class="xl-scroll" id="prevBody"></div></div>
+              <div class="ft-actionbar"><button type="button" class="btn btn--primary btn--lg" id="go">PDF oluştur</button><span class="ft-mini" data-mini></span></div>
+              <div id="res" class="ft-result" hidden></div>
+            </div>
+            <div id="st"></div>
+            <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Dosyaların cihazından çıkmaz.</b> Tablon tarayıcında okunur ve PDF bu cihazda oluşturulur. Hiçbir sunucuya yüklenmez.</span></p>
+          </div>
+        </div>
+
+        <div data-ad="banner" data-ad-context="pdf"></div>
+
+        <article class="prose">
+<h2>Excel'i PDF'ye çevirme nasıl yapılır?</h2>
+          <p>Excel dosyanı yukarıdaki alana bırak ya da <b>Excel seç</b> düğmesiyle aç. Dosyada birden fazla çalışma sayfası varsa hangisini çevireceğini seç; istersen hepsini tek PDF'de toplayabilirsin. Önizlemede tablonun ilk satırlarını görürsün. Yerleşimi ayarlayıp <b>PDF oluştur</b>'a bastığında dosya hemen iner.</p>
+          <p>Tablo tarayıcında <code>SheetJS</code> ile okunur, PDF <code>jsPDF</code> ile bu cihazda yazılır. Maaş listesi, stok sayımı, fiyat teklifi ya da not çizelgesi gibi kişisel ve ticari verileri bir sunucuya göndermeden PDF'ye çevirebilirsin. PDF'ye Türkçe karakterleri destekleyen bir yazı tipi gömülür; ğ, ş, ı ve İ harfleri soru işaretine dönmez.</p>
+          <h3>Geniş tabloyu tek sayfaya sığdırmak</h3>
+          <p>Excel'den PDF almanın en sinir bozucu yanı, sağdaki sütunların ayrı bir sayfaya kaçmasıdır. <b>Sayfaya sığdır</b> seçeneği her sütundaki en uzun değeri ölçer ve yazı boyutunu tüm sütunlar sayfa genişliğine sığacak kadar küçültür. Çok geniş tablolarda yazı fazla küçülürse araç seni uyarır; o zaman yönü <b>Yatay</b> yap ya da kâğıdı <b>A3</b> seç.</p>
+          <table>
+            <tr><th>Tablo</th><th>Önerilen ayar</th></tr>
+            <tr><td>5-6 sütunlu liste (ad, telefon, tutar)</td><td>Dikey, A4, sayfaya sığdır</td></tr>
+            <tr><td>10-15 sütunlu rapor</td><td>Yatay, A4, sayfaya sığdır</td></tr>
+            <tr><td>20 sütundan geniş tablo</td><td>Yatay, A3 ya da "Taşabilir"</td></tr>
+            <tr><td>Uzun liste, yüzlerce satır</td><td>Başlık satırını her sayfada tekrarla</td></tr>
+          </table>
+          <p>Otomatik yön seçeneği, tabloda 6'dan fazla sütun varsa sayfayı kendiliğinden yatay yapar; çoğu rapor için ayrıca bir şey seçmen gerekmez.</p>
+          <p><b>Taşabilir</b> seçeneğinde yazı boyutu sabit kalır, sığmayan sütunlar sonraki sayfalara bölünür. Çıktıyı yan yana koyup okuyacaksan bu daha okunaklıdır.</p>
+          <h3>Ne korunur, ne korunmaz?</h3>
+          <p>Hücrelerdeki değerler Excel'de gördüğün biçimiyle aktarılır: tarih, para birimi ve ondalık biçimleri korunur, formüllerin sonucu yazılır. Hücre renkleri, yazı tipleri, birleştirilmiş hücreler, grafikler, resimler ve Excel'de ayarladığın yazdırma alanı aktarılmaz; tablo sade ve okunaklı bir düzende yeniden çizilir. Her sayfanın üstünde sayfa adı, altında sayfa numarası yer alır. Gizli satır ve sütunlar da PDF'ye girer; çıkmasını istemediğin verileri Excel'de silip dosyayı yeniden kaydet.</p>
+          <h3>Birden fazla çalışma sayfası</h3>
+          <p>Dosyada Ocak, Şubat, Mart gibi ayrı sayfalar varsa <b>Çalışma sayfası</b> listesinden birini seçebilir ya da <b>Tüm sayfalar</b> ile hepsini tek PDF'de toplayabilirsin. Her çalışma sayfası yeni bir PDF sayfasından başlar ve üstünde adı yazar; böylece çıktıda hangi tablonun hangi aya ait olduğu karışmaz. Boş sayfalar atlanır, tablonun sonundaki boş satır ve sütunlar da otomatik temizlenir.</p>
+          <h3>CSV dosyaları</h3>
+          <p>Bankadan, e-ticaret panelinden ya da muhasebe programından aldığın CSV dosyaları da çevrilir. Türkçe Excel'in kaydettiği noktalı virgüllü CSV'ler ve eski Windows Türkçe kodlaması otomatik tanınır.</p>
+          <h3>Telefonda Excel'i PDF yapmak</h3>
+          <p>Araç Android ve iPhone tarayıcılarında da çalışır. Telefonuna gelen bir Excel dosyasını Dosyalar uygulamasından seç, ayarlar bölümünü açıp çalışma sayfasını ve yönü belirle, sonra <b>PDF oluştur</b>'a bas. Dosya İndirilenler klasörüne kaydedilir ve WhatsApp ya da e-postayla hemen paylaşılabilir. Yüz binlerce satırlık çok büyük tablolar telefonun belleğini zorlayabilir; böyle bir dosyayı bilgisayarda çevirmek daha hızlıdır. Kısa listelerde, örneğin 200 satırlık bir öğrenci listesinde, işlem bir iki saniye sürer.</p>
+          <p>PDF'yi başka belgelerle tek dosyada toplamak için <a href="/pdf-birlestirme/">PDF birleştirme</a>, boyutunu küçültmek için <a href="/pdf-sikistirma/">PDF sıkıştırma</a> aracını kullanabilirsin. Word belgeleri için <a href="/word-to-pdf/">Word to PDF</a> aracı var.</p>
+        </article>
+
+        <section aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            <details><summary>Excel'i PDF'ye ücretsiz çevirebilir miyim?</summary><p>Evet. Araç ücretsizdir; kayıt, filigran ya da dosya sınırı yoktur. Dönüştürme tarayıcında yapılır.</p></details>
+            <details><summary>Excel dosyam bir sunucuya yükleniyor mu?</summary><p>Hayır. Tablo tarayıcında okunur ve PDF bu cihazda oluşturulur. Dosya hiçbir sunucuya gönderilmez.</p></details>
+            <details><summary>Geniş tablo tek sayfaya sığar mı?</summary><p>Sayfaya sığdır seçeneği yazı boyutunu küçülterek tüm sütunları sayfa genişliğine sığdırır. Çok geniş tablolarda Yatay yönü ya da A3 kâğıdı seçmek daha okunaklı sonuç verir.</p></details>
+            <details><summary>Türkçe karakterler PDF'de bozulur mu?</summary><p>Hayır. PDF'ye Türkçe karakterleri destekleyen bir yazı tipi gömülür; ğ, ş, ı, İ, ö, ç ve ü doğru görünür.</p></details>
+            <details><summary>Hücre renkleri ve grafikler aktarılır mı?</summary><p>Hayır. Hücre değerleri Excel'deki biçimiyle aktarılır; renkler, yazı tipleri, birleştirilmiş hücreler, grafikler ve resimler aktarılmaz. Tablo sade bir düzende yeniden çizilir.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-aside">
+        <div class="panel">
+          <h2 class="panel-title">3 adımda</h2>
+          <ol class="ft-steps"><li><span>Excel ya da CSV dosyanı seç.</span></li><li><span>Çalışma sayfasını, yönü ve sığdırma ayarını seç.</span></li><li><span><b>PDF oluştur</b>'a bas; dosya hemen iner.</span></li></ol>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Bilmen gerekenler</h2>
+          <ul class="ft-facts"><li>Değerler biçimiyle gelir; renk, grafik ve birleştirilmiş hücre aktarılmaz.</li><li>Türkçe karakterli yazı tipi PDF'ye gömülür.</li><li>.xlsx, .xls, .ods ve .csv dosyaları okunur.</li></ul>
+        </div>
+        <div data-ad="card" data-ad-context="pdf"></div>
+      </aside>
+    </div>
+
+    <section class="section--tight">
+      <h2>Diğer PDF araçları</h2>
+      <!--@related:pdf-->
+<div class="tool-grid"><a class="tool-card" href="/jpg-to-pdf/" data-k="resim fotoğraf pdf yap"><span class="ti">JP</span><span><b>JPG to PDF</b><span>Resimleri sıralayıp tek PDF yap</span></span></a><a class="tool-card" href="/pdf-birlestirme/"><span class="ti">⊕</span><span><b>PDF birleştirme</b><span>PDF dosyalarını sırala, tek dosya yap</span></span></a><a class="tool-card" href="/pdf-to-jpg/"><span class="ti">PJ</span><span><b>PDF to JPG</b><span>PDF sayfalarını JPG resme çevir</span></span></a><a class="tool-card" href="/pdf-sikistirma/" data-k="pdf küçült boyut e-devlet"><span class="ti">↧</span><span><b>PDF sıkıştırma</b><span>PDF boyutunu küçült, önce/sonra gör</span></span></a><a class="tool-card" href="/pdf-to-word/" data-k="word doc docx çevir dönüştür düzenle"><span class="ti">PW</span><span><b>PDF to Word</b><span>PDF metnini düzenlenebilir Word yap</span></span></a><a class="tool-card" href="/word-to-pdf/" data-k="word doc docx çevir dönüştür"><span class="ti">DP</span><span><b>Word to PDF</b><span>Word belgesini A4 PDF'ye çevir</span></span></a><a class="tool-card" href="/brut-net-maas-hesaplama/" data-k="maaş bordro asgari ücret net"><span class="ti">₺</span><span><b>Brüt net maaş 2026</b><span>Brütten nete, netten brüte 12 ay bordro</span></span></a><a class="tool-card" href="/hesap-makinesi/"><span class="ti">±</span><span><b>Hesap makinesi</b><span>Basit ve bilimsel mod, işlem geçmişi</span></span></a></div>
+<!--/@related:pdf-->
+    </section>
+  </div>
+</main>
+<!--@footer-tools-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/araclar/"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar</span></a>
+        <p style="margin-top:14px;max-width:40ch">Kayıt yok, yükleme yok. Tüm araçlar dosyalarını tarayıcında işler; hiçbir dosya sunucuya gönderilmez. Hazırlayan: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener">Ömer Faruk Ermiş</a>.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Popüler araçlar</h4>
+        <ul>
+          <li><a href="/brut-net-maas-hesaplama/">Brüt net maaş 2026</a></li>
+          <li><a href="/hesap-makinesi/">Hesap makinesi</a></li>
+          <li><a href="/yuzde-hesaplama/">Yüzde hesaplama</a></li>
+          <li><a href="/kidem-tazminati-hesaplama/">Kıdem tazminatı</a></li>
+          <li><a href="/jpg-to-pdf/">JPG to PDF</a></li>
+          <li><a href="/kdv-hesaplama/">KDV hesaplama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Öğren</h4>
+        <ul>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/yazilim/">Özel yazılım</a></li>
+          <li><a data-wa="Merhaba, araçlar sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp ile yaz</a></li>
+          <li><a href="/araclar/#oneri">Araç öner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> omerfarukermis.com · Tüm araçlar ücretsiz</span><span>Sonuçlar bilgi amaçlıdır; resmî işlemlerde ilgili kurumla doğrulayın.</span></div>
+  </div>
+</footer>
+
+<!--/@footer-tools-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/filetools.js" defer></script>
+<script src="/assets/js/ofis.js" defer></script>
+<script src="/excel-to-pdf/app.js" defer></script>
+</body>
+</html>

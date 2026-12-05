@@ -1,0 +1,104 @@
+/* Dijital davetiye — örnek sayfaların ortak parçaları (şerit, lightbox, müzik düğmesi temeli, kilit, reveal).
+   Tasarımın kendisi her örneğin kendi <style> bloğundadır. Tema değişkenleri:
+   --dv-bar-bg --dv-bar-fg --dv-bar-accent --dv-bar-accent-ink --dv-font */
+html.is-locked, html.is-opening, html.dv-lb-open { overflow: hidden; }
+html.is-embed { scrollbar-width: none; }
+html.is-embed::-webkit-scrollbar { display: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* splash yaşam döngüsü: tema [data-splash] görünümünü kendi çizer, burada yalnız gizleme */
+html.is-open [data-splash] { visibility: hidden; opacity: 0; pointer-events: none; }
+
+/* kaydırınca belirme */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+[data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; } }
+
+/* ---------- örnek davetiye şeridi ---------- */
+.dv-bar {
+  position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 900;
+  display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 20px); width: max-content;
+  padding: 6px 6px 6px 16px; border-radius: 999px;
+  background: var(--dv-bar-bg, rgba(20, 20, 22, .86)); color: var(--dv-bar-fg, #f6f3ec);
+  -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08) inset;
+  font: 500 13px/1.2 var(--dv-font, system-ui, -apple-system, "Segoe UI", sans-serif);
+  animation: dv-bar-in .6s 1.2s both cubic-bezier(.2,.7,.2,1);
+  transition: opacity .3s, transform .3s;
+}
+.dv-bar.is-off { opacity: 0; transform: translate(-50%, 14px); }
+@keyframes dv-bar-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+.dv-bar-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dv-bar-txt b { font-weight: 650; }
+.dv-bar-sub { opacity: .7; }
+.dv-bar a { text-decoration: none; color: inherit; border-radius: 999px; white-space: nowrap; }
+.dv-bar-cta { background: var(--dv-bar-accent, #e6c58a); color: var(--dv-bar-accent-ink, #1d1406) !important; padding: 9px 14px; font-weight: 650; margin-left: 6px; }
+.dv-bar-link { padding: 9px 10px; opacity: .85; }
+.dv-bar-link:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.dv-bar-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; opacity: .7; flex: none; }
+.dv-bar-x:hover { opacity: 1; background: rgba(255,255,255,.1); }
+.dv-bar :focus-visible { outline: 2px solid var(--dv-bar-accent, #e6c58a); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .dv-bar { padding-left: 12px; font-size: 12px; }
+  .dv-bar-sep, .dv-bar-sub, .dv-bar-link { display: none; }
+  .dv-bar-cta { padding: 9px 12px; }
+}
+html.is-locked .dv-bar, .dv-bar.is-wait { display: none; }
+
+/* ---------- müzik düğmesi temeli ---------- */
+[data-music] { cursor: pointer; }
+.dv-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.dv-eq i { width: 2.5px; height: 30%; background: currentColor; border-radius: 1px; transition: height .2s; }
+[data-music].is-playing .dv-eq i { animation: dv-eq 1s ease-in-out infinite; }
+[data-music].is-playing .dv-eq i:nth-child(2) { animation-delay: -.3s; }
+[data-music].is-playing .dv-eq i:nth-child(3) { animation-delay: -.6s; }
+[data-music].is-playing .dv-eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes dv-eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+
+/* ---------- lightbox ---------- */
+.dv-lb { position: fixed; inset: 0; z-index: 1000; background: var(--dv-lb-bg, rgba(10, 10, 12, .94)); display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; animation: dv-fade .25s; }
+.dv-lb[hidden] { display: none; }
+.dv-lb figure { margin: 0; display: grid; justify-items: center; gap: 12px; padding: 56px 0; min-width: 0; }
+.dv-lb img { max-width: 100%; max-height: calc(100vh - 140px); object-fit: contain; border-radius: 4px; box-shadow: 0 30px 80px -30px #000; }
+.dv-lb figcaption { color: rgba(255,255,255,.75); font: 500 13px/1.3 var(--dv-font, system-ui, sans-serif); letter-spacing: .04em; }
+.dv-lb button { background: transparent; border: 0; color: #fff; cursor: pointer; font-size: 40px; line-height: 1; height: 64px; opacity: .75; }
+.dv-lb button:hover { opacity: 1; }
+.dv-lb-x { position: absolute; top: 8px; right: 8px; width: 56px; height: 56px !important; font-size: 34px !important; }
+@media (max-width: 600px) { .dv-lb { grid-template-columns: 44px 1fr 44px; } .dv-lb button { font-size: 32px; } }
+@keyframes dv-fade { from { opacity: 0; } }
+
+.dv-toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); z-index: 1001; background: #111; color: #fff; padding: 10px 16px; border-radius: 10px; font: 600 14px system-ui, sans-serif; }
+.toast-wrap { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 1001; display: grid; gap: 8px; pointer-events: none; }
+.toast { background: #111; color: #fff; padding: 10px 16px; border-radius: 10px; font: 600 14px/1.3 system-ui, sans-serif; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); }
+
+/* embed (satış sayfasındaki telefon önizlemesi) */
+html.is-embed .dv-bar, html.is-embed [data-music] { display: none !important; }
+html.dv-instant [data-splash], html.dv-instant [data-splash] * { transition: none !important; }
+
+/* müzik düğmesi: açılıştan 3 sn sonra yuvarlak ikon (etiket ekran okuyucuda kalır) */
+[data-music].is-compact { width: 46px; min-width: 46px; height: 46px; min-height: 46px; padding: 0 !important; justify-content: center; gap: 0 !important; }
+[data-music].is-compact [data-music-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* örnek LCV önizleme penceresi */
+.dv-rsvp { position: fixed; inset: 0; z-index: 1002; display: grid; place-items: center; padding: 16px; background: rgba(12, 12, 16, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); animation: dv-fade .25s; }
+.dv-rsvp-box { width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #fbfaf7; color: #1d1d22; border-radius: 18px; padding: 24px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.6); font: 400 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; }
+.dv-rsvp-k { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a8478; }
+.dv-rsvp-box h2 { margin: 0 0 14px; font: 650 20px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d22; text-transform: none; letter-spacing: 0; }
+.dv-rsvp-msg { margin: 0; padding: 14px 16px; border-radius: 4px 14px 14px 14px; background: #dcf8c6; color: #10260f; font: 400 14.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+.dv-rsvp-n { margin: 12px 0 0; font-size: 13.5px; color: #5d5a54; }
+.dv-rsvp-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.dv-rsvp-b > * { flex: 1 1 160px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font: 650 15px/1 system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; }
+.dv-rsvp-x { border: 1px solid #cfcac0; background: transparent; color: #1d1d22; }
+.dv-rsvp-cta { background: #25d366; color: #06290f !important; border: 0; }
+.dv-rsvp :focus-visible { outline: 2px solid #1d1d22; outline-offset: 2px; }
+
+/* ---------- kişisel önizleme (?p=1 / postMessage) ---------- */
+.pv-hit { animation: pv-hit 1.25s ease-out; border-radius: 4px; }
+@keyframes pv-hit {
+  0% { background-color: rgba(255, 210, 90, 0); box-shadow: 0 0 0 0 rgba(255, 210, 90, 0); }
+  18% { background-color: rgba(255, 210, 90, .32); box-shadow: 0 0 0 6px rgba(255, 210, 90, .32); }
+  100% { background-color: rgba(255, 210, 90, 0); box-shadow: 0 0 0 14px rgba(255, 210, 90, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .pv-hit { animation: none; outline: 2px solid rgba(255, 190, 60, .8); outline-offset: 3px; } }
+.dv-pvbar .dv-bar-link { display: inline-block !important; }
+html.is-embed .dv-pvbar { display: none !important; }

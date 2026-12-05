@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamera Testi — Online Webcam Test (Ücretsiz)</title>
+<meta name="description" content="Kameran çalışıyor mu? Online webcam testi: çözünürlük ve gerçek fps ölçümü, kamera seçimi, ayna görüntü, fotoğraf çekip indirme. Görüntü cihazından çıkmaz.">
+<link rel="canonical" href="https://www.omerfarukermis.com/kamera-testi/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ücretsiz Araçlar · omerfarukermis.com">
+<meta property="og:title" content="Online kamera testi — çözünürlük, fps, fotoğraf">
+<meta property="og:description" content="Webcam'in çalışıyor mu, kaç fps veriyor, gerçek çözünürlüğü ne? Tek tıkla test et.">
+<meta property="og:url" content="https://www.omerfarukermis.com/kamera-testi/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/kamera-testi.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/filetools.css">
+<link rel="stylesheet" href="/assets/css/media-tools.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Online Kamera Testi (Webcam Test)","url":"https://www.omerfarukermis.com/kamera-testi/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","browserRequirements":"Güncel Chrome, Edge, Firefox veya Safari","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"featureList":["Canlı kamera önizleme","Çözünürlük ve en-boy oranı tespiti","Gerçek kare hızı (fps) ölçümü","Kamera seçimi ve çözünürlük denemesi","Ayna görüntü ve ızgara","Fotoğraf çekip JPG indirme"],"author":{"@type":"Person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://www.omerfarukermis.com/araclar/"},{"@type":"ListItem","position":2,"name":"Ses ve video araçları","item":"https://www.omerfarukermis.com/ses-video-araclari/"},{"@type":"ListItem","position":3,"name":"Kamera testi","item":"https://www.omerfarukermis.com/kamera-testi/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kameramın çalışıp çalışmadığını nasıl anlarım?","acceptedAnswer":{"@type":"Answer","text":"Kamerayı test et düğmesine basıp izin verin. Görüntünüz ekranda görünüyor ve ölçülen kare hızı 0'dan büyükse kameranız çalışıyor demektir."}},{"@type":"Question","name":"Kamera testi görüntümü kaydediyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Görüntü yalnız tarayıcınızda gösterilir; hiçbir sunucuya gönderilmez. Fotoğraf çek düğmesiyle aldığınız kareler de yalnız sizin cihazınızda kalır."}},{"@type":"Question","name":"Kamera neden siyah ekran veriyor?","acceptedAnswer":{"@type":"Answer","text":"En sık sebep kameranın Zoom, Teams veya OBS gibi başka bir uygulamada açık olmasıdır. Ayrıca laptoptaki fiziksel kapak, kapalı kamera tuşu ya da işletim sistemindeki kamera izni siyah ekrana yol açabilir."}},{"@type":"Question","name":"Webcam'imin gerçek çözünürlüğünü nasıl öğrenirim?","acceptedAnswer":{"@type":"Answer","text":"Çözünürlük denemesi listesinden En yüksek seçeneğini seçin. Tablodaki Çözünürlük alanı kameranın o anda verdiği gerçek değeri, Desteklenen en yüksek alanı ise kameranın bildirdiği üst sınırı gösterir."}},{"@type":"Question","name":"Telefonda kamera testi yapılır mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. Android'de Chrome, iPhone'da Safari ile çalışır. Kamera listesinden ön ve arka kamera arasında geçiş yapabilirsiniz."}}]}]}</script>
+<style>
+.cam-stage { aspect-ratio: 16 / 9; }
+  .cam-stage.is-mirror video { transform: scaleX(-1); }
+  .cam-stage.has-grid::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background:
+    linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.45) calc(33.33% - .5px) calc(33.33% + .5px), transparent calc(33.33% + .5px) calc(66.66% - .5px), rgba(255,255,255,.45) calc(66.66% - .5px) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
+    linear-gradient(180deg, transparent calc(33.33% - .5px), rgba(255,255,255,.45) calc(33.33% - .5px) calc(33.33% + .5px), transparent calc(33.33% + .5px) calc(66.66% - .5px), rgba(255,255,255,.45) calc(66.66% - .5px) calc(66.66% + .5px), transparent calc(66.66% + .5px)); }
+  .cam-stage.is-flash::before { content: ""; position: absolute; inset: 0; z-index: 5; background: #fff; animation: cam-flash .45s ease-out forwards; opacity: 1; }
+  @keyframes cam-flash { to { opacity: 0; } }
+  .cam-stage:fullscreen { border-radius: 0; border: 0; aspect-ratio: auto; }
+  .cam-ctr { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cam-ctr .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .cam-shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .cam-shots li { display: grid; gap: 6px; padding: 6px; border-radius: var(--r-md); background: var(--bg-sunk); border: 1px solid var(--line); }
+  .cam-shots img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+</style>
+</head>
+<body>
+<!--@header-tools-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header site-header--tools">
+  <div class="container">
+    <a class="brand" href="/araclar/" aria-label="Ücretsiz online araçlar"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar<br><small>Ömer Faruk Ermiş</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Araç menüsü">
+      <a href="/pdf-araclari/">PDF</a>
+      <a href="/resim-araclari/">Resim</a>
+      <a href="/hesaplama-araclari/">Hesaplama</a>
+      <a href="/metin-araclari/">Metin</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/araclar/">Tüm araçlar</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/egitim/">AI Eğitimleri</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-tools-->
+<main id="main">
+  <div class="container">
+    <section class="tool-hero">
+      <ol class="breadcrumb"><li><a href="/araclar/">Araçlar</a></li><li><a href="/ses-video-araclari/">Ses ve video araçları</a></li><li>Kamera testi</li></ol>
+      <h1>Kamera testi</h1>
+      <p class="lead">Webcam'in çalışıyor mu, gerçek çözünürlüğü ve kare hızı kaç? Kamerayı aç, ölçümleri gör, ayna ve ızgarayla kadrajını ayarla, fotoğraf çekip indir.</p>
+      <ul class="ft-pills" aria-label="Öne çıkanlar"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Görüntü cihazından çıkmaz</li><li>Gerçek fps ölçümü</li><li>4K / 1080p denemesi</li><li>Fotoğraf çek</li></ul>
+    </section>
+
+    <div class="tool-shell">
+      <div class="tool-main">
+        <div class="panel">
+<div class="mt" id="tool">
+            <div class="mt-stage cam-stage is-mirror" id="stage">
+              <video id="cam" muted playsinline autoplay></video>
+              <div class="mt-empty" id="idle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 10.5 20.5 7v10L15 13.5"/><rect x="3" y="6" width="12" height="12" rx="2.5"/></svg>
+                <strong>Kamerayı açmak için düğmeye bas</strong>
+                <p>Tarayıcı kamera izni isteyecek. Görüntü yalnız bu ekranda gösterilir, kaydedilmez.</p>
+                <button type="button" class="btn btn--primary btn--lg" id="start">Kamerayı test et</button>
+              </div>
+              <span class="mt-badge" id="badge" hidden><i class="mt-dot"></i><span>Canlı</span></span>
+              <span class="mt-badge mt-badge--r" id="fpsBadge" hidden>— fps</span>
+            </div>
+            <div id="st" hidden></div>
+            <div class="cam-ctr" id="ctr" hidden>
+              <button type="button" class="btn btn--primary" id="snap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotoğraf çek</button>
+              <button type="button" class="btn" id="mirror" aria-pressed="true">Ayna</button>
+              <button type="button" class="btn" id="grid" aria-pressed="false">Izgara</button>
+              <button type="button" class="btn" id="fs">Tam ekran</button>
+              <button type="button" class="btn btn--ghost" id="close">Kamerayı kapat</button>
+            </div>
+            <div class="mt-opts">
+              <div class="field"><label for="dev">Kamera</label><select class="select" id="dev"><option value="">Varsayılan kamera</option></select></div>
+              <div class="field"><label for="res">Çözünürlük denemesi</label><select class="select" id="res"><option value="auto">Otomatik (1080p iste)</option><option value="max">En yüksek (4K'ya kadar)</option><option value="1080">1920 × 1080</option><option value="720">1280 × 720</option><option value="480">640 × 480</option></select></div>
+            </div>
+            <dl class="mt-kv">
+              <div><dt>Çözünürlük</dt><dd id="kRes">—</dd></div>
+              <div><dt>Sınıf</dt><dd id="kLabel">—</dd></div>
+              <div><dt>Ölçülen kare hızı</dt><dd id="kFps">—</dd></div>
+              <div><dt>Bildirilen kare hızı</dt><dd id="kFpsSet">—</dd></div>
+              <div><dt>En-boy oranı</dt><dd id="kRatio">—</dd></div>
+              <div><dt>Megapiksel</dt><dd id="kMp">—</dd></div>
+              <div><dt>Desteklenen en yüksek</dt><dd id="kMax">—</dd></div>
+              <div><dt>Yön</dt><dd id="kFace">—</dd></div>
+              <div><dt>Bulunan kamera</dt><dd id="kCount">—</dd></div>
+            </dl>
+            <p class="hint" style="margin:0">Aktif cihaz: <b id="kName">—</b></p>
+            <div id="shotsWrap" hidden><p class="mt-cap"><span>Çektiğin fotoğraflar</span><span>JPG</span></p><ul class="cam-shots" id="shots"></ul></div>
+            <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Görüntün cihazından çıkmaz.</b> Kamera akışı ve çektiğin fotoğraflar yalnız bu tarayıcı sekmesinde işlenir, hiçbir sunucuya gönderilmez.</span></p>
+          </div>
+        </div>
+
+        <div data-ad="banner" data-ad-context="video"></div>
+
+        <article class="prose">
+<h2>Online kamera testi nasıl yapılır?</h2>
+          <p><b>Kamerayı test et</b>'e bastığında tarayıcı kameraya erişmek için izin ister. İzin verdiğinde görüntün yukarıdaki alanda canlı olarak görünür. Altındaki tablo üç önemli şeyi gösterir: kameranın verdiği <b>gerçek çözünürlük</b>, saniyede gelen kare sayısının ölçülen değeri (<b>fps</b>) ve kameranın desteklediği <b>en yüksek çözünürlük</b>. Birden fazla kameran varsa (laptop kamerası ve harici webcam gibi) listeden seçip anında karşılaştırabilirsin.</p>
+          <h3>Sonuçlar ne anlatıyor?</h3>
+          <table>
+            <tr><th>Değer</th><th>İyi</th><th>Dikkat</th></tr>
+            <tr><td>Çözünürlük</td><td>1280×720 ve üstü</td><td>640×480: eski ya da düşük kaliteli kamera, ya da USB 2.0 bant sınırı</td></tr>
+            <tr><td>Ölçülen fps</td><td>25-30 fps ve üstü</td><td>15 fps altı: oda karanlık, kamera pozlamayı uzatıyor</td></tr>
+            <tr><td>En-boy oranı</td><td>16:9</td><td>4:3 görüntülü görüşmelerde yanlarda siyah bant bırakır</td></tr>
+          </table>
+          <p>Ölçülen fps'in bildirilen değerden düşük olması çok yaygın. Webcam'ler ışık azalınca daha uzun pozlama yapmak için kare hızını kendiliğinden düşürür. Odayı aydınlatıp tekrar bakarsan genellikle 30 fps'e çıktığını görürsün. Bu, görüntülü görüşmede “donma” ya da “ağır çekim” hissinin en sık sebebidir.</p>
+          <h3>Kamera açılmıyor ya da siyah ekran veriyor</h3>
+          <ol>
+            <li><b>İzin:</b> Adres çubuğundaki kilit simgesinden kamera iznini “İzin ver” yap ve sayfayı yenile.</li>
+            <li><b>İşletim sistemi:</b> Windows'ta Ayarlar › Gizlilik ve güvenlik › Kamera › “Masaüstü uygulamalarının kameraya erişmesine izin ver” açık olmalı. macOS'ta Sistem Ayarları › Gizlilik ve Güvenlik › Kamera altında tarayıcını işaretle.</li>
+            <li><b>Başka uygulama:</b> Kamera aynı anda yalnız bir programa açılır. Zoom, Teams, Skype, OBS, Discord ya da başka bir tarayıcı sekmesi kamerayı tutuyorsa “Kamera açılamadı” uyarısı alırsın.</li>
+            <li><b>Kapak ve kısayol:</b> Lenovo, HP ve Dell laptopların bir kısmında kamerayı kapatan sürgü ya da klavye tuşu bulunur.</li>
+            <li><b>Sürücü:</b> Aygıt Yöneticisi › Kameralar altında cihaz ünlemli görünüyorsa sürücüyü güncelle ya da kaldırıp yeniden başlat.</li>
+          </ol>
+          <h3>1080p kamera görüşmede neden bulanık görünüyor?</h3>
+          <p>Bu sayfada kameran 1920×1080 veriyor olabilir ama Zoom, Teams ve Google Meet görüntüyü internet hızına göre çoğu zaman 720p ya da daha düşüğe indirir. Yani testte net görünen görüntü, karşı tarafa daha düşük kalitede gidebilir. Bunun kamerayla ilgisi yoktur; yükleme hızın düşükse uygulama kaliteyi otomatik kırpar. Bağlantını kontrol etmek için <a href="/internet-hiz-testi/">internet hız testi</a> yap: 720p görüntülü görüşme için en az 1,5-3 Mbps yükleme hızı gerekir.</p>
+          <p>“En yüksek” seçeneğinde tablo, kameranın desteklediği gerçek üst sınırı gösterir. Kutusunda 4K yazan ucuz webcam'lerin bir kısmı aslında 1080p sensörü yazılımla büyütür; burada kaç çözünürlük verdiğini kendin görürsün.</p>
+          <h3>Ayna görüntü neden var?</h3>
+          <p>İnsan kendini aynada gördüğü gibi görmeye alışık olduğu için görüntülü görüşme uygulamaları önizlemeyi ayna gibi gösterir. Karşı taraf seni ters görmez. Kadrajda yazı göstereceksen <b>Ayna</b>'yı kapat; yazı düz okunur. Çektiğin fotoğraflar ekranda gördüğün gibi kaydedilir.</p>
+          <h3>Daha iyi görüntü için kısa ipuçları</h3>
+          <p>Işık kaynağı arkanda değil karşında olsun; pencere önünde oturursan yüzün karanlık çıkar. Kamerayı göz hizasına getir, ızgaradaki üst çizgi göz hizana denk gelsin. Lens üzerindeki parmak izi görüntüyü bulanıklaştırır, mikrofiber bezle sil. Arka planda dağınık bir oda yerine düz bir duvar, görüntülü görüşmede hem daha profesyonel durur hem de sıkıştırma nedeniyle oluşan bulanıklığı azaltır. Görüşmeden önce <a href="/mikrofon-testi/">mikrofon testi</a> yapmayı, kendini kaydetmek istersen <a href="/ekran-kaydi/">ekran kaydı</a> aracını kullanmayı unutma.</p>
+        </article>
+
+        <section aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            <details><summary>Kameramın çalışıp çalışmadığını nasıl anlarım?</summary><p>Kamerayı test et düğmesine basıp izin verin. Görüntünüz ekranda görünüyor ve ölçülen kare hızı 0'dan büyükse kameranız çalışıyor demektir.</p></details>
+            <details><summary>Kamera testi görüntümü kaydediyor mu?</summary><p>Hayır. Görüntü yalnız tarayıcınızda gösterilir; hiçbir sunucuya gönderilmez. Fotoğraf çek düğmesiyle aldığınız kareler de yalnız sizin cihazınızda kalır.</p></details>
+            <details><summary>Kamera neden siyah ekran veriyor?</summary><p>En sık sebep kameranın Zoom, Teams veya OBS gibi başka bir uygulamada açık olmasıdır. Ayrıca laptoptaki fiziksel kapak, kapalı kamera tuşu ya da işletim sistemindeki kamera izni siyah ekrana yol açabilir.</p></details>
+            <details><summary>Webcam'imin gerçek çözünürlüğünü nasıl öğrenirim?</summary><p>Çözünürlük denemesi listesinden En yüksek seçeneğini seçin. Tablodaki Çözünürlük alanı kameranın o anda verdiği gerçek değeri, Desteklenen en yüksek alanı ise kameranın bildirdiği üst sınırı gösterir.</p></details>
+            <details><summary>Telefonda kamera testi yapılır mı?</summary><p>Evet. Android'de Chrome, iPhone'da Safari ile çalışır. Kamera listesinden ön ve arka kamera arasında geçiş yapabilirsiniz.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-aside">
+        <div class="panel">
+          <h2 class="panel-title">Nasıl test edilir?</h2>
+          <ol class="ft-steps"><li><span><b>Kamerayı test et</b>'e bas, izin ver.</span></li><li><span>Görüntüyü, çözünürlüğü ve ölçülen fps'i kontrol et.</span></li><li><span>İstersen başka kamera ya da çözünürlük dene, fotoğraf çek.</span></li></ol>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Bilmen gerekenler</h2>
+          <ul class="ft-facts"><li>Siyah ekran çoğu zaman kameranın başka bir uygulamada açık olduğunu gösterir: Zoom, Teams, Discord, OBS'yi kapat.</li><li>Bazı laptoplarda kamerayı kapatan fiziksel bir kapak ya da F tuşu (genelde F8/F10) vardır.</li><li>Ayna görüntü yalnız sana öyle görünür; karşı taraf seni ters görmez.</li></ul>
+        </div>
+        <div data-ad="card" data-ad-context="video"></div>
+      </aside>
+    </div>
+
+    <section class="section--tight">
+      <h2>Diğer ses, video ve cihaz araçları</h2>
+      <!--@related:medya-->
+<div class="related-guides"><span class="eyebrow">İlgili rehber</span><a class="link-arrow" href="/rehber/laptop-kamerasi-calismiyor/">Kamera çalışmıyor mu? Adım adım çözüm</a></div><div class="tool-grid"><a class="tool-card" href="/ekran-kaydi/" data-k="ekran kaydedici video kayıt"><span class="ti">⏺</span><span><b>Ekran kaydı</b><span>Sesli ekran kaydı, kurulum ve filigran yok</span></span></a><a class="tool-card" href="/mp4-to-mp3/" data-k="video ses müzik çevir"><span class="ti">♫</span><span><b>MP4 to MP3</b><span>Videodan sesi ayır, MP3 ya da WAV indir</span></span></a><a class="tool-card" href="/internet-hiz-testi/" data-k="speedtest hız ölç"><span class="ti">↯</span><span><b>İnternet hız testi</b><span>İndirme, yükleme, ping ve jitter ölç</span></span></a><a class="tool-card" href="/mikrofon-testi/"><span class="ti">🎙</span><span><b>Mikrofon testi</b><span>Seviye ölçer, spektrum, 5 sn kayıt dinle</span></span></a><a class="tool-card" href="/ses-kaydedici/"><span class="ti">●</span><span><b>Ses kaydedici</b><span>Online ses kaydı, WAV/WebM indir</span></span></a><a class="tool-card" href="/ip-adresim/" data-k="ip öğren"><span class="ti">IP</span><span><b>IP adresim ne?</b><span>IPv4, IPv6, operatör ve tarayıcı bilgisi</span></span></a><a class="tool-card" href="/brut-net-maas-hesaplama/" data-k="maaş bordro asgari ücret net"><span class="ti">₺</span><span><b>Brüt net maaş 2026</b><span>Brütten nete, netten brüte 12 ay bordro</span></span></a><a class="tool-card" href="/hesap-makinesi/"><span class="ti">±</span><span><b>Hesap makinesi</b><span>Basit ve bilimsel mod, işlem geçmişi</span></span></a></div>
+<!--/@related:medya-->
+    </section>
+  </div>
+</main>
+<!--@footer-tools-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/araclar/"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar</span></a>
+        <p style="margin-top:14px;max-width:40ch">Kayıt yok, yükleme yok. Tüm araçlar dosyalarını tarayıcında işler; hiçbir dosya sunucuya gönderilmez. Hazırlayan: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener">Ömer Faruk Ermiş</a>.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Popüler araçlar</h4>
+        <ul>
+          <li><a href="/brut-net-maas-hesaplama/">Brüt net maaş 2026</a></li>
+          <li><a href="/hesap-makinesi/">Hesap makinesi</a></li>
+          <li><a href="/yuzde-hesaplama/">Yüzde hesaplama</a></li>
+          <li><a href="/kidem-tazminati-hesaplama/">Kıdem tazminatı</a></li>
+          <li><a href="/jpg-to-pdf/">JPG to PDF</a></li>
+          <li><a href="/kdv-hesaplama/">KDV hesaplama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Öğren</h4>
+        <ul>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/yazilim/">Özel yazılım</a></li>
+          <li><a data-wa="Merhaba, araçlar sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp ile yaz</a></li>
+          <li><a href="/araclar/#oneri">Araç öner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> omerfarukermis.com · Tüm araçlar ücretsiz</span><span>Sonuçlar bilgi amaçlıdır; resmî işlemlerde ilgili kurumla doğrulayın.</span></div>
+  </div>
+</footer>
+
+<!--/@footer-tools-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/media-tools.js" defer></script>
+<script src="/kamera-testi/app.js" defer></script>
+</body>
+</html>

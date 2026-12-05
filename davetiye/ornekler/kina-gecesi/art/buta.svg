@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <g id="b"><path d="M0 60C-38 52-46 6-18-20C6-42 44-30 46 2C48 26 30 34 18 26C8 18 14 6 22 8" fill="none" stroke="#e2b25a" stroke-width="4" stroke-linecap="round"/><path d="M0 60C-26 50-30 12-10-6C6-20 28-12 30 4" fill="none" stroke="#e2b25a" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="2" cy="26" r="5" fill="#e2b25a"/><g fill="#e2b25a"><circle cx="-34" cy="40" r="2.5"/><circle cx="-42" cy="20" r="2.5"/><circle cx="-38" cy="0" r="2.5"/><circle cx="-26" cy="-16" r="2.5"/></g></g>
+    <pattern id="p" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="#7a0d18"/><use href="#b" x="60" y="70"/><use href="#b" x="160" y="170" transform="rotate(180 160 170)"/><g fill="#e2b25a" opacity=".5"><circle cx="150" cy="40" r="3"/><circle cx="40" cy="160" r="3"/></g></pattern>
+    <radialGradient id="v" r="75%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1f0306" stop-opacity=".75"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#p)"/>
+  <rect width="800" height="800" fill="url(#v)"/>
+  <rect x="40" y="40" width="720" height="720" fill="none" stroke="#e2b25a" stroke-opacity=".6" stroke-width="2"/>
+  <rect x="54" y="54" width="692" height="692" fill="none" stroke="#e2b25a" stroke-opacity=".3" stroke-width="1"/>
+</svg>

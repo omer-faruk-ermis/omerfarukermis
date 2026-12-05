@@ -1,0 +1,19 @@
+[
+{"slug":"doviz-cevirici","name":"Döviz çevirici","desc":"Dolar, euro, sterlin, riyal TL karşılığı","cat":"donusturucu","icon":"₺","popular":true,"rank":4},
+{"slug":"birim-cevirici","name":"Birim çevirici","desc":"Uzunluk, ağırlık, alan, dönüm, veri","cat":"donusturucu","icon":"⇄","popular":true,"rank":6},
+{"slug":"metrekare-donum-cevirme","name":"Metrekare dönüm çevirme","desc":"1 dönüm = 1.000 m², evlek, ar, hektar","cat":"donusturucu","icon":"m²","popular":false,"rank":30},
+{"slug":"cm-inc-cevirme","name":"Cm inç çevirme","desc":"İnç kaç cm, TV ve jant tablosu","cat":"donusturucu","icon":"in","popular":false,"rank":31},
+{"slug":"kg-lb-cevirme","name":"Kg lb çevirme","desc":"Pound (libre) kaç kg, spor tablosu","cat":"donusturucu","icon":"lb","popular":false,"rank":32},
+{"slug":"mb-gb-cevirme","name":"MB GB çevirme","desc":"1 GB kaç MB, 1024 ve 1000 farkı","cat":"donusturucu","icon":"GB","popular":false,"rank":33},
+{"slug":"fahrenheit-celsius-cevirme","name":"Fahrenheit Celsius","desc":"°F kaç °C, fırın ve ateş tablosu","cat":"donusturucu","icon":"°F","popular":false,"rank":34},
+{"slug":"mil-km-cevirme","name":"Mil km çevirme","desc":"1 mil kaç km, mph ve deniz mili","cat":"donusturucu","icon":"mi","popular":false,"rank":35},
+{"slug":"romen-rakami-cevirme","name":"Romen rakamı çevirme","desc":"Sayı ↔ Romen rakamı, tarih çevirme","cat":"donusturucu","icon":"XIV","popular":false,"rank":36},
+{"slug":"qr-kod-okuyucu","name":"QR kod okuyucu","desc":"Resimden ve kameradan QR okuma","cat":"gelistirici","icon":"QR","popular":false,"rank":37},
+{"slug":"json-formatlayici","name":"JSON formatlayıcı","desc":"Biçimlendir, doğrula, küçült, ağaç","cat":"gelistirici","icon":"{}","popular":false,"rank":38},
+{"slug":"metin-karsilastirma","name":"Metin karşılaştırma","desc":"İki metin arasındaki farkı renkli gör","cat":"gelistirici","icon":"±","popular":false,"rank":39},
+{"slug":"base64-donusturucu","name":"Base64 dönüştürücü","desc":"Encode/decode, dosya → data URL","cat":"gelistirici","icon":"64","popular":false,"rank":40},
+{"slug":"renk-kodu-donusturucu","name":"Renk kodu dönüştürücü","desc":"HEX, RGB, HSL, CMYK, kontrast, palet","cat":"gelistirici","icon":"#","popular":false,"rank":41},
+{"slug":"url-encode-decode","name":"URL encode decode","desc":"Türkçe karakterli URL kodla ve çöz","cat":"gelistirici","icon":"%","popular":false,"rank":42},
+{"slug":"uuid-olusturucu","name":"UUID oluşturucu","desc":"UUID v4 ve v7, toplu üret ve doğrula","cat":"gelistirici","icon":"ID","popular":false,"rank":43},
+{"slug":"lorem-ipsum-olusturucu","name":"Lorem ipsum oluşturucu","desc":"Latince ve Türkçe dolgu metin","cat":"gelistirici","icon":"Lo","popular":false,"rank":44}
+]

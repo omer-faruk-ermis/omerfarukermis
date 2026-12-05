@@ -1,0 +1,169 @@
+  <section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>uretim-hatti · Bugünkü işler</span><span class="win-r"><span class="live-dot"></span>render kuyruğu: 2</span></div>
+          <div class="ui vid-ui">
+            <div class="ui-main">
+              <div class="ui-top">
+                <div><div class="crumb">Hat / Bugün</div><h4>8 video · 3 kanal</h4></div>
+                <div class="row" style="gap:8px"><span class="ui-btn hide-sm">Kanal profilleri</span><span class="ui-btn ui-btn--p">+ Yeni konu</span></div>
+              </div>
+              <div class="panel-ui">
+                <table class="tbl">
+                  <thead><tr><th>Video</th><th class="hide-sm">Kanal</th><th>Adımlar</th><th class="hide-sm">Süre</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>Konu 0412</b><br><span class="muted">tarih · belgesel</span></td><td class="hide-sm">Kanal A</td><td><span class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="r"></i></span><span class="stg-l">render %64</span></td><td class="hide-sm mono">0:52</td></tr>
+                    <tr><td><b>Konu 0413</b><br><span class="muted">tarih · belgesel</span></td><td class="hide-sm">Kanal A</td><td><span class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="r"></i><i></i><i></i></span><span class="stg-l">animasyon</span></td><td class="hide-sm mono">0:47</td></tr>
+                    <tr><td><b>Konu 0388</b><br><span class="muted">teknoloji · ipucu</span></td><td class="hide-sm">Kanal B</td><td><span class="stg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></span><span class="stg-l ok">kontrol bekliyor</span></td><td class="hide-sm mono">0:38</td></tr>
+                    <tr><td><b>Konu 0389</b><br><span class="muted">teknoloji · ipucu</span></td><td class="hide-sm">Kanal B</td><td><span class="stg"><i class="d"></i><i class="d"></i><i class="x"></i><i></i><i></i><i></i></span><span class="stg-l bad">görsel: yeniden</span></td><td class="hide-sm mono">0:41</td></tr>
+                    <tr><td><b>Konu 0091</b><br><span class="muted">eğlence · liste</span></td><td class="hide-sm">Kanal C</td><td><span class="stg"><i class="d"></i><i class="r"></i><i></i><i></i><i></i><i></i></span><span class="stg-l">seslendirme</span></td><td class="hide-sm mono">—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="stg-legend"><span>senaryo</span><span>ses</span><span>görsel</span><span>animasyon</span><span>altyazı</span><span>render</span></div>
+            </div>
+            <div class="vid-side">
+              <div class="phone"><div class="phone-scr vid">
+                <div class="vid-bar"><i style="--w:64%"></i></div>
+                <div class="vid-tag">KANAL A</div>
+                <div class="vid-scene"></div>
+                <div class="vid-cap">Son mektubunu <span>yazarken</span> kimse ne olacağını bilmiyordu</div>
+                <div class="vid-sub">Konu 0412 · 0:33 / 0:52</div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="shot-cap">Üretim hattı paneli ve dikey önizleme · temsili veri</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cs-cols">
+      <div>
+        <span class="eyebrow">Problem</span>
+        <h2>Fikir 10 dakika, teknik iş 3 saat</h2>
+        <p>Kısa video üretiminde asıl değer fikir ve anlatımda. Ama zamanın çoğu tekrar eden teknik işlere gidiyordu: seslendirme, sesi kesmek, görselleri sıralamak, kelime kelime altyazı, dikey formata uyarlamak, render beklemek. Birden çok kanal olunca bu iş katlanarak büyüyordu.</p>
+        <ul>
+          <li>Her video için aynı adımlar elle tekrarlanıyor</li>
+          <li>Kanalların renk, font ve ses kimliği tutarsızlaşıyor</li>
+          <li>Bir adımda hata çıkınca her şey baştan</li>
+          <li>Altyazı zamanlaması en çok vakit alan iş</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Yaklaşım</span>
+        <h2>Her adım ayrı, her ara çıktı saklı</h2>
+        <p>Üretimi birbirinden bağımsız adımlara böldüm: senaryo, seslendirme, kelime zamanlaması, görsel, animasyon, altyazı, render. Her adım bir önceki adımın dosyasını okuyup kendi dosyasını yazıyor. Görsel adımı beğenilmezse sadece o adım yeniden çalışıyor; ses ve senaryo yerinde kalıyor.</p>
+        <p>Animasyonlar Remotion ile React bileşeni olarak yazıldı. Kanal başına bir profil var (renk, yazı tipi, ses, altyazı stili, kurallar); aynı hat farklı kanallara farklı kimlikle video üretiyor. Render'dan sonra bir insan kontrol noktası var: hat videoyu üretir, yayına ben karar veririm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mimari">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Mimari</span><h2>Dosya tabanlı, devam ettirilebilir hat</h2><p>Her kutu ayrı çalıştırılabilen bir adım. Kesilen yerden devam etmek için tek gereken, ara çıktının diskte olması.</p></div>
+      <figure class="arch" style="margin:0">
+        <div class="arch-scroll">
+          <svg viewBox="0 0 960 400" role="img" aria-labelledby="arch3t">
+            <title id="arch3t">Yapay zekâ video üretim hattının mimari diyagramı</title>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-acc"/></marker></defs>
+            <rect class="n" x="20" y="60" width="120" height="64" rx="10"/><text x="34" y="86" class="t-h">Konu</text><text x="34" y="106" class="t-s">liste · not</text>
+            <rect class="n-amb" x="170" y="60" width="140" height="64" rx="10"/><text x="184" y="86" class="t-h">Senaryo</text><text x="184" y="106" class="t-s">LLM · kanca + akış</text>
+            <rect class="n-amb" x="340" y="60" width="140" height="64" rx="10"/><text x="354" y="86" class="t-h">Seslendirme</text><text x="354" y="106" class="t-s">TTS · kanal sesi</text>
+            <rect class="n" x="510" y="60" width="140" height="64" rx="10"/><text x="524" y="86" class="t-h">Zamanlama</text><text x="524" y="106" class="t-s">ses → kelime + süre</text>
+            <rect class="n-amb" x="680" y="60" width="140" height="64" rx="10"/><text x="694" y="86" class="t-h">Görsel</text><text x="694" y="106" class="t-s">sahne başına</text>
+            <rect class="n-acc" x="640" y="190" width="180" height="64" rx="10"/><text x="654" y="216" class="t-h">Remotion</text><text x="654" y="236" class="t-s">animasyon + altyazı</text>
+            <rect class="n" x="440" y="190" width="170" height="64" rx="10"/><text x="454" y="216" class="t-h">Render</text><text x="454" y="236" class="t-s">1080×1920 · FFmpeg</text>
+            <rect class="n" x="240" y="190" width="170" height="64" rx="10"/><text x="254" y="216" class="t-h">İnsan kontrolü</text><text x="254" y="236" class="t-s">onay · düzeltme notu</text>
+            <rect class="n" x="20" y="190" width="190" height="64" rx="10"/><text x="34" y="216" class="t-h">Kanal klasörü</text><text x="34" y="236" class="t-s">video + başlık + açıklama</text>
+            <rect class="n" x="850" y="60" width="90" height="194" rx="10"/><text x="862" y="86" class="t-h">Kanal</text><text x="862" y="104" class="t-h">profili</text><text x="862" y="130" class="t-s">renk</text><text x="862" y="148" class="t-s">yazı tipi</text><text x="862" y="166" class="t-s">ses</text><text x="862" y="184" class="t-s">altyazı stili</text><text x="862" y="202" class="t-s">kurallar</text>
+            <rect class="zone" x="20" y="300" width="920" height="76" rx="12"/><text x="40" y="326" class="t-s">ARA ÇIKTI DEPOSU · her adım kendi dosyasını yazar</text><text x="40" y="352" class="t-l">senaryo.json   ses.wav   kelimeler.json   sahneler/*.png   kompozisyon.json   final.mp4</text>
+            <path class="e" d="M140 92H168" marker-end="url(#ah)"/>
+            <path class="e" d="M310 92H338" marker-end="url(#ah)"/>
+            <path class="e" d="M480 92H508" marker-end="url(#ah)"/>
+            <path class="e" d="M650 92H678" marker-end="url(#ah)"/>
+            <path class="e" d="M750 124V188" marker-end="url(#ah)"/>
+            <path class="e-acc flow" d="M640 222H612" marker-end="url(#aha)"/>
+            <path class="e-acc flow" d="M440 222H412" marker-end="url(#aha)"/>
+            <path class="e" d="M240 222H212" marker-end="url(#ah)"/>
+            <path class="e" d="M850 157H822" marker-end="url(#ah)" stroke-dasharray="4 4"/>
+            <path class="e" d="M325 254V280H140V300" stroke-dasharray="3 5"/><text x="150" y="276" class="t-l">beğenilmezse adımı yeniden çalıştır</text>
+          </svg>
+        </div>
+        <p class="arch-hint">← Diyagramı yana kaydırın →</p>
+        <div class="arch-stack"><div class="row2"><div class="nd"><b>Konu</b><span>liste · not</span></div><div class="nd nd--amb"><b>Senaryo</b><span>LLM · kanca + akış</span></div></div><div class="ar">↓</div><div class="row2"><div class="nd nd--amb"><b>Seslendirme</b><span>TTS · kanal sesi</span></div><div class="nd"><b>Zamanlama</b><span>ses → kelime + süre</span></div></div><div class="ar">↓</div><div class="row2"><div class="nd nd--amb"><b>Görsel</b><span>sahne başına</span></div><div class="nd"><b>Kanal profili</b><span>renk · font · ses · kurallar</span></div></div><div class="ar">↓</div><div class="nd nd--acc"><b>Remotion</b><span>animasyon + kelime altyazı</span></div><div class="ar">↓</div><div class="row2"><div class="nd"><b>Render</b><span>1080×1920 · FFmpeg</span></div><div class="nd"><b>İnsan kontrolü</b><span>onay · düzeltme notu</span></div></div><div class="ar">↓</div><div class="nd"><b>Kanal klasörü</b><span>video + başlık + açıklama</span></div><div class="zone-h">Ara çıktı deposu</div><div class="zone-b"><div class="nd"><b>Her adım kendi dosyasını yazar</b><span>senaryo.json · ses.wav · kelimeler.json · sahneler/ · final.mp4</span></div></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Öne çıkan özellikler</span><h2>Hattın parçaları</h2></div>
+      <div class="feat-grid">
+        <div class="feat"><span class="num">01</span><h3>Kanal profilleri</h3><p>Renk, yazı tipi, ses, altyazı stili ve içerik kuralları kanal başına tek dosyada; tutarlı kimlik.</p></div>
+        <div class="feat"><span class="num">02</span><h3>Devam ettirilebilir adımlar</h3><p>Her adım idempotent; hata olursa yalnız o adım yeniden çalışır, öncekiler beklemez.</p></div>
+        <div class="feat"><span class="num">03</span><h3>Kelime düzeyinde altyazı</h3><p>Ses metne çevrilip her kelimenin zamanı çıkarılıyor; aktif kelime vurgulu, okunur, güvenli alanda.</p></div>
+        <div class="feat"><span class="num">04</span><h3>Kodla yazılmış animasyon</h3><p>Remotion ile React bileşenleri: başlık kartları, harita, zaman çizelgesi, sayaç. Şablon bir kez yazılır, her videoda kullanılır.</p></div>
+        <div class="feat"><span class="num">05</span><h3>Dikey render</h3><p>1080×1920, platformlara uygun süre ve ses seviyesi; birden çok videoyu kuyrukla sırayla üretir.</p></div>
+        <div class="feat"><span class="num">06</span><h3>İnsan kontrol noktası</h3><p>Yayın kararı otomatik değil. Kontrol ekranında not düşülür, gerekirse tek adım yeniden çalıştırılır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>Remotion · Konu 0412 · 1080×1920 · 30 fps</span><span class="win-r">0:33.12</span></div>
+          <div class="tl">
+            <div class="tl-ruler"><span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span><span>0:40</span><span>0:52</span></div>
+            <div class="tl-row"><b>Seslendirme</b><div><i class="c-a" style="left:0;width:100%">ses.wav · -14 LUFS</i></div></div>
+            <div class="tl-row"><b>Sahneler</b><div><i class="c-b" style="left:0;width:18%">sahne 1</i><i class="c-b" style="left:18.5%;width:22%">sahne 2</i><i class="c-b" style="left:41%;width:16%">harita</i><i class="c-b" style="left:57.5%;width:24%">sahne 4</i><i class="c-b" style="left:82%;width:18%">kapanış</i></div></div>
+            <div class="tl-row"><b>Animasyon</b><div><i class="c-g" style="left:0;width:9%">kanca</i><i class="c-g" style="left:41%;width:16%">rota</i><i class="c-g" style="left:70%;width:10%">tarih</i></div></div>
+            <div class="tl-row"><b>Altyazı</b><div class="words"><i style="left:0;width:96%"></i></div></div>
+            <div class="tl-row"><b>Müzik</b><div><i class="c-m" style="left:0;width:100%">alt bant · -28 dB · son 2 sn sönüm</i></div></div>
+            <span class="tl-head" style="left:calc(110px + (100% - 110px) * .636)"></span>
+          </div>
+        </div>
+      </div>
+      <p class="shot-cap">Kompozisyon zaman çizelgesi · temsili</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Teknoloji</span><h2>Kullanılan yığın</h2></div>
+      <div class="stack-grid">
+        <div class="stack-grp"><h3>Hat</h3><div><span class="tag">Node.js</span><span class="tag">Dosya tabanlı adımlar</span><span class="tag">İş kuyruğu</span></div></div>
+        <div class="stack-grp"><h3>Video</h3><div><span class="tag">Remotion (React)</span><span class="tag">FFmpeg</span><span class="tag">9:16 güvenli alan</span></div></div>
+        <div class="stack-grp"><h3>Yapay zekâ</h3><div><span class="tag tag--accent">LLM API</span><span class="tag tag--accent">TTS</span><span class="tag">Ses → metin</span><span class="tag">Görsel üretim</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Bu proje neyi gösteriyor?</span><h2>Sizin projeniz için anlamı</h2></div>
+      <div class="shows">
+        <div><h3>Tekrar eden üretim işi otomatiğe bağlanır</h3><p>Ürün tanıtım videoları, eğitim içerikleri, rapor görselleri: kalıbı belli her üretim işi bir hatta dönüşebilir.</p></div>
+        <div><h3>Marka kimliği koda yazılır</h3><p>Renk, font, ses ve kurallar profil dosyasında; kim üretirse üretsin çıktı tutarlı.</p></div>
+        <div><h3>Birden çok yapay zekâ servisi tek akışta</h3><p>Metin, ses, görsel ve render araçları birbirine bağlanır, her biri değiştirilebilir kalır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Sonuç</span><h2>Ne değişti?</h2></div>
+      <div class="result-box">
+        <p>Kesim, altyazı, format ve render gibi teknik işler artık elle yapılmıyor. Zamanın çoğu konu seçimine, senaryonun ilk cümlesine ve son kontrole kalıyor. Aynı hat birden çok kanala, her birinin kendi kimliğiyle üretim yapıyor.</p>
+        <ul>
+          <li>Hata çıkan adım tek başına yeniden çalıştırılabildiği için bir sorun tüm videoyu çöpe atmıyor.</li>
+          <li>Yeni bir animasyon türü bir kez bileşen olarak yazılıp tüm kanallarda kullanılabiliyor.</li>
+          <li>Dürüst sınır: yapay zekâ sesi ve üretilmiş görsel her konuya uymuyor. Bazı videolarda gerçek ses ya da gerçek görüntü daha iyi sonuç veriyor; hat bu adımları atlayıp dışarıdan dosya alabiliyor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>

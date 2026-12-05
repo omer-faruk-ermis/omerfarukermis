@@ -1,0 +1,14 @@
+module.exports=async(H)=>{const {p,FX}=H;
+ await H.shot("empty");
+ await p.setInputFiles("#drop input[type=file]",FX+"/dilekce.docx");
+ await p.waitForFunction(()=>/Önizleme hazır|bulunamadı|açılamadı/.test(document.querySelector("#st").textContent),null,{timeout:30000});
+ console.log("st:",await p.textContent("#st"),"|",await p.textContent("#count"));
+ await H.shot("loaded");
+ const f=await H.dl(()=>p.click("#go"));
+ const pdf=await H.PDFDocument.load(H.fs.readFileSync(f));console.log("pdf pages",pdf.getPageCount(),"size",H.fs.statSync(f).size,"st:",await p.textContent("#st"));
+ const pg=pdf.getPage(0).getSize();console.log("page size",pg);
+ await p.waitForTimeout(300);await H.shot("done");
+ await p.emulateMedia({media:"print"});await p.evaluate(()=>{document.documentElement.classList.add("wp-printing");const b=document.createElement("div");b.id="wpPrint";b.appendChild(document.querySelector("#doc").cloneNode(true));document.body.appendChild(b);});
+ const vis=await p.evaluate(()=>[...document.body.children].filter(e=>getComputedStyle(e).display!=="none").map(e=>e.id||e.tagName));console.log("print visible",vis);
+ await p.emulateMedia({media:"screen"});
+};

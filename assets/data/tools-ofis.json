@@ -1,0 +1,7 @@
+[
+{"slug":"pdf-to-word","name":"PDF to Word","desc":"PDF metnini düzenlenebilir Word yap","cat":"pdf","icon":"PW","popular":true,"rank":6},
+{"slug":"word-to-pdf","name":"Word to PDF","desc":"Word belgesini A4 PDF'ye çevir","cat":"pdf","icon":"DP","popular":true,"rank":7},
+{"slug":"excel-to-pdf","name":"Excel to PDF","desc":"Tabloyu sayfaya sığdırıp PDF yap","cat":"pdf","icon":"XP","popular":false,"rank":11},
+{"slug":"resim-kirpma","name":"Resim kırpma","desc":"1:1, 9:16, vesikalık oranında kırp","cat":"gorsel","icon":"⌗","popular":false,"rank":8},
+{"slug":"fotograf-birlestirme","name":"Fotoğraf birleştirme","desc":"Fotoğrafları yan yana ya da kolaj yap","cat":"gorsel","icon":"▦","popular":false,"rank":12}
+]

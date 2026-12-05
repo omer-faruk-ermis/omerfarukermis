@@ -1,0 +1,80 @@
+/* Ses, video ve cihaz testi araçları — ortak bileşenler (core.css + filetools.css üzerine). */
+
+.mt { display: grid; gap: 18px; }
+.mt-head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+.mt-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.mt-actions .btn { min-height: 48px; }
+.mt-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px 16px; align-items: start; }
+.mt-opts .field { min-width: 0; }
+.mt-opts .seg { width: 100%; flex-wrap: nowrap; }
+.mt-opts .seg button { flex: 1 1 auto; min-height: 36px; padding: 8px 6px; min-width: 0; }
+
+/* sahne: video / canvas zemini */
+.mt-stage { position: relative; border-radius: var(--r-lg); overflow: hidden; background: #0c0d10; border: 1px solid var(--line); isolation: isolate; }
+.mt-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: linear-gradient(rgba(244,241,234,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(244,241,234,.05) 1px, transparent 1px); background-size: 32px 32px; }
+.mt-stage video { width: 100%; height: 100%; object-fit: contain; display: block; background: transparent; }
+.mt-stage--video { aspect-ratio: 16 / 9; }
+.mt-stage .mt-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 20px; text-align: center; color: #c9c5bc; }
+.mt-stage .mt-empty svg { width: 44px; height: 44px; color: var(--lab); opacity: .9; }
+.mt-stage .mt-empty p { margin: 0; font-size: var(--fs-sm); max-width: 40ch; color: #8a9099; }
+.mt-badge { position: absolute; z-index: 3; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(12,13,16,.72); color: #f4f1ea; font: 600 var(--fs-xs)/1 var(--f-mono); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.mt-badge--r { left: auto; right: 12px; }
+.mt-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff4d42; box-shadow: 0 0 0 0 rgba(255,77,66,.6); animation: mt-pulse 1.4s infinite; }
+.mt-dot.is-paused { background: var(--amber); animation: none; }
+@keyframes mt-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,77,66,.55); } 70% { box-shadow: 0 0 0 9px rgba(255,77,66,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,66,0); } }
+.mt-count { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: rgba(12,13,16,.55); color: #f4f1ea; font: 700 clamp(4rem, 14vw, 9rem)/1 var(--f-display); }
+.mt-count span { animation: mt-pop .9s var(--ease) both; }
+@keyframes mt-pop { from { transform: scale(1.5); opacity: 0; } 30% { opacity: 1; } to { transform: scale(.9); opacity: .2; } }
+
+/* canvas kutuları */
+.mt-canvas { display: block; width: 100%; height: 140px; border-radius: var(--r-md); background: var(--bg-sunk); border: 1px solid var(--line); }
+.mt-canvas--sm { height: 96px; }
+.mt-canvas--lg { height: 180px; }
+.mt-cap { display: flex; justify-content: space-between; gap: 10px; font: 500 var(--fs-xs)/1.3 var(--f-mono); color: var(--muted); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+
+/* seviye ölçer */
+.mt-meter { position: relative; height: 22px; border-radius: 6px; background: var(--bg-sunk); border: 1px solid var(--line); overflow: hidden; }
+.mt-meter > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); background: linear-gradient(90deg, var(--accent) 0 70%, var(--warn) 85%, var(--danger) 97%); background-size: calc(100% / max(var(--v, 0), .001)) 100%; transition: width .06s linear; }
+.mt-meter::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(2.5% - 2px), var(--surface) calc(2.5% - 2px) 2.5%); pointer-events: none; }
+.mt-meter > b { position: absolute; top: 0; bottom: 0; width: 2px; left: calc(var(--p, 0) * 100%); background: var(--text); z-index: 2; transition: left .12s; }
+.mt-scale { display: flex; justify-content: space-between; font: 500 10px/1 var(--f-mono); color: var(--muted); margin-top: 6px; }
+
+/* büyük sayaç */
+.mt-timer { font: 700 clamp(2.4rem, 1.6rem + 3vw, 3.6rem)/1 var(--f-mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.mt-timer small { font-size: .45em; color: var(--muted); }
+
+/* durum kartı */
+.mt-state { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--bg-sunk); font-size: var(--fs-sm); color: var(--text-2); }
+.mt-state > svg { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+.mt-state > div > b { display: block; color: var(--text); font-size: var(--fs-md); margin-bottom: 2px; }
+.mt-state .btn { margin-top: 10px; }
+.mt-state--error { border-color: color-mix(in srgb, var(--danger) 50%, transparent); background: color-mix(in srgb, var(--danger) 8%, var(--bg-sunk)); }
+.mt-state--error > svg { color: var(--danger); }
+.mt-state--warn { border-color: color-mix(in srgb, var(--warn) 50%, transparent); background: color-mix(in srgb, var(--warn) 8%, var(--bg-sunk)); }
+.mt-state--warn > svg { color: var(--warn); }
+.mt-state--ok { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); }
+.mt-state--ok > svg, .mt-state--info > svg { color: var(--accent); }
+
+/* bilgi tablosu */
+.mt-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; margin: 0; }
+.mt-kv > div { background: var(--bg-sunk); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; min-width: 0; }
+.mt-kv dt { font: 500 var(--fs-xs)/1.3 var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.mt-kv dd { margin: 4px 0 0; font: 600 var(--fs-md)/1.3 var(--f-display); color: var(--text); overflow-wrap: anywhere; }
+.mt-kv dd.is-good { color: var(--accent); }
+.mt-kv dd.is-warn { color: var(--warn); }
+.mt-kv dd.is-bad { color: var(--danger); }
+
+/* kayıt listesi */
+.mt-takes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mt-take { display: grid; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--bg-sunk); border: 1px solid var(--line); }
+.mt-take-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.mt-take-top b { font: 600 var(--fs-sm)/1.3 var(--f-body); }
+.mt-take-top span { font: 500 var(--fs-xs)/1.3 var(--f-mono); color: var(--muted); }
+.mt-take audio, .mt-take video { width: 100%; }
+.mt-take .row { gap: 8px; }
+
+.mt-hint { font-size: var(--fs-sm); color: var(--text-2); margin: 0; }
+.mt-hint b { color: var(--text); }
+.mt .privacy-note { margin: 0; }
+.mt-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+@media (max-width: 520px) { .mt-actions .btn { flex: 1 1 auto; } }

@@ -1,0 +1,138 @@
+  <section class="section--tight">
+    <div class="container">
+      <div class="shot">
+        <div class="inv-row">
+          <div class="phone"><div class="phone-scr inv inv-splash">
+            <small>DAVETLİSİNİZ</small>
+            <b>Elif <em>&amp;</em> Deniz</b>
+            <span class="inv-line"></span>
+            <p>12 Eylül · Cumartesi</p>
+            <span class="inv-btn">Davetiyeyi aç</span>
+            <span class="inv-note">♪ müzik açılışta başlar</span>
+          </div></div>
+          <div class="phone"><div class="phone-scr inv inv-main">
+            <div class="inv-hero"><small>EVLENİYORUZ</small><b>Elif <em>&amp;</em> Deniz</b><p>12.09 · 19:00</p></div>
+            <div class="inv-sec"><small>GERİ SAYIM</small>
+              <div class="inv-count"><span><b>24</b>gün</span><span><b>08</b>saat</span><span><b>31</b>dk</span><span><b>12</b>sn</span></div>
+            </div>
+            <div class="inv-sec"><small>GALERİ</small><div class="inv-gal"><i></i><i></i><i></i></div></div>
+            <span class="inv-music" aria-hidden="true">❚❚</span>
+          </div></div>
+          <div class="phone hide-sm"><div class="phone-scr inv inv-main">
+            <div class="inv-sec" style="padding-top:44px"><small>KONUM</small><b class="inv-place">Bahçe Düğün Salonu</b><p class="inv-addr">Örnek Mah. Çiçek Sk. No:4 · Ankara</p></div>
+            <div class="inv-map"><i class="pin"></i></div>
+            <div class="inv-sec" style="gap:8px"><span class="inv-btn inv-btn--o">Google Haritalar</span><span class="inv-btn inv-btn--o">Apple Haritalar</span></div>
+            <div class="inv-sec"><small>PROGRAM</small><p class="inv-addr">19:00 Karşılama · 20:00 Nikâh · 21:00 Yemek</p></div>
+          </div></div>
+        </div>
+      </div>
+      <p class="shot-cap">Açılış, ana ekran ve konum bölümü · temsili isim ve adresle yeniden çizildi</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cs-cols">
+      <div>
+        <span class="eyebrow">Problem</span>
+        <h2>Basılı davetiye pahalı, tek bir görsel yetersiz</h2>
+        <p>Basılı davetiye hem maliyetli hem de dağıtması zahmetli. WhatsApp'tan atılan tek bir görsel ise misafirin asıl ihtiyacını karşılamıyor: "Salon nerede, saat kaçta, nasıl giderim?" soruları düğün gününe kadar telefonla soruluyor.</p>
+        <ul>
+          <li>Konum bilgisi görselde okunmuyor, haritaya tıklanamıyor</li>
+          <li>Hazır davetiye uygulamaları indirme ya da üyelik istiyor</li>
+          <li>Aylık ücretli platformlar tek seferlik bir iş için pahalı</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Yaklaşım</span>
+        <h2>Bir şablon, bir veri seti, bir link</h2>
+        <p>Her davetiye aynı şablondan, çiftin bilgileriyle (isimler, tarih, mekân, şarkı, fotoğraflar) üretilen tamamen statik bir sayfa. Sunucu, veritabanı, üyelik yok; sayfa GitHub Pages üzerinde HTTPS ile yayınlanıyor ve tek bir linkle paylaşılıyor.</p>
+        <p>Mobil tarayıcılar sesin kendiliğinden çalmasını engellediği için açılışa bir "Davetiyeyi aç" ekranı koydum: misafirin dokunuşu müziği başlatma iznini de veriyor. Konum bölümü Google ve Apple Haritalar'a doğrudan bağlanıyor, geri sayım misafirin saatinde canlı işliyor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mimari">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Mimari</span><h2>Sunucusuz, sıfır işletme maliyeti</h2><p>Her şey derleme anında hazırlanıyor; misafirin telefonunda yalnızca statik dosyalar açılıyor.</p></div>
+      <figure class="arch" style="margin:0">
+        <div class="arch-scroll">
+          <svg viewBox="0 0 960 360" role="img" aria-labelledby="arch4t">
+            <title id="arch4t">Dijital davetiye platformunun mimari diyagramı</title>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker><marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-acc"/></marker></defs>
+            <rect class="zone" x="20" y="30" width="430" height="300" rx="16"/><text x="40" y="54" class="t-s">HAZIRLIK · bir kez</text>
+            <rect class="n" x="40" y="74" width="180" height="74" rx="10"/><text x="54" y="100" class="t-h">Çiftin bilgileri</text><text x="54" y="120" class="t-s">isim · tarih · mekân</text><text x="54" y="137" class="t-s">şarkı · fotoğraflar</text>
+            <rect class="n" x="250" y="74" width="180" height="74" rx="10"/><text x="264" y="100" class="t-h">Görsel hazırlık</text><text x="264" y="120" class="t-s">boyutlandırma</text><text x="264" y="137" class="t-s">sıkıştırma · favicon</text>
+            <rect class="n-acc" x="40" y="182" width="390" height="70" rx="10"/><text x="54" y="208" class="t-h">Şablon (HTML · CSS · JS)</text><text x="54" y="228" class="t-s">açılış ekranı · geri sayım · galeri · konum · kaydırma animasyonu</text>
+            <rect class="n" x="40" y="270" width="390" height="46" rx="10"/><text x="54" y="298" class="t-s">çıktı: /davetiye/ornekler/&lt;cift&gt;/ · index.html + assets/</text>
+            <rect class="n-acc" x="510" y="140" width="170" height="74" rx="10"/><text x="524" y="166" class="t-h">GitHub Pages</text><text x="524" y="186" class="t-s">HTTPS · CDN</text><text x="524" y="203" class="t-s">sunucu yok</text>
+            <rect class="n" x="740" y="40" width="200" height="74" rx="10"/><text x="754" y="66" class="t-h">WhatsApp linki</text><text x="754" y="86" class="t-s">önizleme kartı (OG)</text><text x="754" y="103" class="t-s">tek dokunuşla açılır</text>
+            <rect class="n-amb" x="740" y="140" width="200" height="74" rx="10"/><text x="754" y="166" class="t-h">Misafirin telefonu</text><text x="754" y="186" class="t-s">açılış → dokunuş →</text><text x="754" y="203" class="t-s">müzik + içerik</text>
+            <rect class="n" x="740" y="240" width="95" height="74" rx="10"/><text x="752" y="266" class="t-h">Müzik</text><text x="752" y="286" class="t-s">gömülü</text><text x="752" y="303" class="t-s">oynatıcı</text>
+            <rect class="n" x="845" y="240" width="95" height="74" rx="10"/><text x="857" y="266" class="t-h">Harita</text><text x="857" y="286" class="t-s">Google</text><text x="857" y="303" class="t-s">Apple</text>
+            <path class="e" d="M220 111H248" marker-end="url(#ah)"/>
+            <path class="e" d="M130 148V180" marker-end="url(#ah)"/>
+            <path class="e" d="M340 148V180" marker-end="url(#ah)"/>
+            <path class="e" d="M235 252V268" marker-end="url(#ah)"/>
+            <path class="e-acc" d="M430 293H470V177H508" marker-end="url(#aha)"/><text x="458" y="166" class="t-l">yayın</text>
+            <path class="e" d="M680 160H710V77H738" marker-end="url(#ah)"/>
+            <path class="e-acc flow" d="M840 114V138" marker-end="url(#aha)"/>
+            <path class="e" d="M680 190H738" marker-end="url(#ah)" stroke-dasharray="4 4"/><text x="690" y="208" class="t-l">statik</text>
+            <path class="e" d="M787 214V238" marker-end="url(#ah)"/>
+            <path class="e" d="M892 214V238" marker-end="url(#ah)"/>
+          </svg>
+        </div>
+        <p class="arch-hint">← Diyagramı yana kaydırın →</p>
+        <div class="arch-stack"><div class="zone-h">Hazırlık · bir kez</div><div class="zone-b"><div class="row2"><div class="nd"><b>Çiftin bilgileri</b><span>isim · tarih · mekân · şarkı · fotoğraf</span></div><div class="nd"><b>Görsel hazırlık</b><span>boyut · sıkıştırma</span></div></div><div class="ar">↓</div><div class="nd nd--acc"><b>Şablon</b><span>açılış · geri sayım · galeri · konum · LCV</span></div><div class="ar">↓</div><div class="nd"><b>Çıktı klasörü</b><span>index.html + assets/</span></div></div><div class="ar">↓ yayın</div><div class="nd nd--acc"><b>GitHub Pages</b><span>HTTPS · CDN · sunucu yok</span></div><div class="ar">↓</div><div class="nd"><b>WhatsApp linki</b><span>önizleme kartı (OG)</span></div><div class="ar">↓</div><div class="nd nd--amb"><b>Misafirin telefonu</b><span>açılış → dokunuş → müzik + içerik</span></div><div class="ar">↓</div><div class="row2"><div class="nd"><b>Müzik</b><span>gömülü oynatıcı</span></div><div class="nd"><b>Harita</b><span>Google · Apple</span></div></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Öne çıkan özellikler</span><h2>Davetiyede neler var?</h2></div>
+      <div class="feat-grid">
+        <div class="feat"><span class="num">01</span><h3>Açılış ekranı ve müzik</h3><p>Misafirin dokunuşu hem davetiyeyi açıyor hem de mobilde müziğin çalmasına izin veriyor. Ses açma/kapama düğmesi her an erişilebilir.</p></div>
+        <div class="feat"><span class="num">02</span><h3>Canlı geri sayım</h3><p>Gün, saat, dakika ve saniye misafirin cihaz saatine göre işliyor; düğün günü otomatik değişiyor.</p></div>
+        <div class="feat"><span class="num">03</span><h3>Tek dokunuşla konum</h3><p>Gömülü harita ve Google / Apple Haritalar düğmeleri; "salon nerede" sorusu bitiyor.</p></div>
+        <div class="feat"><span class="num">04</span><h3>Fotoğraf galerisi</h3><p>Sıkıştırılmış görseller, mobil veride bile hızlı açılıyor.</p></div>
+        <div class="feat"><span class="num">05</span><h3>Katılım bildirimi (LCV)</h3><p>Misafir katılıp katılmayacağını ve kişi sayısını işaretliyor; yanıt çifte hazır bir WhatsApp mesajı olarak gidiyor.</p></div>
+        <div class="feat"><span class="num">06</span><h3>Link önizlemesi</h3><p>WhatsApp'ta paylaşıldığında başlık, tarih ve görselle düzgün bir kart görünüyor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Teknoloji</span><h2>Kullanılan yığın</h2></div>
+      <div class="stack-grid">
+        <div class="stack-grp"><h3>Sayfa</h3><div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Vanilla JS</span><span class="tag">IntersectionObserver</span></div></div>
+        <div class="stack-grp"><h3>Yayın</h3><div><span class="tag">GitHub Pages</span><span class="tag">HTTPS</span><span class="tag">Open Graph</span></div></div>
+        <div class="stack-grp"><h3>Dış servis</h3><div><span class="tag">Gömülü müzik oynatıcı</span><span class="tag">Google Maps</span><span class="tag">Apple Maps</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Bu proje neyi gösteriyor?</span><h2>Sizin projeniz için anlamı</h2></div>
+      <div class="shows">
+        <div><h3>Her iş sunucu istemez</h3><p>Kampanya sayfası, etkinlik daveti, ürün tanıtımı: statik yapı hem hızlı hem bedava barındırılır.</p></div>
+        <div><h3>Mobil kısıtları bilmek</h3><p>Otomatik ses engeli, yavaş mobil veri, küçük ekran: gerçek kullanıcının telefonuna göre tasarlamak.</p></div>
+        <div><h3>Şablondan ürüne</h3><p>Bir kez iyi kurulan şablon, her yeni müşteri için yalnız veriyle çoğaltılabilir bir ürün olur.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><span class="eyebrow">Sonuç</span><h2>Ne değişti?</h2></div>
+      <div class="result-box">
+        <p>Davetiye bir link: misafir uygulama indirmeden, üye olmadan açıyor; konuma tek dokunuşla gidiyor. Barındırma maliyeti yok, yeni bir davetiye yalnızca yeni bir veri setiyle hazırlanıyor.</p>
+        <ul>
+          <li>Platform bu sitede yayında ve satışta: <a href="/davetiye/">dijital davetiye</a>.</li>
+          <li>İlk davetiyeyi kendi düğünüm için yazdım: <a href="/davetiye/ornekler/dilek-omer/">Dilek &amp; Ömer</a>.</li>
+          <li>Dürüst sınır: sunucu olmadığı için katılım (LCV) formu misafirin yanıtını hazır bir WhatsApp mesajına çeviriyor. Yanıtların tek tabloda toplanması isteniyorsa Premium pakette Google E-Tablolar bağlantısı ayrıca kuruluyor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>

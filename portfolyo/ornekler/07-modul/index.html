@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ömer Faruk Ermiş · Modül (tasarım örneği 07)</title>
+<meta name="description" content="OF-15: Ömer Faruk Ermiş'in hizmetleri, projeleri ve kanalları bir donanım paneli gibi. Fader ile hizmet seçin, turuncu düğmeyle WhatsApp'tan yazın.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.omerfarukermis.com/">
+<meta name="theme-color" content="#D9D9D6">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="OF-15 · Ömer Faruk Ermiş">
+<meta property="og:description" content="Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.">
+<meta property="og:url" content="https://www.omerfarukermis.com/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@400..900&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ömer Faruk Ermiş","jobTitle":"Yazılımcı","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"email":"mailto:omerfarukermis171@gmail.com","url":"https://www.omerfarukermis.com/","sameAs":["https://www.youtube.com/@ermisfaruk","https://www.instagram.com/labfaruk","https://www.threads.com/@labfaruk","https://www.tiktok.com/@omerfarukermis","https://github.com/omer-faruk-ermis"]}</script>
+<style>
+:root{--alu:#D9D9D6;--alu-d:#BDBDB8;--black:#000;--orange:#FF4F00;--lcd:#C7D1B5;--ink:#2B3326;--desk:#9A9A94;
+  --dot:"Doto",ui-monospace,monospace;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;min-height:100vh;color:#111;font:500 15px/1.45 var(--sans);overflow-x:clip;
+  background:radial-gradient(120% 80% at 50% 0%,#b4b4ae 0%,var(--desk) 60%,#85857f 100%)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--orange);color:#fff;padding:8px;z-index:9}
+.lbl{font:600 11px/1.2 var(--sans);font-variation-settings:"wdth" 80;letter-spacing:.08em;text-transform:uppercase;color:#444}
+.top-note{max-width:1200px;margin:0 auto;padding:22px 20px 0;display:flex;justify-content:space-between;gap:12px;color:#2a2a2a;font:500 13px var(--sans);flex-wrap:wrap}
+
+/* device plate */
+.dev{max-width:1200px;margin:16px auto 80px;padding:22px;border-radius:28px;
+  background:linear-gradient(180deg,#e4e4e1,var(--alu) 30%,#cfcfcb);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #a9a9a4,0 2px 0 #8d8d88,0 26px 40px -22px #2c2c28,0 60px 80px -50px #2c2c28;
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;position:relative}
+.dev::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px)}
+.mod{position:relative;container-type:inline-size;border-radius:10px;padding:14px}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f4f2,#9c9c97);box-shadow:inset 0 0 0 1px #8a8a85}
+.screw::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:#6f6f6a;transform:rotate(35deg)}
+
+/* header row */
+.hdr{grid-column:1/-1;display:flex;align-items:center;gap:18px;padding:4px 6px 8px;flex-wrap:wrap}
+.brand{font:800 22px/1 var(--sans);font-variation-settings:"wdth" 75;letter-spacing:.02em}
+.brand small{font:500 12px var(--sans);letter-spacing:.06em;margin-left:8px;color:#555;text-transform:uppercase}
+.led{width:9px;height:9px;border-radius:50%;background:#5b5b56;display:inline-block;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+.led.on{background:var(--orange);box-shadow:0 0 0 2px rgba(255,79,0,.18)}
+.hdr .sp{margin-left:auto;display:flex;align-items:center;gap:14px}
+.key{appearance:none;border:0;cursor:pointer;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(#f1f1ef,#d2d2ce);color:#222;padding:10px 14px;border-radius:7px;min-height:40px;
+  box-shadow:0 2px 0 #9b9b96,0 3px 6px -2px #66665f,inset 0 1px 0 #fff;transition:transform .05s,box-shadow .05s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.key:active,.key.down{transform:translateY(2px);box-shadow:0 0 0 #9b9b96,inset 0 1px 2px #8e8e89}
+.key[aria-pressed="true"] .led{background:var(--orange)}
+
+/* LCD */
+.lcd{grid-column:1/9;grid-row:span 2;background:#3b3d38;border-radius:14px;padding:12px}
+.lcd .glass{height:100%;min-height:300px;border-radius:6px;background:var(--lcd);color:var(--ink);padding:22px 24px;position:relative;overflow:hidden;
+  box-shadow:inset 0 3px 8px rgba(30,40,20,.45),inset 0 0 0 1px #9aa58a;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.lcd .glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  repeating-linear-gradient(0deg,rgba(43,51,38,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(43,51,38,.05) 0 1px,transparent 1px 3px)}
+.lcd h1{margin:0;font:900 clamp(30px,5.8cqi,60px)/1.02 var(--dot);letter-spacing:-.01em}
+.lcd .status{display:flex;justify-content:space-between;gap:10px;font:700 15px var(--dot);flex-wrap:wrap}
+.ticker{overflow:hidden;white-space:nowrap;font:700 20px/1.2 var(--dot);border-top:2px solid rgba(43,51,38,.35);padding-top:10px}
+.ticker span{display:inline-block;padding-left:100%}
+@media (prefers-reduced-motion:no-preference){ .js .ticker span{animation:tk 26s linear infinite} @keyframes tk{to{transform:translateX(-100%)}} }
+.lcd .who{font:500 15px/1.45 var(--sans);max-width:56ch;margin:0}
+
+/* clock */
+.clock{grid-column:9/13;background:var(--black);color:#f2f2f2;border-radius:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:150px}
+.clock .lbl{color:#9a9a9a}
+.clock .t{font:800 clamp(44px,26cqi,72px)/1 var(--dot);color:var(--orange);letter-spacing:.02em}
+.clock .d{font:600 14px var(--sans);color:#cfcfcf}
+
+/* speaker */
+.spk{grid-column:9/13;background:var(--alu-d);border-radius:14px;box-shadow:inset 0 2px 4px rgba(0,0,0,.25);min-height:140px;
+  background-image:radial-gradient(circle,#2c2c2a 0 2.6px,transparent 3px);background-size:13px 13px;background-position:center;display:flex;align-items:end;justify-content:space-between}
+.spk .lbl{background:var(--alu);padding:4px 8px;border-radius:4px}
+
+/* fader */
+.fad{grid-column:1/6;background:linear-gradient(#e9e9e6,#d6d6d2);border-radius:14px;box-shadow:inset 0 0 0 1px #b8b8b3}
+.fad .row{display:grid;grid-template-columns:auto 1fr;gap:18px;margin-top:10px;align-items:stretch}
+.track{position:relative;width:64px;height:230px;display:flex;justify-content:center}
+.track input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;width:44px;height:230px;background:transparent;margin:0;cursor:ns-resize}
+.track input::-webkit-slider-runnable-track{width:8px;background:#1d1d1b;border-radius:4px;box-shadow:inset 0 1px 2px #000}
+.track input::-moz-range-track{width:8px;background:#1d1d1b;border-radius:4px}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:24px;border-radius:4px;background:linear-gradient(#fafaf8,#c9c9c4);box-shadow:0 2px 0 #8a8a85,0 4px 6px -2px #444,inset 0 -2px 0 #b0b0ab;margin-left:-18px;border:0;background-image:linear-gradient(#fafaf8,#c9c9c4),linear-gradient(var(--orange),var(--orange));background-size:100% 100%,100% 2px;background-position:0 0,0 50%;background-repeat:no-repeat}
+.track input::-moz-range-thumb{width:44px;height:24px;border-radius:4px;background:linear-gradient(#fafaf8,#c9c9c4);box-shadow:0 2px 0 #8a8a85;border:0}
+.track input:focus-visible{outline-offset:6px}
+.ticks{position:absolute;right:-74px;top:0;height:230px;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0;list-style:none;margin:0}
+.ticks li{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#555;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ticks li::before{content:"";width:10px;height:2px;background:#555}
+.ticks li.on{color:var(--orange)}.ticks li.on::before{background:var(--orange)}
+.svc-lcd{background:var(--lcd);color:var(--ink);border-radius:6px;padding:14px 16px;box-shadow:inset 0 2px 6px rgba(30,40,20,.4);display:flex;flex-direction:column;gap:8px;min-width:0;margin-left:80px}
+.svc-lcd h2{margin:0;font:800 clamp(20px,7cqi,28px)/1.05 var(--dot)}
+.svc-lcd p{margin:0;font:500 14.5px/1.45 var(--sans)}
+.svc-lcd a{align-self:flex-start;margin-top:auto}
+.nojs-list{margin:12px 0 0;padding-left:18px;font-size:14px}
+.js .nojs-list{display:none}
+
+/* counter */
+.cnt{grid-column:6/9;background:#1a1a19;border-radius:14px;color:#ddd;display:grid;gap:12px;align-content:start}
+.cnt .lbl{color:#999}
+.seg{display:flex;align-items:baseline;gap:10px;background:#0c0c0b;border-radius:6px;padding:10px 12px;box-shadow:inset 0 2px 4px #000}
+.seg b{font:900 clamp(40px,28cqi,64px)/1 var(--dot);color:var(--orange);text-shadow:0 0 1px rgba(255,79,0,.4)}
+.seg span{font:600 13px/1.25 var(--sans);color:#cfcfcf}
+.cnt p{margin:0;font-size:13px;color:#aaa}
+
+/* tape: content channels */
+.tape{grid-column:9/13;grid-row:span 2;background:linear-gradient(#e7e7e4,#d1d1cd);border-radius:14px;box-shadow:inset 0 0 0 1px #b8b8b3;display:flex;flex-direction:column;gap:12px}
+.cass{background:#1d1d1b;border-radius:8px;padding:12px;color:#eee;position:relative}
+.cass .label{background:#f1efe8;color:#111;border-radius:3px;padding:8px 10px;font:700 14px var(--sans)}
+.cass .label small{display:block;font:500 12px var(--sans);color:#555}
+.cass .reels{display:flex;justify-content:space-around;margin:10px 0 2px}
+.reel{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#1d1d1b 0 6px,#ddd 6.5px 9px,#3a3a37 9.5px 20px,#777 20.5px 23px);position:relative}
+.reel::after{content:"";position:absolute;inset:14px;border:2px dashed #1d1d1b;border-radius:50%}
+.tape.play .reel{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ports{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ports a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 4px;min-height:44px;border-radius:6px}
+.ports a:hover{background:rgba(255,255,255,.5)}
+.jack{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle,#000 0 5px,#5b5b56 5.5px 8px,#c8c8c4 8.5px 11px,#8c8c87 11.5px 13px)}
+.ports b{display:block;font:700 13px var(--sans)}
+.ports small{display:block;font:500 12px var(--sans);color:#555}
+
+/* sequencer: approach */
+.seq{grid-column:1/9;background:#2a2a28;border-radius:14px;color:#ddd}
+.seq .lbl{color:#9a9a9a}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.pad{appearance:none;border:0;cursor:pointer;text-align:left;border-radius:10px;padding:12px 12px 14px;min-height:118px;background:linear-gradient(#4a4a47,#3a3a37);color:#eee;box-shadow:0 3px 0 #111,inset 0 1px 0 #666;font:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .05s,box-shadow .05s}
+.pad:active{transform:translateY(3px);box-shadow:0 0 0 #111,inset 0 1px 0 #666}
+.pad .led{align-self:flex-end}
+.pad b{font:800 22px/1 var(--dot);color:#fff}
+.pad span{font:600 14px var(--sans)}
+.pad small{font:500 12.5px/1.35 var(--sans);color:#bbb}
+.pad.on{background:linear-gradient(#5a5a56,#464642)}
+.pad.on .led{background:var(--orange)}
+.seq .quote{margin:14px 0 0;font:500 15px/1.45 var(--sans);color:#ddd;max-width:70ch}
+
+/* call */
+.call{grid-column:1/13;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:linear-gradient(#e9e9e6,#d6d6d2);border-radius:14px;box-shadow:inset 0 0 0 1px #b8b8b3}
+.ara{width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff7a3d,var(--orange) 55%,#d94000);color:#fff;display:grid;place-items:center;text-decoration:none;font:800 22px/1 var(--sans);letter-spacing:.08em;
+  box-shadow:0 6px 0 #a83200,0 10px 18px -6px #5a1d00,inset 0 2px 0 rgba(255,255,255,.4);transition:transform .06s,box-shadow .06s}
+.ara:active,.ara.down{transform:translateY(5px);box-shadow:0 1px 0 #a83200,inset 0 2px 4px rgba(0,0,0,.3)}
+.ara:focus-visible{outline:3px solid #111;outline-offset:6px}
+.call h2{margin:0;font:700 clamp(22px,2.4vw,30px)/1.1 var(--sans);font-variation-settings:"wdth" 85}
+.call p{margin:6px 0 0;max-width:52ch}
+.call .keys{display:flex;flex-direction:column;gap:10px}
+.copied{font:700 14px var(--dot);color:var(--orange);min-height:1.2em}
+
+/* cartridges: projects */
+.carts{grid-column:1/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px 14px 6px;background:#1d1d1b;border-radius:14px}
+.carts .lbl{grid-column:1/-1;color:#9a9a9a}
+.cart{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#111;background:linear-gradient(#ececea,#cfcfcb);border-radius:4px 4px 2px 2px;padding:12px 12px 26px;min-height:200px;box-shadow:0 3px 0 #000,inset 0 1px 0 #fff;transition:transform .12s}
+.cart::before{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:10px;background:repeating-linear-gradient(90deg,#b8962e 0 6px,#1d1d1b 6px 9px);border-radius:1px}
+.cart .sticker{background:#fff;border-radius:3px;padding:8px;flex:1;display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--c,#111)}
+.cart b{font:700 15px/1.15 var(--sans);font-variation-settings:"wdth" 88}
+.cart small{font:500 12.5px/1.35 var(--sans);color:#444}
+.cart .tech{font:700 11px var(--dot);color:#333;margin-top:auto}
+.cart:hover,.cart:focus-visible{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.cart:hover,.cart:focus-visible{transform:none}}
+
+.foot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:2px 6px 0}
+.chip{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--black);color:#eee;font:700 12px var(--sans);letter-spacing:.04em;padding:9px 12px;border-radius:999px;text-decoration:none}
+.chip .led{margin-right:6px;width:7px;height:7px}
+
+@media (max-width:1000px){
+  .lcd{grid-column:1/-1;grid-row:auto}
+  .clock,.spk{grid-column:span 6}
+  .fad{grid-column:1/-1}
+  .cnt{grid-column:1/7}.tape{grid-column:7/13;grid-row:auto}
+  .seq{grid-column:1/-1}
+  .carts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .dev{margin:10px 8px 70px;padding:12px;border-radius:22px;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hdr,.lcd,.fad,.seq,.call,.carts,.foot,.tape,.cnt{grid-column:1/-1}
+  .clock,.spk{grid-column:span 1}
+  .spk{min-height:auto}
+  .lcd .glass{min-height:auto;padding:16px}
+  .lcd h1{font-size:clamp(26px,9cqi,40px)}
+  .fad .row{grid-template-columns:1fr}
+  .track{height:auto;width:100%;justify-content:flex-start;margin-left:0}
+  .track input{writing-mode:horizontal-tb;direction:ltr;width:calc(100% - 4px);height:44px;cursor:ew-resize}
+  .track input::-webkit-slider-runnable-track{width:auto;height:8px}
+  .track input::-moz-range-track{width:auto;height:8px}
+  .track input::-webkit-slider-thumb{width:24px;height:44px;margin-left:0;margin-top:-18px}
+  .ticks{position:static;height:auto;flex-direction:row;justify-content:space-between;width:100%;padding:0}
+  .ticks li::before{display:none}
+  .track{flex-direction:column;gap:6px}
+  .svc-lcd{margin-left:0}
+  .pads{grid-template-columns:1fr 1fr}
+  .call{grid-template-columns:1fr;justify-items:start}
+  .call .keys{flex-direction:row;flex-wrap:wrap}
+  .carts{grid-template-columns:1fr 1fr;padding:12px}
+  .cart{min-height:170px}
+  .top-note{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="top-note"><span>Ömer Faruk Ermiş · yazılımcı · Ankara</span><span>Fader'ı kaydırın, pedlere basın, turuncu düğme WhatsApp.</span></div>
+
+<main class="dev" id="main">
+  <span class="screw" style="left:10px;top:10px"></span><span class="screw" style="right:10px;top:10px"></span><span class="screw" style="left:10px;bottom:10px"></span><span class="screw" style="right:10px;bottom:10px"></span>
+
+  <div class="hdr">
+    <span class="brand">OF-15<small>operatör yazılımcı modülü</small></span>
+    <span class="lbl"><span class="led on" aria-hidden="true"></span> güç</span>
+    <div class="sp">
+      <button class="key" type="button" id="snd" aria-pressed="false"><span class="led" aria-hidden="true"></span>Klik sesi</button>
+    </div>
+  </div>
+
+  <section class="mod lcd" aria-labelledby="h1">
+    <div class="glass">
+      <div class="status" aria-hidden="true"><span>ANKARA</span><span id="lcd-mode">MOD: TANIŞMA</span></div>
+      <h1 id="h1">Yazılımcıyım. Yapay zekâyla iş yapmanın pratik tarafını anlatıyorum.</h1>
+      <p class="who">Ben Ömer Faruk Ermiş. Şirketlere CRM ve yapay zekâ servisleri geliştiriyorum. Kodun çoğunu yapay zekâya yazdırıyorum; ne yazılacağına ve neyin yayına çıkacağına ben karar veriyorum.</p>
+      <div class="ticker" aria-hidden="true"><span>CRM · YAPAY ZEKÂ ENTEGRASYONU · DİJİTAL DAVETİYE · EĞİTİM · 15 YIL İÇERİK · ŞU AN İŞ ALIYOR · TURUNCU DÜĞME = WHATSAPP</span></div>
+    </div>
+  </section>
+
+  <section class="mod clock" aria-label="Ankara saati">
+    <span class="lbl">Saat · Ankara</span>
+    <span class="t" id="clk">--:--</span>
+    <span class="d" id="dte">Türkiye saati</span>
+  </section>
+
+  <div class="mod spk" aria-hidden="true"><span class="lbl">hoparlör</span><span class="lbl">8Ω</span></div>
+
+  <section class="mod fad" aria-labelledby="h-svc">
+    <span class="lbl" id="h-svc">Hizmet seçici</span>
+    <div class="row">
+      <div class="track">
+        <input type="range" id="fader" min="0" max="3" step="1" value="0" aria-label="Hizmet seç" aria-valuetext="Özel yazılım ve CRM">
+        <ol class="ticks" id="ticks" aria-hidden="true"><li class="on">CRM</li><li>Yapay zekâ</li><li>Davetiye</li><li>Eğitim</li></ol>
+      </div>
+      <div class="svc-lcd" aria-live="polite" id="svc">
+        <h2>Özel yazılım &amp; CRM</h2>
+        <p>Müşteri, teklif, satış ve saha takibini Excel'den çıkarıp işletmenize göre yazılmış bir panele taşıyorum. Laravel, Filament, MySQL.</p>
+        <a class="key" href="/yazilim/">Sayfayı aç</a>
+      </div>
+    </div>
+    <ul class="nojs-list">
+      <li><a href="/yazilim/#yapay-zeka">Yapay zekâ entegrasyonu</a>: mevcut sisteme rapor okuyan, belge özetleyen katman</li>
+      <li><a href="/davetiye/">Dijital davetiye</a>: düğün, nişan, etkinlik</li>
+      <li><a href="/egitim/">Eğitimler</a>: yapay zekâ araçlarıyla uygulamalı</li>
+    </ul>
+  </section>
+
+  <section class="mod cnt" aria-labelledby="h-cnt">
+    <span class="lbl" id="h-cnt">Sayaç</span>
+    <div class="seg"><b>15</b><span>yıl içerik<br>üretimi</span></div>
+    <div class="seg"><b>07</b><span>yıldan fazla<br>yazılım</span></div>
+    <p>Takipçi sayısı göstermiyor. Profillere bakın.</p>
+  </section>
+
+  <section class="mod tape" aria-labelledby="h-tape">
+    <span class="lbl" id="h-tape">Kaset · kanallar</span>
+    <div class="cass"><div class="label">YouTube · @ermisfaruk<small>yapay zekâ araçları, ücretsiz siteler, içerik üretimi</small></div><div class="reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></div></div>
+    <a class="key" id="play" href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="me noopener"><span class="led on" aria-hidden="true"></span>Kanalı oynat</a>
+    <ul class="ports">
+      <li><a href="https://www.instagram.com/labfaruk" target="_blank" rel="me noopener"><span class="jack"></span><span><b>Instagram</b><small>@labfaruk</small></span></a></li>
+      <li><a href="https://www.threads.com/@labfaruk" target="_blank" rel="me noopener"><span class="jack"></span><span><b>Threads</b><small>@labfaruk</small></span></a></li>
+      <li><a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="me noopener"><span class="jack"></span><span><b>TikTok</b><small>@omerfarukermis</small></span></a></li>
+      <li><a href="https://github.com/omer-faruk-ermis" target="_blank" rel="me noopener"><span class="jack"></span><span><b>GitHub</b><small>omer-faruk-ermis</small></span></a></li>
+    </ul>
+  </section>
+
+  <section class="mod seq" aria-labelledby="h-seq">
+    <span class="lbl" id="h-seq">Sıralayıcı · nasıl çalışıyorum</span>
+    <div class="pads">
+      <button class="pad on" type="button" aria-pressed="true"><span class="led" aria-hidden="true"></span><b>1</b><span>Dinlerim</span><small>İş bugün nasıl yürüyor, kim hangi ekranı açıyor?</small></button>
+      <button class="pad" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span><b>2</b><span>Prototip</span><small>Yapay zekâyla birkaç günde tıklanabilir taslak.</small></button>
+      <button class="pad" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span><b>3</b><span>Geliştir, test et</span><small>Her değişikliği okurum, gerçek veriyle denerim.</small></button>
+      <button class="pad" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span><b>4</b><span>Teslim, destek</span><small>Yayına alırım, kullanılırken düzeltirim.</small></button>
+    </div>
+    <p class="quote">Kodu yapay zekâ yazar. Neyin yazılacağına, neyin silineceğine ve neyin yayına çıkacağına ben karar veririm. Bu cihazın tek kullanıcısı da benim.</p>
+  </section>
+
+  <section class="mod carts" aria-labelledby="h-carts">
+    <span class="lbl" id="h-carts">Kartuşlar · seçili projeler</span>
+    <a class="cart" href="/yazilim/projeler/crm-ve-yapay-zeka-servisi/" style="--c:#FF4F00"><span class="sticker"><b>CRM + yapay zekâ servisi</b><small>B2B saha firmasında teklif, sözleşme, onay ve proje paneli; ayrı AI servisi raporları ve ihale ilanlarını analiz ediyor.</small><span class="tech">LARAVEL · FILAMENT</span></span></a>
+    <a class="cart" href="/yazilim/projeler/sms-api-servisi/" style="--c:#2B3326"><span class="sticker"><b>SMS API</b><small>Referans mimari: numara doğrulama, alıcı bazında durum, değiştirilebilir sağlayıcı.</small><span class="tech">JAVA · SPRING</span></span></a>
+    <a class="cart" href="/yazilim/projeler/sosyal-medya-ajan-paneli/" style="--c:#111"><span class="sticker"><b>Merkez ajan paneli</b><small>Birden çok sosyal medya hesabı, tek havuz, tek takvim.</small><span class="tech">AJAN · NODE</span></span></a>
+    <a class="cart" href="/yazilim/projeler/ai-video-uretim-hatti/" style="--c:#FF4F00"><span class="sticker"><b>AI video hattı</b><small>Senaryodan seslendirmeli, altyazılı dikey video.</small><span class="tech">REMOTION</span></span></a>
+    <a class="cart" href="/yazilim/projeler/dijital-davetiye-platformu/" style="--c:#7d8a6a"><span class="sticker"><b>Dijital davetiye</b><small>Konum, geri sayım, katılım bildirimi tek linkte.</small><span class="tech">WEB</span></span></a>
+    <a class="cart" href="/yazilim/projeler/ucretsiz-arac-sitesi/" style="--c:#2B3326"><span class="sticker"><b>Ücretsiz araçlar</b><small>Hesap, PDF, görsel. Tarayıcıda çalışır, dosya sunucuya gitmez.</small><span class="tech">STATİK</span></span></a>
+  </section>
+
+  <section class="mod call" aria-labelledby="h-call">
+    <a class="ara" id="ara" href="https://wa.me/905535846263?text=Merhaba%20%C3%96mer%2C%20siteni%20g%C3%B6rd%C3%BCm.%20Bir%20i%C5%9F%20i%C3%A7in%20konu%C5%9Fmak%20istiyorum." aria-label="Ara: WhatsApp'tan yaz">ARA</a>
+    <div><h2 id="h-call">Turuncu düğme WhatsApp'ı açar.</h2><p>Mesaj hazır, gönder tuşuna basmanız yeter. Ne yaptırmak istediğinizi iki cümleyle yazın, aynı gün dönerim. 0553 584 62 63</p><p class="copied" id="cpd" role="status"></p></div>
+    <div class="keys"><a class="key" href="mailto:omerfarukermis171@gmail.com?subject=Siteden%20geliyorum">E-posta</a><button class="key" type="button" id="cp" hidden>Adresi kopyala</button></div>
+  </section>
+
+  <div class="foot lbl"><span>OF-15 · Ankara'da tasarlandı</span><span>omerfarukermis171@gmail.com</span></div>
+</main>
+<a class="chip" href="/portfolyo/ornekler/"><span class="led on" aria-hidden="true"></span>Tasarım örneği 07/15 · Tümünü gör</a>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // sound
+  var snd = document.getElementById('snd'), on = false, ac = null;
+  function click(f){ if (!on) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(f || 1800, t); o.frequency.exponentialRampToValueAtTime(380, t + .02); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .035); } catch(e){} }
+  snd.addEventListener('click', function(){ on = !on; snd.setAttribute('aria-pressed', on); click(2400); });
+  document.querySelectorAll('.key,.pad,.ara,.cart').forEach(function(k){ k.addEventListener('pointerdown', function(){ click(k.classList.contains('ara') ? 900 : 1800); }); });
+
+  // clock
+  var clk = document.getElementById('clk'), dte = document.getElementById('dte');
+  function tick(){ try { var d = new Date(); clk.textContent = new Intl.DateTimeFormat('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(d);
+    dte.textContent = new Intl.DateTimeFormat('tr-TR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Istanbul'}).format(d); } catch(e){} }
+  tick(); setInterval(tick, 15000);
+
+  // fader
+  var S = [
+    ['Özel yazılım & CRM','Müşteri, teklif, satış ve saha takibini Excel\'den çıkarıp işletmenize göre yazılmış bir panele taşıyorum. Laravel, Filament, MySQL.','/yazilim/','CRM'],
+    ['Yapay zekâ entegrasyonu','Var olan sisteminize rapor okuyan, belge özetleyen, ilan ve doküman tarayan bir katman ekliyorum. Neyi makineye bırakacağımızı birlikte seçiyoruz.','/yazilim/#yapay-zeka','YAPAY ZEKÂ'],
+    ['Dijital davetiye','Düğün, nişan ve etkinlik davetiyesi bir link: konum, geri sayım, katılım bildirimi, müzik. 48 saatte taslak.','/davetiye/','DAVETİYE'],
+    ['Eğitimler','Yapay zekâ araçlarıyla gündelik işi hızlandırmayı ekran başında, kendi işiniz üzerinde anlatıyorum.','/egitim/','EĞİTİM']];
+  var f = document.getElementById('fader'), sv = document.getElementById('svc'), ticks = document.getElementById('ticks').children, mode = document.getElementById('lcd-mode'), cur = 0;
+  function setS(i){ if (i === cur) return; cur = i; var s = S[i]; click(1400 + i*250);
+    sv.innerHTML = '<h2></h2><p></p><a class="key"></a>'; sv.querySelector('h2').textContent = s[0]; sv.querySelector('p').textContent = s[1]; var a = sv.querySelector('a'); a.href = s[2]; a.textContent = 'Sayfayı aç';
+    f.setAttribute('aria-valuetext', s[0]); [].forEach.call(ticks, function(t, j){ t.classList.toggle('on', j === i); }); mode.textContent = 'MOD: ' + s[3]; }
+  f.addEventListener('input', function(){ setS(+f.value); });
+  [].forEach.call(ticks, function(t, j){ t.style.cursor = 'pointer'; t.addEventListener('click', function(){ f.value = j; setS(j); }); });
+
+  // pads
+  var pads = [].slice.call(document.querySelectorAll('.pad'));
+  pads.forEach(function(p){ p.addEventListener('click', function(){ pads.forEach(function(q){ q.classList.remove('on'); q.setAttribute('aria-pressed','false'); }); p.classList.add('on'); p.setAttribute('aria-pressed','true'); }); });
+
+  // tape spins while hovering play
+  var tape = document.querySelector('.tape'), play = document.getElementById('play');
+  if (!reduce){ play.addEventListener('pointerenter', function(){ tape.classList.add('play'); }); play.addEventListener('pointerleave', function(){ tape.classList.remove('play'); }); play.addEventListener('focus', function(){ tape.classList.add('play'); }); play.addEventListener('blur', function(){ tape.classList.remove('play'); }); }
+
+  // copy
+  var cp = document.getElementById('cp'), cpd = document.getElementById('cpd');
+  if (navigator.clipboard){ cp.hidden = false; cp.addEventListener('click', function(){ navigator.clipboard.writeText('omerfarukermis171@gmail.com').then(function(){ cpd.textContent = 'KOPYALANDI: omerfarukermis171@gmail.com'; }); }); }
+})();
+</script>
+</body>
+</html>

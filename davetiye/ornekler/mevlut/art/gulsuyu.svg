@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+<linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#9c7a36"/><stop offset=".45" stop-color="#ecd49a"/><stop offset="1" stop-color="#8a6626"/></linearGradient>
+<radialGradient id="pt" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e2d8c2"/></radialGradient>
+</defs>
+<rect width="800" height="800" fill="#f6f1e4"/>
+<g fill="none" stroke="#c9a55a" stroke-opacity=".3" stroke-width="1.5"><circle cx="400" cy="420" r="330"/><circle cx="400" cy="420" r="300" stroke-dasharray="3 9"/></g>
+<ellipse cx="400" cy="690" rx="260" ry="26" fill="#1b2a24" opacity=".1"/>
+<!-- gülabdan -->
+<g transform="translate(250 0)">
+<path d="M150 170c-6 0-10-30 0-60c10 30 6 60 0 60z" fill="url(#gm)"/>
+<path d="M136 170h28l6 120h-40z" fill="url(#gm)"/>
+<path d="M150 290c-90 20-120 120-90 220 20 60 50 100 90 110 40-10 70-50 90-110 30-100 0-200-90-220z" fill="url(#gm)"/>
+<g fill="none" stroke="#7a5a1c" stroke-width="2.5" opacity=".6"><path d="M80 420q70 30 140 0M74 470q76 34 152 0"/><path d="M150 330v260"/></g>
+<g fill="#1f6b52"><circle cx="150" cy="380" r="9"/><circle cx="110" cy="445" r="7"/><circle cx="190" cy="445" r="7"/><circle cx="150" cy="520" r="8"/></g>
+<path d="M120 620h60l14 60h-88z" fill="url(#gm)"/>
+</g>
+<!-- şeker tabağı -->
+<g transform="translate(150 560)"><ellipse cx="100" cy="90" rx="110" ry="24" fill="url(#pt)"/><ellipse cx="100" cy="86" rx="96" ry="18" fill="#fff"/><g fill="#f2c7cf"><circle cx="70" cy="76" r="12"/><circle cx="98" cy="70" r="12"/><circle cx="126" cy="78" r="12"/></g><g fill="#fffdf6" stroke="#e2d8c2"><circle cx="84" cy="62" r="12"/><circle cx="112" cy="58" r="12"/></g></g>
+<!-- gül -->
+<g transform="translate(600 600)"><path d="M-30 20q-40 0-50-30q30-6 50 30zM10 20q50-6 56-36q-34 0-56 36z" fill="#1f6b52"/><circle r="34" fill="#c0475b"/><path d="M-18-4c8-18 30-18 36 0c-10-8-26-8-36 0zM-14 12c14-12 28-8 30 6" stroke="#7c1f2e" stroke-width="4" fill="none"/></g>
+<g fill="#c0475b" opacity=".6"><path d="M560 300c10-12 24-8 22 6-12 4-18 2-22-6z"/><path d="M620 380c10-12 24-8 22 6-12 4-18 2-22-6z"/><path d="M190 340c10-12 24-8 22 6-12 4-18 2-22-6z"/></g>
+</svg>

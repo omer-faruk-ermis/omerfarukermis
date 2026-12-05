@@ -1,0 +1,18 @@
+[
+{"slug":"jpg-to-pdf","name":"JPG to PDF","desc":"Resimleri sıralayıp tek PDF yap","cat":"pdf","icon":"JP","popular":true,"rank":2},
+{"slug":"pdf-birlestirme","name":"PDF birleştirme","desc":"PDF dosyalarını sırala, tek dosya yap","cat":"pdf","icon":"⊕","popular":true,"rank":3},
+{"slug":"pdf-to-jpg","name":"PDF to JPG","desc":"PDF sayfalarını JPG resme çevir","cat":"pdf","icon":"PJ","popular":true,"rank":4},
+{"slug":"pdf-sikistirma","name":"PDF sıkıştırma","desc":"PDF boyutunu küçült, önce/sonra gör","cat":"pdf","icon":"↧","popular":true,"rank":5},
+{"slug":"pdf-bolme","name":"PDF bölme","desc":"Sayfa aralığına göre ayır, sayfa çıkar","cat":"pdf","icon":"⫽","popular":false,"rank":10},
+{"slug":"pdf-sayfa-silme","name":"PDF sayfa silme","desc":"Gereksiz sayfaları tıklayıp at","cat":"pdf","icon":"⌫","popular":false,"rank":12},
+{"slug":"pdf-dondurme","name":"PDF döndürme","desc":"Yan duran sayfaları 90° çevir","cat":"pdf","icon":"⟳","popular":false,"rank":13},
+{"slug":"pdf-to-png","name":"PDF to PNG","desc":"PDF sayfalarını kayıpsız PNG yap","cat":"pdf","icon":"PP","popular":false,"rank":14},
+{"slug":"resim-kucultme","name":"Resim küçültme","desc":"Fotoğrafı istediğin KB'ye indir","cat":"gorsel","icon":"KB","popular":true,"rank":3},
+{"slug":"qr-kod-olusturucu","name":"QR kod oluşturucu","desc":"Link, Wi-Fi, WhatsApp için karekod","cat":"gorsel","icon":"QR","popular":true,"rank":6},
+{"slug":"arka-plan-silme","name":"Arka plan silme","desc":"Fotoğraf arka planını kaldır, şeffaf PNG","cat":"gorsel","icon":"◐","popular":true,"rank":7},
+{"slug":"resim-boyutlandirma","name":"Resim boyutlandırma","desc":"Piksel, yüzde ya da hazır ölçüyle","cat":"gorsel","icon":"⤡","popular":false,"rank":11},
+{"slug":"heic-to-jpg","name":"HEIC to JPG","desc":"iPhone fotoğraflarını JPG yap","cat":"gorsel","icon":"HE","popular":false,"rank":15},
+{"slug":"png-to-jpg","name":"PNG to JPG","desc":"PNG'leri toplu JPG'ye çevir","cat":"gorsel","icon":"PN","popular":false,"rank":16},
+{"slug":"webp-to-jpg","name":"WebP to JPG","desc":"WebP resimleri JPG veya PNG yap","cat":"gorsel","icon":"WP","popular":false,"rank":17},
+{"slug":"jpg-to-png","name":"JPG to PNG","desc":"JPG'leri kayıpsız PNG'ye çevir","cat":"gorsel","icon":"JN","popular":false,"rank":18}
+]

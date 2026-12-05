@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+_review/**/*.png
+_review/**/*.jpg
+_review/**/*.webp
+_review/**/*.pdf
+_review/**/*.zip
+_review/**/*.mp4
+_review/**/*.mp3
+_review/**/*.wav
+_review/**/*.webm
+_review/**/*.gif
+_review/**/*.heic
+_review/**/*.docx
+_review/**/*.xlsx
+_review/**/*.csv

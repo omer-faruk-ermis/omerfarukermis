@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <g id="star"><rect x="-34" y="-34" width="68" height="68" fill="#fff6e3"/><rect x="-34" y="-34" width="68" height="68" fill="#fff6e3" transform="rotate(45)"/><rect x="-34" y="-34" width="68" height="68" fill="none" stroke="#e2b33c" stroke-width="3"/><rect x="-34" y="-34" width="68" height="68" fill="none" stroke="#e2b33c" stroke-width="3" transform="rotate(45)"/><circle r="18" fill="#2ba3b5"/><circle r="8" fill="#e0533d"/><g fill="#1c3f94"><path d="M0-30 6-18H-6Z"/><path d="M0 30 6 18H-6Z"/><path d="M-30 0-18 6V-6Z"/><path d="M30 0 18 6V-6Z"/></g></g>
+    <pattern id="p" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" fill="#1c3f94"/><use href="#star" x="80" y="80"/><g fill="#e2b33c"><path d="M0-14 14 0 0 14-14 0Z"/><path d="M160-14 174 0 160 14 146 0Z"/><path d="M0 146 14 160 0 174-14 160Z"/><path d="M160 146 174 160 160 174 146 160Z"/></g><path d="M0 80H30M130 80H160M80 0V30M80 130V160" stroke="#2ba3b5" stroke-width="3"/></pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#p)"/>
+  <rect x="24" y="24" width="752" height="752" fill="none" stroke="#e2b33c" stroke-width="6"/>
+</svg>

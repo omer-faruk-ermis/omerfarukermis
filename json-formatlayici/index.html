@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatlayıcı – JSON Biçimlendir, Doğrula, Küçült</title>
+<meta name="description" content="JSON formatlayıcı ve doğrulayıcı: JSON'u biçimlendirin, küçültün, hatayı satır ve sütunuyla Türkçe görün, ağaç görünümünde inceleyin. Veri sunucuya gitmez.">
+<link rel="canonical" href="https://www.omerfarukermis.com/json-formatlayici/">
+<meta name="theme-color" content="#15171c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ücretsiz Araçlar · omerfarukermis.com">
+<meta property="og:title" content="JSON Formatlayıcı – JSON Biçimlendir, Doğrula, Küçült">
+<meta property="og:description" content="JSON formatlayıcı ve doğrulayıcı: JSON'u biçimlendirin, küçültün, hatayı satır ve sütunuyla Türkçe görün, ağaç görünümünde inceleyin. Veri sunucuya gitmez.">
+<meta property="og:url" content="https://www.omerfarukermis.com/json-formatlayici/">
+<meta property="og:image" content="https://www.omerfarukermis.com/assets/og/json-formatlayici.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/conv.css">
+<script>try{var r=document.documentElement,t=localStorage.getItem("theme");if(t)r.setAttribute("data-theme",t);else if(r.dataset.defaultTheme!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)r.setAttribute("data-theme","light")}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JSON Formatlayıcı","url":"https://www.omerfarukermis.com/json-formatlayici/","description":"JSON formatlayıcı ve doğrulayıcı: JSON'u biçimlendirin, küçültün, hatayı satır ve sütunuyla Türkçe görün, ağaç görünümünde inceleyin. Veri sunucuya gitmez.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Ömer Faruk Ermiş","url":"https://www.omerfarukermis.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Araçlar","item":"https://www.omerfarukermis.com/araclar/"},{"@type":"ListItem","position":2,"name":"Geliştirici araçları","item":"https://www.omerfarukermis.com/gelistirici-araclari/"},{"@type":"ListItem","position":3,"name":"JSON formatlayıcı","item":"https://www.omerfarukermis.com/json-formatlayici/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"JSON formatlayıcı verilerimi bir yere gönderiyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Biçimlendirme, küçültme ve doğrulama tamamen tarayıcınızda yapılır. Yapıştırdığınız JSON hiçbir sunucuya gönderilmez ve kaydedilmez."}},{"@type":"Question","name":"JSON hatası satır ve sütunla nasıl bulunur?","acceptedAnswer":{"@type":"Answer","text":"JSON'u yapıştırıp Doğrula düğmesine basın. Araç hatanın satır ve sütun numarasını, hatalı satırı ve nedenini Türkçe gösterir; Hatanın yerine git düğmesi imleci o karaktere taşır."}},{"@type":"Question","name":"JSON küçültme (minify) ne işe yarar?","acceptedAnswer":{"@type":"Answer","text":"Küçültme, girinti ve satır sonlarını kaldırarak JSON'u tek satıra indirir. Dosya boyutu düşer; API isteklerinde, yapılandırma değişkenlerinde ve veritabanında saklarken yer kazandırır."}},{"@type":"Question","name":"JSON'da yorum satırı kullanılabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Standart JSON yorum satırını desteklemez. // veya /* */ ile başlayan satırlar hata verir; açıklama gerekiyorsa ayrı bir alan olarak eklenmelidir."}}]}]}</script>
+</head>
+<body>
+<!--@header-tools-->
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<header class="site-header site-header--tools">
+  <div class="container">
+    <a class="brand" href="/araclar/" aria-label="Ücretsiz online araçlar"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar<br><small>Ömer Faruk Ermiş</small></span></a>
+    <button class="theme-toggle menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <nav class="nav" aria-label="Araç menüsü">
+      <a href="/pdf-araclari/">PDF</a>
+      <a href="/resim-araclari/">Resim</a>
+      <a href="/hesaplama-araclari/">Hesaplama</a>
+      <a href="/metin-araclari/">Metin</a>
+      <a href="/rehber/">Rehber</a>
+      <a href="/araclar/">Tüm araçlar</a>
+      <button class="theme-toggle" data-theme-toggle aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn--primary btn--sm" href="/egitim/">AI Eğitimleri</a>
+    </nav>
+  </div>
+</header>
+
+<!--/@header-tools-->
+<main id="main">
+  <div class="container">
+    <section class="tool-hero">
+      <ol class="breadcrumb"><li><a href="/araclar/">Araçlar</a></li><li><a href="/gelistirici-araclari/">Geliştirici araçları</a></li><li>JSON formatlayıcı</li></ol>
+      <h1>JSON formatlayıcı</h1>
+      <p class="lead">Dağınık JSON'u yapıştır, okunur hâle getir ya da tek satıra küçült. Hata varsa satırını, sütununu ve nedenini Türkçe söyler.</p>
+    </section>
+
+    <div class="tool-shell">
+      <div class="tool-main">
+        <div class="panel" data-tool="json-formatlayici">
+<div class="dv">
+            <div class="dv-bar">
+              <button type="button" class="btn btn--primary" id="jFormat">Biçimlendir</button>
+              <button type="button" class="btn" id="jMin">Küçült</button>
+              <button type="button" class="btn btn--ghost" id="jCheck">Doğrula</button>
+              <span class="grow"></span>
+              <button type="button" class="btn btn--ghost btn--sm" id="jSample">Örnek</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="jClear">Temizle</button>
+            </div>
+            <div class="dv-opts">
+              <label class="check" for="jIndent">Girinti <select class="select" id="jIndent"><option value="2">2 boşluk</option><option value="4">4 boşluk</option><option value="tab">Sekme</option></select></label>
+              <label class="check"><input type="checkbox" id="jSort"> Anahtarları A→Z sırala</label>
+            </div>
+            <div class="dv-io dv-io--2">
+              <div class="dv-pane">
+                <div class="row"><label class="label" for="jIn">Giriş JSON</label><div class="btn btn--ghost btn--sm" id="jFile">Dosya aç (.json)</div></div>
+                <textarea class="textarea dv-ta" id="jIn" spellcheck="false" autocomplete="off" placeholder='{"ad": "Ömer", "araçlar": [1, 2, 3]}'></textarea>
+              </div>
+              <div class="dv-pane">
+                <div class="row">
+                  <div class="seg" role="group" aria-label="Görünüm"><button type="button" data-view="text" aria-pressed="true">Metin</button><button type="button" data-view="tree" aria-pressed="false">Ağaç</button></div>
+                  <button type="button" class="btn btn--ghost btn--sm" id="jExpand">Tümünü aç/kapa</button>
+                </div>
+                <textarea class="textarea dv-ta" id="jOut" readonly spellcheck="false" aria-label="Sonuç JSON"></textarea>
+                <div class="jt" id="jTree" hidden></div>
+              </div>
+            </div>
+            <div class="dv-msg" id="jMsg" hidden aria-live="polite"></div>
+            <div class="dv-stats" id="jStats"></div>
+            <div class="row between"><span class="cv-note" id="jOutInfo"></span><div class="row"><button type="button" class="btn btn--ghost btn--sm" id="jUse">Sonucu girişe al</button><button type="button" class="btn btn--sm" id="jCopy">Kopyala</button><button type="button" class="btn btn--sm" id="jDown">İndir (.json)</button></div></div>
+            <p class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>JSON tarayıcında işlenir; API anahtarı, token ya da müşteri verisi içeren metinler bile hiçbir yere gönderilmez.</span></p>
+          </div>
+        </div>
+
+        <div data-ad="banner" data-ad-context="gelistirici"></div>
+
+        <article class="prose">
+<h2>JSON formatlayıcı ne işe yarar?</h2>
+          <p>API yanıtları, log kayıtları ve yapılandırma dosyaları çoğu zaman tek satırlık, boşluksuz JSON olarak gelir. Bu hâliyle 3.000 karakterlik bir yanıtın içinde aradığın alanı bulmak zordur. Formatlayıcı JSON'u girintili ve satırlara bölünmüş hâle getirir; küçültme (minify) ise tersini yapıp gereksiz boşlukları atar ve boyutu düşürür.</p>
+          <ol>
+            <li>JSON'u sol kutuya yapıştır ya da "Dosya aç" ile .json dosyası seç.</li>
+            <li><b>Biçimlendir</b> düğmesi 2 boşluk, 4 boşluk ya da sekme girintiyle düzenler. <b>Küçült</b> tek satıra indirir.</li>
+            <li>"Ağaç" görünümünde iç içe nesneleri açıp kapatarak gezebilirsin; her nesnenin yanında kaç öğe içerdiği yazar.</li>
+            <li>Sonucu kopyala ya da .json dosyası olarak indir.</li>
+          </ol>
+
+          <h2>JSON doğrulama ve hata mesajları</h2>
+          <p>Tarayıcıların kendi hata mesajları ("Unexpected token } in JSON at position 214") hem İngilizce hem de konum olarak sadece karakter sırasını verir. Bu araç JSON'u kendi ayrıştırıcısıyla adım adım okur ve hatayı <b>satır ve sütun</b> numarasıyla, o satırı ve hatanın altına bir işaret koyarak gösterir. "Hatanın yerine git" düğmesi imleci doğrudan hatalı karaktere taşır.</p>
+          <p>En sık karşılaşılan JSON hataları:</p>
+          <table>
+            <thead><tr><th>Hata</th><th>Yanlış</th><th>Doğru</th></tr></thead>
+            <tbody>
+              <tr><td>Sondaki virgül</td><td><code>[1, 2, 3,]</code></td><td><code>[1, 2, 3]</code></td></tr>
+              <tr><td>Tek tırnak</td><td><code>{'ad': 'Ali'}</code></td><td><code>{"ad": "Ali"}</code></td></tr>
+              <tr><td>Tırnaksız anahtar</td><td><code>{ad: "Ali"}</code></td><td><code>{"ad": "Ali"}</code></td></tr>
+              <tr><td>Yorum satırı</td><td><code>// not</code></td><td>JSON'da yorum yoktur</td></tr>
+              <tr><td>undefined / NaN</td><td><code>{"x": NaN}</code></td><td><code>{"x": null}</code></td></tr>
+              <tr><td>Baştaki sıfır</td><td><code>{"kod": 007}</code></td><td><code>{"kod": "007"}</code></td></tr>
+            </tbody>
+          </table>
+          <p>JavaScript nesnesi ile JSON aynı şey değildir. JS'de geçerli olan tek tırnak, tırnaksız anahtar ve sondaki virgül JSON standardında (RFC 8259) hatadır. Kodundan kopyaladığın bir nesne bu yüzden doğrulamadan geçmeyebilir.</p>
+
+          <h2>Büyük sayılar ve Türkçe karakterler</h2>
+          <p>JSON'daki sayılar tarayıcıda 64 bit ondalık sayıya çevrilir. 9.007.199.254.740.991'den büyük tam sayılar (ör. bazı sipariş ya da tweet kimlikleri) biçimlendirme sırasında son basamaklarını kaybedebilir. Böyle kimlikleri API tarafında metin olarak göndermek en güvenlisidir. Türkçe karakterler (ş, ğ, İ, ı) ve emoji olduğu gibi korunur; <code>\u00e7</code> gibi kaçış dizileri ise okunur karaktere çevrilir.</p>
+          <p>Anahtarları A→Z sıralama seçeneği iki JSON'u karşılaştırmadan önce işe yarar: önce iki tarafı sıralayıp biçimlendir, sonra <a href="/metin-karsilastirma/">metin karşılaştırma</a> aracında farkları gör. Base64 ile kodlanmış bir JSON'u çözmek için <a href="/base64-donusturucu/">Base64 dönüştürücü</a>yü kullanabilirsin.</p>
+          <h2>Dosyayla çalışmak</h2>
+          <p>"Dosya aç" ile bilgisayarındaki bir .json dosyasını seçersen içerik okunur ve hemen biçimlendirilir. Birkaç megabaytlık dosyalar sorunsuz açılır; ağaç görünümü ise hız için ilk 4.000 öğeyi gösterir. Düzenlediğin sonucu "İndir" ile yeni bir dosya olarak kaydedebilirsin.</p>
+        </article>
+
+        <section aria-labelledby="sss">
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            <details><summary>JSON formatlayıcı verilerimi bir yere gönderiyor mu?</summary><p>Hayır. Biçimlendirme, küçültme ve doğrulama tamamen tarayıcınızda yapılır. Yapıştırdığınız JSON hiçbir sunucuya gönderilmez ve kaydedilmez.</p></details>
+            <details><summary>JSON hatası satır ve sütunla nasıl bulunur?</summary><p>JSON'u yapıştırıp Doğrula düğmesine basın. Araç hatanın satır ve sütun numarasını, hatalı satırı ve nedenini Türkçe gösterir; Hatanın yerine git düğmesi imleci o karaktere taşır.</p></details>
+            <details><summary>JSON küçültme (minify) ne işe yarar?</summary><p>Küçültme, girinti ve satır sonlarını kaldırarak JSON'u tek satıra indirir. Dosya boyutu düşer; API isteklerinde, yapılandırma değişkenlerinde ve veritabanında saklarken yer kazandırır.</p></details>
+            <details><summary>JSON'da yorum satırı kullanılabilir mi?</summary><p>Hayır. Standart JSON yorum satırını desteklemez. // veya /* */ ile başlayan satırlar hata verir; açıklama gerekiyorsa ayrı bir alan olarak eklenmelidir.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-aside">
+<div class="panel">
+          <h2 class="panel-title">Kısayollar</h2>
+          <p class="cv-note" style="font-size:var(--fs-sm)"><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span> biçimlendirir. Yapıştırdığın geçerli JSON kendiliğinden biçimlenir. <span class="kbd">Tab</span> iki boşluk girintiler.</p>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">Geliştirici araçları</h2>
+          <nav class="aside-links" aria-label="Geliştirici araçları">
+            <a href="/base64-donusturucu/">Base64 dönüştürücü<span>B64</span></a>
+            <a href="/metin-karsilastirma/">Metin karşılaştırma<span>diff</span></a>
+            <a href="/renk-kodu-donusturucu/">Renk kodu dönüştürücü<span>HEX</span></a>
+            <a href="/url-encode-decode/">URL encode decode<span>%20</span></a>
+            <a href="/uuid-olusturucu/">UUID oluşturucu<span>v4/v7</span></a>
+            <a href="/lorem-ipsum-olusturucu/">Lorem ipsum<span>metin</span></a>
+            <a href="/qr-kod-okuyucu/">QR kod okuyucu<span>QR</span></a>
+          </nav>
+        </div>
+        <div data-ad="card" data-ad-context="gelistirici"></div>
+      </aside>
+    </div>
+
+    <section class="section--tight">
+      <h2>Diğer geliştirici araçları</h2>
+      <!--@related:gelistirici-->
+<div class="tool-grid"><a class="tool-card" href="/qr-kod-okuyucu/" data-k="karekod okut tara"><span class="ti">QR</span><span><b>QR kod okuyucu</b><span>Resimden ve kameradan QR okuma</span></span></a><a class="tool-card" href="/metin-karsilastirma/"><span class="ti">±</span><span><b>Metin karşılaştırma</b><span>İki metin arasındaki farkı renkli gör</span></span></a><a class="tool-card" href="/base64-donusturucu/"><span class="ti">64</span><span><b>Base64 dönüştürücü</b><span>Encode/decode, dosya → data URL</span></span></a><a class="tool-card" href="/renk-kodu-donusturucu/"><span class="ti">#</span><span><b>Renk kodu dönüştürücü</b><span>HEX, RGB, HSL, CMYK, kontrast, palet</span></span></a><a class="tool-card" href="/url-encode-decode/"><span class="ti">%</span><span><b>URL encode decode</b><span>Türkçe karakterli URL kodla ve çöz</span></span></a><a class="tool-card" href="/uuid-olusturucu/"><span class="ti">ID</span><span><b>UUID oluşturucu</b><span>UUID v4 ve v7, toplu üret ve doğrula</span></span></a><a class="tool-card" href="/brut-net-maas-hesaplama/" data-k="maaş bordro asgari ücret net"><span class="ti">₺</span><span><b>Brüt net maaş 2026</b><span>Brütten nete, netten brüte 12 ay bordro</span></span></a><a class="tool-card" href="/hesap-makinesi/"><span class="ti">±</span><span><b>Hesap makinesi</b><span>Basit ve bilimsel mod, işlem geçmişi</span></span></a></div>
+<!--/@related:gelistirici-->
+    </section>
+  </div>
+</main>
+<!--@footer-tools-->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/araclar/"><span class="brand-mark">⌘</span><span>Ücretsiz Araçlar</span></a>
+        <p style="margin-top:14px;max-width:40ch">Kayıt yok, yükleme yok. Tüm araçlar dosyalarını tarayıcında işler; hiçbir dosya sunucuya gönderilmez. Hazırlayan: <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener">Ömer Faruk Ermiş</a>.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@ermisfaruk" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.3 3.6z"/></svg></a>
+          <a href="https://www.instagram.com/labfaruk" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@labfaruk" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 11.1c-.1 0-.2-.1-.3-.1-.2-3.2-1.9-5-4.8-5h-.1c-1.7 0-3.2.7-4.1 2.1l1.6 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.7.3 2.2.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.2-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.8 1.8-5.2 1.9-2.6 0-4.6-.9-5.9-2.5C5.7 17 5.1 14.9 5 12c0-2.9.7-5 1.9-6.5 1.3-1.6 3.3-2.4 5.9-2.5 2.6 0 4.6.9 6 2.5.7.8 1.2 1.8 1.5 2.9l1.9-.5c-.4-1.4-1-2.6-1.9-3.7C18.5 2.1 16 1 12.8 1 9.6 1 7.1 2.1 5.4 4.2 3.9 6.1 3.1 8.7 3.1 12s.8 5.9 2.3 7.8C7.1 21.9 9.6 23 12.8 23c2.9 0 4.9-.8 6.6-2.4 2.2-2.2 2.1-4.9 1.4-6.6-.5-1.2-1.6-2.2-3.1-2.9m-5 4.6c-1.2.1-2.4-.5-2.5-1.5 0-.8.6-1.6 2.4-1.7h.6c.7 0 1.3.1 1.9.2-.2 2.4-1.4 2.9-2.4 3"/></svg></a>
+          <a href="https://www.tiktok.com/@omerfarukermis" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 0 1-2.6 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-3 3.3-2.5V9.6c-3.5-.5-6.5 2.2-6.5 5.7A5.8 5.8 0 0 0 9.8 21c3.2 0 5.8-2.6 5.8-5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.3-1.5"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Popüler araçlar</h4>
+        <ul>
+          <li><a href="/brut-net-maas-hesaplama/">Brüt net maaş 2026</a></li>
+          <li><a href="/hesap-makinesi/">Hesap makinesi</a></li>
+          <li><a href="/yuzde-hesaplama/">Yüzde hesaplama</a></li>
+          <li><a href="/kidem-tazminati-hesaplama/">Kıdem tazminatı</a></li>
+          <li><a href="/jpg-to-pdf/">JPG to PDF</a></li>
+          <li><a href="/kdv-hesaplama/">KDV hesaplama</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Öğren</h4>
+        <ul>
+          <li><a href="/egitim/yapay-zeka-egitimi/">Yapay zekâ eğitimi</a></li>
+          <li><a href="/egitim/ai-ile-yazilim-gelistirme/">AI ile yazılım geliştirme</a></li>
+          <li><a href="/egitim/youtube-kanal-buyutme/">YouTube kanal büyütme</a></li>
+          <li><a href="/egitim/ai-icerik-otomasyonu/">AI içerik otomasyonu</a></li>
+          <li><a href="/rehber/">Ücretsiz rehberler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hizmetler</h4>
+        <ul>
+          <li><a href="/davetiye/">Dijital davetiye</a></li>
+          <li><a href="/yazilim/">Özel yazılım</a></li>
+          <li><a data-wa="Merhaba, araçlar sitenden ulaşıyorum." href="https://wa.me/905535846263">WhatsApp ile yaz</a></li>
+          <li><a href="/araclar/#oneri">Araç öner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> omerfarukermis.com · Tüm araçlar ücretsiz</span><span>Sonuçlar bilgi amaçlıdır; resmî işlemlerde ilgili kurumla doğrulayın.</span></div>
+  </div>
+</footer>
+
+<!--/@footer-tools-->
+<script src="/assets/js/site-config.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/conv/jsonfmt.js" defer></script>
+<script src="/assets/js/conv/page-json.js" defer></script>
+</body>
+</html>
