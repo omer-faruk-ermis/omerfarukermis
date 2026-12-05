@@ -71,7 +71,12 @@ const PL = {
   linkedin: ["#3e9cf0", '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.5v.01M11.5 16.5v-6M11.5 13c0-1.5 1-2.5 2.5-2.5s2 1 2 2.5v3.5"/>'],
   facebook: ["#3e7cf0", '<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7H18V2.8c-.5-.1-1.6-.3-2.8-.3-2.8 0-4.5 1.6-4.5 4.6v2.4H7.5V13h3.2v8"/>'],
 };
-const pik = (p) => `<svg class="ik pl" viewBox="0 0 24 24" style="color:${(PL[p] || ["#888"])[0]}" aria-label="${esc(p)}">${(PL[p] || ["", P.kanal])[1]}</svg>`;
+// Simge nötr renkte (kapaklarla yarışmaz); durum rengi yanındaki rozette.
+const pik = (p) => `<svg class="ik pl" viewBox="0 0 24 24" aria-hidden="true">${(PL[p] || ["", P.kanal])[1]}</svg>`;
+const PL_AD = { youtube: "YouTube", youtube_shorts: "Shorts", youtube_gonderi: "YT gönderi", instagram: "Instagram", tiktok: "TikTok", x: "X", threads: "Threads", linkedin: "LinkedIn", facebook: "Facebook" };
+const plAd = (p) => PL_AD[p] || p;
+const TUR_AD = { shorts: "Shorts", uzun: "Uzun video", video: "Video", foto: "Foto", metin: "Metin", is: "İş", karar: "Karar" };
+const KANAL_KISA = { omer: "Ömer", veda: "Veda", panora: "Panora", silah: "Silah", hayvan: "Hayvan" };
 
 // ---------- köprü bağdaştırıcısı ----------
 // Köprü = kullanıcının Google Apps Script web uygulaması (…/exec). Adres gizli değil; şifre olmadan hiçbir şey dönmez.
@@ -131,7 +136,9 @@ const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
 function kanal(k) {
   return S.durum?.kanallar?.[k] || { ad: k || "?", renk: "#71717a" };
 }
-const rozet = (k) => { const x = kanal(k); return `<span class="rozet" style="--r:${x.renk}" title="${esc(x.ad)}">${esc((x.ad || "?").trim()[0] || "?")}</span>`; };
+const kanalKisa = (k) => KANAL_KISA[k] || String(kanal(k).ad || k || "?").trim().split(/\s+/)[0];
+// Kanal = renkli nokta + kısa ad (tek harf rozeti yerine; renk kodu ezberlenmez)
+const rozet = (k) => { const x = kanal(k); return `<span class="kn" style="--r:${esc(x.renk)}" title="${esc(x.ad)}"><i></i>${esc(kanalKisa(k))}</span>`; };
 const zaman = (iso) => {
   if (!iso) return "";
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -193,7 +200,8 @@ const gozlem = new IntersectionObserver((ler) => {
     const el = g.target;
     gozlem.unobserve(el);
     kapak(el.dataset.k).then((u) => {
-      if (!u) return;
+      // Parça henüz gelmediyse (köprü yavaş/kapalı) birkaç kez yeniden dene; yoksa kapak boş kalıyordu
+      if (!u) { const n = +(el.dataset.dene || 0); if (n < 4 && el.isConnected) { el.dataset.dene = n + 1; setTimeout(() => el.isConnected && gozlem.observe(el), 6000 * (n + 1)); } return; }
       el.style.backgroundImage = `url("${u}")`;
       el.classList.add("dolu");
       const oy = el.closest(".oynatici");
@@ -230,7 +238,7 @@ async function sonucYokla() {
       if (!s) continue;
       k.sonuc = s.yok ? { ok: false, hata: "kayıp" } : s.sonuc || { ok: true };
       k.islendi = s.islendi;
-      tost(k.sonuc.ok ? ik("evet") : ik("hayir"), !k.sonuc.ok, k.sonuc.hata);
+      tost(k.sonuc.ok ? ik("evet") + "İşlendi" : ik("hayir") + "İşlenemedi", !k.sonuc.ok, k.sonuc.hata);
       if (!["calis", "metin"].includes(k.tur)) yenile = true;
     }
     LS.yaz("mz-komut", S.komutlar);
@@ -249,25 +257,40 @@ function tost(html, hata = false, ipucu = "") {
 }
 
 // ---------- iskelet ----------
+// Telefon: üst çubuk (başlık + kanal + geçmiş) · dock (komut + sekme çubuğu). ≥760 px: sol menü (bölümler, kanallar, toplam, geçmiş, bağlantı, çıkış).
 function iskelet() {
   $("#uyg").innerHTML = `
-  <header class="ust">
-    <span class="marka" title="Merkez">ÖF</span>
-    <div class="sayaclar" id="sayaclar"></div>
-    <div class="ust-sag">
-      <button class="ib" data-e="gecmis" title="Geçmiş">${ik("gecmis")}<i id="komut-say"></i></button>
-      <span id="nabiz" class="nabiz"></span>
+  <aside class="yan" aria-label="Menü">
+    <div class="yan-marka"><span class="marka">ÖF</span>Merkez</div>
+    <nav class="gez" data-nav aria-label="Bölümler"></nav>
+    <div class="yan-ayrac"></div>
+    <div class="kanallar-yan" id="kanallar" role="group" aria-label="Kanal"></div>
+    <button class="stok" data-e="sayac" id="stok" title="Kanal başına toplam"></button>
+    <div class="yan-alt">
+      <button class="yan-btn" data-e="gecmis">${ik("gecmis")}<span>Geçmiş</span><i class="say-rozet komut-say"></i></button>
+      <span id="nabiz" class="baglanti"></span>
+      <button class="yan-btn" data-e="cikis">${ik("cikis")}<span>Çıkış</span></button>
     </div>
+  </aside>
+  <header class="ust">
+    <span class="marka" title="Merkez">ÖF<i id="nabiz-nokta"></i></span>
+    <h1 id="baslik"></h1>
+    <button class="kanal-btn" data-e="sayac" id="kanal-btn" aria-label="Kanal seç"></button>
+    <button class="ib" data-e="gecmis" title="Geçmiş" aria-label="Geçmiş">${ik("gecmis")}<i class="say-rozet komut-say"></i></button>
   </header>
-  <nav class="alt" id="nav"></nav>
-  <main class="ana"><div class="kanallar" id="kanallar"></div><div id="sayfa"></div></main>
-  <form class="komut" id="komut-form" autocomplete="off">
-    <textarea id="komut" rows="1" placeholder="Merkez'e yaz" enterkeyhint="send"></textarea>
-    <button class="gonder" title="Gönder">${ik("gonder")}</button>
-  </form>
+  <main class="ana"><div id="sayfa"></div></main>
+  <div class="dock" id="dock">
+    <form class="komut" id="komut-form" autocomplete="off">
+      <div class="komut-kutu"><textarea id="komut" rows="1" placeholder="Merkez'e yaz" enterkeyhint="send" aria-label="Merkez'e yaz"></textarea><button class="gonder" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>
+    </form>
+    <nav class="alt-gez" data-nav aria-label="Bölümler"></nav>
+  </div>
   <div id="perde" class="perde"></div>
-  <aside id="cekmece" class="cekmece" aria-hidden="true"></aside>
-  <div id="tostlar"></div>`;
+  <aside id="cekmece" class="cekmece" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+  <div id="tostlar" role="status" aria-live="polite"></div>`;
+  // İçerik dock'un altında kalmasın: dock yüksekliği (komut kutusu büyüdükçe) değişkene yazılır
+  const dock = $("#dock");
+  new ResizeObserver(() => document.documentElement.style.setProperty("--dock", dock.offsetHeight + "px")).observe(dock);
   const ta = $("#komut");
   ta.value = LS.al("mz-taslak", "");
   boyutla(ta);
@@ -276,54 +299,72 @@ function iskelet() {
   $("#komut-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const m = ta.value.trim();
-    if (!m) return;
+    if (!m) return ta.focus();
     try {
       await komut("calis", { metin: m }, m);
       ta.value = "";
       LS.sil("mz-taslak");
       boyutla(ta);
-      tost(ik("gonder"));
-    } catch (x) { tost(ik("hayir"), true, x.message); }
+      tost(ik("gonder") + "Gönderildi");
+    } catch (x) { tost(ik("hayir") + "Gönderilemedi", true, x.message); }
   });
 }
 const boyutla = (ta) => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
 
-// Sayaç: seçili kanal (ya da hepsi) için toplam video / foto / metin
+const bolumdekiler = (bl) => (S.durum?.icerik || []).filter((x) => x.bl === bl && !gizli(x));
+const gizli = (x) => S.yerel[x.id] === "asla";
+// Bölümdeki öğe sayısı (kanal verilirse yalnız o kanal)
+function sekmeSayisi(sek, k = "") {
+  if (!S.durum) return 0;
+  if (sek === "kurgu") return (S.durum.kurgu || []).length;
+  const l = bolumdekiler(sek).filter((x) => !k || x.k === k).length;
+  return sek === "yap" ? l + (S.durum.uretim || []).filter((g) => !k || g.u.some((u) => u.k === k)).length : l;
+}
+const baglantiIpucu = () => S.sonGorulme ? "Merkez son görülme: " + new Date(S.sonGorulme).toLocaleString("tr-TR") : "";
+const baglantiIc = () => `<i></i>${acik() ? "Merkez bağlı" : "Merkez kapalı"}${!acik() && S.sonGorulme ? `<small>${zaman(new Date(S.sonGorulme).toISOString())}</small>` : ""}`;
+const baglantiHtml = () => `<span class="baglanti ${acik() ? "acik" : "kapali"}" title="${esc(baglantiIpucu())}">${baglantiIc()}</span>`;
+const sekmeAdi = () => (SEKMELER.find((s) => s[0] === S.sekme) || SEKMELER[1])[1];
+
+// Başlık + bağlantı + toplam (seçili kanal ya da hepsi için video / foto / metin)
 function ustCiz() {
   const d = S.durum;
-  if (!$("#sayaclar")) return;
+  const n = $("#nabiz");
+  if (!n) return;
+  const a = acik();
+  n.className = "baglanti " + (a ? "acik" : "kapali");
+  n.title = baglantiIpucu();
+  n.innerHTML = baglantiIc();
+  $("#nabiz-nokta").className = a ? "acik" : "";
+  $("#nabiz-nokta").title = a ? "Merkez bağlı" : "Merkez kapalı";
+  $("#baslik").innerHTML = `${sekmeAdi()}${d && S.sekme !== "kurgu" ? `<span>${say(sekmeSayisi(S.sekme, S.kanal))}</span>` : ""}`;
+  const kb = $("#kanal-btn");
+  kb.hidden = !d || S.sekme === "kurgu";
+  kb.innerHTML = (S.kanal ? rozet(S.kanal) : "Hepsi") + ik("asagi");
   if (d?.sayac) {
     const ks = S.kanal ? [S.kanal] : Object.keys(d.sayac);
     const top = (t) => ks.reduce((s, k) => s + (d.sayac[k]?.[t] || 0), 0);
-    $("#sayaclar").innerHTML = ["video", "foto", "metin"].map((t) => `<button class="sayac" data-e="sayac" title="${t}">${ik(t)}<b>${say(top(t))}</b></button>`).join("");
+    $("#stok").innerHTML = `<h3>${S.kanal ? esc(kanalKisa(S.kanal)) + " toplam" : "Toplam"}</h3>` + [["video", "Video"], ["foto", "Foto"], ["metin", "Metin"]].map(([t, ad]) => `<span>${ad}</span><b>${say(top(t))}</b>`).join("");
   }
-  const a = acik();
-  const n = $("#nabiz");
-  n.className = "nabiz " + (a ? "acik" : "kapali");
-  n.title = S.sonGorulme ? new Date(S.sonGorulme).toLocaleString("tr-TR") : "";
-  n.innerHTML = a ? "<i></i>" : ik("kumsaat");
 }
-const bolumdekiler = (bl) => (S.durum?.icerik || []).filter((x) => x.bl === bl && !gizli(x));
-const gizli = (x) => S.yerel[x.id] === "asla";
 function navCiz() {
-  const n = { yap: bolumdekiler("yap").length + (S.durum?.uretim?.length || 0), onay: bolumdekiler("onay").length, depo: bolumdekiler("depo").length, kurgu: 0 };
-  $("#nav").innerHTML = SEKMELER.map(([id, ad]) => `<a href="#${id}" class="${S.sekme === id ? "aktif" : ""}" title="${ad}" aria-label="${ad}">${ik(id)}${n[id] ? `<i>${n[id] > 999 ? "999+" : n[id]}</i>` : ""}</a>`).join("");
+  const html = SEKMELER.map(([id, ad]) => {
+    const n = id === "kurgu" ? 0 : sekmeSayisi(id, S.kanal);
+    const ak = S.sekme === id;
+    return `<a href="#${id}" class="${ak ? "aktif" : ""}" ${ak ? 'aria-current="page"' : ""}>${ik(id)}<span>${ad}</span>${n ? `<i>${n > 999 ? "999+" : say(n)}</i>` : ""}</a>`;
+  }).join("");
+  for (const el of $$("[data-nav]")) el.innerHTML = html;
 }
+// Sol menüdeki kanal listesi (telefonda aynı seçim kanal düğmesinin açtığı tabloda)
 function kanalCiz() {
   const el = $("#kanallar");
   if (!el || !S.durum) return;
-  if (S.sekme === "kurgu") return (el.innerHTML = "");
-  const l = S.sekme === "yap" ? [...bolumdekiler("yap")] : bolumdekiler(S.sekme);
-  const say2 = (k) => l.filter((x) => !k || x.k === k).length;
-  el.innerHTML = `<div class="cipler kaydir">
-    <button class="cip ${!S.kanal ? "aktif" : ""}" data-e="kanal" data-v="" title="Hepsi">${ik("kanal")}<b>${say2("")}</b></button>
-    ${Object.keys(S.durum.kanallar).map((k) => `<button class="cip ${S.kanal === k ? "aktif" : ""}" data-e="kanal" data-v="${k}" title="${esc(kanal(k).ad)}">${rozet(k)}<b>${say2(k)}</b></button>`).join("")}
-  </div>`;
+  el.hidden = S.sekme === "kurgu";
+  const sat = (k, ic, ad, uzun) => { const n = sekmeSayisi(S.sekme, k); return `<button class="kanal-satir ${S.kanal === k ? "aktif" : ""} ${n ? "" : "sifir"}" data-e="kanal" data-v="${k}" aria-pressed="${S.kanal === k}" title="${esc(uzun)}">${ic}<span>${ad}</span><b>${say(n)}</b></button>`; };
+  el.innerHTML = sat("", ik("hepsi"), "Hepsi", "Tüm kanallar") + Object.keys(S.durum.kanallar).map((k) => sat(k, `<i class="nokta" style="--r:${esc(kanal(k).renk)}"></i>`, esc(kanalKisa(k)), kanal(k).ad)).join("");
 }
 function komutCipCiz() {
   const b = S.komutlar.filter((k) => !k.sonuc).length;
-  const el = $("#komut-say");
-  if (el) { el.textContent = b || ""; el.className = b ? "var" : ""; }
+  for (const el of $$(".komut-say")) { el.textContent = b || ""; el.classList.toggle("var", !!b); el.title = b ? `${b} komut bekliyor` : ""; }
 }
 
 function ciz() {
@@ -332,9 +373,10 @@ function ciz() {
   navCiz();
   kanalCiz();
   komutCipCiz();
-  document.title = "Merkez · " + ((SEKMELER.find((s) => s[0] === S.sekme) || SEKMELER[1])[1]);
+  document.title = "Merkez · " + sekmeAdi();
   if (!S.durum) {
-    $("#sayfa").innerHTML = `<div class="bos">${S.hata ? ik("baglan") : '<span class="yukleniyor"></span>'}</div>`;
+    $("#sayfa").innerHTML = S.hata ? `<div class="bos">${ik("baglan")}<b>Köprüye ulaşılamadı</b><button class="btn" data-e="yenile">${ik("revize")}Tekrar dene</button></div>` : `<div class="bos"><span class="yukleniyor"></span></div>`;
+    $("#sayfa").dataset.son = "";
     return;
   }
   const f = { yap: yapCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz }[S.sekme] || onayCiz;
@@ -348,10 +390,14 @@ function ciz() {
 }
 
 // ---------- kart parçaları ----------
-const bos = (ikon) => `<div class="bos">${ik(ikon)}</div>`;
-const filtreCip = (ad, deger, secenekler) => `<div class="cipler">${secenekler.map(([v, ikon, n]) => `<button class="cip ${deger === v ? "aktif" : ""}" data-e="filtre" data-ad="${ad}" data-v="${v}" title="${esc(v || "hepsi")}">${ikon}${n !== undefined ? `<b>${say(n)}</b>` : ""}</button>`).join("")}</div>`;
+const bos = (ikon, yazi, eylem = "") => `<div class="bos">${ik(ikon)}<b>${esc(yazi)}</b>${eylem}</div>`;
+// Boş liste: kanal seçiliyse "Tüm kanallar" ile çıkış yolu
+const bosBolum = (ikon, yazi) => bos(ikon, yazi, S.kanal ? `<button class="btn" data-e="kanal" data-v="">${ik("hepsi")}Tüm kanallar</button>` : "");
+// Sekme çubuğu: ad + sayı, alt çizgi seçili
+const filtreCip = (ad, deger, secenekler) => `<div class="sekmeler" role="tablist">${secenekler.map(([v, etiket, n]) => `<button class="sekme ${deger === v ? "aktif" : ""}" role="tab" aria-selected="${deger === v}" data-e="filtre" data-ad="${ad}" data-v="${v}">${etiket}${n !== undefined ? `<b>${say(n)}</b>` : ""}</button>`).join("")}</div>`;
 // Platform durumu: paylaşıldı ✓ · planlı (tarih) · onay ? · revize ↻ · asla ✕
 const PL_D = { paylasildi: ["evet", "yesil"], planli: ["takvim", "mavi"], onaylandi: ["evet", "mavi"], onay: ["soru", "sari"], revize: ["revize", "turuncu"], asla: ["hayir", "gri"], gecti: ["saat", "gri"] };
+const PL_D_AD = { paylasildi: "Paylaşıldı", planli: "Planlı", onaylandi: "Onaylandı", onay: "Onay bekliyor", revize: "Revize", asla: "Paylaşılmayacak", gecti: "Tarihi geçti" };
 function plDurum(x, p) {
   const y = S.yerel[x.id];
   const v = x.pl?.[p] || {};
@@ -361,97 +407,124 @@ function plDurum(x, p) {
   if (y === "revize") return { ...v, d: "revize" };
   return v;
 }
-const plSatir = (x, tarihli = false) => Object.keys(x.pl || {}).length ? `<div class="pler">${Object.keys(x.pl).map((p) => {
+const drz = (d) => { const [i, c] = PL_D[d] || ["saat", "gri"]; return `<span class="drz ${c}">${ik(i)}</span>`; };
+const plSatir = (x, tarihli = false) => Object.keys(x.pl || {}).length ? `<span class="pler">${Object.keys(x.pl).map((p) => {
   const v = plDurum(x, p);
-  const [i, c] = PL_D[v.d] || ["saat", "gri"];
-  return `<span class="plc ${c}" title="${esc(p)} · ${esc(v.d || "")}${v.t ? " · " + esc(v.t) : ""}">${pik(p)}${tarihli && v.d === "planli" && v.t ? `<em class="${v.o ? "oneri" : ""}">${esc(gunAy(v.t))}</em>` : ik(i, "mini")}</span>`;
-}).join("")}</div>` : "";
+  const c = (PL_D[v.d] || ["", "gri"])[1];
+  const tarih = tarihli && v.d === "planli" && v.t;
+  return `<span class="plc ${c}" title="${esc(plAd(p))}: ${esc(PL_D_AD[v.d] || v.d || "")}${v.t ? " " + esc(gunAy(v.t)) : ""}">${pik(p)}${drz(v.d)}${tarih ? `<em class="${v.o ? "oneri" : ""}">${esc(gunAy(v.t).replace(/ \d\d:\d\d$/, ""))}</em>` : ""}</span>`;
+}).join("")}</span>` : "";
 // Parçalar: video · kapak · senaryo · başlık · açıklama (var / aday var / yok)
-function parcaSatir(x) {
+const PARCA_AD = { video: "Video", kapak: "Kapak", metin: "Senaryo", baslik: "Başlık", aciklama: "Açıklama" };
+function parcalar(x) {
   const p = [];
-  if (["shorts", "uzun", "video"].includes(x.t) || x.vk || x.va) p.push(["video", x.vk || x.v ? (x.va?.length ? "aday" : "var") : x.va?.length ? "aday" : "yok"]);
-  if (x.t !== "metin" || x.kp || x.ka) p.push(["kapak", x.ka?.length ? "aday" : x.kp || x.m ? "var" : "yok"]);
-  if (x.mt?.length) p.push(["metin", x.mt.some((t) => t.on) ? "aday" : "var"]);
-  if (x.bs?.length || x.pb) p.push(["baslik", x.bs?.length > 1 ? "aday" : "var"]);
+  if (["shorts", "uzun", "video"].includes(x.t) || x.vk || x.va) p.push(["video", x.vk || x.v ? (x.va?.length ? "aday" : "var") : x.va?.length ? "aday" : "yok", x.va?.length]);
+  if (x.t !== "metin" || x.kp || x.ka) p.push(["kapak", x.ka?.length ? "aday" : x.kp || x.m ? "var" : "yok", x.ka?.length]);
+  if (x.mt?.length) p.push(["metin", x.mt.some((t) => t.on) ? "aday" : "var", x.mt.length]);
+  if (x.bs?.length || x.pb) p.push(["baslik", x.bs?.length > 1 ? "aday" : "var", x.bs?.length]);
   if (x.ac) p.push(["aciklama", "var"]);
-  return p.length ? `<div class="parcalar">${p.map(([a, d]) => `<span class="pc ${d}" title="${a}">${ik(a, "mini")}</span>`).join("")}</div>` : "";
+  return p;
 }
+// Kartta yalnız istisna: seçilecek aday ya da eksik parça
+const parcaIstisna = (x) => parcalar(x).filter(([, d]) => d !== "var").slice(0, 2).map(([a, d]) => `<span class="e-${d}"><i></i>${PARCA_AD[a]} ${d === "aday" ? "seç" : "yok"}</span>`).join("");
+const KARAR_ET = { onay: ["e-onay", "evet", "Onaylandı"], revize: ["e-revize", "revize", "Revize"], asla: ["e-asla", "hayir", "Hayır"] };
 function kartHtml(x, tarihli = false) {
   const metinKart = !x.m && (x.x || x.t === "metin");
-  return `<div class="kart ${metinKart ? "metinli" : ""} ${S.yerel[x.id] ? "y-" + S.yerel[x.id] : ""}" data-e="ic-ac" data-id="${esc(x.id)}">
-    ${metinKart ? `<div class="kart-metin">${esc(x.x || x.b)}</div>` : kp(x.m, x.t)}
-    ${rozet(x.k)}<span class="kose">${ik(TUR_IK[x.t] || "video")}${x.r ? ik("revize") : ""}</span>
-    <div class="kart-alt">${metinKart ? "" : `<b>${esc(x.b)}</b>`}${parcaSatir(x)}${plSatir(x, tarihli)}</div>
+  const y = S.yerel[x.id];
+  const ust = [];
+  if (y && KARAR_ET[y]) { const [c, i, a] = KARAR_ET[y]; ust.push(`<span class="${c}">${ik(i)}${a}</span>`); }
+  else if (x.r) ust.push(`<span class="e-revize">${ik("revize")}Revize</span>`);
+  if (!metinKart && x.t && x.t !== "shorts") ust.push(`<span>${ik(TUR_IK[x.t] || "video")}${TUR_AD[x.t] || x.t}</span>`);
+  const alt = metinKart ? "" : parcaIstisna(x);
+  return `<div class="kart ${metinKart ? "metinli" : ""} ${y ? "y-" + y : ""}" data-e="ic-ac" data-id="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.b)}">
+    <div class="kart-yuz">
+      ${metinKart ? `<div class="kart-metin ${ust.length ? "etiketli" : ""}">${esc(x.x || x.b)}</div>` : kp(x.m, x.t)}
+      ${ust.length ? `<span class="etk ust-sol">${ust.join("")}</span>` : ""}
+      ${alt ? `<span class="etk alt-sol">${alt}</span>` : ""}
+    </div>
+    ${metinKart ? "" : `<b class="kart-b" title="${esc(x.b)}">${esc(x.b)}</b>`}
+    <div class="kart-meta">${S.kanal ? "" : rozet(x.k)}${plSatir(x, tarihli)}</div>
   </div>`;
 }
 const kanaldan = (l) => l.filter((x) => !S.kanal || x.k === S.kanal);
 function izgara(l, tarihli = false) {
   const g = l.slice(0, S.sinir);
-  return `<div class="izgara">${g.map((x) => kartHtml(x, tarihli)).join("")}</div>${l.length > g.length ? `<button class="btn daha" data-e="daha">${ik("asagi")}<b>${say(l.length - g.length)}</b></button>` : ""}`;
+  return `<div class="izgara">${g.map((x) => kartHtml(x, tarihli)).join("")}</div>${l.length > g.length ? `<button class="btn daha" data-e="daha">${ik("asagi")}Daha fazla<b>${say(l.length - g.length)}</b></button>` : ""}`;
 }
 
 // ---------- bölümler ----------
-const DURUM_IK = { yapilacak: ["saat", "sari"], yarim: ["yarim", "turuncu"], uretimde: ["calis", "mavi doner"], calisiyor: ["calis", "mavi doner"], basliyor: ["calis", "mavi doner"], bekliyor: ["soru", "sari"], tamamlandi: ["evet", "yesil"] };
-const dik = (d) => { const [a, c] = DURUM_IK[d] || ["saat", "gri"]; return `<span class="dik ${c}" title="${esc(d)}">${ik(a)}</span>`; };
+const DURUM_IK = { yapilacak: ["saat", "sari"], yarim: ["yarim", "turuncu"], uretimde: ["calis", "mavi doner"], calisiyor: ["calis", "mavi doner"], basliyor: ["calis", "mavi doner"], bekliyor: ["soru", "sari"], tamamlandi: ["evet", "yesil"], iptal: ["hayir", "gri"] };
+const DURUM_AD = { yapilacak: "Sırada", yarim: "Yarım", uretimde: "Üretimde", calisiyor: "Çalışıyor", basliyor: "Başlıyor", bekliyor: "Bekliyor", tamamlandi: "Bitti", iptal: "İptal" };
+const dik = (d) => { const [a, c] = DURUM_IK[d] || ["saat", "gri"]; return `<span class="dik ${c}" title="${esc(DURUM_AD[d] || d)}">${ik(a)}</span>`; };
+// Durum = ikon + kelime (renk tek başına anlam taşımaz)
+const durumEt = (d) => { const [a, c] = DURUM_IK[d] || ["saat", "gri"]; return `<span class="durum ${c.replace(" doner", "")}">${ik(a, c.includes("doner") ? "doner" : "")}${esc(DURUM_AD[d] || d || "")}</span>`; };
 function yapCiz() {
   const uretim = (S.durum.uretim || []).filter((g) => !S.kanal || g.u.some((u) => u.k === S.kanal));
   const l = kanaldan(bolumdekiler("yap")).sort((a, b) => (a.d === "uretimde" ? -1 : 0) - (b.d === "uretimde" ? -1 : 0) || (a.o ?? 9) - (b.o ?? 9));
-  if (!uretim.length && !l.length) return bos("yap");
-  return `<div class="liste">${uretim.map((g) => {
+  if (!uretim.length && !l.length) return bosBolum("yap", "Yapılacak iş yok");
+  const calisan = l.filter((y) => ["uretimde", "calisiyor", "basliyor"].includes(y.d));
+  const sirada = l.filter((y) => !calisan.includes(y));
+  const satir = (y) => `
+    <button class="satir" data-e="ic-ac" data-id="${esc(y.id)}">
+      <span class="tur" title="${esc(TUR_AD[y.t] || "")}">${ik(TUR_IK[y.t] || "is")}</span>
+      <span class="gov"><b>${esc(y.b)}</b><span class="satir-meta">${S.kanal ? "" : rozet(y.k)}${durumEt(y.d)}</span>${y.n ? `<small>${esc(y.n)}</small>` : ""}</span>
+      ${ik("asagi", "sag-ok")}
+    </button>`;
+  const gorev = (g) => {
     const u = g.u[0] || {};
     const son = g.u.map((x) => x.s).find(Boolean);
     return `<button class="satir gorev canli" data-e="gorev" data-id="${esc(g.id)}">
       <span class="ajan">${esc(u.i || "•")}</span>
-      <span class="gov"><b>${esc(g.b)}</b>${son ? `<small class="mono">${esc(son)}</small>` : ""}</span>
-      <span class="sag">${g.u.length > 1 ? `<em>${g.u.length}</em>` : ""}${rozet(u.k)}${dik("calisiyor")}</span>
+      <span class="gov"><b>${esc(g.b)}</b><span class="satir-meta">${S.kanal ? "" : rozet(u.k)}${durumEt("calisiyor")}${g.u.length > 1 ? `<span class="gri">${g.u.length} ajan</span>` : ""}</span>${son ? `<small>${esc(son)}</small>` : ""}</span>
     </button>`;
-  }).join("")}${l.map((y) => `
-    <button class="satir" data-e="ic-ac" data-id="${esc(y.id)}">
-      ${rozet(y.k)}<span class="tur">${ik(TUR_IK[y.t] || "is")}</span>
-      <span class="gov"><b>${esc(y.b)}</b>${y.n ? `<small>${esc(y.n)}</small>` : ""}</span>
-      ${dik(y.d)}
-    </button>`).join("")}</div>`;
+  };
+  const n1 = uretim.length + calisan.length;
+  return `${n1 ? `<h2 class="grup-bas">Çalışıyor<span>${n1}</span></h2><div class="liste">${uretim.map(gorev).join("")}${calisan.map(satir).join("")}</div>` : ""}
+    ${sirada.length ? `<h2 class="grup-bas">Sırada<span>${sirada.length}</span></h2><div class="liste">${sirada.map(satir).join("")}</div>` : ""}`;
 }
-const ONAY_F = [["", "hepsi"], ["video", "video"], ["kapak", "kapak"], ["metin", "metin"], ["karar", "soru"]];
+const ONAY_F = [["", "Tümü"], ["video", "Video"], ["kapak", "Kapak"], ["metin", "Metin"], ["karar", "Karar"]];
 const onayTur = (x) => (x.d === "karar" ? "karar" : x.t === "metin" || x.t === "foto" ? (x.mt?.length && !x.x ? "metin" : "metin") : x.ka?.length && !x.vk && !x.va ? "kapak" : "video");
 function onayCiz() {
   const hepsi = kanaldan(bolumdekiler("onay"));
   const f = S.filtre.onay || "";
   const say2 = (t) => hepsi.filter((x) => !t || onayTur(x) === t).length;
   const l = hepsi.filter((x) => !f || onayTur(x) === f);
-  return filtreCip("onay", f, ONAY_F.filter(([v]) => !v || say2(v)).map(([v, i]) => [v, ik(i), say2(v)])) + (l.length ? izgara(l) : bos("onay"));
+  return (hepsi.length ? filtreCip("onay", f, ONAY_F.filter(([v]) => !v || say2(v) || v === f).map(([v, a]) => [v, a, say2(v)])) : "") + (l.length ? izgara(l) : bosBolum("onay", "Onay bekleyen yok"));
 }
 function depoCiz() {
   const l = kanaldan(bolumdekiler("depo"));
   // en yakın plan tarihi önce
   const ilk = (x) => Object.values(x.pl || {}).map((v) => v.t || "9").sort()[0] || "9";
-  return l.length ? izgara([...l].sort((a, b) => ilk(a).localeCompare(ilk(b))), true) : bos("depo");
+  return l.length ? izgara([...l].sort((a, b) => ilk(a).localeCompare(ilk(b))), true) : bosBolum("depo", "Yayına hazır içerik yok");
 }
 function kurguCiz() {
   const f = S.filtre.kurgu || "shorts";
   const hepsi = S.durum.kurgu || [];
   const l = hepsi.filter((s) => s.tur === f);
   const atanan = new Set((S.durum.atama || []).map((a) => a.kurgu_id));
-  return filtreCip("kurgu", f, [["shorts", ik("dikey"), hepsi.filter((s) => s.tur === "shorts").length], ["uzun", ik("yatay"), hepsi.filter((s) => s.tur === "uzun").length]]) +
-    `<div class="izgara ${f === "uzun" ? "yatay" : ""}">${l.map((s) => `
-    <div class="kart" data-e="kurgu-ac" data-id="${esc(s.id)}">
-      ${kp(s.m, "video")}${atanan.has(s.id) ? `<span class="kose yesil">${ik("evet")}</span>` : ""}
-      <div class="kart-alt"><b>${esc(s.ad)}</b>${s.kn?.length ? `<small>${esc(s.kn.join(" · "))}</small>` : ""}</div>
-    </div>`).join("")}</div>`;
+  return filtreCip("kurgu", f, [["shorts", "Shorts", hepsi.filter((s) => s.tur === "shorts").length], ["uzun", "Uzun video", hepsi.filter((s) => s.tur === "uzun").length]]) +
+    (l.length ? `<div class="izgara ${f === "uzun" ? "yatay" : ""}">${l.map((s) => `
+    <div class="kart" data-e="kurgu-ac" data-id="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.ad)}">
+      <div class="kart-yuz">${kp(s.m, "video")}${atanan.has(s.id) ? `<span class="etk ust-sol"><span class="e-onay">${ik("evet")}Atandı</span></span>` : ""}</div>
+      <b class="kart-b" title="${esc(s.ad)}">${esc(s.ad)}</b>${s.kn?.length ? `<small class="alt-yazi" title="${esc(s.kn.join(", "))}">${esc(s.kn.join(", "))}</small>` : ""}
+    </div>`).join("")}</div>` : bos("kurgu", "Tarz yok"));
 }
 
 // ---------- çekmece ----------
 let cekmeceYenile = null;
+let cekmeceOnce = null; // kapanınca odak açan öğeye döner
 function cekmeceAc(html, yenile = null, sinif = "") {
   const c = $("#cekmece");
+  if (!c.classList.contains("acik")) cekmeceOnce = document.activeElement;
   c.className = "cekmece acik " + sinif;
   c.setAttribute("aria-hidden", "false");
-  c.innerHTML = `<div class="tutamak" data-e="kapat"></div><button class="ib kapat" data-e="kapat" title="Kapat">${ik("kapat")}</button><div class="cekmece-ic">${html}</div>`;
+  c.innerHTML = `<div class="tutamak" data-e="kapat"></div><button class="ib kapat" data-e="kapat" title="Kapat" aria-label="Kapat">${ik("kapat")}</button><div class="cekmece-ic">${html}</div>`;
   $("#perde").classList.add("acik");
   cekmeceYenile = yenile;
   kapaklariBagla(c);
   gorselleriYukle(c);
   document.body.classList.add("kilit");
+  c.querySelector(".kapat").focus({ preventScroll: true });
 }
 function cekmeceKapat() {
   const c = $("#cekmece");
@@ -462,14 +535,17 @@ function cekmeceKapat() {
   S.acik = null;
   document.body.classList.remove("kilit");
   setTimeout(() => { if (!c.classList.contains("acik")) c.innerHTML = ""; }, 260); // iframe'ler de kapanır
+  if (cekmeceOnce?.isConnected) cekmeceOnce.focus({ preventScroll: true });
+  cekmeceOnce = null;
 }
+const cekmeceBas = (baslik, sag = "") => `<div class="cekmece-bas"><h2>${baslik}</h2>${sag}</div>`;
 
 // Oynatıcı: önce küçük kapak; dokununca Drive önizlemesi (iframe). Drive'da yoksa istenir; yasak klasördeyse ⊘.
 const oynatici = (o, tur = "video") => {
-  if (o.v) return `<div class="oynatici" data-e="oynat" data-v="${esc(o.v)}">${kp(o.m, tur, "genis")}<span class="oynat-btn">${ik("oynat")}</span></div>`;
-  if (o.vk && !o.yk) return `<div class="oynatici" data-e="iste" data-vk="${esc(o.vk)}">${kp(o.m, tur, "genis")}<span class="oynat-btn ${S.istendi[o.vk] ? "bekle" : ""}">${ik(S.istendi[o.vk] ? "kumsaat" : "oynat")}</span></div>`;
+  if (o.v) return `<div class="oynatici" data-e="oynat" data-v="${esc(o.v)}" role="button" tabindex="0" aria-label="Oynat">${kp(o.m, tur, "genis")}<span class="oynat-btn">${ik("oynat")}</span></div>`;
+  if (o.vk && !o.yk) return `<div class="oynatici" data-e="iste" data-vk="${esc(o.vk)}" role="button" tabindex="0" aria-label="${S.istendi[o.vk] ? "Önizleme hazırlanıyor" : "Önizleme iste"}" title="${S.istendi[o.vk] ? "Önizleme hazırlanıyor" : "Önizleme iste"}">${kp(o.m, tur, "genis")}<span class="oynat-btn ${S.istendi[o.vk] ? "bekle" : ""}">${ik(S.istendi[o.vk] ? "kumsaat" : "oynat")}</span></div>`;
   if (o.f) return `<div class="oynatici foto" data-f="${esc(o.f)}">${kp(o.m, "foto", "genis")}</div>`;
-  return `<div class="oynatici">${kp(o.m, tur, "genis")}${o.yk ? `<span class="oynat-btn soluk">${ik("yasak")}</span>` : ""}</div>`;
+  return `<div class="oynatici">${kp(o.m, tur, "genis")}${o.yk ? `<span class="oynat-btn soluk" title="Önizlenemez">${ik("yasak")}</span>` : ""}</div>`;
 };
 function gorselleriYukle(kok) {
   for (const el of $$(".oynatici.foto[data-f]", kok)) {
@@ -485,6 +561,11 @@ function gorselleriYukle(kok) {
 
 // İçerik kartı: medya, adaylar (✓/✕/not), parçalar, platform tarihleri, ✓ onay · ✕ paylaşılmayacak · ↻ revize
 const adayAnah = (x, a) => `mz-aday:${x.id}:${a}`;
+const icMeta = (x) => `<div class="ic-meta">${rozet(x.k)}<span class="tur-et">${ik(TUR_IK[x.t] || "video")}${esc(TUR_AD[x.t] || x.t || "")}</span></div>`;
+function parcaOzet(x) {
+  const p = parcalar(x);
+  return p.length ? `<div class="parca-ozet">${p.map(([a, d, n]) => `<span class="p-${d}" title="${PARCA_AD[a]}: ${d === "aday" ? "seçim bekliyor" : d === "yok" ? "yok" : "hazır"}">${ik(a)}${PARCA_AD[a]}${d === "aday" && n > 1 ? ` ${n}` : ""}${d === "var" ? ik("evet", "mini") : ""}</span>`).join("")}</div>` : "";
+}
 function icerikAc(id) {
   const x = kart(id);
   if (!x) return;
@@ -494,18 +575,26 @@ function icerikAc(id) {
   const ana = x.x && !x.m ? `<div class="metin-blok">${esc(x.x)}</div>` : x.vk || x.v || x.kp ? oynatici(x.kp && !x.vk ? { ...x.kp, m: x.m } : x, x.t === "metin" ? "metin" : "video") : x.m ? oynatici({ m: x.m }, "foto") : "";
   const onayda = x.bl === "onay";
   const depoda = x.bl === "depo";
+  const dugmeler = x.bl === "yap"
+    ? [`<button class="btn ana" data-e="yap-basla">${ik("basla")}<span>Çalış</span></button>`, `<button class="btn" data-e="notlar">${ik("gonder")}<span>Notu gönder</span></button>`]
+    : [
+      onayda || x.d === "karar" ? `<button class="btn ana" data-e="karar" data-k="onay">${ik("evet")}<span>Onayla</span></button>` : "",
+      x.d === "karar" ? "" : `<button class="btn turuncu" data-e="karar" data-k="revize">${ik("revize")}<span>Revize</span></button>`,
+      `<button class="btn kirmizi" data-e="karar" data-k="asla" title="${depoda ? "Paylaşılmayacak" : "Hayır"}">${ik("hayir")}<span>${depoda ? "Paylaşma" : "Hayır"}</span></button>`,
+      adaylar.length || onayda ? `<button class="btn" data-e="notlar" title="Notları gönder">${ik("gonder")}<span>Notlar</span><b id="not-say" class="say"></b></button>` : "",
+    ].filter(Boolean);
   cekmeceAc(`${ana}
-    <div class="baslik-satir">${rozet(x.k)}<span class="tur">${ik(TUR_IK[x.t] || "video")}</span><b>${esc(x.b)}</b></div>
+    <div class="baslik-satir"><b>${esc(x.b)}</b>${icMeta(x)}</div>
     ${x.s?.length ? `<div class="sorunlar">${x.s.map((s) => `<p>${esc(s)}</p>`).join("")}</div>` : ""}
     ${x.n ? `<p class="ikincil">${esc(x.n)}</p>` : ""}
+    ${parcaOzet(x)}
     ${adaylar.length ? `<div class="adaylar">${adaylar.map((a) => {
       const d = LS.al(adayAnah(x, a.k), {});
       return `<div class="aday ${d.k || ""}" data-a="${a.k}">
         ${oynatici(a, a.tur)}
-        <div class="aday-alt"><small>${esc(a.b)}</small>
-          <span class="dugmeler"><button class="ib yesil ${d.k === "evet" ? "secili" : ""}" data-e="aday" data-a="${a.k}" data-k="evet" title="Bu">${ik("evet")}</button><button class="ib kirmizi ${d.k === "hayir" ? "secili" : ""}" data-e="aday" data-a="${a.k}" data-k="hayir" title="Olmaz">${ik("hayir")}</button></span>
-        </div>
-        <textarea rows="1" data-aday-not="${a.k}" placeholder="Not">${esc(d.n || "")}</textarea>
+        <div class="aday-alt"><small title="${esc(a.b)}">${esc(a.b)}</small></div>
+        <span class="dugmeler"><button class="secim yesil ${d.k === "evet" ? "secili" : ""}" data-e="aday" data-a="${a.k}" data-k="evet" aria-pressed="${d.k === "evet"}">${ik("evet")}Bu</button><button class="secim kirmizi ${d.k === "hayir" ? "secili" : ""}" data-e="aday" data-a="${a.k}" data-k="hayir" aria-pressed="${d.k === "hayir"}">${ik("hayir")}Olmaz</button></span>
+        <textarea rows="1" data-aday-not="${a.k}" placeholder="Not" aria-label="Aday notu">${esc(d.n || "")}</textarea>
       </div>`;
     }).join("")}</div>` : ""}
     ${parcaDetay(x)}
@@ -513,19 +602,13 @@ function icerikAc(id) {
       const v = plDurum(x, p);
       const [i, c] = PL_D[v.d] || ["saat", "gri"];
       const degisir = !["paylasildi", "asla"].includes(v.d);
-      return `<div class="pl-karar ${c}">${pik(p)}<span class="dur">${ik(i)}${v.t ? `<em class="${v.o ? "oneri" : ""}">${esc(gunAy(v.t))}</em>` : ""}</span>
-        ${degisir ? `<label class="ib tarih" title="Tarih">${ik("takvim")}<input type="date" data-e-tarih="${p}" value="${esc((v.t || "").slice(0, 10))}"></label>` : ""}
+      return `<div class="pl-karar ${c}">${pik(p)}<b class="pl-ad">${esc(plAd(p))}</b><span class="dur"><span>${ik(i, "mini")}${esc(PL_D_AD[v.d] || v.d || "Bekliyor")}</span>${v.t ? `<em class="${v.o ? "oneri" : ""}" title="${v.o ? "Önerilen tarih" : ""}">${esc(gunAy(v.t))}</em>` : ""}</span>
+        ${degisir ? `<label class="tarih-btn" title="${esc(plAd(p))} tarihi">${ik("takvim")}<span>Tarih</span><input type="date" data-e-tarih="${p}" value="${esc((v.t || "").slice(0, 10))}" aria-label="${esc(plAd(p))} tarihi"></label>` : ""}
       </div>`;
     }).join("")}</div>` : ""}
     ${x.vk ? kurguSecici(x) : ""}
-    <div class="not-kutu">${ik("kalem")}<textarea id="ic-not" rows="2" placeholder="Not">${esc(LS.al(notAnah, ""))}</textarea></div>
-    <div class="yapiskan satir-dugmeler">
-      ${x.bl === "yap" ? `<button class="btn ana" data-e="yap-basla" title="Çalış">${ik("basla")}</button><button class="btn" data-e="notlar" title="Gönder">${ik("gonder")}</button>`
-      : `${onayda || x.d === "karar" ? `<button class="btn yesil" data-e="karar" data-k="onay" title="Onay">${ik("evet")}</button>` : ""}
-         ${x.d === "karar" ? "" : `<button class="btn turuncu" data-e="karar" data-k="revize" title="Revize">${ik("revize")}</button>`}
-         <button class="btn kirmizi" data-e="karar" data-k="asla" title="${depoda ? "Paylaşılmayacak" : "Hayır"}">${ik("hayir")}</button>
-         ${adaylar.length || onayda ? `<button class="btn" data-e="notlar" title="Notları gönder">${ik("gonder")}<b id="not-say"></b></button>` : ""}`}
-    </div>`, null, "genis");
+    <div class="not-kutu"><textarea id="ic-not" rows="2" placeholder="Not" aria-label="Not">${esc(LS.al(notAnah, ""))}</textarea></div>
+    <div class="yapiskan eylemler" style="--n:${dugmeler.length}">${dugmeler.join("")}</div>`, null, "genis");
   $("#ic-not").addEventListener("input", (e) => { LS.yaz(notAnah, e.target.value); notSay(x); });
   for (const t of $$("[data-aday-not]")) t.addEventListener("input", () => { const k = adayAnah(x, t.dataset.adayNot); LS.yaz(k, { ...LS.al(k, {}), n: t.value }); notSay(x); });
   for (const i of $$("[data-e-tarih]")) i.addEventListener("change", () => tarihSec(x, i.dataset.eTarih, i.value));
@@ -554,24 +637,24 @@ function notTemizle(x) {
 function parcaDetay(x) {
   const b = [];
   const bas = x.bs?.length ? x.bs : x.pb ? [...new Set(Object.values(x.pb))] : [];
-  if (bas.length) b.push(`<details class="parca" ${bas.length === 1 ? "open" : ""}><summary>${ik("baslik")}<b>${esc(bas[0])}</b>${bas.length > 1 ? `<em>${bas.length}</em>` : ""}</summary>${bas.length > 1 ? `<ol>${bas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</details>`);
-  if (x.ac) b.push(`<details class="parca"><summary>${ik("aciklama")}<span class="tek">${esc(x.ac.slice(0, 90))}</span></summary><p class="pre">${esc(x.ac)}</p></details>`);
-  for (const t of x.mt || []) b.push(`<button class="parca satir ince" data-e="metin-ac" data-yol="${esc(t.yol)}">${ik("metin")}<span class="gov"><b>${esc(t.ad)}</b></span>${t.md ? ik("goz") : ik("kumsaat")}</button>`);
+  if (bas.length) b.push(`<details class="parca" ${bas.length === 1 ? "open" : ""}><summary title="Başlık">${ik("baslik")}<b>${esc(bas[0])}</b>${bas.length > 1 ? `<em>${bas.length} aday</em>` : ""}</summary>${bas.length > 1 ? `<ol>${bas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</details>`);
+  if (x.ac) b.push(`<details class="parca"><summary title="Açıklama">${ik("aciklama")}<span class="tek">${esc(x.ac.slice(0, 90))}</span></summary><p class="pre">${esc(x.ac)}</p></details>`);
+  for (const t of x.mt || []) b.push(`<button class="parca satir ince" data-e="metin-ac" data-yol="${esc(t.yol)}">${ik("metin")}<span class="gov"><b>${esc(t.ad)}</b></span>${t.md ? `<span class="durum">${ik("goz")}Oku</span>` : `<span class="durum gri" title="Drive'a yükleniyor">${ik("kumsaat")}Bekliyor</span>`}</button>`);
   return b.length ? `<div class="parcalar-detay">${b.join("")}</div>` : "";
 }
 function kurguSecici(o) {
   const at = (S.durum.atama || []).find((a) => a.vk === o.vk);
   const s = at && (S.durum.kurgu || []).find((x) => x.id === at.kurgu_id);
-  return `<button class="satir ince" data-e="kurgu-sec" data-vk="${esc(o.vk)}">${ik("kurgu")}<span class="gov"><b>${s ? esc(s.ad) : "Kurgu"}</b></span>${ik("asagi")}</button>`;
+  return `<button class="satir ince" data-e="kurgu-sec" data-vk="${esc(o.vk)}">${ik("kurgu")}<span class="gov">${s ? `<small>Kurgu</small><b>${esc(s.ad)}</b>` : "<b>Kurgu seç</b>"}</span>${ik("asagi", "sag-ok")}</button>`;
 }
 async function tarihSec(x, p, t) {
   try {
     await komut("plan", { icerik: x.id, platform: p, tarih: t }, `${p} → ${t || "plan"} · ${x.b}`);
     S.yerel[`${x.id}|${p}`] = t;
     LS.yaz("mz-yerel", S.yerel);
-    tost(ik("takvim"));
+    tost(ik("takvim") + "Tarih gönderildi");
     ciz();
-  } catch (e) { tost(ik("hayir"), true, e.message); }
+  } catch (e) { tost(ik("hayir") + "Gönderilemedi", true, e.message); }
 }
 
 // Metin okuyucu: parça seç → yorum; notlar tek mesajla gider (Merkez metin alanıyla aynı biçim).
@@ -595,22 +678,22 @@ async function metinAc(yol) {
   if (!t) return;
   const anah = `mz-metin:${yol}`;
   const st = () => LS.al(anah, { notlar: [], genel: "" });
-  cekmeceAc(`<div class="baslik-satir">${rozet(x.k)}<span class="tur">${ik("metin")}</span><b>${esc(x.b)}</b></div>
-    <article class="okuyucu" id="okuyucu">${t.md ? '<span class="yukleniyor"></span>' : `<div class="bos">${ik("kumsaat")}</div>`}</article>
+  cekmeceAc(`<div class="baslik-satir"><b>${esc(x.b)}</b><div class="ic-meta">${rozet(x.k)}<span class="tur-et">${ik("metin")}${esc(t.ad || "Senaryo")}</span></div></div>
+    <article class="okuyucu" id="okuyucu">${t.md ? '<span class="yukleniyor"></span>' : bos("kumsaat", "Metin henüz yüklenmedi")}</article>
     <div id="mt-notlar" class="mt-notlar"></div>
-    <div class="not-kutu">${ik("kalem")}<textarea id="mt-genel" rows="2" placeholder="Genel">${esc(st().genel || "")}</textarea></div>
-    <div class="yapiskan"><button class="btn ana" data-e="metin-gonder" title="Notları gönder">${ik("gonder")}<b id="mt-say"></b></button></div>
-    <div id="secim-balon" class="secim-balon" hidden><button class="ib dolu" data-e="secim-yorum" title="Yorum">${ik("kalem")}</button></div>`, null, "genis metin");
+    <div class="not-kutu"><textarea id="mt-genel" rows="2" placeholder="Genel not" aria-label="Genel not">${esc(st().genel || "")}</textarea></div>
+    <div class="yapiskan"><button class="btn ana genis" data-e="metin-gonder">${ik("gonder")}<span>Notları gönder</span><b id="mt-say" class="say"></b></button></div>
+    <div id="secim-balon" class="secim-balon" hidden><button class="btn ana" data-e="secim-yorum">${ik("kalem")}Yorum</button></div>`, null, "genis metin");
   const notCiz = () => {
     const s = st();
-    $("#mt-notlar").innerHTML = s.notlar.map((n, j) => `<div class="mt-not"><q>${esc(n.alinti)}</q><span>${esc(n.not)}</span><button class="ib" data-e="mt-sil" data-j="${j}" title="Sil">${ik("kapat")}</button></div>`).join("");
+    $("#mt-notlar").innerHTML = s.notlar.map((n, j) => `<div class="mt-not"><q>${esc(n.alinti)}</q><span>${esc(n.not)}</span><button class="ib" data-e="mt-sil" data-j="${j}" title="Sil" aria-label="Notu sil">${ik("kapat")}</button></div>`).join("");
     $("#mt-say").textContent = s.notlar.length + (s.genel?.trim() ? 1 : 0) || "";
   };
   S.metinAcik = { yol, anah, notCiz, st, b: x.b };
   $("#mt-genel").addEventListener("input", (e) => { LS.yaz(anah, { ...st(), genel: e.target.value }); notCiz(); });
   notCiz();
   if (t.md) {
-    try { $("#okuyucu").innerHTML = mdHtml(await depo.metin(t.md)); } catch { $("#okuyucu").innerHTML = `<div class="bos">${ik("baglan")}</div>`; }
+    try { $("#okuyucu").innerHTML = mdHtml(await depo.metin(t.md)); } catch { $("#okuyucu").innerHTML = bos("baglan", "Metin açılamadı"); }
   }
 }
 function secimBalon() {
@@ -622,7 +705,7 @@ function secimBalon() {
   const r = s.getRangeAt(0).getBoundingClientRect();
   b.hidden = false;
   b.style.top = Math.max(8, r.top - 52) + "px";
-  b.style.left = Math.min(innerWidth - 56, Math.max(8, r.left + r.width / 2 - 22)) + "px";
+  b.style.left = Math.min(innerWidth - 110, Math.max(8, r.left + r.width / 2 - 50)) + "px";
   b.dataset.alinti = s.toString().trim().slice(0, 600);
 }
 document.addEventListener("selectionchange", () => { clearTimeout(secimBalon.z); secimBalon.z = setTimeout(secimBalon, 180); });
@@ -630,30 +713,31 @@ document.addEventListener("selectionchange", () => { clearTimeout(secimBalon.z);
 function gorevAc(id) {
   const g = (S.durum.uretim || []).find((x) => x.id === id);
   if (!g) return;
-  cekmeceAc(`<div class="baslik-satir">${dik("calisiyor")}<b>${esc(g.b)}</b></div>
+  cekmeceAc(`<div class="baslik-satir"><b>${esc(g.b)}</b><div class="ic-meta">${durumEt("calisiyor")}${g.u.length > 1 ? `<span>${g.u.length} ajan</span>` : ""}</div></div>
     ${g.u.map((u) => `<div class="uye">
-      <div class="uye-bas"><span class="ajan">${esc(u.i || "•")}</span><b>${esc(u.a)}</b>${rozet(u.k)}${dik(u.d)}</div>
-      ${u.s ? `<p class="mono kucuk">${esc(u.s)}</p>` : ""}
+      <div class="uye-bas"><span class="ajan">${esc(u.i || "•")}</span><b>${esc(u.a)}</b>${rozet(u.k)}</div>
+      <div class="satir-meta">${durumEt(u.d)}</div>
+      ${u.s ? `<p>${esc(u.s)}</p>` : ""}
     </div>`).join("")}
-    <div class="not-kutu">${ik("kalem")}<textarea id="gorev-not" rows="2" placeholder="Merkez'e yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(id)}" title="Gönder">${ik("gonder")}</button></div>`);
+    <div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(id)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>`);
 }
 
 function kurguAc(id) {
   const s = (S.durum.kurgu || []).find((x) => x.id === id);
   if (!s) return;
   cekmeceAc(`${oynatici(s)}
-    <div class="baslik-satir"><span class="tur">${ik(s.tur === "uzun" ? "yatay" : "dikey")}</span><b>${esc(s.ad)}</b></div>
+    <div class="baslik-satir"><b>${esc(s.ad)}</b><div class="ic-meta"><span class="tur-et">${ik(s.tur === "uzun" ? "yatay" : "dikey")}${s.tur === "uzun" ? "Uzun video" : "Shorts"}</span></div></div>
     ${s.oz ? `<p class="ikincil">${esc(s.oz)}</p>` : ""}
     ${s.imza?.length ? `<div class="etiketler">${s.imza.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-    ${s.kn?.length ? `<div class="etiketler soluk">${s.kn.map((x) => `<span>${ik("kanal", "mini")}${esc(x)}</span>`).join("")}</div>` : ""}
-    <div class="satir-dugmeler"><button class="btn ana" data-e="kurgu-hedef" data-id="${esc(id)}" title="Ata">${ik("kurgu")}${ik("asagi", "mini")}</button></div>`);
+    ${s.kn?.length ? `<div class="etiketler soluk" title="Benzediği kanallar">${s.kn.map((x) => `<span>${ik("kanal", "mini")}${esc(x)}</span>`).join("")}</div>` : ""}
+    <div class="yapiskan"><button class="btn ana genis" data-e="kurgu-hedef" data-id="${esc(id)}">${ik("kurgu")}<span>Videoya uygula</span></button></div>`);
 }
 // Kurgu ata: hedef = görünen video içerikleri
 function hedefSec(kurguId) {
   const l = (S.durum.icerik || []).filter((x) => x.vk && x.bl !== "yap");
-  cekmeceAc(`<div class="baslik-satir">${ik("kurgu")}<b>${esc((S.durum.kurgu || []).find((s) => s.id === kurguId)?.ad || "")}</b></div>
-    <input class="ara" id="hedef-ara" placeholder="Ara" type="search">
-    <div class="liste" id="hedef-liste">${l.slice(0, 200).map((x) => `<button class="satir" data-e="ata" data-vk="${esc(x.vk)}" data-id="${esc(kurguId)}" data-ara="${esc(x.b.toLocaleLowerCase("tr-TR"))}">${kp(x.m, x.t, "mini")}<span class="gov"><b>${esc(x.b)}</b></span>${rozet(x.k)}</button>`).join("") || bos("video")}</div>`);
+  cekmeceAc(`${cekmeceBas(esc((S.durum.kurgu || []).find((s) => s.id === kurguId)?.ad || "Kurgu"))}
+    <input class="ara" id="hedef-ara" placeholder="Video ara" aria-label="Video ara" type="search">
+    <div class="liste" id="hedef-liste">${l.slice(0, 200).map((x) => `<button class="satir" data-e="ata" data-vk="${esc(x.vk)}" data-id="${esc(kurguId)}" data-ara="${esc(x.b.toLocaleLowerCase("tr-TR"))}">${kp(x.m, x.t, "mini")}<span class="gov"><b>${esc(x.b)}</b><span class="satir-meta">${rozet(x.k)}</span></span></button>`).join("") || bos("video", "Video yok")}</div>`);
   $("#hedef-ara").addEventListener("input", (e) => { const q = e.target.value.toLocaleLowerCase("tr-TR"); for (const b of $$("#hedef-liste [data-ara]")) b.hidden = !!q && !b.dataset.ara.includes(q); });
 }
 function stilSec(vk) {
@@ -661,20 +745,23 @@ function stilSec(vk) {
   const at = (S.durum.atama || []).find((a) => a.vk === vk);
   const f = S.filtre["kurgu-sec"] || "shorts";
   S.stilSecVk = vk;
-  cekmeceAc(`<div class="baslik-satir">${ik("kurgu")}</div>
-    ${filtreCip("kurgu-sec", f, [["shorts", ik("dikey")], ["uzun", ik("yatay")]])}
-    <div class="izgara kucuk">${l.filter((s) => s.tur === f).map((s) => `<div class="kart ${at?.kurgu_id === s.id ? "secili" : ""}" data-e="ata" data-vk="${esc(vk)}" data-id="${esc(s.id)}" title="${esc(s.ad)}">${kp(s.m, "video")}<div class="kart-alt"><b>${esc(s.ad)}</b></div></div>`).join("")}</div>
-    ${at ? `<div class="satir-dugmeler"><button class="btn" data-e="ata" data-vk="${esc(vk)}" data-id="" title="Kaldır">${ik("hayir")}</button></div>` : ""}`);
+  cekmeceAc(`${cekmeceBas("Kurgu seç", at ? `<button class="btn" data-e="ata" data-vk="${esc(vk)}" data-id="">${ik("hayir")}Kaldır</button>` : "")}
+    ${filtreCip("kurgu-sec", f, [["shorts", "Shorts"], ["uzun", "Uzun video"]])}
+    <div class="izgara kucuk ${f === "uzun" ? "yatay" : ""}">${l.filter((s) => s.tur === f).map((s) => `<div class="kart ${at?.kurgu_id === s.id ? "secili" : ""}" data-e="ata" data-vk="${esc(vk)}" data-id="${esc(s.id)}" title="${esc(s.ad)}" role="button" tabindex="0" aria-pressed="${at?.kurgu_id === s.id}"><div class="kart-yuz">${kp(s.m, "video")}</div><b class="kart-b">${esc(s.ad)}</b></div>`).join("")}</div>`);
 }
 
-// Sayaç: kanal başına toplam (liste değil)
+// Kanal tablosu: seçim + kanal başına bu bölümdeki sayı ve toplam video / foto / metin / yayında
 function sayacAc() {
   const s = S.durum?.sayac || {};
   const top = (t) => Object.values(s).reduce((a, k) => a + (k[t] || 0), 0);
-  cekmeceAc(`<table class="sayac-tablo">
-    <thead><tr><th></th><th title="video">${ik("video")}</th><th title="foto">${ik("foto")}</th><th title="metin">${ik("metin")}</th><th title="yayında">${ik("yayin")}</th></tr></thead>
-    <tbody>${Object.entries(s).map(([k, v]) => `<tr class="${S.kanal === k ? "secili" : ""}" data-e="kanal" data-v="${k}"><td>${rozet(k)}<span>${esc(kanal(k).ad)}</span></td><td>${say(v.video)}</td><td>${say(v.foto)}</td><td>${say(v.metin)}</td><td>${v.yayinda == null ? "–" : say(v.yayinda)}</td></tr>`).join("")}</tbody>
-    <tfoot><tr data-e="kanal" data-v=""><td>${ik("kanal")}</td><td>${say(top("video"))}</td><td>${say(top("foto"))}</td><td>${say(top("metin"))}</td><td>${say(top("yayinda"))}</td></tr></tfoot>
+  const bol = S.sekme !== "kurgu";
+  const ks = [...new Set([...Object.keys(S.durum?.kanallar || {}), ...Object.keys(s)])];
+  const hucre = (k) => bol ? `<td class="vurgu">${say(sekmeSayisi(S.sekme, k))}</td>` : "";
+  cekmeceAc(`${cekmeceBas("Kanallar")}
+    <table class="sayac-tablo">
+    <thead><tr><th>Kanal</th>${bol ? `<th class="vurgu">${sekmeAdi()}</th>` : ""}<th>Video</th><th>Foto</th><th>Metin</th><th>Yayında</th></tr></thead>
+    <tbody>${ks.map((k) => { const v = s[k] || {}; return `<tr class="${S.kanal === k ? "secili" : ""}" data-e="kanal" data-v="${k}" tabindex="0" aria-selected="${S.kanal === k}"><td>${rozet(k)}</td>${hucre(k)}<td>${say(v.video)}</td><td>${say(v.foto)}</td><td>${say(v.metin)}</td><td>${v.yayinda == null ? "–" : say(v.yayinda)}</td></tr>`; }).join("")}</tbody>
+    <tfoot><tr class="${!S.kanal ? "secili" : ""}" data-e="kanal" data-v="" tabindex="0" aria-selected="${!S.kanal}"><td><span class="kn">Hepsi</span></td>${hucre("")}<td>${say(top("video"))}</td><td>${say(top("foto"))}</td><td>${say(top("metin"))}</td><td>${say(top("yayinda"))}</td></tr></tfoot>
   </table>`);
 }
 
@@ -686,6 +773,7 @@ document.addEventListener("click", async (e) => {
   const ds = el.dataset;
   try {
     if (a === "kapat") return cekmeceKapat();
+    if (a === "yenile") { S.hata = ""; ciz(); return yukle(); }
     if (a === "filtre") { S.filtre[ds.ad] = ds.v; S.sinir = 60; LS.yaz("mz-filtre", S.filtre); if (ds.ad === "kurgu-sec") return stilSec(S.stilSecVk); return ciz(); }
     if (a === "kanal") { S.kanal = ds.v; S.sinir = 60; LS.yaz("mz-kanal", S.kanal); if ($("#cekmece").classList.contains("acik")) cekmeceKapat(); return ciz(); }
     if (a === "daha") { S.sinir += 90; return ciz(); }
@@ -720,7 +808,7 @@ document.addEventListener("click", async (e) => {
       LS.yaz(k, d);
       const kutu = el.closest(".aday");
       kutu.className = "aday " + (d.k || "");
-      for (const b of $$("[data-e=aday]", kutu)) b.classList.toggle("secili", b.dataset.k === d.k);
+      for (const b of $$("[data-e=aday]", kutu)) { b.classList.toggle("secili", b.dataset.k === d.k); b.setAttribute("aria-pressed", b.dataset.k === d.k); }
       return notSay(x);
     }
     if (a === "notlar") {
@@ -734,7 +822,7 @@ document.addEventListener("click", async (e) => {
     if (a === "karar") {
       const x = kart(S.acik);
       const not = ($("#ic-not")?.value || "").trim();
-      if (ds.k === "revize" && !not) { $("#ic-not").focus(); return tost(ik("kalem"), true); }
+      if (ds.k === "revize" && !not) { $("#ic-not").focus(); return tost(ik("kalem") + "Revize notunu yaz", true); }
       // Aday seçimleri / notlar önce gider (aynı mesaja düşer)
       const notlar = notSatirlari(x).filter(([b]) => b !== x.b);
       if (notlar.length) await komut("not", { icerik: x.id, b: x.b, notlar }, `${x.b} · ${notlar.length}`);
@@ -758,7 +846,7 @@ document.addEventListener("click", async (e) => {
       balon.hidden = true;
       const kutu = document.createElement("div");
       kutu.className = "not-kutu secim-kutu";
-      kutu.innerHTML = `<q>${esc(alinti)}</q><textarea rows="2" placeholder="Yorum"></textarea><button class="ib dolu" data-e="secim-ekle" title="Ekle">${ik("evet")}</button>`;
+      kutu.innerHTML = `<q>${esc(alinti)}</q><textarea rows="2" placeholder="Yorum" aria-label="Yorum"></textarea><button class="btn ana" data-e="secim-ekle">${ik("evet")}Ekle</button>`;
       kutu.dataset.alinti = alinti;
       $(".secim-kutu")?.remove();
       $("#mt-notlar").before(kutu);
@@ -802,17 +890,23 @@ document.addEventListener("click", async (e) => {
       return cekmeceKapat();
     }
   } catch (x) {
-    tost(ik("hayir"), true, x.message);
+    tost(ik("hayir") + "Hata", true, x.message);
   }
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#cekmece")?.classList.contains("acik")) cekmeceKapat(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#cekmece")?.classList.contains("acik")) return cekmeceKapat();
+  // Klavye: düğme gibi davranan kart / satır / oynatıcı Enter ve boşlukla açılır
+  const el = e.target;
+  if ((e.key === "Enter" || e.key === " ") && el.matches?.("[data-e][tabindex]:not(button):not(a)")) { e.preventDefault(); el.click(); }
+});
 document.addEventListener("click", (e) => { if (e.target.id === "perde") cekmeceKapat(); });
 window.addEventListener("hashchange", () => { S.sekme = location.hash.slice(1) || "onay"; S.sinir = 60; if (oturum.al()) ciz(); scrollTo(0, 0); });
 
 function gecmisAc() {
   const konus = S.durum?.konusma || [];
-  cekmeceAc(`<div class="baslik-satir">${ik("gecmis")}<span class="bosluk"></span><button class="ib" data-e="cikis" title="Çıkış">${ik("cikis")}</button></div>
-    <div class="liste">${S.komutlar.slice(0, 30).map((k) => `<div class="satir ince">${k.sonuc ? (k.sonuc.ok ? `<span class="dik yesil">${ik("evet")}</span>` : `<span class="dik kirmizi" title="${esc(k.sonuc.hata || "")}">${ik("hayir")}</span>`) : `<span class="dik sari">${ik(acik() ? "calis" : "kumsaat", acik() ? "doner" : "")}</span>`}<span class="gov"><b>${esc(k.ozet || k.tur)}</b>${k.sonuc?.hata ? `<small class="kirmizi">${esc(k.sonuc.hata)}</small>` : ""}</span><small>${zaman(k.zaman)}</small></div>`).join("") || bos("gecmis")}</div>
+  cekmeceAc(`${cekmeceBas("Geçmiş")}
+    <div class="gecmis-ust">${baglantiHtml()}<button class="btn" data-e="cikis">${ik("cikis")}Çıkış</button></div>
+    <div class="liste">${S.komutlar.slice(0, 30).map((k) => `<div class="satir ince">${k.sonuc ? (k.sonuc.ok ? `<span class="dik yesil">${ik("evet")}</span>` : `<span class="dik kirmizi" title="${esc(k.sonuc.hata || "")}">${ik("hayir")}</span>`) : `<span class="dik sari" title="${acik() ? "İşleniyor" : "Merkez açılınca işlenecek"}">${ik(acik() ? "calis" : "kumsaat", acik() ? "doner" : "")}</span>`}<span class="gov"><b>${esc(k.ozet || k.tur)}</b>${k.sonuc?.hata ? `<small class="kirmizi">${esc(k.sonuc.hata)}</small>` : ""}</span><small>${zaman(k.zaman)}</small></div>`).join("") || bos("gecmis", "Komut yok")}</div>
     ${konus.length ? `<div class="konusma">${konus.map((m) => `<div class="balon sen">${esc(m.metin.replace(/^\[uzak\]\s*/, ""))}<small>${zaman(m.z)}</small></div>${m.cevap || m.calisiyor ? `<div class="balon o">${m.cevap ? mdHtml(m.cevap) : ""}${m.calisiyor ? '<span class="yukleniyor"></span>' : ""}</div>` : ""}`).join("")}</div>` : ""}`, null, "genis");
 }
 
@@ -821,18 +915,18 @@ async function girisEkrani() {
   const url = kopruAdresi();
   $("#uyg").innerHTML = `<form class="giris" id="giris" autocomplete="on">
     <span class="marka buyuk">ÖF</span>
-    <div id="giris-alan">${url ? '<span class="yukleniyor"></span>' : ik("baglan")}</div>
+    <div id="giris-alan">${url ? '<span class="yukleniyor"></span>' : bos("baglan", "Köprü adresi yok")}</div>
   </form>`;
   if (!url) return;
   depo ||= kopruDepo(url);
   let kurulu = true;
-  try { kurulu = (await depo.cagir("durum_sor")).kurulu; } catch { $("#giris-alan").innerHTML = ik("baglan"); return; }
+  try { kurulu = (await depo.cagir("durum_sor")).kurulu; } catch { $("#giris-alan").innerHTML = bos("baglan", "Köprüye ulaşılamadı"); return; }
   $("#giris-alan").innerHTML = `
     <input type="text" name="username" value="merkez" autocomplete="username" hidden>
-    ${kurulu ? "" : `<label class="alan">${ik("anahtar")}<input id="g-kod" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="6" required></label>`}
-    <label class="alan">${ik("kilit")}<input id="g-sifre" type="password" autocomplete="${kurulu ? "current-password" : "new-password"}" minlength="${kurulu ? 1 : 8}" required autofocus><button type="button" class="ib" id="g-goz" title="Göster">${ik("goz")}</button></label>
-    <button class="btn ana genis" id="g-btn" title="Giriş">${ik(kurulu ? "evet" : "anahtar")}</button>
-    <div id="g-hata" class="g-hata"></div>`;
+    ${kurulu ? "" : `<label class="alan">${ik("anahtar")}<input id="g-kod" inputmode="numeric" autocomplete="one-time-code" placeholder="Kurulum kodu" aria-label="Kurulum kodu" maxlength="6" required></label>`}
+    <label class="alan">${ik("kilit")}<input id="g-sifre" type="password" autocomplete="${kurulu ? "current-password" : "new-password"}" minlength="${kurulu ? 1 : 8}" placeholder="${kurulu ? "Şifre" : "Yeni şifre"}" aria-label="${kurulu ? "Şifre" : "Yeni şifre"}" required autofocus><button type="button" class="ib" id="g-goz" title="Şifreyi göster" aria-label="Şifreyi göster">${ik("goz")}</button></label>
+    <button class="btn ana genis" id="g-btn">${kurulu ? "Giriş" : "Şifreyi kaydet"}</button>
+    <div id="g-hata" class="g-hata" role="alert"></div>`;
   $("#g-goz").onclick = () => { const i = $("#g-sifre"); i.type = i.type === "password" ? "text" : "password"; };
   $("#giris").onsubmit = async (e) => {
     e.preventDefault();
@@ -845,7 +939,7 @@ async function girisEkrani() {
     } catch (x) {
       const m = String(x.message);
       const kilit = m.match(/^kilit:(\d+)/);
-      $("#g-hata").innerHTML = kilit ? `${ik("kilit")}<b>${Math.ceil(kilit[1] / 60)} dk</b>` : m === "kisa" ? `${ik("kilit")}<b>8+</b>` : ik("hayir");
+      $("#g-hata").innerHTML = kilit ? `${ik("kilit")}${Math.ceil(kilit[1] / 60)} dk kilitli` : m === "kisa" ? `${ik("kilit")}En az 8 karakter` : `${ik("hayir")}${kurulu ? "Şifre yanlış" : "Kod ya da şifre yanlış"}`;
       $("#giris").classList.remove("salla");
       void $("#giris").offsetWidth;
       $("#giris").classList.add("salla");
