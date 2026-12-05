@@ -57,6 +57,10 @@ const P = {
   arsiv: '<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4"/>',
   dis: '<path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
   bekle: '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>',
+  sira: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4.5h1.5V8M4 8h3"/><path d="M4 13.5c.3-.9 1-1.4 1.8-1.4.9 0 1.5.6 1.5 1.3 0 1.2-3.3 1.8-3.3 3.6h3.4"/>',
+  yukari: '<path d="m6 15 6-6 6 6"/>',
+  tutamak: '<circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/>',
+  dur: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
   yayin: '<circle cx="12" cy="12" r="2"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 19.4a10.5 10.5 0 0 1 0-14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
 };
 const ik = (ad, cls = "") => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[ad] || ""}</svg>`;
@@ -136,7 +140,7 @@ const S = {
   cikan: {}, // panelden kayıttan çıkarılan kurgu tarzları (Merkez işleyene kadar gizli)
   kurguRv: {}, // gönderilen kurgu revizeleri (iyimser)
 };
-const SEKMELER = [["yap", "Yapılacak"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
+const SEKMELER = [["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
 const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
 
 function kanal(k) {
@@ -195,7 +199,7 @@ const bekliyorMu = (x) => !!x.bk || (!calisD() && (!!S.yerel[x.id] || S.komutlar
 function calisHtml() {
   const a = calisD();
   const n = bekleyenSay();
-  const ipucu = a ? "Çalış açık: panel işleri ajanı başlatır. Dokun: beklet" : `Bekletiliyor: işler kaydedilir, ajan başlamaz${n ? ` (${n} iş bekliyor)` : ""}. Dokun: çalıştır`;
+  const ipucu = a ? "Çalış açık: iş sırası baştan akar. Dokun: beklet" : `Bekletiliyor: işler sıraya kaydedilir, ajan başlamaz${n ? ` (${n} iş sırada)` : ""}. Dokun: çalıştır`;
   return `<button class="calis-sw ${a ? "acik" : "kapali"}" data-e="calis" role="switch" aria-checked="${a}" title="${ipucu}" aria-label="${a ? "Çalış açık" : "Bekletiliyor"}">${ik(a ? "basla" : "bekle", "sw-ik")}<span class="sw-ad">${a ? "Çalış" : "Beklet"}</span>${n ? `<b class="sw-say">${n > 99 ? "99+" : n}</b>` : ""}<span class="sw" aria-hidden="true"><i></i></span></button>`;
 }
 function calisCiz() {
@@ -285,6 +289,7 @@ async function sonucYokla() {
       if (!s) continue;
       k.sonuc = s.yok ? { ok: false, hata: "kayıp" } : s.sonuc || { ok: true };
       k.islendi = s.islendi;
+      k.sz = new Date().toISOString();
       tost(!k.sonuc.ok ? ik("hayir") + "İşlenemedi" : k.sonuc.bekliyor ? ik("kumsaat") + "Kaydedildi · Bekliyor" : ik("evet") + "İşlendi", !k.sonuc.ok, k.sonuc.hata);
       if (!["calis", "metin"].includes(k.tur)) yenile = true;
     }
@@ -366,6 +371,7 @@ const gizli = (x) => S.yerel[x.id] === "asla";
 function sekmeSayisi(sek, k = "") {
   if (!S.durum) return 0;
   if (sek === "kurgu") return (S.durum.kurgu || []).length;
+  if (sek === "sira") return siraIsler().filter((x) => x.d === "sirada" && (!k || x.k === k)).length;
   const l = bolumdekiler(sek).filter((x) => !k || x.k === k).length;
   return sek === "yap" ? l + (S.durum.uretim || []).filter((g) => !k || g.u.some((u) => u.k === k)).length : l;
 }
@@ -399,7 +405,9 @@ function navCiz() {
   const html = SEKMELER.map(([id, ad]) => {
     const n = id === "kurgu" ? 0 : sekmeSayisi(id, S.kanal);
     const ak = S.sekme === id;
-    return `<a href="#${id}" class="${ak ? "aktif" : ""}" ${ak ? 'aria-current="page"' : ""}>${ik(id)}<span>${ad}</span>${n ? `<i>${n > 999 ? "999+" : say(n)}</i>` : ""}</a>`;
+    // Sıra: çalışan sayısı (yeşil) + sıradaki sayısı
+    const cal = id === "sira" ? siraIsler().filter((x) => CALISAN_D.includes(x.d)).length + (S.durum?.sira?.dg || []).length : 0;
+    return `<a href="#${id}" class="${ak ? "aktif" : ""} ${cal ? "cal-var" : ""}" ${ak ? 'aria-current="page"' : ""} ${id === "sira" ? `title="Çalışan ${cal} · sırada ${n}"` : ""}>${ik(id)}<span>${ad}</span>${cal ? `<i class="cal">${say(cal)}</i>` : ""}${n ? `<i>${n > 999 ? "999+" : say(n)}</i>` : ""}</a>`;
   }).join("");
   for (const el of $$("[data-nav]")) el.innerHTML = html;
 }
@@ -429,13 +437,14 @@ function ciz() {
     $("#sayfa").dataset.son = "";
     return;
   }
-  const f = { yap: yapCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz }[S.sekme] || onayCiz;
+  const f = { yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz }[S.sekme] || onayCiz;
   const html = f();
-  if ($("#sayfa").dataset.son !== html) {
+  if ($("#sayfa").dataset.son !== html && !S.surukle) {
     $("#sayfa").innerHTML = html;
     $("#sayfa").dataset.son = html;
     kapaklariBagla($("#sayfa"));
   }
+  siraSecimCiz();
   if ($("#cekmece").classList.contains("acik") && cekmeceYenile) cekmeceYenile();
 }
 
@@ -596,6 +605,211 @@ function kurguCiz() {
   const l = hepsi.filter((s) => s.tur === f);
   return ust + (l.length ? kurguIzgara(l, f) : bos("kurgu", "Tarz yok"));
 }
+
+// ---------- İş sırası (kullanıcı 2026-12-05: "Çalış dediğimde neler çalışacak, hangi sırada görevler yapılacak … başka işi en öne
+// ya da ilk 5 sıraya aldıracağım … 'şu 3 işi yap' diyebilmeliyim") ----------
+// Veri Merkez'in iş sırası (durum.sira): çalışanlar, sıra (n = yer), çıkarılanlar, son bitenler + sıra dışı çalışan ajanlar (dg).
+// Komutlar: sira-tasi {is, konum} · sira-calistir {ids} · sira-cikar/geri/durdur {is}. Merkez işleyene kadar (bilgisayar kapalıysa
+// açılana kadar) iyimser görüntü: S.siraOps komutun sonucu + daha yeni durum gelene kadar uygulanır.
+const CALISAN_D = ["calisiyor", "bekliyor-yanit"];
+const SIRA_TUR = { revize: ["revize", "Revize"], paylasim: ["yayin", "Paylaşım"], yapilacak: ["is", "İş"], "kurgu-revize": ["kurgu", "Kurgu revize"], komut: ["gonder", "Mesaj"], not: ["kalem", "Not"], metin: ["metin", "Metin notu"], karar: ["soru", "Karar"] };
+const SIRA_D = { sirada: ["saat", "gri", "Sırada"], calisiyor: ["calis", "mavi doner", "Çalışıyor"], iletildi: ["gonder", "mavi", "İletildi"], "bekliyor-yanit": ["soru", "sari", "Yanıt bekliyor"], bitti: ["evet", "yesil", "Bitti"], hata: ["hayir", "kirmizi", "Hata"], durduruldu: ["dur", "gri", "Durduruldu"], cikarildi: ["arsiv", "gri", "Çıkarıldı"] };
+S.siraOps = LS.al("mz-sira-ops", []);
+S.siraSec = new Set(LS.al("mz-sira-sec", []));
+const siraSecYaz = () => LS.yaz("mz-sira-sec", [...S.siraSec]);
+// Merkez'in işlediği ve yeni durumda görünen işlemler düşer
+function siraOpsTemizle() {
+  const z = new Date(S.durum?.zaman || 0).getTime();
+  const once = S.siraOps.length;
+  S.siraOps = S.siraOps.filter((o) => {
+    const k = S.komutlar.find((x) => x.id === o.kid);
+    if (!k) return Date.now() - o.z < 864e5;
+    if (!k.sonuc) return true;
+    return k.sonuc.ok && z <= new Date(k.islendi || k.sz || 0).getTime();
+  });
+  if (S.siraOps.length !== once) LS.yaz("mz-sira-ops", S.siraOps);
+}
+function siraIsler() {
+  const l = (S.durum?.sira?.is || []).map((x) => ({ ...x }));
+  const bul = (id) => l.find((x) => x.id === String(id));
+  for (const o of S.siraOps) {
+    const x = bul(o.is);
+    if (o.op === "calistir") { for (const id of o.ids || []) { const y = bul(id); if (y?.d === "sirada") (y.tek = 1), (y.yb = 1); } continue; }
+    if (!x) continue;
+    x.yb = 1;
+    if (o.op === "tasi" && x.d === "sirada") {
+      const sira = l.filter((y) => y.d === "sirada" && y !== x);
+      const k = Math.max(1, Math.min(sira.length + 1, o.konum));
+      l.splice(l.indexOf(x), 1);
+      const hedef = sira[k - 1];
+      l.splice(hedef ? l.indexOf(hedef) : l.length, 0, x);
+    } else if (o.op === "cikar" && x.d === "sirada") x.d = "cikarildi";
+    else if (o.op === "geri" && x.d === "cikarildi") x.d = "sirada";
+    else if (o.op === "geri" && ["hata", "durduruldu", "bekliyor-yanit"].includes(x.d)) { x.d = "sirada"; l.splice(l.indexOf(x), 1); l.push(x); }
+    else if (o.op === "durdur" && CALISAN_D.includes(x.d)) x.d = "durduruldu";
+  }
+  let n = 0;
+  for (const x of l) if (x.d === "sirada") x.n = ++n;
+  return l;
+}
+const siraBul = (id) => siraIsler().find((x) => x.id === String(id));
+async function siraKomut(op, govde, ozet) {
+  const tur = "sira-" + op;
+  const kid = await komut(tur, govde, ozet);
+  S.siraOps.push({ kid, op, is: govde.is, konum: govde.konum, ids: govde.ids, z: Date.now() });
+  LS.yaz("mz-sira-ops", S.siraOps);
+  ciz();
+  return kid;
+}
+const siraDurumEt = (x) => {
+  const d = x.d === "calisiyor" && x.il ? "iletildi" : x.d;
+  const [a, c, ad] = SIRA_D[d] || SIRA_D.sirada;
+  return `<span class="durum ${c.replace(" doner", "")}">${ik(a, c.includes("doner") ? "doner" : "")}${ad}</span>`;
+};
+const siraKapak = (x) => {
+  const c = x.ic && kart(x.ic);
+  const kr = x.kr && kurguBul(x.kr);
+  const [ti] = SIRA_TUR[x.t] || ["is"];
+  return c?.m || kr?.m ? kp(c?.m || kr.m, c?.t || "video", "mini kare") : `<span class="tur kare" title="${esc((SIRA_TUR[x.t] || [, x.t])[1])}">${ik(ti)}</span>`;
+};
+function siraMeta(x) {
+  const [ti, ta] = SIRA_TUR[x.t] || ["is", x.t];
+  const p = [];
+  if (!S.kanal && x.k) p.push(rozet(x.k));
+  p.push(`<span class="tur-et">${ik(ti, "mini")}${esc(ta)}</span>`);
+  if (x.v) p.push(`<span class="tur-et" title="Video ajanı: aynı anda en çok ${S.durum.sira?.sn?.gpu || 2}">${ik("video", "mini")}Video</span>`);
+  if (x.pl?.length) p.push(`<span class="pler">${x.pl.map((q) => `<span class="plc" title="${esc(plAd(q))}">${pik(q)}</span>`).join("")}</span>`);
+  if (x.tek && x.d === "sirada") p.push(`<span class="tur-et sec-et" title="Çalış kapalı olsa da başlar">${ik("basla", "mini")}Seçildi</span>`);
+  if (x.bk === "revize") p.push(`<span class="tur-et" title="Önce revize bitmeli">${ik("revize", "mini")}Revize önce</span>`);
+  if (x.yb) p.push(`<span class="tur-et bek" title="${acik() ? "Merkez işliyor" : "Merkez açılınca işlenecek"}">${ik("kumsaat", "mini")}Bekliyor</span>`);
+  return p.join("");
+}
+function siraSatir(x) {
+  const sirada = x.d === "sirada";
+  const secili = S.siraSec.has(x.id);
+  return `<div class="satir sira-satir ${secili ? "secili" : ""} ${x.yb ? "yb" : ""}" data-sira="${esc(x.id)}" ${sirada ? `data-n="${x.n}" draggable="true"` : ""}>
+      ${sirada ? `<button class="sec-kutu ${secili ? "secili" : ""}" data-e="sira-sec" data-id="${esc(x.id)}" role="checkbox" aria-checked="${secili}" aria-label="Seç: ${esc(x.b)}">${ik("evet")}</button><span class="sira-no" title="Sıra ${x.n} · #${esc(x.id)}">${x.n}</span>` : ""}
+      <button class="sira-ana" data-e="sira-ac" data-id="${esc(x.id)}">
+        ${siraKapak(x)}
+        <span class="gov"><b title="${esc(x.b)}">${esc(x.b || "#" + x.id)}</b><span class="satir-meta">${sirada ? "" : siraDurumEt(x)}${siraMeta(x)}</span>${x.s && CALISAN_D.includes(x.d) ? `<small>${esc(x.s)}</small>` : ""}</span>
+      </button>
+      ${sirada ? `<span class="sira-ok" aria-hidden="true">${ik("tutamak")}</span>` : ""}
+    </div>`;
+}
+function digerSatir(r) {
+  return `<div class="satir sira-satir"><button class="sira-ana" data-e="sira-ac" data-dg="${esc(r.c)}">
+      <span class="ajan kare">${esc(r.i || "•")}</span>
+      <span class="gov"><b title="${esc(r.b)}">${esc(r.b)}</b><span class="satir-meta">${durumEt("calisiyor")}${!S.kanal && r.k ? rozet(r.k) : ""}<span class="tur-et" title="Sıradan başlamadı">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}</span>${r.s ? `<small>${esc(r.s)}</small>` : ""}</span>
+    </button></div>`;
+}
+function siraCiz() {
+  const sr = S.durum.sira;
+  if (!sr) return bos("sira", "Merkez güncellemesi gerekiyor");
+  siraOpsTemizle();
+  const hepsi = siraIsler().filter((x) => !S.kanal || x.k === S.kanal);
+  const sira = hepsi.filter((x) => x.d === "sirada");
+  for (const id of [...S.siraSec]) if (!sira.some((x) => x.id === id)) S.siraSec.delete(id);
+  const calisan = hepsi.filter((x) => CALISAN_D.includes(x.d));
+  const dg = (sr.dg || []).filter((r) => !S.kanal || r.k === S.kanal);
+  const cikan = hepsi.filter((x) => x.d === "cikarildi");
+  const biten = hepsi.filter((x) => ["bitti", "hata", "durduruldu"].includes(x.d));
+  const ku = sr.ku || {}, sn = sr.sn || { gpu: 2, cpu: 2 };
+  const ust = `<div class="sira-ust"><span class="calis-yer" data-calis>${calisHtml()}</span>
+      <span class="slot" title="Aynı anda en çok ${sn.gpu} video ajanı">${ik("video", "mini")}Video <b>${ku.gpu ?? 0}/${sn.gpu}</b></span>
+      <span class="slot" title="Aynı anda en çok ${sn.cpu} GPU'suz iş">${ik("is", "mini")}Diğer <b>${ku.cpu ?? 0}/${sn.cpu}</b></span></div>`;
+  if (!hepsi.length && !dg.length) return ust + bosBolum("sira", "Sıra boş");
+  return `${ust}
+    ${calisan.length + dg.length ? `<h2 class="grup-bas">Çalışıyor<span>${calisan.length + dg.length}</span></h2><div class="liste">${calisan.map(siraSatir).join("")}${dg.map(digerSatir).join("")}</div>` : ""}
+    <h2 class="grup-bas">Sırada<span>${sira.length}</span></h2>
+    <div class="liste sira-liste" id="sira-liste">${sira.map(siraSatir).join("") || `<div class="bos ince">${ik("sira")}<b>Sıra boş</b></div>`}</div>
+    ${cikan.length ? `<details class="sira-katla"><summary class="grup-bas">Çıkarılan<span>${cikan.length}</span>${ik("asagi", "ok")}</summary><div class="liste">${cikan.map(siraSatir).join("")}</div></details>` : ""}
+    ${biten.length ? `<details class="sira-katla"><summary class="grup-bas">Biten<span>${biten.length}</span>${ik("asagi", "ok")}</summary><div class="liste">${biten.map(siraSatir).join("")}</div></details>` : ""}`;
+}
+// Seçim çubuğu (dock'un üstünde): Seçilenleri çalıştır (n) · En öne · Temizle
+function siraSecimCiz() {
+  let el = $("#sira-secim");
+  const n = S.sekme === "sira" && S.durum ? S.siraSec.size : 0;
+  if (!n) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement("div"); el.id = "sira-secim"; el.className = "sira-secim"; $("#uyg").append(el); }
+  el.hidden = false;
+  const h = `<button class="btn" data-e="sira-sec-temizle" title="Seçimi temizle" aria-label="Seçimi temizle">${ik("kapat")}</button><button class="btn" data-e="sira-sec-one">${ik("yukari")}<span>En öne</span></button><button class="btn ana" data-e="sira-sec-calistir">${ik("basla")}<span>Seçilenleri çalıştır</span><b class="say">${n}</b></button>`;
+  if (el.dataset.son !== h) { el.innerHTML = h; el.dataset.son = h; }
+}
+function siraAc(id, dgId) {
+  if (dgId) {
+    const r = (S.durum.sira?.dg || []).find((x) => x.c === dgId);
+    if (!r) return;
+    const g = (S.durum.uretim || []).find((x) => x.id === r.g);
+    return g ? gorevAc(g.id) : null;
+  }
+  const x = siraBul(id);
+  if (!x) return;
+  S.acik = "sira:" + id;
+  const sirada = x.d === "sirada";
+  const c = x.ic && kart(x.ic);
+  const top = siraIsler().filter((y) => y.d === "sirada").length;
+  const dugmeler = sirada
+    ? [`<button class="btn ana" data-e="sira-calistir" data-id="${esc(x.id)}">${ik("basla")}<span>Çalıştır</span></button>`, `<button class="btn kirmizi" data-e="sira-cikar" data-id="${esc(x.id)}">${ik("arsiv")}<span>Çıkar</span></button>`]
+    : CALISAN_D.includes(x.d)
+      ? [`<button class="btn kirmizi" data-e="sira-durdur" data-id="${esc(x.id)}">${ik("dur")}<span>Durdur</span></button>`]
+      : x.d === "cikarildi" || ["hata", "durduruldu"].includes(x.d)
+        ? [`<button class="btn ana" data-e="sira-geri" data-id="${esc(x.id)}">${ik("revize")}<span>${x.d === "cikarildi" ? "Geri al" : "Yeniden sıraya"}</span></button>`]
+        : [];
+  cekmeceAc(`<div class="baslik-satir"><b>${esc(x.b || "#" + x.id)}</b><div class="ic-meta">${siraDurumEt(x)}${siraMeta(x)}</div></div>
+    ${x.not ? `<p class="ikincil">${esc(x.not)}</p>` : ""}
+    ${x.s ? `<p class="ikincil">${esc(x.s)}</p>` : ""}
+    ${sirada ? `<div class="sira-tasi">
+      <span class="sira-yer"><small>Sıra</small><b>${x.n}</b><small>/ ${top}</small></span>
+      <div class="sira-tasi-dug">
+        <button class="btn" data-e="sira-tasi" data-id="${esc(x.id)}" data-k="1" ${x.n === 1 ? "disabled" : ""}>${ik("yukari")}<span>En öne</span></button>
+        <button class="btn" data-e="sira-tasi" data-id="${esc(x.id)}" data-k="5" ${x.n <= 5 ? "disabled" : ""}><span>İlk 5'e</span></button>
+        <button class="btn" data-e="sira-tasi" data-id="${esc(x.id)}" data-k="${x.n - 1}" ${x.n === 1 ? "disabled" : ""} title="Bir yukarı" aria-label="Bir yukarı">${ik("yukari")}</button>
+        <button class="btn" data-e="sira-tasi" data-id="${esc(x.id)}" data-k="${x.n + 1}" ${x.n >= top ? "disabled" : ""} title="Bir aşağı" aria-label="Bir aşağı">${ik("asagi")}</button>
+      </div>
+      <form class="sira-n" data-id="${esc(x.id)}"><label>${ik("sira")}<input type="number" inputmode="numeric" min="1" max="${top}" placeholder="${x.n}" aria-label="Sıra numarası"></label><button class="btn">Sıraya taşı</button></form>
+    </div>` : ""}
+    ${c ? `<button class="satir ince" data-e="ic-ac" data-id="${esc(c.id)}">${kp(c.m, c.t, "mini")}<span class="gov"><small>İçerik</small><b>${esc(c.b)}</b></span>${ik("asagi", "sag-ok")}</button>` : ""}
+    ${dugmeler.length ? `<div class="yapiskan eylemler" style="--n:${dugmeler.length}">${dugmeler.join("")}</div>` : ""}`);
+  const f = $(".sira-n");
+  if (f) f.onsubmit = (e) => { e.preventDefault(); const v = Number(f.querySelector("input").value); if (v >= 1) siraTasi(x.id, v); };
+}
+async function siraTasi(id, konum) {
+  const x = siraBul(id);
+  await siraKomut("tasi", { is: String(id), konum: Number(konum) }, `Sıra ${konum} · ${x?.b || "#" + id}`);
+  tost(ik("sira") + `Sıra ${konum}`);
+  if (S.acik === "sira:" + id) siraAc(id);
+}
+// Sürükle-bırak (fare): bırakılan satırın yerine geçer
+document.addEventListener("dragstart", (e) => {
+  const r = e.target.closest?.(".sira-satir[draggable]");
+  if (!r) return;
+  S.surukle = r.dataset.sira;
+  r.classList.add("tasiniyor");
+  e.dataTransfer.effectAllowed = "move";
+  e.dataTransfer.setData("text/plain", r.dataset.sira);
+});
+document.addEventListener("dragover", (e) => {
+  const r = S.surukle && e.target.closest?.(".sira-satir[draggable]");
+  if (!r || r.dataset.sira === S.surukle) return;
+  e.preventDefault();
+  for (const x of $$(".sira-satir.hedef")) if (x !== r) x.classList.remove("hedef");
+  r.classList.add("hedef");
+});
+document.addEventListener("drop", (e) => {
+  const r = S.surukle && e.target.closest?.(".sira-satir[draggable]");
+  const id = S.surukle;
+  if (!r) return;
+  e.preventDefault();
+  S.surukle = null;
+  if (r.dataset.sira !== id) siraTasi(id, Number(r.dataset.n)).catch((x) => tost(ik("hayir") + "Hata", true, x.message));
+  else ciz();
+});
+document.addEventListener("dragend", () => {
+  if (!S.surukle && !$(".sira-satir.tasiniyor")) return;
+  S.surukle = null;
+  for (const x of $$(".sira-satir.tasiniyor, .sira-satir.hedef")) x.classList.remove("tasiniyor", "hedef");
+  ciz();
+});
 
 // ---------- çekmece ----------
 let cekmeceYenile = null;
@@ -930,6 +1144,57 @@ document.addEventListener("click", async (e) => {
       delete S.cikan[ds.id];
       tost(ik("revize") + "Geri alındı");
       return ciz();
+    }
+    // İş sırası
+    if (a === "sira-ac") return siraAc(ds.id, ds.dg);
+    if (a === "sira-sec") {
+      S.siraSec.has(ds.id) ? S.siraSec.delete(ds.id) : S.siraSec.add(ds.id);
+      siraSecYaz();
+      return ciz();
+    }
+    if (a === "sira-sec-temizle") { S.siraSec.clear(); siraSecYaz(); return ciz(); }
+    if (a === "sira-sec-calistir" || a === "sira-calistir") {
+      const ids = a === "sira-calistir" ? [ds.id] : siraIsler().filter((x) => x.d === "sirada" && S.siraSec.has(x.id)).map((x) => x.id);
+      if (!ids.length) return;
+      await siraKomut("calistir", { ids }, ids.length > 1 ? `▶ ${ids.length} iş` : `▶ ${siraBul(ids[0])?.b || "#" + ids[0]}`);
+      for (const id of ids) S.siraSec.delete(id);
+      siraSecYaz();
+      tost(ik("basla") + (ids.length > 1 ? `${ids.length} iş başlıyor` : "Başlıyor"), false, calisD() ? "" : "Yalnız seçilenler");
+      if (a === "sira-calistir") cekmeceKapat();
+      return ciz();
+    }
+    if (a === "sira-sec-one") {
+      const ids = siraIsler().filter((x) => x.d === "sirada" && S.siraSec.has(x.id)).map((x) => x.id);
+      for (let i = ids.length - 1; i >= 0; i--) await siraKomut("tasi", { is: ids[i], konum: 1 }, `Sıra 1 · ${siraBul(ids[i])?.b || "#" + ids[i]}`);
+      tost(ik("yukari") + "En öne alındı");
+      return;
+    }
+    if (a === "sira-tasi") return siraTasi(ds.id, Number(ds.k));
+    if (a === "sira-cikar" || a === "sira-geri") {
+      const x = siraBul(ds.id);
+      await siraKomut(a.slice(5), { is: ds.id }, `${a === "sira-cikar" ? "Çıkar" : "↺ Sıraya"} · ${x?.b || "#" + ds.id}`);
+      cekmeceKapat();
+      if (a === "sira-cikar") {
+        const t = document.createElement("div");
+        t.className = "tost geri-al";
+        t.innerHTML = `${ik("arsiv")}Sıradan çıkarıldı<button class="tost-btn" data-e="sira-geri" data-id="${esc(ds.id)}">${ik("revize")}Geri al</button>`;
+        $("#tostlar")?.append(t);
+        setTimeout(() => t.remove(), 10000);
+      } else { el.closest(".tost")?.remove(); tost(ik("revize") + "Sıraya alındı"); }
+      return;
+    }
+    if (a === "sira-durdur") {
+      // Onaylı: ilk dokunuş sorar, 4 sn içinde ikinci dokunuş durdurur (ajan kapanır)
+      if (!el.classList.contains("emin")) {
+        el.classList.add("emin");
+        el.querySelector("span").textContent = "Emin misin? Durdur";
+        setTimeout(() => { if (el.isConnected) { el.classList.remove("emin"); el.querySelector("span").textContent = "Durdur"; } }, 4000);
+        return;
+      }
+      const x = siraBul(ds.id);
+      await siraKomut("durdur", { is: ds.id }, `■ ${x?.b || "#" + ds.id}`);
+      tost(ik("dur") + "Durduruluyor");
+      return cekmeceKapat();
     }
     if (a === "kurgu-hedef") return hedefSec(ds.id);
     if (a === "kurgu-sec") return stilSec(ds.vk);
