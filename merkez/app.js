@@ -75,7 +75,7 @@ const pik = (p) => `<svg class="ik pl" viewBox="0 0 24 24" style="color:${(PL[p]
 
 // ---------- köprü bağdaştırıcısı ----------
 // Köprü = kullanıcının Google Apps Script web uygulaması (…/exec). Adres gizli değil; şifre olmadan hiçbir şey dönmez.
-const KOPRU = "";
+const KOPRU = "https://script.google.com/macros/s/AKfycbw-pr7kUligIgx0uZ_-VHqSaMe9CoIGfuqYCNUHgXUsZQNZlTLCE27JN4hxR0vzjTJY/exec";
 // Yerel testte (127.0.0.1) ?kopru=<adres> ile taklit köprü kullanılır; yayındaki sitede adres değiştirilemez.
 function kopruAdresi() {
   const q = new URLSearchParams(location.search).get("kopru");
