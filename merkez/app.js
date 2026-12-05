@@ -54,6 +54,9 @@ const P = {
   cikis: '<path d="M14 4h4.5a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 16l-4-4 4-4M6 12h10"/>',
   yasak: '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
   goz: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  arsiv: '<rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4"/>',
+  dis: '<path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
+  bekle: '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>',
   yayin: '<circle cx="12" cy="12" r="2"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 19.4a10.5 10.5 0 0 1 0-14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
 };
 const ik = (ad, cls = "") => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[ad] || ""}</svg>`;
@@ -129,6 +132,9 @@ const S = {
   kanal: LS.al("mz-kanal", ""),
   istendi: {},
   sinir: 60,
+  calis: LS.al("mz-calis", null), // "Çalış" anahtarı {d, z} (köprüden)
+  cikan: {}, // panelden kayıttan çıkarılan kurgu tarzları (Merkez işleyene kadar gizli)
+  kurguRv: {}, // gönderilen kurgu revizeleri (iyimser)
 };
 const SEKMELER = [["yap", "Yapılacak"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
 const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
@@ -158,11 +164,12 @@ async function yukle() {
   try {
     const j = await depo.durum();
     S.sonGorulme = j.son_gorulme || S.sonGorulme;
+    calisAl(j);
     if (j.durum && j.durum.zaman !== S.durum?.zaman) {
       const once = S.durum;
       S.durum = j.durum;
       // Yeni durum: kararı Merkez'e işlenmiş içeriklerin iyimser görüntüsü düşer
-      if (once) { S.yerel = {}; LS.yaz("mz-yerel", {}); }
+      if (once) { S.yerel = {}; LS.yaz("mz-yerel", {}); S.kurguRv = {}; for (const id of Object.keys(S.cikan)) if (!kurguBul(id) || Date.now() - S.cikan[id] > 864e5) delete S.cikan[id]; }
     }
     S.hata = "";
   } catch (e) {
@@ -171,6 +178,45 @@ async function yukle() {
   ciz();
 }
 const acik = () => S.sonGorulme && Date.now() - S.sonGorulme < 120e3;
+
+// ---------- "Çalış" anahtarı ----------
+// Açık: panelden gelen onay / revize / not / iş Merkez'de ajanı başlatır. Kapalı (Beklet): hepsi kaydedilir, ajan başlamaz;
+// açılınca birikenler işlenir. Bilgisayarın açık olmasından bağımsız: değer köprüde durur. Eski köprüde alan yok → Merkez'in değeri.
+function calisAl(j) {
+  if (!("calis" in j)) return;
+  S.kopruCalis = true;
+  if (j.calis && (!S.calis || Number(j.calis.z) >= Number(S.calis.z || 0))) { S.calis = j.calis; LS.yaz("mz-calis", S.calis); }
+}
+const calisD = () => (S.calis ? S.calis.d !== false : S.durum?.calis ? S.durum.calis.d !== false : true);
+const BEK_TUR = ["karar", "not", "metin", "calis", "plan"];
+// Kayıt alınmış ama anahtarı bekleyen iş: Merkez'in saydıkları + Merkez'e henüz ulaşmamış komutlar
+const bekleyenSay = () => (calisD() ? 0 : (S.durum?.calis?.bk || 0) + S.komutlar.filter((k) => !k.sonuc && BEK_TUR.includes(k.tur)).length);
+const bekliyorMu = (x) => !!x.bk || (!calisD() && (!!S.yerel[x.id] || S.komutlar.some((k) => k.ic === x.id && !k.sonuc)));
+function calisHtml() {
+  const a = calisD();
+  const n = bekleyenSay();
+  const ipucu = a ? "Çalış açık: panel işleri ajanı başlatır. Dokun: beklet" : `Bekletiliyor: işler kaydedilir, ajan başlamaz${n ? ` (${n} iş bekliyor)` : ""}. Dokun: çalıştır`;
+  return `<button class="calis-sw ${a ? "acik" : "kapali"}" data-e="calis" role="switch" aria-checked="${a}" title="${ipucu}" aria-label="${a ? "Çalış açık" : "Bekletiliyor"}">${ik(a ? "basla" : "bekle", "sw-ik")}<span class="sw-ad">${a ? "Çalış" : "Beklet"}</span>${n ? `<b class="sw-say">${n > 99 ? "99+" : n}</b>` : ""}<span class="sw" aria-hidden="true"><i></i></span></button>`;
+}
+function calisCiz() {
+  const h = calisHtml();
+  for (const el of $$("[data-calis]")) if (el.dataset.son !== h) { el.innerHTML = h; el.dataset.son = h; }
+}
+async function calisDegistir() {
+  const yeni = !calisD();
+  const once = S.calis;
+  S.calis = { d: yeni, z: Date.now() }; // iyimser
+  calisCiz();
+  try {
+    const j = await depo.cagir("calis_yaz", { calis: yeni });
+    if (j.calis) { S.calis = j.calis; LS.yaz("mz-calis", S.calis); }
+    tost(yeni ? ik("basla") + "Çalışıyor" : ik("bekle") + "Bekletiliyor");
+  } catch (e) {
+    S.calis = once;
+    tost(ik("hayir") + "Değişmedi", true, e.message === "islem" ? "Köprü güncellemesi gerekiyor" : e.message);
+  }
+  ciz();
+}
 
 // Küçük kapaklar: k-<ilk hane>.json parçaları (durum.parca → sürüm)
 const parcaYukleniyor = {};
@@ -217,7 +263,7 @@ const kp = (m, tur = "video", ek = "") => `<div class="kp ${ek}" ${m ? `data-k="
 // ---------- komutlar ----------
 async function komut(tur, govde, ozet) {
   const id = await depo.komut({ tur, ...govde, zaman: new Date().toISOString() });
-  S.komutlar.unshift({ id, tur, ozet: String(ozet || "").slice(0, 140), zaman: new Date().toISOString() });
+  S.komutlar.unshift({ id, tur, ic: govde.icerik || undefined, ozet: String(ozet || "").slice(0, 140), zaman: new Date().toISOString() });
   S.komutlar = S.komutlar.slice(0, 60);
   LS.yaz("mz-komut", S.komutlar);
   komutCipCiz();
@@ -232,13 +278,14 @@ async function sonucYokla() {
   try {
     const j = await depo.komutDurum(bek.slice(0, 40).map((k) => k.id));
     S.sonGorulme = j.son_gorulme || S.sonGorulme;
+    calisAl(j);
     let yenile = false;
     for (const k of bek) {
       const s = j.sonuclar?.[k.id];
       if (!s) continue;
       k.sonuc = s.yok ? { ok: false, hata: "kayıp" } : s.sonuc || { ok: true };
       k.islendi = s.islendi;
-      tost(k.sonuc.ok ? ik("evet") + "İşlendi" : ik("hayir") + "İşlenemedi", !k.sonuc.ok, k.sonuc.hata);
+      tost(!k.sonuc.ok ? ik("hayir") + "İşlenemedi" : k.sonuc.bekliyor ? ik("kumsaat") + "Kaydedildi · Bekliyor" : ik("evet") + "İşlendi", !k.sonuc.ok, k.sonuc.hata);
       if (!["calis", "metin"].includes(k.tur)) yenile = true;
     }
     LS.yaz("mz-komut", S.komutlar);
@@ -262,6 +309,7 @@ function iskelet() {
   $("#uyg").innerHTML = `
   <aside class="yan" aria-label="Menü">
     <div class="yan-marka"><span class="marka">ÖF</span>Merkez</div>
+    <div class="calis-yer" data-calis></div>
     <nav class="gez" data-nav aria-label="Bölümler"></nav>
     <div class="yan-ayrac"></div>
     <div class="kanallar-yan" id="kanallar" role="group" aria-label="Kanal"></div>
@@ -275,6 +323,7 @@ function iskelet() {
   <header class="ust">
     <span class="marka" title="Merkez">ÖF<i id="nabiz-nokta"></i></span>
     <h1 id="baslik"></h1>
+    <span class="calis-yer" data-calis></span>
     <button class="kanal-btn" data-e="sayac" id="kanal-btn" aria-label="Kanal seç"></button>
     <button class="ib" data-e="gecmis" title="Geçmiş" aria-label="Geçmiş">${ik("gecmis")}<i class="say-rozet komut-say"></i></button>
   </header>
@@ -363,6 +412,7 @@ function kanalCiz() {
   el.innerHTML = sat("", ik("hepsi"), "Hepsi", "Tüm kanallar") + Object.keys(S.durum.kanallar).map((k) => sat(k, `<i class="nokta" style="--r:${esc(kanal(k).renk)}"></i>`, esc(kanalKisa(k)), kanal(k).ad)).join("");
 }
 function komutCipCiz() {
+  calisCiz();
   const b = S.komutlar.filter((k) => !k.sonuc).length;
   for (const el of $$(".komut-say")) { el.textContent = b || ""; el.classList.toggle("var", !!b); el.title = b ? `${b} komut bekliyor` : ""; }
 }
@@ -434,9 +484,10 @@ function kartHtml(x, tarihli = false) {
   const ust = [];
   if (y && KARAR_ET[y]) { const [c, i, a] = KARAR_ET[y]; ust.push(`<span class="${c}">${ik(i)}${a}</span>`); }
   else if (x.r) ust.push(`<span class="e-revize">${ik("revize")}Revize</span>`);
+  if (bekliyorMu(x)) ust.push(`<span class="e-bek" title="Kaydedildi; Çalış açılınca işlenecek">${ik("kumsaat")}Bekliyor</span>`);
   if (!metinKart && x.t && x.t !== "shorts") ust.push(`<span>${ik(TUR_IK[x.t] || "video")}${TUR_AD[x.t] || x.t}</span>`);
   const alt = metinKart ? "" : parcaIstisna(x);
-  return `<div class="kart ${metinKart ? "metinli" : ""} ${y ? "y-" + y : ""}" data-e="ic-ac" data-id="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.b)}">
+  return `<div class="kart ${metinKart ? "metinli" : ""} ${y ? "y-" + y : ""} ${bekliyorMu(x) ? "bek" : ""}" data-e="ic-ac" data-id="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.b)}">
     <div class="kart-yuz">
       ${metinKart ? `<div class="kart-metin ${ust.length ? "etiketli" : ""}">${esc(x.x || x.b)}</div>` : kp(x.m, x.t)}
       ${ust.length ? `<span class="etk ust-sol">${ust.join("")}</span>` : ""}
@@ -497,17 +548,53 @@ function depoCiz() {
   const ilk = (x) => Object.values(x.pl || {}).map((v) => v.t || "9").sort()[0] || "9";
   return l.length ? izgara([...l].sort((a, b) => ilk(a).localeCompare(ilk(b))), true) : bosBolum("depo", "Yayına hazır içerik yok");
 }
+// Kurgu galerisi (kullanıcı 2026-12-05: "bir sürü kurgu yöntemi almıştık, hiçbiri yok orada … kurgu kısmını doldur"):
+// Merkez'deki Kurgu sayfasının tamamı. Sekmeler: Shorts · Uzun · liste başlıkları (Instagram Reels, Yeni Uzun…) · Referanslar.
+const REF_D = { bekliyor: ["saat", "gri", "Sırada"], cikarildi: ["calis", "mavi", "İnceleniyor"], analiz: ["calis", "mavi", "Tarza ekleniyor"], tarzda: ["evet", "yesil", "Tarzda"] };
+const kurgular = () => (S.durum.kurgu || []).filter((s) => !S.cikan[s.id]);
+const kurguBul = (id) => (S.durum.kurgu || []).find((s) => s.id === id);
+const refBul = (id) => (S.durum.kref || []).find((r) => r.id === id);
+const benzer = (s) => (s.kn || []).map((ad, i) => `${ad}${s.ka?.[i] > 1 ? " ×" + s.ka[i] : ""}`).join(", ");
+function kurguKart(s) {
+  const atanan = (S.durum.atama || []).some((a) => a.kurgu_id === s.id);
+  const rv = s.rv || S.kurguRv[s.id];
+  const ust = [atanan ? `<span class="e-onay">${ik("evet")}Atandı</span>` : "", rv ? `<span class="e-revize">${ik("revize")}Revize bekliyor</span>` : ""].filter(Boolean);
+  return `<div class="kart" data-e="kurgu-ac" data-id="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.ad)}">
+      <div class="kart-yuz">${kp(s.m, "video")}${ust.length ? `<span class="etk ust-sol">${ust.join("")}</span>` : ""}</div>
+      <b class="kart-b" title="${esc(s.ad)}">${esc(s.ad)}</b>${s.kn?.length ? `<small class="alt-yazi" title="Benzediği: ${esc(benzer(s))}">${esc(benzer(s))}</small>` : ""}
+    </div>`;
+}
+function refKart(r) {
+  const tarz = (r.tz || []).map(kurguBul).filter(Boolean);
+  const [i, c, a] = REF_D[r.d] || REF_D.bekliyor;
+  return `<div class="kart" data-e="ref-ac" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(r.b || r.k || r.id)}">
+      <div class="kart-yuz">${kp(r.m, "video")}</div>
+      <b class="kart-b" title="${esc(r.b || "")}">${esc(r.b || r.id)}</b>
+      <small class="alt-yazi ref-durum ${tarz.length ? "" : c}">${tarz.length ? esc(tarz.map((x) => x.ad).join(", ")) : ik(i, "mini") + a}</small>
+    </div>`;
+}
+const kurguIzgara = (l, tur) => (l.length ? `<div class="izgara ${tur === "uzun" ? "yatay" : ""}">${l.map((x) => (x.u ? refKart(x) : kurguKart(x))).join("")}</div>` : "");
 function kurguCiz() {
+  const hepsi = kurgular();
+  const refs = S.durum.kref || [];
+  const listeler = S.durum.klist || [];
   const f = S.filtre.kurgu || "shorts";
-  const hepsi = S.durum.kurgu || [];
+  const sek = [["shorts", "Shorts", hepsi.filter((s) => s.tur === "shorts").length], ["uzun", "Uzun", hepsi.filter((s) => s.tur === "uzun").length], ...listeler.map((l) => ["l:" + l, l, hepsi.filter((s) => (s.ls || []).includes(l)).length]), ...(refs.length ? [["ref", "Referanslar", refs.length]] : [])];
+  const ust = filtreCip("kurgu", f, sek);
+  if (f === "ref") {
+    const gruplar = new Map();
+    for (const r of refs) gruplar.set(r.k || "Kanal bekleniyor", [...(gruplar.get(r.k || "Kanal bekleniyor") || []), r]);
+    return ust + [...gruplar.entries()].sort((a, b) => b[1].length - a[1].length).map(([k, l]) => `<h2 class="grup-bas">${esc(k)}<span>${l.length}</span></h2>${kurguIzgara(l.filter((r) => r.t !== "uzun"), "shorts")}${kurguIzgara(l.filter((r) => r.t === "uzun"), "uzun")}`).join("");
+  }
+  if (f.startsWith("l:")) {
+    const ad = f.slice(2);
+    const st = hepsi.filter((s) => (s.ls || []).includes(ad));
+    const rl = refs.filter((r) => r.l === ad);
+    return ust + (st.length ? `<h2 class="grup-bas">Tarzlar<span>${st.length}</span></h2>${kurguIzgara(st.filter((s) => s.tur === "shorts"), "shorts")}${kurguIzgara(st.filter((s) => s.tur === "uzun"), "uzun")}` : "") +
+      (rl.length ? `<h2 class="grup-bas">Referanslar<span>${rl.filter((r) => r.d === "tarzda").length}/${rl.length}</span></h2>${kurguIzgara(rl.filter((r) => r.t !== "uzun"), "shorts")}${kurguIzgara(rl.filter((r) => r.t === "uzun"), "uzun")}` : "") || bos("kurgu", "Tarz yok");
+  }
   const l = hepsi.filter((s) => s.tur === f);
-  const atanan = new Set((S.durum.atama || []).map((a) => a.kurgu_id));
-  return filtreCip("kurgu", f, [["shorts", "Shorts", hepsi.filter((s) => s.tur === "shorts").length], ["uzun", "Uzun video", hepsi.filter((s) => s.tur === "uzun").length]]) +
-    (l.length ? `<div class="izgara ${f === "uzun" ? "yatay" : ""}">${l.map((s) => `
-    <div class="kart" data-e="kurgu-ac" data-id="${esc(s.id)}" role="button" tabindex="0" aria-label="${esc(s.ad)}">
-      <div class="kart-yuz">${kp(s.m, "video")}${atanan.has(s.id) ? `<span class="etk ust-sol"><span class="e-onay">${ik("evet")}Atandı</span></span>` : ""}</div>
-      <b class="kart-b" title="${esc(s.ad)}">${esc(s.ad)}</b>${s.kn?.length ? `<small class="alt-yazi" title="${esc(s.kn.join(", "))}">${esc(s.kn.join(", "))}</small>` : ""}
-    </div>`).join("")}</div>` : bos("kurgu", "Tarz yok"));
+  return ust + (l.length ? kurguIzgara(l, f) : bos("kurgu", "Tarz yok"));
 }
 
 // ---------- çekmece ----------
@@ -561,7 +648,7 @@ function gorselleriYukle(kok) {
 
 // İçerik kartı: medya, adaylar (✓/✕/not), parçalar, platform tarihleri, ✓ onay · ✕ paylaşılmayacak · ↻ revize
 const adayAnah = (x, a) => `mz-aday:${x.id}:${a}`;
-const icMeta = (x) => `<div class="ic-meta">${rozet(x.k)}<span class="tur-et">${ik(TUR_IK[x.t] || "video")}${esc(TUR_AD[x.t] || x.t || "")}</span></div>`;
+const icMeta = (x) => `<div class="ic-meta">${rozet(x.k)}<span class="tur-et">${ik(TUR_IK[x.t] || "video")}${esc(TUR_AD[x.t] || x.t || "")}</span>${bekliyorMu(x) ? `<span class="tur-et bek" title="Kaydedildi; Çalış açılınca işlenecek">${ik("kumsaat")}Bekliyor</span>` : ""}</div>`;
 function parcaOzet(x) {
   const p = parcalar(x);
   return p.length ? `<div class="parca-ozet">${p.map(([a, d, n]) => `<span class="p-${d}" title="${PARCA_AD[a]}: ${d === "aday" ? "seçim bekliyor" : d === "yok" ? "yok" : "hazır"}">${ik(a)}${PARCA_AD[a]}${d === "aday" && n > 1 ? ` ${n}` : ""}${d === "var" ? ik("evet", "mini") : ""}</span>`).join("")}</div>` : "";
@@ -722,15 +809,43 @@ function gorevAc(id) {
     <div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(id)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>`);
 }
 
+const KURGU_OZ = [["yazi", "Yazı"], ["altyazi", "Altyazı"], ["gecis", "Geçiş"], ["kamera", "Kamera"], ["katman", "Katman"], ["renk", "Renk"], ["ses", "Ses"], ["tempo", "Tempo"]];
+const KURGU_HAZIR = ["Daha fazla metriğini kopyala, daha iyisini yap", "Örnek videoyu yeniden üret", "Referansa daha çok benzesin"];
 function kurguAc(id) {
-  const s = (S.durum.kurgu || []).find((x) => x.id === id);
+  const s = kurguBul(id);
   if (!s) return;
-  cekmeceAc(`${oynatici(s)}
-    <div class="baslik-satir"><b>${esc(s.ad)}</b><div class="ic-meta"><span class="tur-et">${ik(s.tur === "uzun" ? "yatay" : "dikey")}${s.tur === "uzun" ? "Uzun video" : "Shorts"}</span></div></div>
+  S.acik = id;
+  const notAnah = `mz-kurgu-not:${id}`;
+  const rv = s.rv || S.kurguRv[id];
+  // Örnek video Drive'a sırayla gider; gelene kadar poster + kum saati (dokununca öne alınır)
+  const ana = s.v ? oynatici(s) : `<div class="oynatici" ${s.vk ? `data-e="iste" data-vk="${esc(s.vk)}" role="button" tabindex="0"` : ""} title="Örnek video yükleniyor">${kp(s.m, "video", "genis")}${s.vk ? `<span class="oynat-btn bekle">${ik("kumsaat")}</span>` : ""}</div>`;
+  const refs = (s.ref || []).map(refBul).filter(Boolean);
+  const oz = KURGU_OZ.filter(([k]) => s.oe?.[k]);
+  cekmeceAc(`${ana}
+    <div class="baslik-satir"><b>${esc(s.ad)}</b><div class="ic-meta"><span class="tur-et">${ik(s.tur === "uzun" ? "yatay" : "dikey")}${s.tur === "uzun" ? "Uzun video" : "Shorts"}</span>${rv ? `<span class="tur-et bek">${ik("revize")}Revize bekliyor</span>` : ""}</div></div>
+    ${s.kn?.length ? `<div class="etiketler soluk" title="Benzediği kanallar">${s.kn.map((x, i) => `<span>${ik("kanal", "mini")}${esc(x)}${s.ka?.[i] > 1 ? ` ×${s.ka[i]}` : ""}</span>`).join("")}</div>` : ""}
     ${s.oz ? `<p class="ikincil">${esc(s.oz)}</p>` : ""}
     ${s.imza?.length ? `<div class="etiketler">${s.imza.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-    ${s.kn?.length ? `<div class="etiketler soluk" title="Benzediği kanallar">${s.kn.map((x) => `<span>${ik("kanal", "mini")}${esc(x)}</span>`).join("")}</div>` : ""}
-    <div class="yapiskan"><button class="btn ana genis" data-e="kurgu-hedef" data-id="${esc(id)}">${ik("kurgu")}<span>Videoya uygula</span></button></div>`);
+    ${oz.length ? `<details class="parca"><summary>${ik("aciklama")}<b>Özellikler</b><em>${oz.length}</em></summary><dl class="kurgu-oz">${oz.map(([k, ad]) => `<dt>${ad}</dt><dd>${esc(s.oe[k])}</dd>`).join("")}</dl></details>` : ""}
+    ${refs.length ? `<div class="liste ref-liste">${refs.map((r) => `<a class="satir ince" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${kp(r.m, "video", "mini")}<span class="gov"><b>${esc(r.k || r.id)}</b>${r.b ? `<small>${esc(r.b)}</small>` : ""}</span>${ik("dis", "sag-dis")}</a>`).join("")}</div>` : ""}
+    <div class="not-kutu"><textarea id="kr-not" rows="2" placeholder="Revize notu" aria-label="Revize notu">${esc(LS.al(notAnah, ""))}</textarea></div>
+    <div class="hazirlar">${KURGU_HAZIR.map((m) => `<button class="hazir" data-e="kr-hazir" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>
+    <div class="yapiskan eylemler" style="--n:3">
+      <button class="btn ana" data-e="kurgu-hedef" data-id="${esc(id)}">${ik("kurgu")}<span>Uygula</span></button>
+      <button class="btn turuncu" data-e="kurgu-revize" data-id="${esc(id)}">${ik("revize")}<span>Revize</span></button>
+      <button class="btn kirmizi" data-e="kurgu-cikar" data-id="${esc(id)}" title="Kayıttan çıkar">${ik("arsiv")}<span>Çıkar</span></button>
+    </div>`, null, "genis");
+  $("#kr-not").addEventListener("input", (e) => LS.yaz(notAnah, e.target.value));
+}
+function refAc(id) {
+  const r = refBul(id);
+  if (!r) return;
+  const tarz = (r.tz || []).map(kurguBul).filter(Boolean);
+  const [i, c, a] = REF_D[r.d] || REF_D.bekliyor;
+  cekmeceAc(`<div class="oynatici">${kp(r.m, "video", "genis")}</div>
+    <div class="baslik-satir"><b>${esc(r.b || r.id)}</b><div class="ic-meta">${r.k ? `<span class="tur-et">${ik("kanal")}${esc(r.k)}</span>` : ""}<span class="tur-et">${ik(r.t === "uzun" ? "yatay" : "dikey")}${r.t === "uzun" ? "Uzun video" : "Shorts"}</span>${tarz.length ? "" : `<span class="tur-et ${c}">${ik(i)}${a}</span>`}</div></div>
+    ${tarz.length ? `<div class="liste">${tarz.map((x) => `<button class="satir ince" data-e="kurgu-ac" data-id="${esc(x.id)}">${kp(x.m, "video", "mini")}<span class="gov"><small>Tarz</small><b>${esc(x.ad)}</b></span>${ik("asagi", "sag-ok")}</button>`).join("")}</div>` : ""}
+    <div class="yapiskan"><a class="btn ana genis" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${ik("dis")}<span>YouTube'da aç</span></a></div>`);
 }
 // Kurgu ata: hedef = görünen video içerikleri
 function hedefSec(kurguId) {
@@ -741,7 +856,7 @@ function hedefSec(kurguId) {
   $("#hedef-ara").addEventListener("input", (e) => { const q = e.target.value.toLocaleLowerCase("tr-TR"); for (const b of $$("#hedef-liste [data-ara]")) b.hidden = !!q && !b.dataset.ara.includes(q); });
 }
 function stilSec(vk) {
-  const l = S.durum.kurgu || [];
+  const l = kurgular();
   const at = (S.durum.atama || []).find((a) => a.vk === vk);
   const f = S.filtre["kurgu-sec"] || "shorts";
   S.stilSecVk = vk;
@@ -778,9 +893,44 @@ document.addEventListener("click", async (e) => {
     if (a === "kanal") { S.kanal = ds.v; S.sinir = 60; LS.yaz("mz-kanal", S.kanal); if ($("#cekmece").classList.contains("acik")) cekmeceKapat(); return ciz(); }
     if (a === "daha") { S.sinir += 90; return ciz(); }
     if (a === "sayac") return sayacAc();
+    if (a === "calis") return calisDegistir();
     if (a === "ic-ac") return icerikAc(ds.id);
     if (a === "gorev") return gorevAc(ds.id);
     if (a === "kurgu-ac") return kurguAc(ds.id);
+    if (a === "ref-ac") return refAc(ds.id);
+    if (a === "kr-hazir") { const t = $("#kr-not"); t.value = t.value.trim() ? t.value.trim() + "\n" + ds.m : ds.m; t.dispatchEvent(new Event("input")); return t.focus(); }
+    if (a === "kurgu-revize") {
+      const not = ($("#kr-not")?.value || "").trim();
+      if (!not) { $("#kr-not")?.focus(); return tost(ik("kalem") + "Revize notunu yaz", true); }
+      const s = kurguBul(ds.id);
+      await komut("kurgu-revize", { kurgu_id: ds.id, not }, `↻ ${s?.ad || ds.id}`);
+      S.kurguRv[ds.id] = not;
+      LS.sil(`mz-kurgu-not:${ds.id}`);
+      tost(ik("revize") + "Revize gönderildi");
+      cekmeceKapat();
+      return ciz();
+    }
+    if (a === "kurgu-cikar") {
+      const s = kurguBul(ds.id);
+      await komut("kurgu-cikar", { kurgu_id: ds.id }, `Çıkar · ${s?.ad || ds.id}`);
+      S.cikan[ds.id] = Date.now();
+      cekmeceKapat();
+      ciz();
+      // 10 sn geri al
+      const t = document.createElement("div");
+      t.className = "tost geri-al";
+      t.innerHTML = `${ik("arsiv")}Çıkarıldı<button class="tost-btn" data-e="kurgu-geri" data-id="${esc(ds.id)}">${ik("revize")}Geri al</button>`;
+      $("#tostlar")?.append(t);
+      setTimeout(() => t.remove(), 10000);
+      return;
+    }
+    if (a === "kurgu-geri") {
+      el.closest(".tost")?.remove();
+      await komut("kurgu-geri", { kurgu_id: ds.id }, "↺ Geri al");
+      delete S.cikan[ds.id];
+      tost(ik("revize") + "Geri alındı");
+      return ciz();
+    }
     if (a === "kurgu-hedef") return hedefSec(ds.id);
     if (a === "kurgu-sec") return stilSec(ds.vk);
     if (a === "metin-ac") return metinAc(ds.yol);
@@ -906,7 +1056,7 @@ function gecmisAc() {
   const konus = S.durum?.konusma || [];
   cekmeceAc(`${cekmeceBas("Geçmiş")}
     <div class="gecmis-ust">${baglantiHtml()}<button class="btn" data-e="cikis">${ik("cikis")}Çıkış</button></div>
-    <div class="liste">${S.komutlar.slice(0, 30).map((k) => `<div class="satir ince">${k.sonuc ? (k.sonuc.ok ? `<span class="dik yesil">${ik("evet")}</span>` : `<span class="dik kirmizi" title="${esc(k.sonuc.hata || "")}">${ik("hayir")}</span>`) : `<span class="dik sari" title="${acik() ? "İşleniyor" : "Merkez açılınca işlenecek"}">${ik(acik() ? "calis" : "kumsaat", acik() ? "doner" : "")}</span>`}<span class="gov"><b>${esc(k.ozet || k.tur)}</b>${k.sonuc?.hata ? `<small class="kirmizi">${esc(k.sonuc.hata)}</small>` : ""}</span><small>${zaman(k.zaman)}</small></div>`).join("") || bos("gecmis", "Komut yok")}</div>
+    <div class="liste">${S.komutlar.slice(0, 30).map((k) => `<div class="satir ince">${k.sonuc ? (k.sonuc.ok ? (k.sonuc.bekliyor ? `<span class="dik sari" title="Kaydedildi; Çalış açılınca işlenir">${ik("kumsaat")}</span>` : `<span class="dik yesil">${ik("evet")}</span>`) : `<span class="dik kirmizi" title="${esc(k.sonuc.hata || "")}">${ik("hayir")}</span>`) : `<span class="dik sari" title="${acik() ? "İşleniyor" : "Merkez açılınca işlenecek"}">${ik(acik() ? "calis" : "kumsaat", acik() ? "doner" : "")}</span>`}<span class="gov"><b>${esc(k.ozet || k.tur)}</b>${k.sonuc?.hata ? `<small class="kirmizi">${esc(k.sonuc.hata)}</small>` : ""}</span><small>${zaman(k.zaman)}</small></div>`).join("") || bos("gecmis", "Komut yok")}</div>
     ${konus.length ? `<div class="konusma">${konus.map((m) => `<div class="balon sen">${esc(m.metin.replace(/^\[uzak\]\s*/, ""))}<small>${zaman(m.z)}</small></div>${m.cevap || m.calisiyor ? `<div class="balon o">${m.cevap ? mdHtml(m.cevap) : ""}${m.calisiyor ? '<span class="yukleniyor"></span>' : ""}</div>` : ""}`).join("")}</div>` : ""}`, null, "genis");
 }
 

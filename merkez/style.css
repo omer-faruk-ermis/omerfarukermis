@@ -460,3 +460,50 @@ button.parca.satir { min-height: 48px; }
 .kart:focus-visible { outline-offset: 3px; }
 @media (min-width: 760px) { .kart-metin { font-size: 14px; } }
 .cekmece .bos { min-height: 140px; }
+
+/* ---------- "Çalış" anahtarı: açık = dolu iz + yeşil düğme; kapalı (Beklet) = boş iz. Bağlantı göstergesinden ayrı (o yalnız nokta). ---------- */
+.calis-yer { display: contents; }
+.calis-sw { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 8px 0 11px; border-radius: 999px; border: 1px solid var(--cizgi2); font-size: 13.5px; font-weight: 700; white-space: nowrap; color: var(--yazi); flex: none; }
+.calis-sw .sw-ik { display: none; }
+.calis-sw .sw { position: relative; width: 30px; height: 18px; border-radius: 999px; background: var(--yazi); flex: none; transition: background 0.15s; }
+.calis-sw .sw i { position: absolute; top: 3px; left: 15px; width: 12px; height: 12px; border-radius: 50%; background: var(--yesil); box-shadow: 0 0 0 2px var(--zemin); transition: left 0.15s, background 0.15s; }
+.calis-sw.kapali { color: var(--yazi2); border-style: dashed; }
+.calis-sw.kapali .sw { background: transparent; box-shadow: inset 0 0 0 1.5px var(--soluk); }
+.calis-sw.kapali .sw i { left: 3px; background: var(--soluk); box-shadow: none; }
+.calis-sw .sw-say { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--sari); color: #14110a; font: 700 11.5px/20px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .calis-sw:hover { border-color: var(--yazi2); } }
+@media (max-width: 380px) { .calis-sw .sw-ad { display: none; } .calis-sw { padding: 0 7px; } }
+.etk .e-bek { background: #7a5a12; }
+.kart.bek .kart-yuz::after { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sari) 70%, transparent); }
+.tur-et.bek { color: var(--sari); }
+@media (min-width: 760px) {
+  .yan .calis-yer { display: block; margin: 0 0 14px; }
+  .yan .calis-sw { width: 100%; height: 46px; border-radius: 11px; padding: 0 12px 0 10px; gap: 10px; font-size: 14.5px; }
+  .yan .calis-sw .sw-ik { display: block; width: 20px; height: 20px; }
+  .yan .calis-sw .sw-ad { flex: 1; text-align: left; }
+  .yan .calis-sw.acik { background: var(--yuzey); border-color: var(--cizgi2); }
+  .yan .calis-sw.acik .sw-ik { color: var(--yesil); }
+  .yan .calis-sw .sw { width: 34px; height: 20px; }
+  .yan .calis-sw .sw i { width: 14px; height: 14px; left: 17px; }
+  .yan .calis-sw.kapali .sw i { left: 3px; }
+  header.ust .calis-yer { display: none; }
+}
+
+/* ---------- Kurgu galerisi (2026-12-05): tarz + referans kartları, çekmecede özellikler, referans linkleri, revize hazırları ---------- */
+.ref-durum { display: inline-flex; align-items: center; gap: 4px; }
+.ref-durum.mavi { color: var(--mavi); } .ref-durum.gri { color: var(--soluk); } .ref-durum.yesil { color: var(--yesil); }
+dl.kurgu-oz { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 10px 0 2px; font-size: 13.5px; }
+dl.kurgu-oz dt { color: var(--soluk); font-weight: 600; }
+dl.kurgu-oz dd { margin: 0; color: var(--yazi2); }
+.ref-liste .satir { text-decoration: none; }
+.ref-liste .gov small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik.sag-dis { width: 16px; height: 16px; color: var(--soluk); }
+.hazirlar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.hazir { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--cizgi2); font-size: 12.5px; font-weight: 600; color: var(--yazi2); text-align: left; }
+@media (hover: hover) { .hazir:hover { border-color: var(--yazi2); color: var(--yazi); } }
+.tost.geri-al { pointer-events: auto; padding-right: 6px; }
+.tost-btn { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 6px 12px; border-radius: 999px; background: var(--zemin); color: var(--yazi); font-size: 13px; font-weight: 700; }
+.tost-btn .ik { width: 15px; height: 15px; }
+/* telefonda "Çalış" anahtarı + rozet sığsın: başlık sayısı taşmaz, kırpılır */
+header.ust h1 { overflow: hidden; }
+@media (max-width: 759px) { .calis-sw { gap: 6px; padding: 0 7px 0 10px; } .calis-sw .sw { width: 28px; } .calis-sw .sw i { left: 13px; } .calis-sw.kapali .sw i { left: 3px; } }
