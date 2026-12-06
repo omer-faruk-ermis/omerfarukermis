@@ -127,7 +127,7 @@ function kopruDepo(url) {
     gorselUrl: (id) => medya.gorsel.replace("{id}", encodeURIComponent(id)),
     // Doğrudan akış (yerel <video> için): köprü verirse onu, yoksa Drive'ın indirme bağlantısı (dosyalar "bağlantıya sahip
     // olan herkes" paylaşımlı). Oynamazsa oynatıcı Drive önizlemesine (iframe) düşer.
-    akisUrl: (id) => (medya.akis || (/drive\.google\.com/.test(medya.video) ? "https://drive.google.com/uc?export=download&id={id}" : "")).replace("{id}", encodeURIComponent(id)),
+    akisUrl: (id) => (medya.akis || (/drive\.google\.com/.test(medya.video) ? "https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t" : "")).replace("{id}", encodeURIComponent(id)),
   };
 }
 let depo = null;
@@ -1294,7 +1294,7 @@ function oynaticiAc(v, baslik, oran = 9 / 16) {
   kok.innerHTML = `<div class="oyn-perde" data-e="oyn-kapat"></div>
     <div class="oyn-sayfa">
       <div class="oyn-bas"><b>${esc(baslik || "Video")}</b><button class="oyn-kapat" data-e="oyn-kapat" title="Kapat" aria-label="Kapat">${ik("kapat")}</button></div>
-      <div class="oyn-alan"><div class="oyn-kutu" style="--oran:${oran}">${akis ? `<video playsinline webkit-playsinline preload="metadata" src="${esc(akis)}"></video>` : ""}<span class="oyn-yuk"><span class="yukleniyor"></span></span></div></div>
+      <div class="oyn-alan"><div class="oyn-kutu" style="--oran:${oran}">${akis ? `<video playsinline webkit-playsinline preload="auto" poster="${esc(depo.gorselUrl(v))}" src="${esc(akis)}"></video>` : ""}<span class="oyn-yuk"><span class="yukleniyor"></span></span></div></div>
       <div class="oyn-cubuk" ${akis ? "" : "hidden"}>
         <input type="range" class="oyn-ilerleme" min="0" max="1000" value="0" step="1" aria-label="İlerleme">
         <div class="oyn-alt">
@@ -1341,7 +1341,7 @@ function oynaticiAc(v, baslik, oran = 9 / 16) {
     yuk.remove();
     oynOlc();
   };
-  const zaman = setTimeout(() => { if (video && !(video.readyState >= 1)) yedek(); }, 8000);
+  const zaman = 0; // Süreyle yedeğe düşme kaldırıldı (kullanıcı 2026-12-06 iPhone: yavaş yüklemede Drive oynatıcısı açılıyordu); yalnız 'error'
   if (!video) return yedek();
   const dugme = kok.querySelector(".oyn-oynat");
   const ilerleme = kok.querySelector(".oyn-ilerleme");
@@ -1402,7 +1402,7 @@ function oynaticiAc(v, baslik, oran = 9 / 16) {
   }
   simge();
   // Dokunuşla açıldı: sesli başlatma izinli (iOS dahil)
-  video.play().catch(() => {});
+  video.play().catch(() => { yuk.remove(); simge(); }); // otomatik başlatılamazsa kapak + oynat düğmesi görünür
 }
 function oynaticiKapat() {
   const kok = $("#oyn");
