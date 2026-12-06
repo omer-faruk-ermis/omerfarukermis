@@ -60,6 +60,8 @@ const P = {
   sohbet: '<path d="M4.5 5.5h15v10h-9l-4.5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
   atac: '<path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8.2-8.2a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3"/>',
   mikrofon: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  kamera: '<rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
+  senaryo: '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>',
   telefon: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
   daha: '<circle cx="5.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor"/>',
   sira: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 4.5h1.5V8M4 8h3"/><path d="M4 13.5c.3-.9 1-1.4 1.8-1.4.9 0 1.5.6 1.5 1.3 0 1.2-3.3 1.8-3.3 3.6h3.4"/>',
@@ -75,7 +77,7 @@ const ayniMetin = (a, b) => { const x = metinNorm(a), y = metinNorm(b); return !
 // İkinci satır yalnız birinciyi tekrar etmiyorsa
 const farkli = (ana, ikinci) => (ikinci && !ayniMetin(ana, ikinci) ? ikinci : "");
 const ik = (ad, cls = "") => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[ad] || ""}</svg>`;
-const TUR_IK = { shorts: "shorts", uzun: "uzun", video: "video", foto: "foto", metin: "metin", is: "is", karar: "soru" };
+const TUR_IK = { shorts: "shorts", uzun: "uzun", video: "video", foto: "foto", metin: "metin", senaryo: "senaryo", is: "is", karar: "soru" };
 
 // Platformlar: renk + kısa glif
 const PL = {
@@ -93,7 +95,7 @@ const PL = {
 const pik = (p) => `<svg class="ik pl" viewBox="0 0 24 24" aria-hidden="true">${(PL[p] || ["", P.kanal])[1]}</svg>`;
 const PL_AD = { youtube: "YouTube", youtube_shorts: "Shorts", youtube_gonderi: "YT gönderi", instagram: "Instagram", tiktok: "TikTok", x: "X", threads: "Threads", linkedin: "LinkedIn", facebook: "Facebook" };
 const plAd = (p) => PL_AD[p] || p;
-const TUR_AD = { shorts: "Shorts", uzun: "Uzun video", video: "Video", foto: "Foto", metin: "Metin", is: "İş", karar: "Karar" };
+const TUR_AD = { shorts: "Shorts", uzun: "Uzun video", video: "Video", foto: "Foto", metin: "Metin", senaryo: "Senaryo", is: "İş", karar: "Karar" };
 const KANAL_KISA = { omer: "Ömer", veda: "Veda", panora: "Panora", silah: "Silah", hayvan: "Hayvan" };
 
 // ---------- köprü bağdaştırıcısı ----------
@@ -210,8 +212,8 @@ function calisAl(j) {
 const calisD = () => (S.calis ? S.calis.d !== false : S.durum?.calis ? S.durum.calis.d !== false : true);
 const BEK_TUR = ["karar", "not", "metin", "calis", "plan", "platform-ekle"];
 // Kayıt alınmış ama anahtarı bekleyen iş: Merkez'in saydıkları + Merkez'e henüz ulaşmamış komutlar
-const bekleyenSay = () => (calisD() ? 0 : (S.durum?.calis?.bk || 0) + S.komutlar.filter((k) => !k.sonuc && BEK_TUR.includes(k.tur)).length);
-const bekliyorMu = (x) => !!x.bk || (!calisD() && (!!S.yerel[x.id] || S.komutlar.some((k) => k.ic === x.id && !k.sonuc)));
+const bekleyenSay = () => (calisD() ? 0 : (S.durum?.calis?.bk || 0) + S.komutlar.filter((k) => !k.sonuc && BEK_TUR.includes(k.tur)).length + (S.bek || []).filter((b) => BEK_TUR.includes(b.tur)).length);
+const bekliyorMu = (x) => !!x.bk || (!calisD() && (!!S.yerel[x.id] || S.komutlar.some((k) => k.ic === x.id && !k.sonuc) || (S.bek || []).some((b) => b.govde?.icerik === x.id)));
 function calisHtml() {
   const a = calisD();
   const n = bekleyenSay();
@@ -281,7 +283,126 @@ function kapaklariBagla(kok = document) {
 const kp = (m, tur = "video", ek = "") => `<div class="kp ${ek}" ${m ? `data-k="${esc(m)}"` : ""}><span class="kp-ik">${ik(TUR_IK[tur] || "video")}</span></div>`;
 
 // ---------- komutlar ----------
-async function komut(tur, govde, ozet) {
+// Tek dokunuş + Geri al (kullanıcı 2026-12-06: "emin misiniz sorusunu sistemde sürekli sorma, onun yerine her işlemde geri al /
+// geri çek seçeneği olsun; benim hızlı seçimimi engelleme"): işlem hemen (iyimser) görünür; komut GERI_MS panelde bekler — bu
+// sürede "Geri al" onu hiç göndermez. Sonra köprüye gider (geliş sırasıyla); gittikten sonra "Geri çek" Merkez'e
+// {tur: "geri", hedef: kid} yollar, Merkez komuttan önceki kaydı aynen geri yazar. İyimser izler işlem kaydında (iz) durur.
+const GERI_MS = 8000;
+const GERI_TUR = ["karar", "plan", "platform-ekle", "simdi", "sira-tasi", "sira-calistir", "sira-cikar", "sira-durdur", "durdur", "devam", "istemiyorum", "istemiyorum-geri", "kurgu-cikar", "kurgu-geri", "kurgu-revize", "not"];
+S.bek = LS.al("mz-bek", []); // gönderilmeyi bekleyen: {lid, tur, govde, ozet, gz}
+S.islem = LS.al("mz-islem", []); // son işlemler: {lid, kid?, tur, ad, ic, iz: {yerel[], cikan, kurguRv, sira}, z, geri?}
+const lidYeni = () => "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function islemYaz() {
+  S.islem = S.islem.slice(0, 60);
+  LS.yaz("mz-bek", S.bek);
+  LS.yaz("mz-islem", S.islem);
+}
+function komut(tur, govde, ozet, o = {}) {
+  if (o.hemen || !GERI_TUR.includes(tur)) return gonder(tur, govde, ozet);
+  const lid = lidYeni();
+  S.bek.push({ lid, tur, govde, ozet: String(ozet || "").slice(0, 140), gz: Date.now() + GERI_MS });
+  S.islem.unshift({ lid, tur, ad: String(o.ad || ozet || tur).slice(0, 140), ic: govde.icerik || undefined, iz: {}, z: Date.now() });
+  islemYaz();
+  bekZamanla();
+  komutCipCiz();
+  return lid;
+}
+let bekZ = null;
+let bekHata = 0;
+function bekZamanla(ms) {
+  clearTimeout(bekZ);
+  if (!S.bek.length) return;
+  const t = ms ?? Math.max(150, Math.min(...S.bek.map((b) => b.gz)) - Date.now());
+  bekZ = setTimeout(() => bekGonder(), t);
+}
+let bekSuruyor = false;
+async function bekGonder(hepsi = false) {
+  if (bekSuruyor || !depo) return;
+  bekSuruyor = true;
+  let hata = false;
+  try {
+    for (const b of [...S.bek].sort((x, y) => x.gz - y.gz)) {
+      if (!hepsi && b.gz > Date.now()) break;
+      b.ucusta = true;
+      try {
+        const kid = await gonder(b.tur, b.govde, b.ozet);
+        S.bek = S.bek.filter((x) => x.lid !== b.lid);
+        const i = S.islem.find((x) => x.lid === b.lid);
+        if (i) i.kid = kid;
+        for (const o of S.siraOps) if (o.lid === b.lid) o.kid = kid;
+        LS.yaz("mz-sira-ops", S.siraOps);
+        islemYaz();
+        // Gönderilirken geri alındıysa: hemen ters komut
+        if (b.iptal && i) await gonder("geri", { hedef: kid }, "↺ " + i.ad).catch(() => {});
+      } catch {
+        b.ucusta = false;
+        hata = true;
+        break; // bağlantı yok: sıra bozulmasın, sonra yeniden
+      }
+    }
+  } finally {
+    bekSuruyor = false;
+    bekHata = hata ? Math.min(bekHata + 1, 6) : 0;
+    bekZamanla(hata ? 5000 * bekHata : undefined);
+  }
+}
+// Sayfa gizlenince bekleyenler hemen gider (8 sn dolmadan kapatılırsa kaybolmasın; yine Geri çek ile geri alınır)
+document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && S.bek.length && bekGonder(true));
+addEventListener("pagehide", () => S.bek.length && bekGonder(true));
+const islemBul = (lid) => S.islem.find((x) => x.lid === lid);
+// Kartın / çekmecenin son geri alınabilir işlemi (24 saat)
+const sonIslem = (ic) => S.islem.find((x) => x.ic === ic && !x.geri && Date.now() - x.z < 864e5 && x.tur !== "not");
+function izGeri(i) {
+  const iz = i.iz || {};
+  for (const k of iz.yerel || []) delete S.yerel[k];
+  LS.yaz("mz-yerel", S.yerel);
+  if (iz.cikan) delete S.cikan[iz.cikan];
+  if (iz.kurguRv) delete S.kurguRv[iz.kurguRv];
+  S.siraOps = S.siraOps.filter((o) => o.lid !== i.lid);
+  LS.yaz("mz-sira-ops", S.siraOps);
+}
+// Geri al / Geri çek: gönderilmediyse kuyruktan düşer; gittiyse Merkez'e ters komut. Aynı anda verilen işlemler (grup) birlikte.
+async function geriAl(lid) {
+  const i = islemBul(lid);
+  if (!i || i.geri) return;
+  const grup = S.islem.filter((x) => x.lid === lid || (i.grup && x.grup === i.grup));
+  try {
+    for (const g of grup.reverse()) {
+      if (g.geri) continue;
+      const b = S.bek.find((x) => x.lid === g.lid);
+      if (b && !b.ucusta) S.bek = S.bek.filter((x) => x !== b);
+      else if (b) b.iptal = true;
+      else if (g.kid) await gonder("geri", { hedef: g.kid }, "↺ " + g.ad);
+      g.geri = Date.now();
+      izGeri(g);
+    }
+  } catch (e) {
+    return tost(ik("hayir") + "Geri alınamadı", true, e.message);
+  } finally {
+    islemYaz();
+  }
+  for (const t of $$(`.tost[data-lid="${lid}"]`)) t.remove();
+  tost(ik("revize") + "Geri alındı", false, i.ad);
+  ciz();
+  if (S.acik && !String(S.acik).startsWith("sira:") && kart(S.acik)) icerikAc(S.acik);
+}
+// İşlem bildirimi: kısa ad + Geri al (GERI_MS + 1 sn). Art arda işlemlerde her biri kendi Geri al'ını tutar (en çok 3 görünür; öncekiler Geçmiş › Geri çek).
+function geriTost(lid, html, iz = {}) {
+  const i = islemBul(lid);
+  if (i) (i.iz = { ...i.iz, ...iz }), islemYaz();
+  const kap = $("#tostlar");
+  if (!kap) return;
+  const eski = $$(".tost.geri-al", kap);
+  if (eski.length >= 3) eski[0].remove();
+  const t = document.createElement("div");
+  t.className = "tost geri-al";
+  t.dataset.lid = lid;
+  t.innerHTML = `${html}<button class="tost-btn" data-e="geri" data-lid="${esc(lid)}">${ik("revize")}Geri al</button>`;
+  kap.append(t);
+  setTimeout(() => t.remove(), GERI_MS + 1000);
+}
+const geriCekBtn = (i, mini = false) => (i ? `<button class="${mini ? "geri-mini" : "geri-cek"}" data-e="geri" data-lid="${esc(i.lid)}" title="Geri çek: ${esc(i.ad)}" aria-label="Geri çek">${ik("revize")}${mini ? "" : "<span>Geri çek</span>"}</button>` : "");
+async function gonder(tur, govde, ozet) {
   const id = await depo.komut({ tur, ...govde, zaman: new Date().toISOString() });
   S.komutlar.unshift({ id, tur, ic: govde.icerik || undefined, ozet: String(ozet || "").slice(0, 140), zaman: new Date().toISOString() });
   S.komutlar = S.komutlar.slice(0, 60);
@@ -456,7 +577,7 @@ function kanalCiz() {
 }
 function komutCipCiz() {
   calisCiz();
-  const b = S.komutlar.filter((k) => !k.sonuc).length;
+  const b = S.komutlar.filter((k) => !k.sonuc).length + (S.bek || []).length;
   for (const el of $$(".komut-say")) { el.textContent = b || ""; el.classList.toggle("var", !!b); el.title = b ? `${b} komut bekliyor` : ""; }
 }
 
@@ -527,11 +648,14 @@ const plSatir = (x, tarihli = false) => plKeys(x).length ? `<span class="pler">$
   return `<span class="plc ${g.c}" title="${esc(plAd(p))}: ${esc(g.ad)}${v.t ? " " + esc(gunAy(v.t)) : ""}">${pik(p)}${drz(v.d, [g.i, g.c])}${tarihli ? plTarih(v, true) : ""}</span>`;
 }).join("")}</span>` : "";
 // Platform ekle (kullanıcı 2026-12-06): türe uygun platformlar ∩ kanalın aktif hesapları (Merkez gönderir)
-const TUR_PL = { video: ["youtube_shorts", "instagram", "tiktok", "facebook", "x"], uzun: ["youtube", "facebook", "x"], metin: ["x", "threads", "linkedin", "facebook", "youtube_gonderi"], foto: ["instagram", "facebook", "x", "threads", "youtube_gonderi"] };
+// Senaryo bir videonun aşamasıdır: hiçbir platform eklenmez (kullanıcı 2026-12-06). Uzun video yalnız YouTube; "YT gönderi"
+// seçeneği uzun videoda DUYURU gönderisini (ayrı metin içeriği) açar. Kısa gönderi = YT gönderi, X, Threads, LinkedIn.
+const TUR_PL = { video: ["youtube_shorts", "instagram", "tiktok", "facebook", "x"], uzun: ["youtube", "youtube_gonderi"], metin: ["youtube_gonderi", "x", "threads", "linkedin"], foto: ["instagram", "facebook", "x", "threads", "youtube_gonderi"], senaryo: [] };
 const KARAKTER = { x: 280, threads: 500, instagram: 2200, tiktok: 2200, linkedin: 3000, youtube_gonderi: 5000 };
+const ekleAd = (x, p) => (x.t === "uzun" && p === "youtube_gonderi" ? "Duyuru gönderisi" : plAd(p));
 const eklenebilir = (x) => {
   const hs = S.durum?.kanallar?.[x.k]?.pl;
-  if (!hs || x.bl === "yap" || x.d === "karar") return [];
+  if (!hs || x.bl === "yap" || x.d === "karar" || x.t === "senaryo") return [];
   const var_ = new Set(plKeys(x).filter((p) => plDurum(x, p).d !== "asla"));
   return (TUR_PL[x.t === "shorts" ? "video" : x.t] || TUR_PL.video).filter((p) => hs.includes(p) && !var_.has(p));
 };
@@ -543,8 +667,23 @@ const VARS_SAAT = { x: "19:52", youtube_shorts: "19:00", youtube: "19:00", insta
 const plSaat = (k, p) => S.durum?.kanallar?.[k]?.sa?.[p] || VARS_SAAT[p] || "19:00";
 // Parçalar: video · kapak · senaryo · başlık · açıklama (var / aday var / yok)
 const PARCA_AD = { video: "Video", kapak: "Kapak", metin: "Senaryo", baslik: "Başlık", aciklama: "Açıklama" };
+// Aşama şeridi (kullanıcı 2026-12-06: "senaryo ise bu bir uzun video için senaryo olur, videonun adımları vardır"):
+// Senaryo → Çekim/Ses → Kurgu → Kapak → Başlık → Yayın. x.as: aşama başına b (bitti) | a (şimdiki) | - ; x.sa: cekim | ses;
+// x.hp: hedef platform(lar) (uzun = YouTube tek). Biten ✓, şimdiki vurgulu.
+function asamaSerit(x) {
+  if (!x.as) return "";
+  const hp = x.hp || [];
+  const A = [["senaryo", "senaryo", "Senaryo"], x.sa === "cekim" ? ["ses", "kamera", "Çekim"] : ["ses", "mikrofon", "Ses"], ["kurgu", "kurgu", "Kurgu"], ["kapak", "kapak", "Kapak"], ["baslik", "baslik", "Başlık"], ["yayin", "yayin", hp.length === 1 ? plAd(hp[0]) : "Yayın"]];
+  return `<ol class="asama" aria-label="Aşamalar">${A.map(([k, ikon, ad], i) => {
+    const d = x.as[i];
+    const ipucu = `${k === "baslik" ? "Başlık + açıklama" : k === "yayin" && hp.length ? "Yayın: " + hp.map(plAd).join(", ") : ad}: ${d === "b" ? "bitti" : d === "a" ? "şimdiki aşama" : "sırada"}`;
+    const sim = k === "yayin" && hp.length === 1 ? pik(hp[0]) : ik(ikon);
+    return `<li class="${d === "b" ? "bitti" : d === "a" ? "simdi" : ""}" title="${esc(ipucu)}" ${d === "a" ? 'aria-current="step"' : ""}><i>${d === "b" ? ik("evet") : sim}</i><span>${esc(ad)}</span></li>`;
+  }).join("")}</ol>`;
+}
 function parcalar(x) {
   const p = [];
+  if (x.t === "senaryo") return p; // senaryonun parçaları aşama şeridinde + metinlerde
   if (["shorts", "uzun", "video"].includes(x.t) || x.vk || x.va) p.push(["video", x.vk || x.v ? (x.va?.length ? "aday" : "var") : x.va?.length ? "aday" : "yok", x.va?.length]);
   if (x.t !== "metin" || x.kp || x.ka) p.push(["kapak", x.ka?.length ? "aday" : x.kp || x.m ? "var" : "yok", x.ka?.length]);
   if (x.mt?.length) p.push(["metin", x.mt.some((t) => t.on) ? "aday" : "var", x.mt.length]);
@@ -559,10 +698,10 @@ function kartHtml(x, tarihli = false) {
   const metinKart = !x.m && (x.x || x.t === "metin");
   const y = S.yerel[x.id];
   const ust = [];
-  if (y && KARAR_ET[y]) { const [c, i, a] = KARAR_ET[y]; ust.push(`<span class="${c}">${ik(i)}${a}</span>`); }
+  if (y && KARAR_ET[y]) { const [c, i, a] = KARAR_ET[y]; ust.push(`<span class="${c}">${ik(i)}${a}${geriCekBtn(sonIslem(x.id), true)}</span>`); }
   else if (x.r) ust.push(`<span class="e-revize">${ik("revize")}Revize</span>`);
   if (bekliyorMu(x)) ust.push(`<span class="e-bek" title="Kaydedildi; Çalış açılınca işlenecek">${ik("kumsaat")}Bekliyor</span>`);
-  if (!metinKart && x.t && x.t !== "shorts") ust.push(`<span>${ik(TUR_IK[x.t] || "video")}${TUR_AD[x.t] || x.t}</span>`);
+  if (!metinKart && x.t && x.t !== "shorts") ust.push(`<span>${ik(TUR_IK[x.t] || "video")}${TUR_AD[x.t] || x.t}${x.t === "senaryo" && x.h ? ` · ${TUR_AD[x.h] || x.h}` : ""}</span>`);
   const alt = metinKart ? "" : parcaIstisna(x);
   return `<div class="kart ${metinKart ? "metinli" : ""} ${y ? "y-" + y : ""} ${bekliyorMu(x) ? "bek" : ""}" data-e="ic-ac" data-id="${esc(x.id)}" role="button" tabindex="0" aria-label="${esc(x.b)}">
     <div class="kart-yuz">
@@ -581,8 +720,9 @@ function izgara(l, tarihli = false) {
 }
 
 // ---------- bölümler ----------
-const DURUM_IK = { yapilacak: ["saat", "sari"], yarim: ["yarim", "turuncu"], uretimde: ["calis", "mavi doner"], calisiyor: ["calis", "mavi doner"], basliyor: ["calis", "mavi doner"], bekliyor: ["soru", "sari"], tamamlandi: ["evet", "yesil"], iptal: ["hayir", "gri"] };
-const DURUM_AD = { yapilacak: "Sırada", yarim: "Yarım", uretimde: "Üretimde", calisiyor: "Çalışıyor", basliyor: "Başlıyor", bekliyor: "Bekliyor", tamamlandi: "Bitti", iptal: "İptal" };
+// Onaylı senaryonun sıradaki aşaması (Yapılacak): Çekim bekliyor (Ömer uzun) / Seslendirme / Kurgu …
+const DURUM_IK = { cekim: ["kamera", "sari"], ses: ["mikrofon", "sari"], kurgu: ["kurgu", "sari"], kapak: ["kapak", "sari"], baslik: ["baslik", "sari"], yayin: ["yayin", "sari"], yapilacak: ["saat", "sari"], yarim: ["yarim", "turuncu"], uretimde: ["calis", "mavi doner"], calisiyor: ["calis", "mavi doner"], basliyor: ["calis", "mavi doner"], bekliyor: ["soru", "sari"], tamamlandi: ["evet", "yesil"], iptal: ["hayir", "gri"] };
+const DURUM_AD = { cekim: "Çekim bekliyor", ses: "Seslendirme", kurgu: "Kurgu", kapak: "Kapak", baslik: "Başlık", yayin: "Yayın", yapilacak: "Sırada", yarim: "Yarım", uretimde: "Üretimde", calisiyor: "Çalışıyor", basliyor: "Başlıyor", bekliyor: "Bekliyor", tamamlandi: "Bitti", iptal: "İptal" };
 const dik = (d) => { const [a, c] = DURUM_IK[d] || ["saat", "gri"]; return `<span class="dik ${c}" title="${esc(DURUM_AD[d] || d)}">${ik(a)}</span>`; };
 // Durum = ikon + kelime (renk tek başına anlam taşımaz)
 const durumEt = (d) => { const [a, c] = DURUM_IK[d] || ["saat", "gri"]; return `<span class="durum ${c.replace(" doner", "")}">${ik(a, c.includes("doner") ? "doner" : "")}${esc(DURUM_AD[d] || d || "")}</span>`; };
@@ -610,8 +750,8 @@ function yapCiz() {
   return `${n1 ? `<h2 class="grup-bas">Çalışıyor<span>${n1}</span></h2><div class="liste">${uretim.map(gorev).join("")}${calisan.map(satir).join("")}</div>` : ""}
     ${sirada.length ? `<h2 class="grup-bas">Sırada<span>${sirada.length}</span></h2><div class="liste">${sirada.map(satir).join("")}</div>` : ""}`;
 }
-const ONAY_F = [["", "Tümü"], ["video", "Video"], ["kapak", "Kapak"], ["metin", "Metin"], ["karar", "Karar"]];
-const onayTur = (x) => (x.d === "karar" ? "karar" : x.t === "metin" || x.t === "foto" ? (x.mt?.length && !x.x ? "metin" : "metin") : x.ka?.length && !x.vk && !x.va ? "kapak" : "video");
+const ONAY_F = [["", "Tümü"], ["video", "Video"], ["kapak", "Kapak"], ["senaryo", "Senaryo"], ["metin", "Metin"], ["karar", "Karar"]];
+const onayTur = (x) => (x.d === "karar" ? "karar" : x.t === "senaryo" ? "senaryo" : x.t === "metin" || x.t === "foto" ? (x.mt?.length && !x.x ? "metin" : "metin") : x.ka?.length && !x.vk && !x.va ? "kapak" : "video");
 function onayCiz() {
   const hepsi = kanaldan(bolumdekiler("onay"));
   const f = S.filtre.onay || "";
@@ -1030,6 +1170,7 @@ function siraOpsTemizle() {
   const z = new Date(S.durum?.zaman || 0).getTime();
   const once = S.siraOps.length;
   S.siraOps = S.siraOps.filter((o) => {
+    if (!o.kid && S.bek.some((b) => b.lid === o.lid)) return true; // henüz gönderilmedi
     const k = S.komutlar.find((x) => x.id === o.kid);
     if (!k) return Date.now() - o.z < 864e5;
     if (!k.sonuc) return true;
@@ -1064,13 +1205,15 @@ function siraIsler() {
   return l;
 }
 const siraBul = (id) => siraIsler().find((x) => x.id === String(id));
-async function siraKomut(op, govde, ozet) {
+// Sıra işlemi: tek dokunuş, iyimser görüntü + Geri al (lid = panel işlem kimliği; köprüye gidince kid eklenir)
+async function siraKomut(op, govde, ozet, html = "") {
   const tur = ["durdur", "devam", "istemiyorum", "istemiyorum-geri"].includes(op) ? op : "sira-" + op;
-  const kid = await komut(tur, govde, ozet);
-  S.siraOps.push({ kid, op, is: govde.is, c: govde.calisma, g: govde.gorev, ic: govde.icerik, konum: govde.konum, ids: govde.ids, z: Date.now() });
+  const lid = await komut(tur, govde, ozet);
+  S.siraOps.push({ lid, op, is: govde.is, c: govde.calisma, g: govde.gorev, ic: govde.icerik, konum: govde.konum, ids: govde.ids, z: Date.now() });
   LS.yaz("mz-sira-ops", S.siraOps);
   ciz();
-  return kid;
+  if (html && islemBul(lid)) geriTost(lid, html, { sira: 1 });
+  return lid;
 }
 // Sıra dışı çalışan görevler (Merkez yöneticisinin açtıkları) + iyimser durdur / devam / istemiyorum
 function digerler() {
@@ -1085,17 +1228,6 @@ function digerler() {
     else if (o.op === "istemiyorum-geri" && r.d === "iptal") r.d = "durduruldu";
   }
   return l.filter((r) => r.d !== "iptal");
-}
-// İki dokunuşla onay (yanlışlıkla basılmasın): ilk dokunuş "Emin misin?" der, 4 sn içinde ikincisi uygular
-function emin(el) {
-  if (el.classList.contains("emin")) return true;
-  const sp = el.querySelector("span");
-  const eski = sp?.textContent || "";
-  el.classList.add("emin");
-  if (sp) sp.textContent = "Emin misin?";
-  el.setAttribute("aria-label", "Emin misin? " + eski);
-  setTimeout(() => { if (el.isConnected) { el.classList.remove("emin"); if (sp) sp.textContent = eski; el.removeAttribute("aria-label"); } }, 4000);
-  return false;
 }
 // Durdur / Devam ettir / İstemiyorum düğmeleri — her yerde aynı ad ve ikon. h: { is } | { calisma } | { gorev } | { icerik }
 const hAttr = (h) => Object.entries(h).filter(([, v]) => v).map(([k, v]) => `data-h-${k}="${esc(v)}"`).join(" ");
@@ -1241,8 +1373,7 @@ function siraAc(id, dgId) {
 }
 async function siraTasi(id, konum) {
   const x = siraBul(id);
-  await siraKomut("tasi", { is: String(id), konum: Number(konum) }, `Sıra ${konum} · ${x?.b || "#" + id}`);
-  tost(ik("sira") + `Sıra ${konum}`);
+  await siraKomut("tasi", { is: String(id), konum: Number(konum) }, `Sıra ${konum} · ${x?.b || "#" + id}`, ik("sira") + `Sıra ${konum}`);
   if (S.acik === "sira:" + id) siraAc(id);
 }
 // Sürükle-bırak (fare): bırakılan satırın yerine geçer
@@ -1469,7 +1600,8 @@ function gorselleriYukle(kok) {
 
 // İçerik kartı: medya, adaylar (✓/✕/not), parçalar, platform tarihleri, ✓ onay · ✕ paylaşılmayacak · ↻ revize
 const adayAnah = (x, a) => `mz-aday:${x.id}:${a}`;
-const icMeta = (x) => `<div class="ic-meta">${rozet(x.k)}<span class="tur-et">${ik(TUR_IK[x.t] || "video")}${esc(TUR_AD[x.t] || x.t || "")}</span>${bekliyorMu(x) ? `<span class="tur-et bek" title="Kaydedildi; Çalış açılınca işlenecek">${ik("kumsaat")}Bekliyor</span>` : ""}</div>`;
+// Senaryo: tür + hedef video türü (Uzun video / Shorts). Son işlem 24 saat içinde "Geri çek" ile geri alınır.
+const icMeta = (x) => `<div class="ic-meta">${rozet(x.k)}<span class="tur-et">${ik(TUR_IK[x.t] || "video")}${esc(TUR_AD[x.t] || x.t || "")}</span>${x.t === "senaryo" && x.h ? `<span class="tur-et" title="Hedef video türü">${ik(TUR_IK[x.h] || "uzun")}${esc(TUR_AD[x.h] || x.h)}</span>` : ""}${bekliyorMu(x) ? `<span class="tur-et bek" title="Kaydedildi; Çalış açılınca işlenecek">${ik("kumsaat")}Bekliyor</span>` : ""}${geriCekBtn(sonIslem(x.id))}</div>`;
 function parcaOzet(x) {
   const p = parcalar(x);
   return p.length ? `<div class="parca-ozet">${p.map(([a, d, n]) => `<span class="p-${d}" title="${PARCA_AD[a]}: ${d === "aday" ? "seçim bekliyor" : d === "yok" ? "yok" : "hazır"}">${ik(a)}${PARCA_AD[a]}${d === "aday" && n > 1 ? ` ${n}` : ""}${d === "var" ? ik("evet", "mini") : ""}</span>`).join("")}</div>` : "";
@@ -1487,8 +1619,10 @@ function icerikAc(id) {
   const calisiyor = siraIsler().some((y) => y.ic === x.id && CALISAN_D.includes(y.d) && !y.il) || (x.d === "uretimde" && !!x.g);
   const hIc = { icerik: x.id };
   const ikincil = x.bl === "onay" || x.d === "karar" ? `<div class="ikincil-eylem">${calisiyor ? durdurBtn(hIc) : ""}${istBtn(hIc)}</div>` : "";
+  // Onaylı senaryo Yapılacak'ta: Çekim (Ömer kendisi çeker) için "Çalış" yok; diğer aşamalar ajana gidebilir
+  const calisBtn = x.t === "senaryo" && x.d === "cekim" ? "" : `<button class="btn ana" data-e="yap-basla">${ik("basla")}<span>Çalış</span></button>`;
   const dugmeler = x.bl === "yap"
-    ? [calisiyor ? durdurBtn(hIc) : `<button class="btn ana" data-e="yap-basla">${ik("basla")}<span>Çalış</span></button>`, `<button class="btn" data-e="notlar">${ik("gonder")}<span>Notu gönder</span></button>`, istBtn(hIc)]
+    ? [calisiyor ? durdurBtn(hIc) : calisBtn, `<button class="btn" data-e="notlar">${ik("gonder")}<span>Notu gönder</span></button>`, istBtn(hIc)].filter(Boolean)
     : [
       onayda || x.d === "karar" ? `<button class="btn ana" data-e="karar" data-k="onay">${ik("evet")}<span>Onayla</span></button>` : "",
       // Şimdi paylaş (kullanıcı 2026-12-06): seçili platformlar sıranın en önüne; iki dokunuşla
@@ -1501,6 +1635,7 @@ function icerikAc(id) {
     <div class="baslik-satir">${x.x && !x.m && ayniMetin(x.b, x.x) ? "" : `<b>${esc(x.b)}</b>`}${icMeta(x)}</div>
     ${x.s?.length ? `<div class="sorunlar">${x.s.map((s) => `<p>${esc(s)}</p>`).join("")}</div>` : ""}
     ${farkli(x.b, x.n) ? `<p class="ikincil">${esc(x.n)}</p>` : ""}
+    ${asamaSerit(x)}
     ${parcaOzet(x)}
     ${adaylar.length ? `<div class="adaylar">${adaylar.map((a) => {
       const d = LS.al(adayAnah(x, a.k), {});
@@ -1545,7 +1680,7 @@ function plBlok(x) {
   });
   const ekleHtml = ekle.length ? `<div class="pl-ekle-kutu">
       <button class="pl-ekle-ac" data-e="pl-ekle-ac" aria-expanded="false">${ik("ekle")}<span>Platform ekle</span></button>
-      <div class="pl-ekle-liste" hidden>${ekle.map((p) => { const uy = karakterUyari(x, p); return `<button class="pl-ekle-sec" data-e="pl-ekle" data-p="${p}" title="${esc(plAd(p))}${uy ? " · karakter " + uy : ""}">${pik(p)}<span>${esc(plAd(p))}</span>${uy ? `<em class="uyari-k">${uy}</em>` : ""}</button>`; }).join("")}</div>
+      <div class="pl-ekle-liste" hidden>${ekle.map((p) => { const uy = karakterUyari(x, p); return `<button class="pl-ekle-sec" data-e="pl-ekle" data-p="${p}" title="${esc(ekleAd(x, p))}${uy ? " · karakter " + uy : ""}">${pik(p)}<span>${esc(ekleAd(x, p))}</span>${uy ? `<em class="uyari-k">${uy}</em>` : ""}</button>`; }).join("")}</div>
     </div>` : "";
   return `<div class="pl-kararlar">${satirlar.join("")}${ekleHtml}</div>`;
 }
@@ -1606,10 +1741,10 @@ function kurguSecici(o) {
 }
 async function tarihSec(x, p, t) {
   try {
-    await komut("plan", { icerik: x.id, platform: p, tarih: t }, `${plAd(p)} → ${t ? gunAy(t) : "plan"} · ${x.b}`);
+    const lid = await komut("plan", { icerik: x.id, platform: p, tarih: t }, `${plAd(p)} → ${t ? gunAy(t) : "plan"} · ${x.b}`);
     S.yerel[`${x.id}|${p}`] = t;
     LS.yaz("mz-yerel", S.yerel);
-    tost(ik("takvim") + esc(plAd(p) + " · " + gunAy(t)));
+    geriTost(lid, ik("takvim") + esc(plAd(p) + " · " + gunAy(t)), { yerel: [`${x.id}|${p}`] });
     ciz();
     if (S.acik === x.id) plYenile(x);
   } catch (e) { tost(ik("hayir") + "Gönderilemedi", true, e.message); }
@@ -1793,27 +1928,23 @@ document.addEventListener("click", async (e) => {
       const not = ($("#kr-not")?.value || "").trim();
       if (!not) { $("#kr-not")?.focus(); return tost(ik("kalem") + "Revize notunu yaz", true); }
       const s = kurguBul(ds.id);
-      await komut("kurgu-revize", { kurgu_id: ds.id, not }, `↻ ${s?.ad || ds.id}`);
+      const lid = await komut("kurgu-revize", { kurgu_id: ds.id, not }, `↻ ${s?.ad || ds.id}`);
       S.kurguRv[ds.id] = not;
       LS.sil(`mz-kurgu-not:${ds.id}`);
-      tost(ik("revize") + "Revize gönderildi");
+      geriTost(lid, ik("revize") + "Revize gönderildi", { kurguRv: ds.id });
       cekmeceKapat();
       return ciz();
     }
     if (a === "kurgu-cikar") {
       const s = kurguBul(ds.id);
-      await komut("kurgu-cikar", { kurgu_id: ds.id }, `Çıkar · ${s?.ad || ds.id}`);
+      const lid = await komut("kurgu-cikar", { kurgu_id: ds.id }, `Çıkar · ${s?.ad || ds.id}`);
       S.cikan[ds.id] = Date.now();
       cekmeceKapat();
       ciz();
-      // 10 sn geri al
-      const t = document.createElement("div");
-      t.className = "tost geri-al";
-      t.innerHTML = `${ik("arsiv")}Çıkarıldı<button class="tost-btn" data-e="kurgu-geri" data-id="${esc(ds.id)}">${ik("revize")}Geri al</button>`;
-      $("#tostlar")?.append(t);
-      setTimeout(() => t.remove(), 10000);
+      geriTost(lid, ik("arsiv") + "Çıkarıldı", { cikan: ds.id });
       return;
     }
+    if (a === "geri") return geriAl(ds.lid);
     if (a === "kurgu-geri") {
       el.closest(".tost")?.remove();
       await komut("kurgu-geri", { kurgu_id: ds.id }, "↺ Geri al");
@@ -1832,64 +1963,46 @@ document.addEventListener("click", async (e) => {
     if (a === "sira-sec-calistir" || a === "sira-calistir") {
       const ids = a === "sira-calistir" ? [ds.id] : siraIsler().filter((x) => x.d === "sirada" && S.siraSec.has(x.id)).map((x) => x.id);
       if (!ids.length) return;
-      await siraKomut("calistir", { ids }, ids.length > 1 ? `▶ ${ids.length} iş` : `▶ ${siraBul(ids[0])?.b || "#" + ids[0]}`);
+      await siraKomut("calistir", { ids }, ids.length > 1 ? `▶ ${ids.length} iş` : `▶ ${siraBul(ids[0])?.b || "#" + ids[0]}`, ik("basla") + (ids.length > 1 ? `${ids.length} iş başlıyor` : "Başlıyor"));
       for (const id of ids) S.siraSec.delete(id);
       siraSecYaz();
-      tost(ik("basla") + (ids.length > 1 ? `${ids.length} iş başlıyor` : "Başlıyor"), false, calisD() ? "" : "Yalnız seçilenler");
       if (a === "sira-calistir") cekmeceKapat();
       return ciz();
     }
     if (a === "sira-sec-one") {
       const ids = siraIsler().filter((x) => x.d === "sirada" && S.siraSec.has(x.id)).map((x) => x.id);
-      for (let i = ids.length - 1; i >= 0; i--) await siraKomut("tasi", { is: ids[i], konum: 1 }, `Sıra 1 · ${siraBul(ids[i])?.b || "#" + ids[i]}`);
-      tost(ik("yukari") + "En öne alındı");
+      // Birlikte verilen taşımalar tek "Geri al" ile geri alınır (grup)
+      const grup = lidYeni();
+      let son = "";
+      for (let i = ids.length - 1; i >= 0; i--) {
+        son = await siraKomut("tasi", { is: ids[i], konum: 1 }, `Sıra 1 · ${siraBul(ids[i])?.b || "#" + ids[i]}`);
+        const k = islemBul(son);
+        if (k) k.grup = grup;
+      }
+      islemYaz();
+      if (son) geriTost(son, ik("yukari") + "En öne alındı", { sira: 1 });
       return;
     }
     if (a === "sira-tasi") return siraTasi(ds.id, Number(ds.k));
     if (a === "sira-cikar" || a === "sira-geri") {
       const x = siraBul(ds.id);
-      await siraKomut(a.slice(5), { is: ds.id }, `${a === "sira-cikar" ? "Çıkar" : "↺ Sıraya"} · ${x?.b || "#" + ds.id}`);
+      el.closest(".tost")?.remove();
+      await siraKomut(a.slice(5), { is: ds.id }, `${a === "sira-cikar" ? "Çıkar" : "↺ Sıraya"} · ${x?.b || "#" + ds.id}`, a === "sira-cikar" ? ik("arsiv") + "Sıradan çıkarıldı" : ik("revize") + "Sıraya alındı");
       cekmeceKapat();
-      if (a === "sira-cikar") {
-        const t = document.createElement("div");
-        t.className = "tost geri-al";
-        t.innerHTML = `${ik("arsiv")}Sıradan çıkarıldı<button class="tost-btn" data-e="sira-geri" data-id="${esc(ds.id)}">${ik("revize")}Geri al</button>`;
-        $("#tostlar")?.append(t);
-        setTimeout(() => t.remove(), 10000);
-      } else { el.closest(".tost")?.remove(); tost(ik("revize") + "Sıraya alındı"); }
       return;
     }
-    if (a === "sira-durdur") {
-      // Onaylı: ilk dokunuş sorar, 4 sn içinde ikinci dokunuş durdurur (ajan kapanır)
-      if (!el.classList.contains("emin")) {
-        el.classList.add("emin");
-        el.querySelector("span").textContent = "Emin misin? Durdur";
-        setTimeout(() => { if (el.isConnected) { el.classList.remove("emin"); el.querySelector("span").textContent = "Durdur"; } }, 4000);
-        return;
-      }
-      const x = siraBul(ds.id);
-      await siraKomut("durdur", { is: ds.id }, `■ ${x?.b || "#" + ds.id}`);
-      tost(ik("dur") + "Durduruluyor");
-      return cekmeceKapat();
-    }
-    // Durdur (geçici) · Devam ettir · İstemiyorum (kalıcı) — kullanıcı 2026-12-06. İkisi de iki dokunuşla; "Çalış"tan bağımsız.
-    if (a === "is-durdur" || a === "is-devam" || a === "is-istemiyorum") {
-      const h = hOku(ds);
-      if (a !== "is-devam" && !emin(el)) return;
-      const op = { "is-durdur": "durdur", "is-devam": "devam", "is-istemiyorum": "istemiyorum" }[a];
+    // Durdur · Devam ettir · İstemiyorum (kullanıcı 2026-12-06): tek dokunuş + Geri al ("Çalış"tan bağımsız)
+    if (a === "sira-durdur" || a === "is-durdur" || a === "is-devam" || a === "is-istemiyorum") {
+      const h = a === "sira-durdur" ? { is: ds.id } : hOku(ds);
+      const op = { "sira-durdur": "durdur", "is-durdur": "durdur", "is-devam": "devam", "is-istemiyorum": "istemiyorum" }[a];
       const ad = hAd(h);
-      await siraKomut(op, h, `${{ durdur: "■", devam: "▶", istemiyorum: "⊘" }[op]} ${ad}`);
+      const html = { durdur: ik("dur") + "Durduruluyor", devam: ik("basla") + "Devam ediyor", istemiyorum: ik("yasak") + "İstenmiyor" }[op];
       if (h.icerik && op === "istemiyorum") { S.yerel[h.icerik] = "ist"; LS.yaz("mz-yerel", S.yerel); }
+      await siraKomut(op, h, `${{ durdur: "■", devam: "▶", istemiyorum: "⊘" }[op]} ${ad}`, html);
+      const i = S.islem[0];
+      if (h.icerik && op === "istemiyorum" && i) (i.iz = { ...i.iz, yerel: [h.icerik] }), islemYaz();
       cekmeceKapat();
-      ciz();
-      if (op !== "istemiyorum") return tost(ik(op === "durdur" ? "dur" : "basla") + (op === "durdur" ? "Durduruluyor" : "Devam ediyor"));
-      // 10 sn geri al
-      const t = document.createElement("div");
-      t.className = "tost geri-al";
-      t.innerHTML = `${ik("yasak")}İstenmiyor<button class="tost-btn" data-e="ist-geri" ${hAttr(h)}>${ik("revize")}Geri al</button>`;
-      $("#tostlar")?.append(t);
-      setTimeout(() => t.remove(), 10000);
-      return;
+      return ciz();
     }
     if (a === "ist-geri") {
       el.closest(".tost")?.remove();
@@ -1937,23 +2050,30 @@ document.addEventListener("click", async (e) => {
       const x = kart(S.acik);
       const notlar = notSatirlari(x);
       if (!notlar.length) return $("#ic-not")?.focus();
-      await komut("not", { icerik: x.id, b: x.b, notlar }, `${x.b} · ${notlar.length}`);
+      const lid = await komut("not", { icerik: x.id, b: x.b, notlar }, `${x.b} · ${notlar.length}`);
       notTemizle(x);
-      return cekmeceKapat();
+      cekmeceKapat();
+      return geriTost(lid, ik("gonder") + "Notlar gönderildi");
     }
     if (a === "karar") {
       const x = kart(S.acik);
       const not = ($("#ic-not")?.value || "").trim();
       if (ds.k === "revize" && !not) { $("#ic-not").focus(); return tost(ik("kalem") + "Revize notunu yaz", true); }
       // Aday seçimleri / notlar önce gider (aynı mesaja düşer)
+      // Tek dokunuş: karar hemen görünür, altta Geri al (aday notlarıyla birlikte geri alınır)
+      const grup = lidYeni();
       const notlar = notSatirlari(x).filter(([b]) => b !== x.b);
-      if (notlar.length) await komut("not", { icerik: x.id, b: x.b, notlar }, `${x.b} · ${notlar.length}`);
-      await komut("karar", { icerik: x.id, b: x.b, karar: ds.k, not }, `${{ onay: "✓", asla: "✕", revize: "↻" }[ds.k]} ${x.b}`);
+      if (notlar.length) { const nl = await komut("not", { icerik: x.id, b: x.b, notlar }, `${x.b} · ${notlar.length}`); const n = islemBul(nl); if (n) n.grup = grup; }
+      const lid = await komut("karar", { icerik: x.id, b: x.b, karar: ds.k, not }, `${{ onay: "✓", asla: "✕", revize: "↻" }[ds.k]} ${x.b}`);
+      const i = islemBul(lid);
+      if (i) i.grup = grup;
       notTemizle(x);
       S.yerel[x.id] = ds.k;
       LS.yaz("mz-yerel", S.yerel);
       cekmeceKapat();
-      return ciz();
+      ciz();
+      const [, ikon, ad] = KARAR_ET[ds.k] || ["", "evet", ds.k];
+      return geriTost(lid, ik(ikon) + (x.t === "senaryo" && ds.k === "onay" ? "Senaryo onaylandı" : ad), { yerel: [x.id] });
     }
     // Platform ekle (kullanıcı 2026-12-06): liste aç/kapa · platform seç (iki dokunuş: eklenen platform onaylı sayılır)
     if (a === "pl-ekle-ac") {
@@ -1964,13 +2084,15 @@ document.addEventListener("click", async (e) => {
     }
     if (a === "pl-ekle") {
       const x = kart(S.acik);
-      if (!x || !emin(el)) return;
+      if (!x || x.t === "senaryo") return;
       const p = ds.p;
-      await komut("platform-ekle", { icerik: x.id, platform: p, b: x.b }, `+ ${plAd(p)} · ${x.b}`);
-      S.yerel[`${x.id}|+${p}`] = 1;
+      const lid = await komut("platform-ekle", { icerik: x.id, platform: p, b: x.b }, `+ ${plAd(p)} · ${x.b}`);
+      const duyuru = x.t === "uzun" && p === "youtube_gonderi";
+      const anah = `${x.id}|+${p}`;
+      if (!duyuru) S.yerel[anah] = 1;
       LS.yaz("mz-yerel", S.yerel);
       const uy = karakterUyari(x, p);
-      tost(ik("ekle") + esc(plAd(p)) + " eklendi", !!uy, uy ? `Metin ${uy} karakter: kısaltılmalı` : "");
+      geriTost(lid, ik("ekle") + esc(duyuru ? "Duyuru gönderisi açılacak" : plAd(p) + " eklendi") + (uy ? `<span>${esc(uy)} karakter</span>` : ""), { yerel: duyuru ? [] : [anah] });
       plYenile(x);
       return ciz();
     }
@@ -1978,13 +2100,13 @@ document.addEventListener("click", async (e) => {
     if (a === "simdi") {
       const x = kart(S.acik);
       const pl = x ? simdiSecili(x) : [];
-      if (!pl.length || !emin(el)) return;
-      await komut("simdi", { icerik: x.id, platformlar: pl, b: x.b }, `Şimdi · ${pl.map(plAd).join(", ")} · ${x.b}`);
+      if (!pl.length) return;
+      const lid = await komut("simdi", { icerik: x.id, platformlar: pl, b: x.b }, `Şimdi · ${pl.map(plAd).join(", ")} · ${x.b}`);
       for (const p of pl) S.yerel[`${x.id}|${p}|h`] = 1;
       LS.yaz("mz-yerel", S.yerel);
-      tost(ik("yayin") + "Sıranın en önünde · " + esc(pl.map(plAd).join(", ")));
       cekmeceKapat();
-      return ciz();
+      ciz();
+      return geriTost(lid, ik("yayin") + "Şimdi · " + esc(pl.map(plAd).join(", ")), { yerel: pl.map((p) => `${x.id}|${p}|h`) });
     }
     if (a === "yap-basla") {
       const x = kart(S.acik);
@@ -2060,7 +2182,7 @@ function gecmisAc() {
   const konus = S.durum?.konusma || [];
   cekmeceAc(`${cekmeceBas("Geçmiş")}
     <div class="gecmis-ust">${baglantiHtml()}<button class="btn" data-e="cikis">${ik("cikis")}Çıkış</button></div>
-    <div class="liste">${S.komutlar.slice(0, 30).map((k) => `<div class="satir ince">${k.sonuc ? (k.sonuc.ok ? (k.sonuc.bekliyor ? `<span class="dik sari" title="Kaydedildi; Çalış açılınca işlenir">${ik("kumsaat")}</span>` : `<span class="dik yesil">${ik("evet")}</span>`) : `<span class="dik kirmizi" title="${esc(k.sonuc.hata || "")}">${ik("hayir")}</span>`) : `<span class="dik sari" title="${acik() ? "İşleniyor" : "Merkez açılınca işlenecek"}">${ik(acik() ? "calis" : "kumsaat", acik() ? "doner" : "")}</span>`}<span class="gov"><b>${esc(k.ozet || k.tur)}</b>${k.sonuc?.hata ? `<small class="kirmizi">${esc(k.sonuc.hata)}</small>` : ""}</span><small>${zaman(k.zaman)}</small></div>`).join("") || bos("gecmis", "Komut yok")}</div>
+    <div class="liste">${S.bek.map((b) => `<div class="satir ince"><span class="dik sari" title="Birazdan gönderilecek">${ik("saat")}</span><span class="gov"><b>${esc(b.ozet || b.tur)}</b></span>${geriCekBtn(islemBul(b.lid))}</div>`).join("")}${S.komutlar.slice(0, 30).map((k) => `<div class="satir ince">${k.sonuc ? (k.sonuc.ok ? (k.sonuc.bekliyor ? `<span class="dik sari" title="Kaydedildi; Çalış açılınca işlenir">${ik("kumsaat")}</span>` : `<span class="dik yesil">${ik("evet")}</span>`) : `<span class="dik kirmizi" title="${esc(k.sonuc.hata || "")}">${ik("hayir")}</span>`) : `<span class="dik sari" title="${acik() ? "İşleniyor" : "Merkez açılınca işlenecek"}">${ik(acik() ? "calis" : "kumsaat", acik() ? "doner" : "")}</span>`}<span class="gov"><b>${esc(k.ozet || k.tur)}</b>${k.sonuc?.hata ? `<small class="kirmizi">${esc(k.sonuc.hata)}</small>` : ""}</span><small>${zaman(k.zaman)}</small>${k.sonuc?.ok !== false ? geriCekBtn(S.islem.find((i) => i.kid === k.id && !i.geri && i.tur !== "not")) : ""}</div>`).join("") || (S.bek.length ? "" : bos("gecmis", "Komut yok"))}</div>
     ${konus.length ? `<div class="konusma">${konus.map((m) => `<div class="balon sen">${esc(m.metin.replace(/^\[uzak\]\s*/, ""))}<small>${zaman(m.z)}</small></div>${m.cevap || m.calisiyor ? `<div class="balon o">${m.cevap ? mdHtml(m.cevap) : ""}${m.calisiyor ? '<span class="yukleniyor"></span>' : ""}</div>` : ""}`).join("")}</div>` : ""}`, null, "genis");
 }
 
@@ -2109,6 +2231,7 @@ function baslat() {
   iskelet();
   ciz();
   yukle().then(sonucYokla);
+  bekZamanla(); // önceki oturumdan kalan (gönderilmemiş) işlemler
   clearInterval(dongu);
   dongu = setInterval(() => { if (!document.hidden) yukle(); }, 30e3);
 }

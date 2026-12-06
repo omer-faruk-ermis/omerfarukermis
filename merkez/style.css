@@ -738,3 +738,25 @@ html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) -
 @media (min-width: 760px) {
   .oyn-sayfa { left: 50%; right: auto; top: 50%; bottom: auto; width: min(1000px, 92vw); transform: translate(-50%, -50%); border-radius: 16px; padding: 12px 16px 16px; animation: none; }
 }
+
+/* Aşama şeridi (2026-12-06): Senaryo → Çekim/Ses → Kurgu → Kapak → Başlık → Yayın. Biten ✓ (yeşil), şimdiki dolu, sıradaki soluk. */
+.asama { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: a; }
+.asama li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 7px; border-radius: 10px; background: var(--yuzey); box-shadow: inset 0 0 0 1px var(--cizgi); color: var(--soluk); font-size: 11.5px; font-weight: 600; text-align: center; }
+.asama li i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-style: normal; }
+.asama li .ik { width: 16px; height: 16px; }
+.asama li span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asama li.bitti { color: var(--yazi2); }
+.asama li.bitti i { color: var(--yesil); background: color-mix(in srgb, var(--yesil) 16%, transparent); }
+.asama li.simdi { background: var(--yazi); color: var(--zemin); box-shadow: none; }
+.asama li.simdi i { background: var(--zemin); color: var(--yazi); }
+.asama li + li::before { content: ""; position: absolute; left: -4px; top: 21px; width: 4px; height: 2px; background: var(--cizgi2); }
+@media (max-width: 380px) { .asama li { font-size: 10.5px; } .asama li i { width: 22px; height: 22px; } }
+
+/* Geri çek: son işlemi geri alır (çekmece başlığında, kart etiketinde mini, Geçmiş satırında) */
+.geri-cek { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--yuzey2); color: var(--yazi); font-size: 12.5px; font-weight: 700; margin-left: auto; }
+.geri-cek .ik { width: 14px; height: 14px; }
+.satir .geri-cek { margin-left: 8px; flex: none; }
+.geri-mini { pointer-events: auto; display: inline-grid; place-items: center; width: 20px; height: 20px; margin: 0 -4px 0 2px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); color: #fff; }
+.geri-mini .ik { width: 12px; height: 12px; }
+.tost.geri-al { animation-duration: 0.12s; padding-top: 6px; padding-bottom: 6px; }
+#tostlar { gap: 4px; }
