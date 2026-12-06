@@ -133,7 +133,8 @@ function kopruDepo(url) {
     gorselUrl: (id) => medya.gorsel.replace("{id}", encodeURIComponent(id)),
     // Doğrudan akış (yerel <video> için): köprü verirse onu, yoksa Drive'ın indirme bağlantısı (dosyalar "bağlantıya sahip
     // olan herkes" paylaşımlı). Oynamazsa oynatıcı Drive önizlemesine (iframe) düşer.
-    akisUrl: (id) => (medya.akis || (/drive\.google\.com/.test(medya.video) ? "https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t" : "")).replace("{id}", encodeURIComponent(id)),
+    // Doğrudan akış yalnız köprü medya.akis verirse (Drive API + DRIVE_ANAHTAR); drive.usercontent başka sitede oynamaz (CORP same-site)
+    akisUrl: (id) => (medya.akis || "").replace("{id}", encodeURIComponent(id)),
   };
 }
 let depo = null;
