@@ -574,7 +574,7 @@ main.ana:has(~ .sira-secim:not([hidden])) { padding-bottom: calc(var(--dock) + 9
 /* ---------- Sohbet (2026-12-05): Merkez sohbetinin aynası, ekler, ses kaydı, klavye ---------- */
 html.sh-sayfa, html.sh-sayfa body { overflow: hidden; height: 100dvh; overscroll-behavior: none; }
 html.sh-sayfa main.ana { padding: 0; }
-.sh-akis { position: fixed; z-index: 1; left: 0; right: 0; top: var(--ust, 64px); bottom: calc(var(--dock) + var(--kb, 0px)); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 18px; -webkit-overflow-scrolling: touch; }
+.sh-akis { position: fixed; z-index: 1; left: 0; right: 0; top: var(--ust, 64px); bottom: var(--dock); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 18px; -webkit-overflow-scrolling: touch; }
 .sh-bas { display: flex; justify-content: center; }
 .sh-bas:empty { display: none; }
 .sh-bas .btn { min-height: 36px; font-size: 13px; padding: 0 12px; }
@@ -646,10 +646,19 @@ html.sh-sayfa main.ana { padding: 0; }
 .kayit-sure i { width: 10px; height: 10px; border-radius: 50%; background: var(--kirmizi); align-self: center; animation: sh-nabiz 1s infinite; }
 @keyframes sh-nabiz { 50% { opacity: 0.3; } }
 /* klavye açık: alt menü gizli, yazı kutusu klavyenin hemen üstünde */
-.dock { bottom: var(--kb, 0px); }
 .klavye .alt-gez { display: none; }
 .klavye .dock { padding-bottom: 0; }
 .klavye .sira-secim { display: none; }
+/* html.vv (yazı alanı odakta, 2026-12-06): iOS'ta klavye açılınca görünür alan kayar; sabit öğeler görünür alana göre
+   (--vvt = visualViewport.offsetTop, --vvh = visualViewport.height) yerleşir. Android'de vvt 0 → aynı yer. */
+html.vv .dock { top: 0; bottom: auto; transform: translate3d(0, calc(var(--vvt, 0px) + var(--vvh, 100vh) - 100%), 0); }
+html.vv.sh-sayfa header.ust { transform: translate3d(0, var(--vvt, 0px), 0); }
+html.vv .sh-akis { top: calc(var(--vvt, 0px) + var(--ust, 64px)); bottom: auto; height: calc(var(--vvh, 100vh) - var(--ust, 64px) - var(--dock)); }
+html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) - var(--dock) - 14px); transform: translate(-50%, -100%); }
+@media (max-width: 759px) {
+  html.vv .cekmece.acik { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh)); transform: translateY(-100%); max-height: calc(var(--vvh, 100vh) - 8px); }
+  html.vv .cekmece.acik.genis { height: calc(var(--vvh, 100vh) - 8px); }
+}
 @media (min-width: 760px) {
   .sh-akis { left: calc(var(--yan) + clamp(20px, 3vw, 44px)); right: clamp(20px, 3vw, 44px); top: var(--ust, 96px); max-width: 860px; padding: 8px 0 24px; }
   .sh-sen { max-width: 78%; }

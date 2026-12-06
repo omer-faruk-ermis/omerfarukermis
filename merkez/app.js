@@ -360,7 +360,8 @@ function iskelet() {
   new ResizeObserver(() => document.documentElement.style.setProperty("--dock", dock.offsetHeight + "px")).observe(dock);
   // Sohbet akışı üst çubuğun hemen altından başlar
   const ust = $("header.ust");
-  new ResizeObserver(() => document.documentElement.style.setProperty("--ust", Math.round(ust.getBoundingClientRect().bottom) + "px")).observe(ust);
+  // offsetTop + offsetHeight: klavyede başlığa verilen translate (html.vv) ölçüye girmesin
+  new ResizeObserver(() => document.documentElement.style.setProperty("--ust", Math.round(ust.offsetTop + ust.offsetHeight) + "px")).observe(ust);
   const ta = $("#komut");
   ta.value = LS.al("mz-taslak", "");
   boyutla(ta);
@@ -922,26 +923,53 @@ function kayitCiz() {
 }
 
 // Klavye (kullanıcı 2026-12-05: "yazarken alt menü ekranın ortasına geliyor"): yazı kutusu klavyenin hemen üstünde, alt menü gizli.
-// interactive-widget=resizes-content (Android) + visualViewport (iOS: düzen alanı küçülmez, klavye yüksekliği hesaplanır).
+// Kullanıcı 2026-12-06 (iPhone): "klavye görünüyor ama yazı kutusu görünmüyor". iOS Safari interactive-widget'ı desteklemez: düzen alanı
+// küçülmez, klavye açılınca GÖRÜNÜR alan aşağı kayar (visualViewport.offsetTop > 0). position:fixed öğeler düzen alanına bağlı kaldığı için
+// "bottom: klavye yüksekliği" kutuyu görünür alanın dışına itiyordu. Çözüm: yazı alanı odaktayken (html.vv) dock, başlık ve sohbet akışı
+// doğrudan görünür alana göre konumlanır: --vvt (offsetTop) + --vvh (yükseklik). Android'de (resizes-content) offsetTop 0, vvh = innerHeight
+// → aynı sonuç. Odak yokken klasik bottom:0 (iOS 26'da klavye kapanınca offsetTop'un 0'a dönmemesi hatası kutuyu havada bırakmasın).
 function klavyeIzle() {
   const kok = document.documentElement;
+  let oncekiAcik = false;
   const f = () => {
     const vv = window.visualViewport;
     if (!vv) return;
-    const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-    const yazi = document.activeElement?.matches?.("textarea, input:not([type=checkbox]):not([type=file])");
-    const acik = kb > 80 || (yazi && matchMedia("(pointer:coarse)").matches && vv.height < window.screen.height * 0.6);
-    kok.classList.toggle("klavye", !!acik);
-    kok.style.setProperty("--kb", (kb > 80 ? kb : 0) + "px");
-    if (acik && S.sekme === "sohbet") { const a = $("#sh-akis"); if (a && a.scrollHeight - a.scrollTop - a.clientHeight < 240) a.scrollTop = a.scrollHeight; }
+    const yazi = !!document.activeElement?.matches?.("textarea, input:not([type=checkbox]):not([type=file]):not([type=date]), [contenteditable=true]");
+    const dokunma = matchMedia("(pointer:coarse)").matches;
+    const gizlenen = window.innerHeight - vv.height; // iOS: klavye + form çubuğu (düzen alanı küçülmez)
+    const acik = yazi && dokunma && (gizlenen > 80 || vv.height < window.screen.height * 0.75);
+    // Yakınlaştırılmışken (scale > 1) izleme yok: kutu görünür alanın ölçeğiyle büyümez
+    const izle = acik && vv.scale < 1.05;
+    kok.classList.toggle("klavye", acik);
+    kok.classList.toggle("vv", izle);
+    if (izle) {
+      kok.style.setProperty("--vvt", Math.max(0, Math.round(vv.offsetTop)) + "px");
+      kok.style.setProperty("--vvh", Math.round(vv.height) + "px");
+    }
+    if (acik && S.sekme === "sohbet") {
+      const a = $("#sh-akis");
+      // Klavye ilk açıldığında akış en alta (son mesaj yazı kutusunun hemen üstünde); sonra yalnız alttaysa alta yapışık kalır
+      if (a && (!oncekiAcik || a.scrollHeight - a.scrollTop - a.clientHeight < 240)) requestAnimationFrame(() => (a.scrollTop = a.scrollHeight));
+    }
+    // Çekmecedeki not kutusu yapışkan düğme çubuğunun arkasında kalmasın: klavye açılınca ortaya
+    if (acik && !oncekiAcik) cekmeceOdakGoster();
+    oncekiAcik = acik;
   };
   window.visualViewport?.addEventListener("resize", f);
   window.visualViewport?.addEventListener("scroll", f);
-  document.addEventListener("focusin", () => setTimeout(f, 60));
-  document.addEventListener("focusout", () => setTimeout(f, 60));
-  // iOS: odakta sayfa yukarı kaymasın (yalnız görünür alan kayar; kutu --kb ile klavyenin üstüne oturur)
-  window.addEventListener("scroll", () => { if (kok.classList.contains("klavye") && S.sekme === "sohbet" && window.scrollY) window.scrollTo(0, 0); });
+  document.addEventListener("focusin", () => { f(); setTimeout(f, 60); setTimeout(f, 350); if (kok.classList.contains("klavye")) setTimeout(cekmeceOdakGoster, 350); });
+  document.addEventListener("focusout", () => setTimeout(() => {
+    f();
+    // iOS: klavye kapanınca kalan kaymayı sıfırla
+    if (!kok.classList.contains("klavye") && S.sekme === "sohbet" && window.scrollY) window.scrollTo(0, 0);
+  }, 60));
+  // iOS: Sohbet'te belge kaymaz; Safari odakta düzen alanını kaydırırsa geri al (kutu zaten görünür alana göre konumlu)
+  window.addEventListener("scroll", () => { if (kok.classList.contains("klavye") && S.sekme === "sohbet" && window.scrollY) { window.scrollTo(0, 0); f(); } });
   f();
+}
+function cekmeceOdakGoster() {
+  const el = document.activeElement;
+  if (el?.closest?.(".cekmece-ic") && el.matches("textarea, input")) requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
 }
 
 // ---------- İş sırası (kullanıcı 2026-12-05: "Çalış dediğimde neler çalışacak, hangi sırada görevler yapılacak … başka işi en öne
