@@ -125,6 +125,9 @@ function kopruDepo(url) {
     komutDurum: (idler) => cagir("komut_durum", { idler }),
     videoUrl: (id) => medya.video.replace("{id}", encodeURIComponent(id)),
     gorselUrl: (id) => medya.gorsel.replace("{id}", encodeURIComponent(id)),
+    // Doğrudan akış (yerel <video> için): köprü verirse onu, yoksa Drive'ın indirme bağlantısı (dosyalar "bağlantıya sahip
+    // olan herkes" paylaşımlı). Oynamazsa oynatıcı Drive önizlemesine (iframe) düşer.
+    akisUrl: (id) => (medya.akis || (/drive\.google\.com/.test(medya.video) ? "https://drive.google.com/uc?export=download&id={id}" : "")).replace("{id}", encodeURIComponent(id)),
   };
 }
 let depo = null;
@@ -379,7 +382,7 @@ function iskelet() {
 const boyutla = (ta) => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 160) + "px"; };
 
 const bolumdekiler = (bl) => (S.durum?.icerik || []).filter((x) => x.bl === bl && !gizli(x));
-const gizli = (x) => S.yerel[x.id] === "asla";
+const gizli = (x) => ["asla", "ist"].includes(S.yerel[x.id]);
 // Bölümdeki öğe sayısı (kanal verilirse yalnız o kanal)
 function sekmeSayisi(sek, k = "") {
   if (!S.durum) return 0;
@@ -421,7 +424,7 @@ function navCiz() {
     const n = ["kurgu", "sohbet"].includes(id) ? 0 : sekmeSayisi(id, S.kanal);
     const ak = S.sekme === id;
     // Sıra: çalışan sayısı (yeşil) + sıradaki sayısı; Sohbet: yanıt bekleyen mesaj
-    const cal = id === "sira" ? siraIsler().filter((x) => CALISAN_D.includes(x.d)).length + (S.durum?.sira?.dg || []).length : 0;
+    const cal = id === "sira" ? siraIsler().filter((x) => CALISAN_D.includes(x.d)).length + digerler().filter((r) => !r.d).length : 0;
     const shN = id === "sohbet" ? shBekleyen().length : 0;
     return `<a href="#${id}" class="${ak ? "aktif" : ""} ${cal ? "cal-var" : ""}" ${ak ? 'aria-current="page"' : ""} ${id === "sira" ? `title="Çalışan ${cal} · sırada ${n}"` : ""}>${ik(id)}<span>${ad}</span>${cal ? `<i class="cal">${say(cal)}</i>` : ""}${n ? `<i>${n > 999 ? "999+" : say(n)}</i>` : ""}${shN ? `<i class="cal">${shN}</i>` : ""}</a>`;
   };
@@ -979,7 +982,7 @@ function cekmeceOdakGoster() {
 // açılana kadar) iyimser görüntü: S.siraOps komutun sonucu + daha yeni durum gelene kadar uygulanır.
 const CALISAN_D = ["calisiyor", "bekliyor-yanit"];
 const SIRA_TUR = { revize: ["revize", "Revize"], paylasim: ["yayin", "Paylaşım"], yapilacak: ["is", "İş"], "kurgu-revize": ["kurgu", "Kurgu revize"], komut: ["gonder", "Mesaj"], not: ["kalem", "Not"], metin: ["metin", "Metin notu"], karar: ["soru", "Karar"] };
-const SIRA_D = { sirada: ["saat", "gri", "Sırada"], calisiyor: ["calis", "mavi doner", "Çalışıyor"], iletildi: ["gonder", "mavi", "İletildi"], "bekliyor-yanit": ["soru", "sari", "Yanıt bekliyor"], bitti: ["evet", "yesil", "Bitti"], hata: ["hayir", "kirmizi", "Hata"], durduruldu: ["dur", "gri", "Durduruldu"], cikarildi: ["arsiv", "gri", "Çıkarıldı"] };
+const SIRA_D = { sirada: ["saat", "gri", "Sırada"], calisiyor: ["calis", "mavi doner", "Çalışıyor"], iletildi: ["gonder", "mavi", "İletildi"], "bekliyor-yanit": ["soru", "sari", "Yanıt bekliyor"], bitti: ["evet", "yesil", "Bitti"], hata: ["hayir", "kirmizi", "Hata"], durduruldu: ["dur", "sari", "Durduruldu"], cikarildi: ["arsiv", "gri", "Çıkarıldı"], iptal: ["yasak", "kirmizi", "İstenmiyor"] };
 S.siraOps = LS.al("mz-sira-ops", []);
 S.siraSec = new Set(LS.al("mz-sira-sec", []));
 const siraSecYaz = () => LS.yaz("mz-sira-sec", [...S.siraSec]);
@@ -999,6 +1002,7 @@ function siraIsler() {
   const l = (S.durum?.sira?.is || []).map((x) => ({ ...x }));
   const bul = (id) => l.find((x) => x.id === String(id));
   for (const o of S.siraOps) {
+    if (o.ic && o.op === "istemiyorum") for (const y of l) if (y.ic === o.ic && !y.il) (y.d = "iptal"), (y.yb = 1);
     const x = bul(o.is);
     if (o.op === "calistir") { for (const id of o.ids || []) { const y = bul(id); if (y?.d === "sirada") (y.tek = 1), (y.yb = 1); } continue; }
     if (!x) continue;
@@ -1013,6 +1017,8 @@ function siraIsler() {
     else if (o.op === "geri" && x.d === "cikarildi") x.d = "sirada";
     else if (o.op === "geri" && ["hata", "durduruldu", "bekliyor-yanit"].includes(x.d)) { x.d = "sirada"; l.splice(l.indexOf(x), 1); l.push(x); }
     else if (o.op === "durdur" && CALISAN_D.includes(x.d)) x.d = "durduruldu";
+    else if (o.op === "devam" && x.d === "durduruldu") x.d = "calisiyor";
+    else if (o.op === "istemiyorum" && x.d !== "iptal") x.d = "iptal";
   }
   let n = 0;
   for (const x of l) if (x.d === "sirada") x.n = ++n;
@@ -1020,13 +1026,45 @@ function siraIsler() {
 }
 const siraBul = (id) => siraIsler().find((x) => x.id === String(id));
 async function siraKomut(op, govde, ozet) {
-  const tur = "sira-" + op;
+  const tur = ["durdur", "devam", "istemiyorum", "istemiyorum-geri"].includes(op) ? op : "sira-" + op;
   const kid = await komut(tur, govde, ozet);
-  S.siraOps.push({ kid, op, is: govde.is, konum: govde.konum, ids: govde.ids, z: Date.now() });
+  S.siraOps.push({ kid, op, is: govde.is, c: govde.calisma, g: govde.gorev, ic: govde.icerik, konum: govde.konum, ids: govde.ids, z: Date.now() });
   LS.yaz("mz-sira-ops", S.siraOps);
   ciz();
   return kid;
 }
+// Sıra dışı çalışan görevler (Merkez yöneticisinin açtıkları) + iyimser durdur / devam / istemiyorum
+function digerler() {
+  const l = (S.durum?.sira?.dg || []).map((r) => ({ ...r }));
+  for (const o of S.siraOps) {
+    const r = l.find((y) => (o.c && y.c === o.c) || (o.g && y.g === o.g));
+    if (!r) continue;
+    r.yb = 1;
+    if (o.op === "durdur" && !r.d) r.d = "durduruldu";
+    else if (o.op === "devam" && r.d === "durduruldu") r.d = "";
+    else if (o.op === "istemiyorum") r.d = "iptal";
+    else if (o.op === "istemiyorum-geri" && r.d === "iptal") r.d = "durduruldu";
+  }
+  return l.filter((r) => r.d !== "iptal");
+}
+// İki dokunuşla onay (yanlışlıkla basılmasın): ilk dokunuş "Emin misin?" der, 4 sn içinde ikincisi uygular
+function emin(el) {
+  if (el.classList.contains("emin")) return true;
+  const sp = el.querySelector("span");
+  const eski = sp?.textContent || "";
+  el.classList.add("emin");
+  if (sp) sp.textContent = "Emin misin?";
+  el.setAttribute("aria-label", "Emin misin? " + eski);
+  setTimeout(() => { if (el.isConnected) { el.classList.remove("emin"); if (sp) sp.textContent = eski; el.removeAttribute("aria-label"); } }, 4000);
+  return false;
+}
+// Durdur / Devam ettir / İstemiyorum düğmeleri — her yerde aynı ad ve ikon. h: { is } | { calisma } | { gorev } | { icerik }
+const hAttr = (h) => Object.entries(h).filter(([, v]) => v).map(([k, v]) => `data-h-${k}="${esc(v)}"`).join(" ");
+const durdurBtn = (h, cls = "") => `<button class="btn kirmizi ${cls}" data-e="is-durdur" ${hAttr(h)}>${ik("dur")}<span>Durdur</span></button>`;
+const devamBtn = (h, cls = "ana") => `<button class="btn ${cls}" data-e="is-devam" ${hAttr(h)}>${ik("basla")}<span>Devam ettir</span></button>`;
+const istBtn = (h, cls = "") => `<button class="btn kirmizi ist ${cls}" data-e="is-istemiyorum" ${hAttr(h)}>${ik("yasak")}<span>İstemiyorum</span></button>`;
+const hAd = (h) => (h.is ? siraBul(h.is)?.b : h.calisma ? digerler().find((r) => r.c === h.calisma)?.b : h.gorev ? (S.durum?.uretim || []).find((g) => g.id === h.gorev)?.b : kart(h.icerik)?.b) || "İş";
+const hOku = (ds) => Object.fromEntries(["is", "calisma", "gorev", "icerik"].filter((k) => ds["h" + k[0].toUpperCase() + k.slice(1)]).map((k) => [k, ds["h" + k[0].toUpperCase() + k.slice(1)]]));
 const siraDurumEt = (x) => {
   const d = x.d === "calisiyor" && x.il ? "iletildi" : x.d;
   const [a, c, ad] = SIRA_D[d] || SIRA_D.sirada;
@@ -1050,23 +1088,30 @@ function siraMeta(x) {
   if (x.yb) p.push(`<span class="tur-et bek" title="${acik() ? "Merkez işliyor" : "Merkez açılınca işlenecek"}">${ik("kumsaat", "mini")}Bekliyor</span>`);
   return p.join("");
 }
+// Çalışan / durdurulan satırda "ne zamandır" (başlangıç ya da durdurulma)
+const suredir = (x) => (CALISAN_D.includes(x.d) && x.bz ? `<span class="sure" title="Başladı ${esc(new Date(x.bz).toLocaleString("tr-TR"))}">${ik("saat", "mini")}${zaman(x.bz)}</span>` : x.d === "durduruldu" && x.fz ? `<span class="sure" title="Durduruldu ${esc(new Date(x.fz).toLocaleString("tr-TR"))}">${ik("saat", "mini")}${zaman(x.fz)}</span>` : "");
+// Satırda tek hızlı düğme: çalışırken Durdur (kare), durunca Devam (oynat); iki dokunuşla
+const hizliBtn = (h, d) => (CALISAN_D.includes(d) || !d ? `<button class="ib hizli kirmizi" data-e="is-durdur" ${hAttr(h)} title="Durdur" aria-label="Durdur">${ik("dur")}</button>` : d === "durduruldu" ? `<button class="ib hizli" data-e="is-devam" ${hAttr(h)} title="Devam ettir" aria-label="Devam ettir">${ik("basla")}</button>` : "");
 function siraSatir(x) {
   const sirada = x.d === "sirada";
   const secili = S.siraSec.has(x.id);
+  const canli = CALISAN_D.includes(x.d) || x.d === "durduruldu";
   return `<div class="satir sira-satir ${secili ? "secili" : ""} ${x.yb ? "yb" : ""}" data-sira="${esc(x.id)}" ${sirada ? `data-n="${x.n}" draggable="true"` : ""}>
       ${sirada ? `<button class="sec-kutu ${secili ? "secili" : ""}" data-e="sira-sec" data-id="${esc(x.id)}" role="checkbox" aria-checked="${secili}" aria-label="Seç: ${esc(x.b)}">${ik("evet")}</button><span class="sira-no" title="Sıra ${x.n} · #${esc(x.id)}">${x.n}</span>` : ""}
       <button class="sira-ana" data-e="sira-ac" data-id="${esc(x.id)}">
         ${siraKapak(x)}
-        <span class="gov"><b title="${esc(x.b)}">${esc(x.b || "#" + x.id)}</b><span class="satir-meta">${sirada ? "" : siraDurumEt(x)}${siraMeta(x)}</span>${x.s && CALISAN_D.includes(x.d) ? `<small>${esc(x.s)}</small>` : ""}</span>
+        <span class="gov"><b title="${esc(x.b)}">${esc(x.b || "#" + x.id)}</b><span class="satir-meta">${sirada ? "" : siraDurumEt(x)}${suredir(x)}${siraMeta(x)}</span>${x.s && CALISAN_D.includes(x.d) ? `<small>${esc(x.s)}</small>` : ""}</span>
       </button>
       ${sirada ? `<span class="sira-ok" aria-hidden="true">${ik("tutamak")}</span>` : ""}
+      ${canli && (CALISAN_D.includes(x.d) || x.ca) ? hizliBtn({ is: x.id }, x.d) : ""}
     </div>`;
 }
 function digerSatir(r) {
-  return `<div class="satir sira-satir"><button class="sira-ana" data-e="sira-ac" data-dg="${esc(r.c)}">
+  const d = r.d || "calisiyor";
+  return `<div class="satir sira-satir ${r.yb ? "yb" : ""}"><button class="sira-ana" data-e="sira-ac" data-dg="${esc(r.c)}">
       <span class="ajan kare">${esc(r.i || "•")}</span>
-      <span class="gov"><b title="${esc(r.b)}">${esc(r.b)}</b><span class="satir-meta">${durumEt("calisiyor")}${!S.kanal && r.k ? rozet(r.k) : ""}<span class="tur-et" title="Sıradan başlamadı">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}</span>${r.s ? `<small>${esc(r.s)}</small>` : ""}</span>
-    </button></div>`;
+      <span class="gov"><b title="${esc(r.b)}">${esc(r.b)}</b><span class="satir-meta">${siraDurumEt({ d })}${suredir({ d, bz: r.bz, fz: r.fz })}${!S.kanal && r.k ? rozet(r.k) : ""}<span class="tur-et" title="Sıradan başlamadı">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}${r.yb ? `<span class="tur-et bek">${ik("kumsaat", "mini")}Bekliyor</span>` : ""}</span>${r.s && !r.d ? `<small>${esc(r.s)}</small>` : ""}</span>
+    </button>${hizliBtn({ calisma: r.c }, r.d)}</div>`;
 }
 function siraCiz() {
   const sr = S.durum.sira;
@@ -1076,16 +1121,20 @@ function siraCiz() {
   const sira = hepsi.filter((x) => x.d === "sirada");
   for (const id of [...S.siraSec]) if (!sira.some((x) => x.id === id)) S.siraSec.delete(id);
   const calisan = hepsi.filter((x) => CALISAN_D.includes(x.d));
-  const dg = (sr.dg || []).filter((r) => !S.kanal || r.k === S.kanal);
+  const dgHepsi = digerler().filter((r) => !S.kanal || r.k === S.kanal);
+  const dg = dgHepsi.filter((r) => !r.d);
+  const durdu = [...hepsi.filter((x) => x.d === "durduruldu").map(siraSatir), ...dgHepsi.filter((r) => r.d === "durduruldu").map(digerSatir)];
   const cikan = hepsi.filter((x) => x.d === "cikarildi");
-  const biten = hepsi.filter((x) => ["bitti", "hata", "durduruldu"].includes(x.d));
+  const biten = hepsi.filter((x) => ["bitti", "hata"].includes(x.d));
   const ku = sr.ku || {}, sn = sr.sn || { gpu: 2, cpu: 2 };
   const ust = `<div class="sira-ust"><span class="calis-yer" data-calis>${calisHtml()}</span>
       <span class="slot" title="Aynı anda en çok ${sn.gpu} video ajanı">${ik("video", "mini")}Video <b>${ku.gpu ?? 0}/${sn.gpu}</b></span>
       <span class="slot" title="Aynı anda en çok ${sn.cpu} GPU'suz iş">${ik("is", "mini")}Diğer <b>${ku.cpu ?? 0}/${sn.cpu}</b></span></div>`;
-  if (!hepsi.length && !dg.length) return ust + bosBolum("sira", "Sıra boş");
+  if (!hepsi.length && !dgHepsi.length) return ust + bosBolum("sira", "Sıra boş");
+  // Çalışanlar: sıradan başlayan + sıra dışı (Merkez yöneticisinin açtığı) tüm görevler; Durduruldu: Devam ettir bekleyenler
   return `${ust}
-    ${calisan.length + dg.length ? `<h2 class="grup-bas">Çalışıyor<span>${calisan.length + dg.length}</span></h2><div class="liste">${calisan.map(siraSatir).join("")}${dg.map(digerSatir).join("")}</div>` : ""}
+    ${calisan.length + dg.length ? `<h2 class="grup-bas">Çalışanlar<span>${calisan.length + dg.length}</span></h2><div class="liste">${calisan.map(siraSatir).join("")}${dg.map(digerSatir).join("")}</div>` : ""}
+    ${durdu.length ? `<h2 class="grup-bas">Durduruldu<span>${durdu.length}</span></h2><div class="liste">${durdu.join("")}</div>` : ""}
     <h2 class="grup-bas">Sırada<span>${sira.length}</span></h2>
     <div class="liste sira-liste" id="sira-liste">${sira.map(siraSatir).join("") || `<div class="bos ince">${ik("sira")}<b>Sıra boş</b></div>`}</div>
     ${cikan.length ? `<details class="sira-katla"><summary class="grup-bas">Çıkarılan<span>${cikan.length}</span>${ik("asagi", "ok")}</summary><div class="liste">${cikan.map(siraSatir).join("")}</div></details>` : ""}
@@ -1101,27 +1150,38 @@ function siraSecimCiz() {
   const h = `<button class="btn" data-e="sira-sec-temizle" title="Seçimi temizle" aria-label="Seçimi temizle">${ik("kapat")}</button><button class="btn" data-e="sira-sec-one">${ik("yukari")}<span>En öne</span></button><button class="btn ana" data-e="sira-sec-calistir">${ik("basla")}<span>Seçilenleri çalıştır</span><b class="say">${n}</b></button>`;
   if (el.dataset.son !== h) { el.innerHTML = h; el.dataset.son = h; }
 }
+// Sıra dışı çalışan / durdurulan görev: başlık, kanal, ajan, ne zamandır, son adım · Durdur / Devam ettir · İstemiyorum
+function calisanAc(c) {
+  const r = digerler().find((x) => x.c === c);
+  if (!r) return;
+  S.acik = "dg:" + c;
+  const d = r.d || "calisiyor";
+  const h = { calisma: r.c };
+  const dugmeler = r.d === "durduruldu" ? [devamBtn(h), istBtn(h)] : [durdurBtn(h), istBtn(h)];
+  cekmeceAc(`<div class="baslik-satir"><b>${esc(r.b)}</b><div class="ic-meta">${siraDurumEt({ d })}${suredir({ d, bz: r.bz, fz: r.fz })}${r.k ? rozet(r.k) : ""}<span class="tur-et">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}</div></div>
+    ${r.s && !r.d ? `<p class="ikincil">${esc(r.s)}</p>` : ""}
+    ${!r.d && r.g ? `<div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(r.g)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>` : ""}
+    <div class="yapiskan eylemler" style="--n:2">${dugmeler.join("")}</div>`, () => { if (!digerler().some((x) => x.c === c)) cekmeceKapat(); });
+}
 function siraAc(id, dgId) {
-  if (dgId) {
-    const r = (S.durum.sira?.dg || []).find((x) => x.c === dgId);
-    if (!r) return;
-    const g = (S.durum.uretim || []).find((x) => x.id === r.g);
-    return g ? gorevAc(g.id) : null;
-  }
+  if (dgId) return calisanAc(dgId);
   const x = siraBul(id);
   if (!x) return;
   S.acik = "sira:" + id;
   const sirada = x.d === "sirada";
   const c = x.ic && kart(x.ic);
   const top = siraIsler().filter((y) => y.d === "sirada").length;
+  const h = { is: x.id };
   const dugmeler = sirada
-    ? [`<button class="btn ana" data-e="sira-calistir" data-id="${esc(x.id)}">${ik("basla")}<span>Çalıştır</span></button>`, `<button class="btn kirmizi" data-e="sira-cikar" data-id="${esc(x.id)}">${ik("arsiv")}<span>Çıkar</span></button>`]
+    ? [`<button class="btn ana" data-e="sira-calistir" data-id="${esc(x.id)}">${ik("basla")}<span>Çalıştır</span></button>`, `<button class="btn" data-e="sira-cikar" data-id="${esc(x.id)}">${ik("arsiv")}<span>Çıkar</span></button>`, istBtn(h)]
     : CALISAN_D.includes(x.d)
-      ? [`<button class="btn kirmizi" data-e="sira-durdur" data-id="${esc(x.id)}">${ik("dur")}<span>Durdur</span></button>`]
-      : x.d === "cikarildi" || ["hata", "durduruldu"].includes(x.d)
-        ? [`<button class="btn ana" data-e="sira-geri" data-id="${esc(x.id)}">${ik("revize")}<span>${x.d === "cikarildi" ? "Geri al" : "Yeniden sıraya"}</span></button>`]
-        : [];
-  cekmeceAc(`<div class="baslik-satir"><b>${esc(x.b || "#" + x.id)}</b><div class="ic-meta">${siraDurumEt(x)}${siraMeta(x)}</div></div>
+      ? [durdurBtn(h), istBtn(h)]
+      : x.d === "durduruldu"
+        ? [...(x.ca ? [devamBtn(h)] : []), `<button class="btn ${x.ca ? "" : "ana"}" data-e="sira-geri" data-id="${esc(x.id)}">${ik("revize")}<span>Yeniden sıraya</span></button>`, istBtn(h)]
+        : x.d === "cikarildi" || x.d === "hata"
+          ? [`<button class="btn ana" data-e="sira-geri" data-id="${esc(x.id)}">${ik("revize")}<span>${x.d === "cikarildi" ? "Geri al" : "Yeniden sıraya"}</span></button>`, istBtn(h)]
+          : [];
+  cekmeceAc(`<div class="baslik-satir"><b>${esc(x.b || "#" + x.id)}</b><div class="ic-meta">${siraDurumEt(x)}${suredir(x)}${siraMeta(x)}</div></div>
     ${x.not ? `<p class="ikincil">${esc(x.not)}</p>` : ""}
     ${x.s ? `<p class="ikincil">${esc(x.s)}</p>` : ""}
     ${sirada ? `<div class="sira-tasi">
@@ -1209,11 +1269,117 @@ const cekmeceBas = (baslik, sag = "") => `<div class="cekmece-bas"><h2>${baslik}
 
 // Oynatıcı: önce küçük kapak; dokununca Drive önizlemesi (iframe). Drive'da yoksa istenir; yasak klasördeyse ⊘.
 const oynatici = (o, tur = "video") => {
-  if (o.v) return `<div class="oynatici" data-e="oynat" data-v="${esc(o.v)}" role="button" tabindex="0" aria-label="Oynat">${kp(o.m, tur, "genis")}<span class="oynat-btn">${ik("oynat")}</span></div>`;
+  if (o.v) return `<div class="oynatici" data-e="oynat" data-v="${esc(o.v)}" data-yatay="${o.t === "uzun" || o.tur === "uzun" ? 1 : ""}" role="button" tabindex="0" aria-label="Oynat">${kp(o.m, tur, "genis")}<span class="oynat-btn">${ik("oynat")}</span></div>`;
   if (o.vk && !o.yk) return `<div class="oynatici" data-e="iste" data-vk="${esc(o.vk)}" role="button" tabindex="0" aria-label="${S.istendi[o.vk] ? "Önizleme hazırlanıyor" : "Önizleme iste"}" title="${S.istendi[o.vk] ? "Önizleme hazırlanıyor" : "Önizleme iste"}">${kp(o.m, tur, "genis")}<span class="oynat-btn ${S.istendi[o.vk] ? "bekle" : ""}">${ik(S.istendi[o.vk] ? "kumsaat" : "oynat")}</span></div>`;
   if (o.f) return `<div class="oynatici foto" data-f="${esc(o.f)}">${kp(o.m, "foto", "genis")}</div>`;
   return `<div class="oynatici">${kp(o.m, tur, "genis")}${o.yk ? `<span class="oynat-btn soluk" title="Önizlenemez">${ik("yasak")}</span>` : ""}</div>`;
 };
+// Oynatıcı alt sayfası (kullanıcı 2026-12-06 iPhone: "İzleme aracı böyle bozuk ve kötü görünüyor, düzeltelim; düzgünce ekranın
+// aşağısında görünsün mobil görünümde"): Drive önizleme iframe'i dar kapta videoyu kırpıp sola kaydırıyor, kontrolleri videonun
+// ortasına basıyordu. Artık: ekranın altına oturan sayfa · tam başlık + net Kapat · video oranı korunur (9:16 yüksekliğe, 16:9
+// genişliğe göre; kırpma yok) · yerel <video playsinline> + sade alt çubuk (oynat/duraklat, ilerleme, süre). Doğrudan akış
+// açılmazsa (hata ya da 8 sn'de üst veri yok) aynı oranlı kutuda Drive önizlemesine düşer. Masaüstünde ortada pencere.
+const sureYaz = (s) => (isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
+let oynOlc = null;
+function oynaticiAc(v, baslik, oran = 9 / 16) {
+  oynaticiKapat();
+  const akis = depo.akisUrl(v);
+  const kok = document.createElement("div");
+  kok.id = "oyn";
+  kok.className = "oyn";
+  kok.setAttribute("role", "dialog");
+  kok.setAttribute("aria-modal", "true");
+  kok.setAttribute("aria-label", baslik || "Video");
+  kok.innerHTML = `<div class="oyn-perde" data-e="oyn-kapat"></div>
+    <div class="oyn-sayfa">
+      <div class="oyn-bas"><b>${esc(baslik || "Video")}</b><button class="oyn-kapat" data-e="oyn-kapat" title="Kapat" aria-label="Kapat">${ik("kapat")}</button></div>
+      <div class="oyn-alan"><div class="oyn-kutu" style="--oran:${oran}">${akis ? `<video playsinline webkit-playsinline preload="metadata" src="${esc(akis)}"></video>` : ""}<span class="oyn-yuk"><span class="yukleniyor"></span></span></div></div>
+      <div class="oyn-cubuk" ${akis ? "" : "hidden"}>
+        <button class="oyn-oynat" aria-label="Oynat">${ik("oynat")}</button>
+        <input type="range" class="oyn-ilerleme" min="0" max="1000" value="0" step="1" aria-label="İlerleme">
+        <span class="oyn-sure">0:00 / 0:00</span>
+      </div>
+    </div>`;
+  document.body.append(kok);
+  document.body.classList.add("kilit");
+  const kutu = kok.querySelector(".oyn-kutu");
+  const video = kok.querySelector("video");
+  const cubuk = kok.querySelector(".oyn-cubuk");
+  const yuk = kok.querySelector(".oyn-yuk");
+  // Kutu: oranı koruyarak kalan yüksekliğe sığar (başlık uzunsa video küçülür, sayfa taşmaz)
+  oynOlc = () => {
+    const sayfa = kok.querySelector(".oyn-sayfa");
+    const vv = window.visualViewport;
+    const yuks = (vv ? vv.height : innerHeight) - (innerWidth >= 760 ? 0.08 * innerHeight : 12);
+    const st = getComputedStyle(sayfa);
+    const dolgu = parseFloat(st.paddingTop) + parseFloat(st.paddingBottom) + 2 * parseFloat(st.rowGap || st.gap || 10);
+    const yer = Math.max(160, yuks - dolgu - kok.querySelector(".oyn-bas").offsetHeight - (cubuk.hidden ? 0 : cubuk.offsetHeight));
+    const o = parseFloat(kutu.style.getPropertyValue("--oran")) || oran;
+    const gen = kok.querySelector(".oyn-alan").clientWidth;
+    const w = Math.min(gen, yer * o);
+    kutu.style.width = Math.round(w) + "px";
+    kutu.style.height = Math.round(w / o) + "px";
+  };
+  oynOlc();
+  const yedek = () => {
+    // Doğrudan akış yok/açılmadı: Drive önizlemesi aynı oranlı kutuda (kendi kontrolleriyle)
+    if (kutu.querySelector("iframe")) return;
+    clearTimeout(zaman);
+    video?.removeAttribute("src");
+    video?.load?.();
+    video?.remove();
+    cubuk.hidden = true;
+    kutu.insertAdjacentHTML("afterbegin", `<iframe src="${esc(depo.videoUrl(v))}" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>`);
+    yuk.remove();
+    oynOlc();
+  };
+  const zaman = setTimeout(() => { if (video && !(video.readyState >= 1)) yedek(); }, 8000);
+  if (!video) return yedek();
+  const dugme = kok.querySelector(".oyn-oynat");
+  const ilerleme = kok.querySelector(".oyn-ilerleme");
+  const sure = kok.querySelector(".oyn-sure");
+  let surukle = false;
+  const yaz = () => {
+    const d = video.duration;
+    if (!surukle && isFinite(d) && d > 0) ilerleme.value = Math.round((video.currentTime / d) * 1000);
+    ilerleme.style.setProperty("--y", (ilerleme.value / 10) + "%");
+    sure.textContent = `${sureYaz(video.currentTime)} / ${sureYaz(d)}`;
+  };
+  const simge = () => { const o = video.paused || video.ended; dugme.innerHTML = ik(o ? "oynat" : "bekle"); dugme.setAttribute("aria-label", o ? "Oynat" : "Duraklat"); kok.classList.toggle("oynuyor", !o); };
+  const degistir = () => (video.paused || video.ended ? video.play().catch(() => {}) : video.pause());
+  video.addEventListener("loadedmetadata", () => {
+    clearTimeout(zaman);
+    if (video.videoWidth && video.videoHeight) kutu.style.setProperty("--oran", video.videoWidth / video.videoHeight);
+    oynOlc();
+    yaz();
+  });
+  video.addEventListener("canplay", () => yuk.remove(), { once: true });
+  video.addEventListener("playing", () => yuk.remove(), { once: true });
+  video.addEventListener("error", yedek);
+  video.addEventListener("timeupdate", yaz);
+  video.addEventListener("durationchange", yaz);
+  video.addEventListener("play", simge);
+  video.addEventListener("pause", simge);
+  video.addEventListener("ended", simge);
+  video.addEventListener("click", degistir);
+  dugme.addEventListener("click", degistir);
+  ilerleme.addEventListener("input", () => { surukle = true; const d = video.duration; if (isFinite(d)) { video.currentTime = (ilerleme.value / 1000) * d; } yaz(); });
+  ilerleme.addEventListener("change", () => { surukle = false; });
+  simge();
+  // Dokunuşla açıldı: sesli başlatma izinli (iOS dahil)
+  video.play().catch(() => {});
+}
+function oynaticiKapat() {
+  const kok = $("#oyn");
+  if (!kok) return;
+  const v = kok.querySelector("video");
+  if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
+  kok.remove();
+  oynOlc = null;
+  if (!$("#cekmece")?.classList.contains("acik")) document.body.classList.remove("kilit");
+}
+addEventListener("resize", () => oynOlc?.());
+window.visualViewport?.addEventListener("resize", () => oynOlc?.());
 function gorselleriYukle(kok) {
   for (const el of $$(".oynatici.foto[data-f]", kok)) {
     const img = new Image();
@@ -1242,8 +1408,12 @@ function icerikAc(id) {
   const ana = x.x && !x.m ? `<div class="metin-blok">${esc(x.x)}</div>` : x.vk || x.v || x.kp ? oynatici(x.kp && !x.vk ? { ...x.kp, m: x.m } : x, x.t === "metin" ? "metin" : "video") : x.m ? oynatici({ m: x.m }, "foto") : "";
   const onayda = x.bl === "onay";
   const depoda = x.bl === "depo";
+  // Kartın işi çalışıyorsa (sıradan başlamış ya da üretimde) Durdur; her durumda İstemiyorum (kalıcı iptal)
+  const calisiyor = siraIsler().some((y) => y.ic === x.id && CALISAN_D.includes(y.d) && !y.il) || (x.d === "uretimde" && !!x.g);
+  const hIc = { icerik: x.id };
+  const ikincil = x.bl === "onay" || x.d === "karar" ? `<div class="ikincil-eylem">${calisiyor ? durdurBtn(hIc) : ""}${istBtn(hIc)}</div>` : "";
   const dugmeler = x.bl === "yap"
-    ? [`<button class="btn ana" data-e="yap-basla">${ik("basla")}<span>Çalış</span></button>`, `<button class="btn" data-e="notlar">${ik("gonder")}<span>Notu gönder</span></button>`]
+    ? [calisiyor ? durdurBtn(hIc) : `<button class="btn ana" data-e="yap-basla">${ik("basla")}<span>Çalış</span></button>`, `<button class="btn" data-e="notlar">${ik("gonder")}<span>Notu gönder</span></button>`, istBtn(hIc)]
     : [
       onayda || x.d === "karar" ? `<button class="btn ana" data-e="karar" data-k="onay">${ik("evet")}<span>Onayla</span></button>` : "",
       x.d === "karar" ? "" : `<button class="btn turuncu" data-e="karar" data-k="revize">${ik("revize")}<span>Revize</span></button>`,
@@ -1275,6 +1445,7 @@ function icerikAc(id) {
     }).join("")}</div>` : ""}
     ${x.vk ? kurguSecici(x) : ""}
     <div class="not-kutu"><textarea id="ic-not" rows="2" placeholder="Not" aria-label="Not">${esc(LS.al(notAnah, ""))}</textarea></div>
+    ${ikincil}
     <div class="yapiskan eylemler" style="--n:${dugmeler.length}">${dugmeler.join("")}</div>`, null, "genis");
   $("#ic-not").addEventListener("input", (e) => { LS.yaz(notAnah, e.target.value); notSay(x); });
   for (const t of $$("[data-aday-not]")) t.addEventListener("input", () => { const k = adayAnah(x, t.dataset.adayNot); LS.yaz(k, { ...LS.al(k, {}), n: t.value }); notSay(x); });
@@ -1388,7 +1559,8 @@ function gorevAc(id) {
       <div class="satir-meta">${durumEt(u.d)}</div>
       ${u.s ? `<p>${esc(u.s)}</p>` : ""}
     </div>`).join("")}
-    <div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(id)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>`);
+    <div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(id)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>
+    <div class="yapiskan eylemler" style="--n:2">${durdurBtn({ gorev: id })}${istBtn({ gorev: id })}</div>`);
 }
 
 const KURGU_OZ = [["yazi", "Yazı"], ["altyazi", "Altyazı"], ["gecis", "Geçiş"], ["kamera", "Kamera"], ["katman", "Katman"], ["renk", "Renk"], ["ses", "Ses"], ["tempo", "Tempo"]];
@@ -1580,17 +1752,48 @@ document.addEventListener("click", async (e) => {
       tost(ik("dur") + "Durduruluyor");
       return cekmeceKapat();
     }
+    // Durdur (geçici) · Devam ettir · İstemiyorum (kalıcı) — kullanıcı 2026-12-06. İkisi de iki dokunuşla; "Çalış"tan bağımsız.
+    if (a === "is-durdur" || a === "is-devam" || a === "is-istemiyorum") {
+      const h = hOku(ds);
+      if (a !== "is-devam" && !emin(el)) return;
+      const op = { "is-durdur": "durdur", "is-devam": "devam", "is-istemiyorum": "istemiyorum" }[a];
+      const ad = hAd(h);
+      await siraKomut(op, h, `${{ durdur: "■", devam: "▶", istemiyorum: "⊘" }[op]} ${ad}`);
+      if (h.icerik && op === "istemiyorum") { S.yerel[h.icerik] = "ist"; LS.yaz("mz-yerel", S.yerel); }
+      cekmeceKapat();
+      ciz();
+      if (op !== "istemiyorum") return tost(ik(op === "durdur" ? "dur" : "basla") + (op === "durdur" ? "Durduruluyor" : "Devam ediyor"));
+      // 10 sn geri al
+      const t = document.createElement("div");
+      t.className = "tost geri-al";
+      t.innerHTML = `${ik("yasak")}İstenmiyor<button class="tost-btn" data-e="ist-geri" ${hAttr(h)}>${ik("revize")}Geri al</button>`;
+      $("#tostlar")?.append(t);
+      setTimeout(() => t.remove(), 10000);
+      return;
+    }
+    if (a === "ist-geri") {
+      el.closest(".tost")?.remove();
+      const h = hOku(ds);
+      await siraKomut("istemiyorum-geri", h, "↺ " + hAd(h));
+      // İyimser görüntü geri: istemiyorum işlemi listeden düşer
+      S.siraOps = S.siraOps.filter((o) => !(o.op === "istemiyorum" && o.is === h.is && o.c === h.calisma && o.g === h.gorev && o.ic === h.icerik));
+      LS.yaz("mz-sira-ops", S.siraOps);
+      if (h.icerik && S.yerel[h.icerik] === "ist") { delete S.yerel[h.icerik]; LS.yaz("mz-yerel", S.yerel); }
+      tost(ik("revize") + "Geri alındı");
+      return ciz();
+    }
     if (a === "kurgu-hedef") return hedefSec(ds.id);
     if (a === "kurgu-sec") return stilSec(ds.vk);
     if (a === "metin-ac") return metinAc(ds.yol);
     if (a === "gecmis") return gecmisAc();
     if (a === "cikis") { oturum.sil(); return location.reload(); }
     if (a === "oynat") {
-      el.innerHTML = `<iframe src="${esc(depo.videoUrl(ds.v))}" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>`;
-      el.removeAttribute("data-e");
-      el.classList.add("oynuyor");
-      return;
+      // Başlık: aday kartındaki ad ya da çekmecenin başlığı; oran: kapaktan ölçülen ya da içerik türünden (meta gelince düzelir)
+      const baslik = el.closest(".aday")?.querySelector(".aday-alt small")?.textContent || $("#cekmece .baslik-satir b, #cekmece .cekmece-bas h2")?.textContent || "";
+      const olc = parseFloat(el.style.getPropertyValue("--oran"));
+      return oynaticiAc(ds.v, baslik, ds.yatay ? 16 / 9 : olc > 0 && el.dataset.oran ? olc : 9 / 16);
     }
+    if (a === "oyn-kapat") return oynaticiKapat();
     if (a === "iste") {
       if (S.istendi[ds.vk]) return;
       S.istendi[ds.vk] = Date.now();
@@ -1693,13 +1896,14 @@ document.addEventListener("click", async (e) => {
   }
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#oyn")) return oynaticiKapat();
   if (e.key === "Escape" && $("#cekmece")?.classList.contains("acik")) return cekmeceKapat();
   // Klavye: düğme gibi davranan kart / satır / oynatıcı Enter ve boşlukla açılır
   const el = e.target;
   if ((e.key === "Enter" || e.key === " ") && el.matches?.("[data-e][tabindex]:not(button):not(a)")) { e.preventDefault(); el.click(); }
 });
 document.addEventListener("click", (e) => { if (e.target.id === "perde") cekmeceKapat(); });
-window.addEventListener("hashchange", () => { S.sekme = location.hash.slice(1) || "onay"; S.sinir = 60; if (oturum.al()) ciz(); scrollTo(0, 0); });
+window.addEventListener("hashchange", () => { oynaticiKapat(); S.sekme = location.hash.slice(1) || "onay"; S.sinir = 60; if (oturum.al()) ciz(); scrollTo(0, 0); });
 
 function gecmisAc() {
   const konus = S.durum?.konusma || [];
