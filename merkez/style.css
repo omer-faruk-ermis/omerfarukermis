@@ -246,6 +246,24 @@ details.parca summary .tek { flex: 1; min-width: 0; overflow: hidden; text-overf
 details.parca ol { margin: 0 0 12px; padding-left: 22px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
 details.parca .pre { white-space: pre-wrap; font-size: 13.5px; color: var(--yazi2); margin: 0 0 12px; }
 button.parca.satir { min-height: 48px; }
+/* Başlık seçici (2026-12-06): adaylar radyo satırı, seçili = koyu çerçeve + ✓; "Kendi başlığım" satırı */
+details.bsec summary em.bs-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--yazi); background: transparent; box-shadow: inset 0 0 0 1px var(--cizgi2); }
+.bas-liste { display: flex; flex-direction: column; gap: 6px; padding: 0 0 12px; }
+.bas-sec { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--zemin); text-align: left; font-size: 14px; color: var(--yazi); }
+.bas-sec > i { flex: 0 0 24px; height: 24px; display: inline-grid; place-items: center; border-radius: 50%; font-style: normal; font-size: 12px; font-weight: 700; color: var(--soluk); box-shadow: inset 0 0 0 1.5px var(--cizgi2); }
+.bas-sec > i .ik { width: 15px; height: 15px; }
+.bas-sec > span { flex: 1; min-width: 0; line-height: 1.35; }
+.bas-sec > em { flex: 0 0 auto; font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--yazi2); padding: 2px 7px; border-radius: 6px; background: var(--yuzey2); }
+.bas-sec > em.uyari-k { color: var(--turuncu); background: transparent; }
+.bas-sec.secili { border-color: var(--yazi); box-shadow: inset 0 0 0 1px var(--yazi); font-weight: 600; }
+.bas-sec.secili > i { background: var(--yazi); color: var(--zemin); box-shadow: none; }
+@media (hover: hover) { .bas-sec:not(.secili):hover { border-color: var(--cizgi2); background: var(--yuzey2); } }
+.bas-kendi { display: flex; gap: 6px; align-items: center; }
+.bas-kendi input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--zemin); color: var(--yazi); font: inherit; font-size: 15px; }
+.bas-kendi.secili input { border-color: var(--yazi); box-shadow: inset 0 0 0 1px var(--yazi); font-weight: 600; }
+.bas-kendi .btn { height: 44px; flex: 0 0 auto; }
+@media (max-width: 759px) { .bas-kendi input { font-size: 16px; } }
+.tost-b { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* sorunlar / adaylar */
 .sorunlar { display: flex; flex-direction: column; gap: 6px; }
