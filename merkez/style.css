@@ -690,7 +690,15 @@ html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) -
 .oyn-kutu { position: relative; aspect-ratio: var(--oran, 0.5625); max-width: 100%; background: #000; border-radius: 12px; overflow: hidden; }
 .oyn-kutu video, .oyn-kutu iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
 .oyn-yuk { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-.oyn-cubuk { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.oyn-cubuk { display: flex; flex-direction: column; gap: 2px; padding: 0 4px; }
+.oyn-cubuk .oyn-ilerleme { flex: none; width: 100%; }
+.oyn-alt { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.oyn-alt .oyn-sure { justify-self: start; }
+.oyn-alt .oyn-hiz { justify-self: end; }
+.oyn-orta { display: flex; align-items: center; gap: 14px; }
+.oyn-atla { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: transparent; color: #f4f4f5; }
+.oyn-atla:active { background: rgba(255, 255, 255, 0.14); }
+.oyn-atla-ik { width: 30px; height: 30px; }
 .oyn-cubuk[hidden] { display: none; }
 .oyn-oynat { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f4f4f5; color: #0c0c0d; }
 .oyn-oynat .ik { width: 22px; height: 22px; }
@@ -700,6 +708,8 @@ html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) -
 .oyn-ilerleme::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); }
 .oyn-ilerleme::-moz-range-progress { height: 4px; border-radius: 2px; background: #f4f4f5; }
 .oyn-ilerleme::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 0; }
+.oyn-hiz { flex: none; min-width: 48px; height: 36px; padding: 0 10px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.28); background: transparent; color: #f4f4f5; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.oyn-hiz.acik { background: #f4f4f5; color: #0c0c0d; border-color: #f4f4f5; }
 .oyn-sure { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.75); }
 @media (min-width: 760px) {
   .oyn-sayfa { left: 50%; right: auto; top: 50%; bottom: auto; width: min(1000px, 92vw); transform: translate(-50%, -50%); border-radius: 16px; padding: 12px 16px 16px; animation: none; }

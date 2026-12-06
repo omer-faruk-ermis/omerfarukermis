@@ -1281,6 +1281,7 @@ const oynatici = (o, tur = "video") => {
 // açılmazsa (hata ya da 8 sn'de üst veri yok) aynı oranlı kutuda Drive önizlemesine düşer. Masaüstünde ortada pencere.
 const sureYaz = (s) => (isFinite(s) && s >= 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 let oynOlc = null;
+const ATLA_IK = (y) => `<svg class="oyn-atla-ik" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${y > 0 ? ' transform="matrix(-1 0 0 1 24 0)"' : ""}><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/></g><text x="12" y="15.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>`;
 function oynaticiAc(v, baslik, oran = 9 / 16) {
   oynaticiKapat();
   const akis = depo.akisUrl(v);
@@ -1295,9 +1296,16 @@ function oynaticiAc(v, baslik, oran = 9 / 16) {
       <div class="oyn-bas"><b>${esc(baslik || "Video")}</b><button class="oyn-kapat" data-e="oyn-kapat" title="Kapat" aria-label="Kapat">${ik("kapat")}</button></div>
       <div class="oyn-alan"><div class="oyn-kutu" style="--oran:${oran}">${akis ? `<video playsinline webkit-playsinline preload="metadata" src="${esc(akis)}"></video>` : ""}<span class="oyn-yuk"><span class="yukleniyor"></span></span></div></div>
       <div class="oyn-cubuk" ${akis ? "" : "hidden"}>
-        <button class="oyn-oynat" aria-label="Oynat">${ik("oynat")}</button>
         <input type="range" class="oyn-ilerleme" min="0" max="1000" value="0" step="1" aria-label="İlerleme">
-        <span class="oyn-sure">0:00 / 0:00</span>
+        <div class="oyn-alt">
+          <span class="oyn-sure">0:00 / 0:00</span>
+          <div class="oyn-orta">
+            <button class="oyn-atla" data-s="-10" aria-label="10 sn geri" title="10 sn geri">${ATLA_IK(-1)}</button>
+            <button class="oyn-oynat" aria-label="Oynat">${ik("oynat")}</button>
+            <button class="oyn-atla" data-s="10" aria-label="10 sn ileri" title="10 sn ileri">${ATLA_IK(1)}</button>
+          </div>
+          <button class="oyn-hiz" aria-label="Hız" title="Hız">1x</button>
+        </div>
       </div>
     </div>`;
   document.body.append(kok);
@@ -1365,6 +1373,33 @@ function oynaticiAc(v, baslik, oran = 9 / 16) {
   dugme.addEventListener("click", degistir);
   ilerleme.addEventListener("input", () => { surukle = true; const d = video.duration; if (isFinite(d)) { video.currentTime = (ilerleme.value / 1000) * d; } yaz(); });
   ilerleme.addEventListener("change", () => { surukle = false; });
+  // Hız: 1x → 1.5x → 2x → 3x → 4x → 1x (son seçim hatırlanır)
+  const hizDugme = kok.querySelector(".oyn-hiz");
+  const HIZLAR = [1, 1.5, 2, 3, 4];
+  let hiz = 1;
+  const hizKur = (h) => {
+    hiz = h;
+    video.defaultPlaybackRate = h;
+    video.playbackRate = h;
+    hizDugme.textContent = h + "x";
+    hizDugme.classList.toggle("acik", h !== 1);
+    try { localStorage.setItem("oyn-hiz", String(h)); } catch {}
+  };
+  let kayitli = 1;
+  try { kayitli = parseFloat(localStorage.getItem("oyn-hiz")); } catch {}
+  hizKur(HIZLAR.includes(kayitli) ? kayitli : 1);
+  video.addEventListener("loadedmetadata", () => { if (video.playbackRate !== hiz) video.playbackRate = hiz; });
+  video.addEventListener("play", () => { if (video.playbackRate !== hiz) video.playbackRate = hiz; });
+  hizDugme.addEventListener("click", () => hizKur(HIZLAR[(HIZLAR.indexOf(hiz) + 1) % HIZLAR.length]));
+  // ±10 sn
+  for (const b of kok.querySelectorAll(".oyn-atla")) {
+    b.addEventListener("click", () => {
+      const d = video.duration;
+      const t = video.currentTime + Number(b.dataset.s);
+      video.currentTime = Math.max(0, isFinite(d) ? Math.min(d - 0.05, t) : t);
+      yaz();
+    });
+  }
   simge();
   // Dokunuşla açıldı: sesli başlatma izinli (iOS dahil)
   video.play().catch(() => {});
