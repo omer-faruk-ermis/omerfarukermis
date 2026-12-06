@@ -66,8 +66,14 @@ const P = {
   yukari: '<path d="m6 15 6-6 6 6"/>',
   tutamak: '<circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/>',
   dur: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  ekle: '<path d="M12 5v14M5 12h14"/>',
   yayin: '<circle cx="12" cy="12" r="2"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 19.4a10.5 10.5 0 0 1 0-14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/>',
 };
+// "Aynı ifade 2 kez yazılmasın" (kullanıcı 2026-12-06): boşluk/noktalama/… farkı yok sayılarak biri ötekinin başıysa aynı metindir
+const metinNorm = (s) => String(s || "").toLocaleLowerCase("tr").replace(/[\s\p{P}\p{S}]+/gu, "");
+const ayniMetin = (a, b) => { const x = metinNorm(a), y = metinNorm(b); return !!x && !!y && (x.startsWith(y) || y.startsWith(x)); };
+// İkinci satır yalnız birinciyi tekrar etmiyorsa
+const farkli = (ana, ikinci) => (ikinci && !ayniMetin(ana, ikinci) ? ikinci : "");
 const ik = (ad, cls = "") => `<svg class="ik ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[ad] || ""}</svg>`;
 const TUR_IK = { shorts: "shorts", uzun: "uzun", video: "video", foto: "foto", metin: "metin", is: "is", karar: "soru" };
 
@@ -147,6 +153,7 @@ const S = {
   calis: LS.al("mz-calis", null), // "Çalış" anahtarı {d, z} (köprüden)
   cikan: {}, // panelden kayıttan çıkarılan kurgu tarzları (Merkez işleyene kadar gizli)
   kurguRv: {}, // gönderilen kurgu revizeleri (iyimser)
+  plSec: {}, // Şimdi paylaş seçimi: içerik → { platform: false } (varsayılan hepsi seçili)
 };
 const SEKMELER = [["sohbet", "Sohbet"], ["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
 const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
@@ -200,7 +207,7 @@ function calisAl(j) {
   if (j.calis && (!S.calis || Number(j.calis.z) >= Number(S.calis.z || 0))) { S.calis = j.calis; LS.yaz("mz-calis", S.calis); }
 }
 const calisD = () => (S.calis ? S.calis.d !== false : S.durum?.calis ? S.durum.calis.d !== false : true);
-const BEK_TUR = ["karar", "not", "metin", "calis", "plan"];
+const BEK_TUR = ["karar", "not", "metin", "calis", "plan", "platform-ekle"];
 // Kayıt alınmış ama anahtarı bekleyen iş: Merkez'in saydıkları + Merkez'e henüz ulaşmamış komutlar
 const bekleyenSay = () => (calisD() ? 0 : (S.durum?.calis?.bk || 0) + S.komutlar.filter((k) => !k.sonuc && BEK_TUR.includes(k.tur)).length);
 const bekliyorMu = (x) => !!x.bk || (!calisD() && (!!S.yerel[x.id] || S.komutlar.some((k) => k.ic === x.id && !k.sonuc)));
@@ -486,22 +493,53 @@ const filtreCip = (ad, deger, secenekler) => `<div class="sekmeler" role="tablis
 // Platform durumu: paylaşıldı ✓ · planlı (tarih) · onay ? · revize ↻ · asla ✕
 const PL_D = { paylasildi: ["evet", "yesil"], planli: ["takvim", "mavi"], onaylandi: ["evet", "mavi"], onay: ["soru", "sari"], revize: ["revize", "turuncu"], asla: ["hayir", "gri"], gecti: ["saat", "gri"] };
 const PL_D_AD = { paylasildi: "Paylaşıldı", planli: "Planlı", onaylandi: "Onaylandı", onay: "Onay bekliyor", revize: "Revize", asla: "Paylaşılmayacak", gecti: "Tarihi geçti" };
+// Yerel (iyimser) durum: tarih isteği `${id}|${p}` · şimdi paylaş `${id}|${p}|h` · panelden eklenen platform `${id}|+${p}`
 function plDurum(x, p) {
   const y = S.yerel[x.id];
-  const v = x.pl?.[p] || {};
+  const v = x.pl?.[p] || (S.yerel[`${x.id}|+${p}`] ? { d: "onaylandi", e: 1 } : {});
+  if (v.z || ["paylasildi", "asla"].includes(v.d)) return v; // platform gerçeği
+  if (S.yerel[`${x.id}|${p}|h`] && !v.g) return { ...v, d: "onaylandi", h: 1, o: 0, i: 0 };
   const t = S.yerel[`${x.id}|${p}`];
   if (t !== undefined) return { ...v, d: "planli", t, i: 1, o: 0 };
   if (y === "onay" && ["onay", "revize"].includes(v.d)) return { ...v, d: "onaylandi" };
   if (y === "revize") return { ...v, d: "revize" };
   return v;
 }
-const drz = (d) => { const [i, c] = PL_D[d] || ["saat", "gri"]; return `<span class="drz ${c}">${ik(i)}</span>`; };
-const plSatir = (x, tarihli = false) => Object.keys(x.pl || {}).length ? `<span class="pler">${Object.keys(x.pl).map((p) => {
+// Kartın platformları (panelden yeni eklenenler dahil)
+const plKeys = (x) => [...new Set([...Object.keys(x.pl || {}), ...Object.keys(S.yerel).filter((k) => k.startsWith(x.id + "|+")).map((k) => k.slice(x.id.length + 2))])];
+// Görünen durum (kullanıcı 2026-12-06: platformda ZAMANLANMIŞ = takvim ikonu + saat; bizim ÖNERİMİZ = "Öneri", soluk)
+function plGor(v) {
+  if (v.d === "planli" && v.z) return { i: "takvim", c: "mavi", ad: "Zamanlandı" };
+  if (v.d === "onaylandi" && v.h) return { i: "yayin", c: "mavi", ad: "Şimdi" };
+  if (v.d === "onaylandi" && v.g) return { i: "calis", c: "mavi", ad: "Paylaşılıyor" };
+  if (v.d === "onaylandi" || (v.d === "planli" && v.o)) return { i: "kumsaat", c: "mavi", ad: "Paylaşılacak" };
+  if (v.d === "planli") return { i: "saat", c: "mavi", ad: v.i ? "Tarihin" : "Planda" };
+  const [i, c] = PL_D[v.d] || ["saat", "gri"];
+  return { i, c, ad: PL_D_AD[v.d] || v.d || "Bekliyor" };
+}
+// Tarih yazısı: öneriyse "Öneri" ibaresiyle (soluk), değilse "6 Ara 19:52"
+const plTarih = (v, kisa = false) => v.t && !v.h && !["paylasildi", "asla", "onay", "revize"].includes(v.d) ? `<em class="${v.o ? "oneri" : v.z ? "zaman" : ""}" title="${v.o ? "Önerimiz" : v.z ? "Platformda zamanlandı" : "Plan"}">${v.o ? (kisa ? "Öneri " : "Öneri · ") : ""}${esc(gunAy(v.t))}</em>` : "";
+const drz = (d, i2) => { const [i, c] = i2 || PL_D[d] || ["saat", "gri"]; return `<span class="drz ${c}">${ik(i)}</span>`; };
+const plSatir = (x, tarihli = false) => plKeys(x).length ? `<span class="pler">${plKeys(x).map((p) => {
   const v = plDurum(x, p);
-  const c = (PL_D[v.d] || ["", "gri"])[1];
-  const tarih = tarihli && v.d === "planli" && v.t;
-  return `<span class="plc ${c}" title="${esc(plAd(p))}: ${esc(PL_D_AD[v.d] || v.d || "")}${v.t ? " " + esc(gunAy(v.t)) : ""}">${pik(p)}${drz(v.d)}${tarih ? `<em class="${v.o ? "oneri" : ""}">${esc(gunAy(v.t).replace(/ \d\d:\d\d$/, ""))}</em>` : ""}</span>`;
+  const g = plGor(v);
+  return `<span class="plc ${g.c}" title="${esc(plAd(p))}: ${esc(g.ad)}${v.t ? " " + esc(gunAy(v.t)) : ""}">${pik(p)}${drz(v.d, [g.i, g.c])}${tarihli ? plTarih(v, true) : ""}</span>`;
 }).join("")}</span>` : "";
+// Platform ekle (kullanıcı 2026-12-06): türe uygun platformlar ∩ kanalın aktif hesapları (Merkez gönderir)
+const TUR_PL = { video: ["youtube_shorts", "instagram", "tiktok", "facebook", "x"], uzun: ["youtube", "facebook", "x"], metin: ["x", "threads", "linkedin", "facebook", "youtube_gonderi"], foto: ["instagram", "facebook", "x", "threads", "youtube_gonderi"] };
+const KARAKTER = { x: 280, threads: 500, instagram: 2200, tiktok: 2200, linkedin: 3000, youtube_gonderi: 5000 };
+const eklenebilir = (x) => {
+  const hs = S.durum?.kanallar?.[x.k]?.pl;
+  if (!hs || x.bl === "yap" || x.d === "karar") return [];
+  const var_ = new Set(plKeys(x).filter((p) => plDurum(x, p).d !== "asla"));
+  return (TUR_PL[x.t === "shorts" ? "video" : x.t] || TUR_PL.video).filter((p) => hs.includes(p) && !var_.has(p));
+};
+const karakterUyari = (x, p) => { const n = String(x.x || "").length; return x.x && KARAKTER[p] && n > KARAKTER[p] ? `${n}/${KARAKTER[p]}` : ""; };
+// Şimdi paylaşılabilir: yayınlanmamış, zamanlanmamış, paylaşımı başlamamış, karar verilmiş (onay/revize bekleyen değil)
+const simdiOlur = (v) => ["onaylandi", "planli", "gecti"].includes(v.d) && !v.z && !v.g;
+// Platformun alışılmış saati (Merkez: plan dosyalarındaki en sık saat)
+const VARS_SAAT = { x: "19:52", youtube_shorts: "19:00", youtube: "19:00", instagram: "20:00", tiktok: "21:00", threads: "20:30", linkedin: "09:30", facebook: "20:00", youtube_gonderi: "18:00" };
+const plSaat = (k, p) => S.durum?.kanallar?.[k]?.sa?.[p] || VARS_SAAT[p] || "19:00";
 // Parçalar: video · kapak · senaryo · başlık · açıklama (var / aday var / yok)
 const PARCA_AD = { video: "Video", kapak: "Kapak", metin: "Senaryo", baslik: "Başlık", aciklama: "Açıklama" };
 function parcalar(x) {
@@ -556,7 +594,7 @@ function yapCiz() {
   const satir = (y) => `
     <button class="satir" data-e="ic-ac" data-id="${esc(y.id)}">
       <span class="tur" title="${esc(TUR_AD[y.t] || "")}">${ik(TUR_IK[y.t] || "is")}</span>
-      <span class="gov"><b>${esc(y.b)}</b><span class="satir-meta">${S.kanal ? "" : rozet(y.k)}${durumEt(y.d)}</span>${y.n ? `<small>${esc(y.n)}</small>` : ""}</span>
+      <span class="gov"><b>${esc(y.b)}</b><span class="satir-meta">${S.kanal ? "" : rozet(y.k)}${durumEt(y.d)}</span>${farkli(y.b, y.n) ? `<small>${esc(y.n)}</small>` : ""}</span>
       ${ik("asagi", "sag-ok")}
     </button>`;
   const gorev = (g) => {
@@ -564,7 +602,7 @@ function yapCiz() {
     const son = g.u.map((x) => x.s).find(Boolean);
     return `<button class="satir gorev canli" data-e="gorev" data-id="${esc(g.id)}">
       <span class="ajan">${esc(u.i || "•")}</span>
-      <span class="gov"><b>${esc(g.b)}</b><span class="satir-meta">${S.kanal ? "" : rozet(u.k)}${durumEt("calisiyor")}${g.u.length > 1 ? `<span class="gri">${g.u.length} ajan</span>` : ""}</span>${son ? `<small>${esc(son)}</small>` : ""}</span>
+      <span class="gov"><b>${esc(g.b)}</b><span class="satir-meta">${S.kanal ? "" : rozet(u.k)}${durumEt("calisiyor")}${g.u.length > 1 ? `<span class="gri">${g.u.length} ajan</span>` : ""}</span>${farkli(g.b, son) ? `<small>${esc(son)}</small>` : ""}</span>
     </button>`;
   };
   const n1 = uretim.length + calisan.length;
@@ -583,7 +621,7 @@ function onayCiz() {
 function depoCiz() {
   const l = kanaldan(bolumdekiler("depo"));
   // en yakın plan tarihi önce
-  const ilk = (x) => Object.values(x.pl || {}).map((v) => v.t || "9").sort()[0] || "9";
+  const ilk = (x) => plKeys(x).map((p) => plDurum(x, p).t || "9").sort()[0] || "9";
   return l.length ? izgara([...l].sort((a, b) => ilk(a).localeCompare(ilk(b))), true) : bosBolum("depo", "Yayına hazır içerik yok");
 }
 // Kurgu galerisi (kullanıcı 2026-12-05: "bir sürü kurgu yöntemi almıştık, hiçbiri yok orada … kurgu kısmını doldur"):
@@ -1083,6 +1121,7 @@ function siraMeta(x) {
   p.push(`<span class="tur-et">${ik(ti, "mini")}${esc(ta)}</span>`);
   if (x.v) p.push(`<span class="tur-et" title="Video ajanı: aynı anda en çok ${S.durum.sira?.sn?.gpu || 2}">${ik("video", "mini")}Video</span>`);
   if (x.pl?.length) p.push(`<span class="pler">${x.pl.map((q) => `<span class="plc" title="${esc(plAd(q))}">${pik(q)}</span>`).join("")}</span>`);
+  if (x.h && x.d === "sirada") p.push(`<span class="tur-et sec-et" title="Şimdi paylaş: zamanlama yok, hemen yayınlanır">${ik("yayin", "mini")}Şimdi</span>`);
   if (x.tek && x.d === "sirada") p.push(`<span class="tur-et sec-et" title="Çalış kapalı olsa da başlar">${ik("basla", "mini")}Seçildi</span>`);
   if (x.bk === "revize") p.push(`<span class="tur-et" title="Önce revize bitmeli">${ik("revize", "mini")}Revize önce</span>`);
   if (x.yb) p.push(`<span class="tur-et bek" title="${acik() ? "Merkez işliyor" : "Merkez açılınca işlenecek"}">${ik("kumsaat", "mini")}Bekliyor</span>`);
@@ -1100,7 +1139,7 @@ function siraSatir(x) {
       ${sirada ? `<button class="sec-kutu ${secili ? "secili" : ""}" data-e="sira-sec" data-id="${esc(x.id)}" role="checkbox" aria-checked="${secili}" aria-label="Seç: ${esc(x.b)}">${ik("evet")}</button><span class="sira-no" title="Sıra ${x.n} · #${esc(x.id)}">${x.n}</span>` : ""}
       <button class="sira-ana" data-e="sira-ac" data-id="${esc(x.id)}">
         ${siraKapak(x)}
-        <span class="gov"><b title="${esc(x.b)}">${esc(x.b || "#" + x.id)}</b><span class="satir-meta">${sirada ? "" : siraDurumEt(x)}${suredir(x)}${siraMeta(x)}</span>${x.s && CALISAN_D.includes(x.d) ? `<small>${esc(x.s)}</small>` : ""}</span>
+        <span class="gov"><b title="${esc(x.b)}">${esc(x.b || "#" + x.id)}</b><span class="satir-meta">${sirada ? "" : siraDurumEt(x)}${suredir(x)}${siraMeta(x)}</span>${farkli(x.b, x.s) && CALISAN_D.includes(x.d) ? `<small>${esc(x.s)}</small>` : ""}</span>
       </button>
       ${sirada ? `<span class="sira-ok" aria-hidden="true">${ik("tutamak")}</span>` : ""}
       ${canli && (CALISAN_D.includes(x.d) || x.ca) ? hizliBtn({ is: x.id }, x.d) : ""}
@@ -1110,7 +1149,7 @@ function digerSatir(r) {
   const d = r.d || "calisiyor";
   return `<div class="satir sira-satir ${r.yb ? "yb" : ""}"><button class="sira-ana" data-e="sira-ac" data-dg="${esc(r.c)}">
       <span class="ajan kare">${esc(r.i || "•")}</span>
-      <span class="gov"><b title="${esc(r.b)}">${esc(r.b)}</b><span class="satir-meta">${siraDurumEt({ d })}${suredir({ d, bz: r.bz, fz: r.fz })}${!S.kanal && r.k ? rozet(r.k) : ""}<span class="tur-et" title="Sıradan başlamadı">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}${r.yb ? `<span class="tur-et bek">${ik("kumsaat", "mini")}Bekliyor</span>` : ""}</span>${r.s && !r.d ? `<small>${esc(r.s)}</small>` : ""}</span>
+      <span class="gov"><b title="${esc(r.b)}">${esc(r.b)}</b><span class="satir-meta">${siraDurumEt({ d })}${suredir({ d, bz: r.bz, fz: r.fz })}${!S.kanal && r.k ? rozet(r.k) : ""}<span class="tur-et" title="Sıradan başlamadı">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}${r.yb ? `<span class="tur-et bek">${ik("kumsaat", "mini")}Bekliyor</span>` : ""}</span>${farkli(r.b, r.s) && !r.d ? `<small>${esc(r.s)}</small>` : ""}</span>
     </button>${hizliBtn({ calisma: r.c }, r.d)}</div>`;
 }
 function siraCiz() {
@@ -1159,7 +1198,7 @@ function calisanAc(c) {
   const h = { calisma: r.c };
   const dugmeler = r.d === "durduruldu" ? [devamBtn(h), istBtn(h)] : [durdurBtn(h), istBtn(h)];
   cekmeceAc(`<div class="baslik-satir"><b>${esc(r.b)}</b><div class="ic-meta">${siraDurumEt({ d })}${suredir({ d, bz: r.bz, fz: r.fz })}${r.k ? rozet(r.k) : ""}<span class="tur-et">${ik("is", "mini")}${esc(r.a)}</span>${r.v ? `<span class="tur-et">${ik("video", "mini")}Video</span>` : ""}</div></div>
-    ${r.s && !r.d ? `<p class="ikincil">${esc(r.s)}</p>` : ""}
+    ${farkli(r.b, r.s) && !r.d ? `<p class="ikincil">${esc(r.s)}</p>` : ""}
     ${!r.d && r.g ? `<div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(r.g)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>` : ""}
     <div class="yapiskan eylemler" style="--n:2">${dugmeler.join("")}</div>`, () => { if (!digerler().some((x) => x.c === c)) cekmeceKapat(); });
 }
@@ -1182,8 +1221,8 @@ function siraAc(id, dgId) {
           ? [`<button class="btn ana" data-e="sira-geri" data-id="${esc(x.id)}">${ik("revize")}<span>${x.d === "cikarildi" ? "Geri al" : "Yeniden sıraya"}</span></button>`, istBtn(h)]
           : [];
   cekmeceAc(`<div class="baslik-satir"><b>${esc(x.b || "#" + x.id)}</b><div class="ic-meta">${siraDurumEt(x)}${suredir(x)}${siraMeta(x)}</div></div>
-    ${x.not ? `<p class="ikincil">${esc(x.not)}</p>` : ""}
-    ${x.s ? `<p class="ikincil">${esc(x.s)}</p>` : ""}
+    ${farkli(x.b, x.not) ? `<p class="ikincil">${esc(x.not)}</p>` : ""}
+    ${farkli(x.b, x.s) && farkli(x.not, x.s) ? `<p class="ikincil">${esc(x.s)}</p>` : ""}
     ${sirada ? `<div class="sira-tasi">
       <span class="sira-yer"><small>Sıra</small><b>${x.n}</b><small>/ ${top}</small></span>
       <div class="sira-tasi-dug">
@@ -1451,14 +1490,16 @@ function icerikAc(id) {
     ? [calisiyor ? durdurBtn(hIc) : `<button class="btn ana" data-e="yap-basla">${ik("basla")}<span>Çalış</span></button>`, `<button class="btn" data-e="notlar">${ik("gonder")}<span>Notu gönder</span></button>`, istBtn(hIc)]
     : [
       onayda || x.d === "karar" ? `<button class="btn ana" data-e="karar" data-k="onay">${ik("evet")}<span>Onayla</span></button>` : "",
+      // Şimdi paylaş (kullanıcı 2026-12-06): seçili platformlar sıranın en önüne; iki dokunuşla
+      depoda ? `<button class="btn ana" data-e="simdi" id="simdi-btn" title="Seçili platformlarda hemen paylaş">${ik("yayin")}<span>Şimdi paylaş</span><b id="simdi-say" class="say"></b></button>` : "",
       x.d === "karar" ? "" : `<button class="btn turuncu" data-e="karar" data-k="revize">${ik("revize")}<span>Revize</span></button>`,
       `<button class="btn kirmizi" data-e="karar" data-k="asla" title="${depoda ? "Paylaşılmayacak" : "Hayır"}">${ik("hayir")}<span>${depoda ? "Paylaşma" : "Hayır"}</span></button>`,
       adaylar.length || onayda ? `<button class="btn" data-e="notlar" title="Notları gönder">${ik("gonder")}<span>Notlar</span><b id="not-say" class="say"></b></button>` : "",
     ].filter(Boolean);
   cekmeceAc(`${ana}
-    <div class="baslik-satir"><b>${esc(x.b)}</b>${icMeta(x)}</div>
+    <div class="baslik-satir">${x.x && !x.m && ayniMetin(x.b, x.x) ? "" : `<b>${esc(x.b)}</b>`}${icMeta(x)}</div>
     ${x.s?.length ? `<div class="sorunlar">${x.s.map((s) => `<p>${esc(s)}</p>`).join("")}</div>` : ""}
-    ${x.n ? `<p class="ikincil">${esc(x.n)}</p>` : ""}
+    ${farkli(x.b, x.n) ? `<p class="ikincil">${esc(x.n)}</p>` : ""}
     ${parcaOzet(x)}
     ${adaylar.length ? `<div class="adaylar">${adaylar.map((a) => {
       const d = LS.al(adayAnah(x, a.k), {});
@@ -1470,22 +1511,62 @@ function icerikAc(id) {
       </div>`;
     }).join("")}</div>` : ""}
     ${parcaDetay(x)}
-    ${Object.keys(x.pl || {}).length ? `<div class="pl-kararlar">${Object.keys(x.pl).map((p) => {
-      const v = plDurum(x, p);
-      const [i, c] = PL_D[v.d] || ["saat", "gri"];
-      const degisir = !["paylasildi", "asla"].includes(v.d);
-      return `<div class="pl-karar ${c}">${pik(p)}<b class="pl-ad">${esc(plAd(p))}</b><span class="dur"><span>${ik(i, "mini")}${esc(PL_D_AD[v.d] || v.d || "Bekliyor")}</span>${v.t ? `<em class="${v.o ? "oneri" : ""}" title="${v.o ? "Önerilen tarih" : ""}">${esc(gunAy(v.t))}</em>` : ""}</span>
-        ${degisir ? `<label class="tarih-btn" title="${esc(plAd(p))} tarihi">${ik("takvim")}<span>Tarih</span><input type="date" data-e-tarih="${p}" value="${esc((v.t || "").slice(0, 10))}" aria-label="${esc(plAd(p))} tarihi"></label>` : ""}
-      </div>`;
-    }).join("")}</div>` : ""}
+    ${plBlok(x)}
     ${x.vk ? kurguSecici(x) : ""}
     <div class="not-kutu"><textarea id="ic-not" rows="2" placeholder="Not" aria-label="Not">${esc(LS.al(notAnah, ""))}</textarea></div>
     ${ikincil}
     <div class="yapiskan eylemler" style="--n:${dugmeler.length}">${dugmeler.join("")}</div>`, null, "genis");
   $("#ic-not").addEventListener("input", (e) => { LS.yaz(notAnah, e.target.value); notSay(x); });
   for (const t of $$("[data-aday-not]")) t.addEventListener("input", () => { const k = adayAnah(x, t.dataset.adayNot); LS.yaz(k, { ...LS.al(k, {}), n: t.value }); notSay(x); });
-  for (const i of $$("[data-e-tarih]")) i.addEventListener("change", () => tarihSec(x, i.dataset.eTarih, i.value));
+  plBagla(x);
   notSay(x);
+}
+// Platform satırları (çekmece): durum + tarih (zamanlanmış / öneri / plan) + tarih-saat seçici + Şimdi paylaş seçimi + Platform ekle
+function plBlok(x) {
+  const keys = plKeys(x);
+  const ekle = eklenebilir(x);
+  if (!keys.length && !ekle.length) return "";
+  const depoda = x.bl === "depo";
+  const sec = S.plSec[x.id] || {};
+  const satirlar = keys.map((p) => {
+    const v = plDurum(x, p);
+    const g = plGor(v);
+    const degisir = !["paylasildi", "asla"].includes(v.d) && !v.z && !v.h;
+    const secilir = depoda && simdiOlur(v);
+    const t = v.t ? v.t.replace(" ", "T").slice(0, 16) : "";
+    const deger = t.length === 16 ? t : t ? `${t.slice(0, 10)}T${plSaat(x.k, p)}` : "";
+    const uy = karakterUyari(x, p);
+    return `<div class="pl-karar ${g.c}">
+      ${secilir ? `<label class="pl-sec" title="Şimdi paylaşa dahil"><input type="checkbox" data-pl-sec="${p}" ${sec[p] !== false ? "checked" : ""} aria-label="${esc(plAd(p))} şimdi paylaş"><span>${ik("evet")}</span></label>` : ""}
+      ${pik(p)}<b class="pl-ad">${esc(plAd(p))}</b><span class="dur"><span>${ik(g.i, "mini")}${esc(g.ad)}</span>${plTarih(v)}${uy ? `<em class="uyari-k" title="Karakter sınırı aşılıyor">${ik("kalem", "mini")}${uy}</em>` : ""}</span>
+      ${degisir ? `<label class="tarih-btn" title="${esc(plAd(p))} tarih ve saat">${ik("takvim")}<span>Tarih</span><input type="datetime-local" data-e-tarih="${p}" value="${esc(deger)}" aria-label="${esc(plAd(p))} tarih ve saat"></label>` : ""}
+    </div>`;
+  });
+  const ekleHtml = ekle.length ? `<div class="pl-ekle-kutu">
+      <button class="pl-ekle-ac" data-e="pl-ekle-ac" aria-expanded="false">${ik("ekle")}<span>Platform ekle</span></button>
+      <div class="pl-ekle-liste" hidden>${ekle.map((p) => { const uy = karakterUyari(x, p); return `<button class="pl-ekle-sec" data-e="pl-ekle" data-p="${p}" title="${esc(plAd(p))}${uy ? " · karakter " + uy : ""}">${pik(p)}<span>${esc(plAd(p))}</span>${uy ? `<em class="uyari-k">${uy}</em>` : ""}</button>`; }).join("")}</div>
+    </div>` : "";
+  return `<div class="pl-kararlar">${satirlar.join("")}${ekleHtml}</div>`;
+}
+function plBagla(x) {
+  for (const i of $$("#cekmece [data-e-tarih]")) i.addEventListener("change", () => i.value && tarihSec(x, i.dataset.eTarih, i.value.replace("T", " ").slice(0, 16)));
+  for (const i of $$("#cekmece [data-pl-sec]")) i.addEventListener("change", () => { (S.plSec[x.id] ||= {})[i.dataset.plSec] = i.checked; simdiSay(x); });
+  simdiSay(x);
+}
+const simdiSecili = (x) => plKeys(x).filter((p) => simdiOlur(plDurum(x, p)) && (S.plSec[x.id] || {})[p] !== false);
+function simdiSay(x) {
+  const b = $("#simdi-btn");
+  if (!b) return;
+  const n = simdiSecili(x).length;
+  $("#simdi-say").textContent = n || "";
+  b.disabled = !n;
+}
+// Platform satırlarını yerinde yeniden çiz (çekmece kaydırması korunur)
+function plYenile(x) {
+  const el = $("#cekmece .pl-kararlar");
+  const yeni = plBlok(x);
+  if (el && yeni) el.outerHTML = yeni;
+  plBagla(x);
 }
 function notSatirlari(x) {
   const l = [];
@@ -1510,8 +1591,10 @@ function notTemizle(x) {
 function parcaDetay(x) {
   const b = [];
   const bas = x.bs?.length ? x.bs : x.pb ? [...new Set(Object.values(x.pb))] : [];
-  if (bas.length) b.push(`<details class="parca" ${bas.length === 1 ? "open" : ""}><summary title="Başlık">${ik("baslik")}<b>${esc(bas[0])}</b>${bas.length > 1 ? `<em>${bas.length} aday</em>` : ""}</summary>${bas.length > 1 ? `<ol>${bas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</details>`);
-  if (x.ac) b.push(`<details class="parca"><summary title="Açıklama">${ik("aciklama")}<span class="tek">${esc(x.ac.slice(0, 90))}</span></summary><p class="pre">${esc(x.ac)}</p></details>`);
+  const basAyni = bas.length && ayniMetin(x.b, bas[0]);
+  if (bas.length === 1 && basAyni) { /* başlık zaten üstte */ } else if (bas.length && basAyni) b.push(`<details class="parca"><summary title="Başlık">${ik("baslik")}<span class="tek">Başlık</span><em>${bas.length} aday</em></summary><ol>${bas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>`);
+  else if (bas.length) b.push(`<details class="parca" ${bas.length === 1 ? "open" : ""}><summary title="Başlık">${ik("baslik")}<b>${esc(bas[0])}</b>${bas.length > 1 ? `<em>${bas.length} aday</em>` : ""}</summary>${bas.length > 1 ? `<ol>${bas.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}</details>`);
+  if (x.ac) b.push(`<details class="parca"><summary title="Açıklama">${ik("aciklama")}<span class="tek">${ayniMetin(x.b, x.ac) ? "Açıklama" : esc(x.ac.slice(0, 90))}</span></summary><p class="pre">${esc(x.ac)}</p></details>`);
   for (const t of x.mt || []) b.push(`<button class="parca satir ince" data-e="metin-ac" data-yol="${esc(t.yol)}">${ik("metin")}<span class="gov"><b>${esc(t.ad)}</b></span>${t.md ? `<span class="durum">${ik("goz")}Oku</span>` : `<span class="durum gri" title="Drive'a yükleniyor">${ik("kumsaat")}Bekliyor</span>`}</button>`);
   return b.length ? `<div class="parcalar-detay">${b.join("")}</div>` : "";
 }
@@ -1522,11 +1605,12 @@ function kurguSecici(o) {
 }
 async function tarihSec(x, p, t) {
   try {
-    await komut("plan", { icerik: x.id, platform: p, tarih: t }, `${p} → ${t || "plan"} · ${x.b}`);
+    await komut("plan", { icerik: x.id, platform: p, tarih: t }, `${plAd(p)} → ${t ? gunAy(t) : "plan"} · ${x.b}`);
     S.yerel[`${x.id}|${p}`] = t;
     LS.yaz("mz-yerel", S.yerel);
-    tost(ik("takvim") + "Tarih gönderildi");
+    tost(ik("takvim") + esc(plAd(p) + " · " + gunAy(t)));
     ciz();
+    if (S.acik === x.id) plYenile(x);
   } catch (e) { tost(ik("hayir") + "Gönderilemedi", true, e.message); }
 }
 
@@ -1592,7 +1676,7 @@ function gorevAc(id) {
     ${g.u.map((u) => `<div class="uye">
       <div class="uye-bas"><span class="ajan">${esc(u.i || "•")}</span><b>${esc(u.a)}</b>${rozet(u.k)}</div>
       <div class="satir-meta">${durumEt(u.d)}</div>
-      ${u.s ? `<p>${esc(u.s)}</p>` : ""}
+      ${farkli(g.b, u.s) ? `<p>${esc(u.s)}</p>` : ""}
     </div>`).join("")}
     <div class="not-kutu"><textarea id="gorev-not" rows="2" placeholder="Bu göreve yaz" aria-label="Bu göreve yaz"></textarea><button class="ib dolu" data-e="gorev-not" data-id="${esc(id)}" title="Gönder" aria-label="Gönder">${ik("gonder")}</button></div>
     <div class="yapiskan eylemler" style="--n:2">${durdurBtn({ gorev: id })}${istBtn({ gorev: id })}</div>`);
@@ -1867,6 +1951,37 @@ document.addEventListener("click", async (e) => {
       notTemizle(x);
       S.yerel[x.id] = ds.k;
       LS.yaz("mz-yerel", S.yerel);
+      cekmeceKapat();
+      return ciz();
+    }
+    // Platform ekle (kullanıcı 2026-12-06): liste aç/kapa · platform seç (iki dokunuş: eklenen platform onaylı sayılır)
+    if (a === "pl-ekle-ac") {
+      const l = el.parentElement.querySelector(".pl-ekle-liste");
+      l.hidden = !l.hidden;
+      el.setAttribute("aria-expanded", String(!l.hidden));
+      return;
+    }
+    if (a === "pl-ekle") {
+      const x = kart(S.acik);
+      if (!x || !emin(el)) return;
+      const p = ds.p;
+      await komut("platform-ekle", { icerik: x.id, platform: p, b: x.b }, `+ ${plAd(p)} · ${x.b}`);
+      S.yerel[`${x.id}|+${p}`] = 1;
+      LS.yaz("mz-yerel", S.yerel);
+      const uy = karakterUyari(x, p);
+      tost(ik("ekle") + esc(plAd(p)) + " eklendi", !!uy, uy ? `Metin ${uy} karakter: kısaltılmalı` : "");
+      plYenile(x);
+      return ciz();
+    }
+    // Şimdi paylaş (kullanıcı 2026-12-06): seçili platformlar iş sırasının en önüne; "Çalış" kapalı olsa da yalnız bu iş başlar
+    if (a === "simdi") {
+      const x = kart(S.acik);
+      const pl = x ? simdiSecili(x) : [];
+      if (!pl.length || !emin(el)) return;
+      await komut("simdi", { icerik: x.id, platformlar: pl, b: x.b }, `Şimdi · ${pl.map(plAd).join(", ")} · ${x.b}`);
+      for (const p of pl) S.yerel[`${x.id}|${p}|h`] = 1;
+      LS.yaz("mz-yerel", S.yerel);
+      tost(ik("yayin") + "Sıranın en önünde · " + esc(pl.map(plAd).join(", ")));
       cekmeceKapat();
       return ciz();
     }

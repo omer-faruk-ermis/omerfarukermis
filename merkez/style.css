@@ -172,6 +172,10 @@ main.ana { padding: 0 14px calc(var(--dock) + 20px); max-width: 1240px; }
 .drz.yesil { background: var(--yesil); } .drz.mavi { background: var(--mavi); } .drz.sari { background: var(--sari); } .drz.turuncu { background: var(--turuncu); } .drz.kirmizi { background: var(--kirmizi); } .drz.gri { background: var(--soluk); }
 .plc em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--yazi); font-variant-numeric: tabular-nums; }
 .plc em.oneri, .pl-karar em.oneri { text-decoration: underline dashed; text-underline-offset: 3px; color: var(--yazi2); }
+/* öneri (bizim önerimiz) soluk; platformda zamanlanmış tarih koyu */
+.plc em.oneri { font-weight: 600; opacity: 0.75; }
+.pl-karar .dur em.zaman { color: var(--yazi); font-weight: 650; }
+.pl-karar .dur em.oneri { opacity: 0.8; }
 .plc.gri { opacity: 0.6; }
 
 /* ---------- liste satırları ---------- */
@@ -268,8 +272,28 @@ button.parca.satir { min-height: 48px; }
 .pl-karar .pl { width: 20px; height: 20px; color: var(--yazi2); }
 .pl-karar .pl-ad { width: 84px; flex: none; font-size: 14px; font-weight: 600; color: var(--yazi); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pl-karar .dur { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font-size: 13px; font-weight: 600; }
-.pl-karar .dur > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pl-karar .dur > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .pl-karar .dur em { font-style: normal; font-weight: 500; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--yazi2); white-space: nowrap; }
+/* Şimdi paylaş seçimi · karakter uyarısı · Platform ekle (kullanıcı 2026-12-06) */
+.pl-sec { position: relative; display: inline-grid; place-items: center; width: 30px; height: 44px; margin-left: -6px; flex: none; cursor: pointer; }
+.pl-sec input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pl-sec span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--cizgi2); color: transparent; }
+.pl-sec span .ik { width: 14px; height: 14px; stroke-width: 3; }
+.pl-sec input:checked + span { background: var(--yazi); border-color: var(--yazi); color: var(--zemin); }
+.pl-sec input:focus-visible + span { outline: 2px solid var(--yazi); outline-offset: 2px; }
+.pl-karar .dur em.uyari-k, .pl-ekle-sec em.uyari-k { display: inline-flex; align-items: center; gap: 3px; color: var(--turuncu); font-weight: 700; font-style: normal; font-size: 12px; }
+.pl-ekle-kutu { border-top: 1px solid var(--cizgi); padding: 6px; }
+.pl-karar + .pl-ekle-kutu { border-top: 1px solid var(--cizgi); }
+.pl-kararlar > .pl-ekle-kutu:first-child { border-top: 0; }
+.pl-ekle-ac { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--yazi2); }
+.pl-ekle-ac .ik { width: 18px; height: 18px; }
+@media (hover: hover) { .pl-ekle-ac:hover { color: var(--yazi); background: var(--zemin); } }
+.pl-ekle-liste { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 2px 4px; }
+.pl-ekle-liste[hidden] { display: none; }
+.pl-ekle-sec { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 9px; border-radius: 10px; border: 1px solid var(--cizgi2); background: var(--zemin); font-size: 13.5px; font-weight: 600; color: var(--yazi); }
+.pl-ekle-sec .pl { width: 18px; height: 18px; color: var(--yazi2); }
+.pl-ekle-sec.emin { background: var(--yazi); color: var(--zemin); border-color: var(--yazi); }
+.pl-ekle-sec.emin .pl { color: var(--zemin); }
 .pl-karar.yesil .dur { color: var(--yesil); } .pl-karar.mavi .dur { color: var(--mavi); } .pl-karar.sari .dur { color: var(--sari); } .pl-karar.turuncu .dur { color: var(--turuncu); } .pl-karar.gri .dur { color: var(--soluk); } .pl-karar.kirmizi .dur { color: var(--kirmizi); }
 .tarih-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--cizgi2); font-size: 13px; font-weight: 600; color: var(--yazi2); cursor: pointer; overflow: hidden; flex: none; }
 .tarih-btn .ik { width: 16px; height: 16px; }
