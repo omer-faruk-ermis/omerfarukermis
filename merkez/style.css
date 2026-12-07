@@ -778,3 +778,19 @@ html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) -
 .geri-mini .ik { width: 12px; height: 12px; }
 .tost.geri-al { animation-duration: 0.12s; padding-top: 6px; padding-bottom: 6px; }
 #tostlar { gap: 4px; }
+
+/* ---------- Claude haftalık kullanım (2026-12-08): ikon + %NN; telefonda üst çubukta, geniş ekranda sol menü altında. Renk yalnız eşikte ---------- */
+.kul { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--cizgi2); font-size: 13px; font-weight: 600; color: var(--yazi2); white-space: nowrap; flex: none; font-variant-numeric: tabular-nums; }
+.kul .ik { width: 16px; height: 16px; }
+.kul b { color: var(--yazi); font-weight: 700; }
+.yan .kul { display: none; }
+.kul.kul-sari, .kul.kul-sari b { color: var(--sari); border-color: color-mix(in srgb, var(--sari) 55%, transparent); }
+.kul.kul-kirmizi, .kul.kul-kirmizi b { color: var(--kirmizi); border-color: color-mix(in srgb, var(--kirmizi) 55%, transparent); }
+@media (max-width: 380px) { header.ust .kul { padding: 0 8px; gap: 4px; } }
+@media (min-width: 760px) {
+  header.ust .kul { display: none; }
+  .yan .kul { display: flex; border: 0; border-radius: 9px; height: 42px; padding: 0 10px; gap: 12px; font-size: 14.5px; }
+  .yan .kul .ik { width: 20px; height: 20px; }
+  .yan .kul b { font-weight: 650; }
+  .yan .kul:not(.kul-sari):not(.kul-kirmizi) b { color: var(--yazi2); }
+}

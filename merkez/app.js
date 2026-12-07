@@ -44,6 +44,7 @@ const P = {
   hepsi: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   kanal: '<circle cx="12" cy="12" r="2"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9"/>',
   gecmis: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4.5H8M12 8v4.5l3 1.5"/>',
+  olcer: '<path d="M4.2 17a8.5 8.5 0 1 1 15.6 0"/><path d="m12 13 3.8-4.3"/><circle cx="12" cy="13" r="1.2"/>',
   dikey: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/>',
   yatay: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/>',
   kalem: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
@@ -458,6 +459,7 @@ function iskelet() {
     <div class="kanallar-yan" id="kanallar" role="group" aria-label="Kanal"></div>
     <button class="stok" data-e="sayac" id="stok" title="Kanal başına toplam"></button>
     <div class="yan-alt">
+      <button class="yan-btn kul" data-e="kullanim" data-kul></button>
       <button class="yan-btn" data-e="gecmis">${ik("gecmis")}<span>Geçmiş</span><i class="say-rozet komut-say"></i></button>
       <span id="nabiz" class="baglanti"></span>
       <button class="yan-btn" data-e="cikis">${ik("cikis")}<span>Çıkış</span></button>
@@ -467,6 +469,7 @@ function iskelet() {
     <span class="marka" title="Merkez">ÖF<i id="nabiz-nokta"></i></span>
     <h1 id="baslik"></h1>
     <span class="calis-yer" data-calis></span>
+    <button class="kul" data-e="kullanim" data-kul></button>
     <button class="kanal-btn" data-e="sayac" id="kanal-btn" aria-label="Kanal seç"></button>
     <button class="ib" data-e="gecmis" title="Geçmiş" aria-label="Geçmiş">${ik("gecmis")}<i class="say-rozet komut-say"></i></button>
   </header>
@@ -538,8 +541,37 @@ const baglantiIc = () => `<i></i>${acik() ? "Merkez bağlı" : "Merkez kapalı"}
 const baglantiHtml = () => `<span class="baglanti ${acik() ? "acik" : "kapali"}" title="${esc(baglantiIpucu())}">${baglantiIc()}</span>`;
 const sekmeAdi = () => (SEKMELER.find((s) => s[0] === S.sekme) || ["onay", "Onay"])[1];
 
+// Claude haftalık kullanım (kullanıcı 2026-12-08): Merkez 15 dk'da bir ölçer, durum.cl = { h: %, hr: sıfırlanma ms, s / sr: 5 saatlik
+// pencere, z: ölçüm ms }. 1 saatten eski ya da yoksa "—" (tahmin yok). Renk yalnız eşikte (≥80 sarı, ≥95 kırmızı).
+const kulVeri = () => { const c = S.durum?.cl; return c && c.z && Date.now() - c.z < 36e5 ? c : null; };
+const kulDeger = (c) => (typeof c?.h === "number" ? "%" + c.h : "—");
+const kulSaat = (ms, gun) => {
+  const d = new Date(ms);
+  const sa = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  return gun ? d.toLocaleDateString("tr-TR", { day: "numeric", month: "short", weekday: "short" }) + " " + sa : sa;
+};
+const kulDetay = (c) => [
+  c?.hr ? "Sıfırlanma " + kulSaat(c.hr, true) : "",
+  typeof c?.s === "number" ? `5 saat %${c.s}${c.sr ? " · " + kulSaat(c.sr) : ""}` : "",
+  c?.z ? "Ölçüm " + kulSaat(c.z) : "",
+].filter(Boolean).join(" · ");
+function kulCiz() {
+  const c = kulVeri();
+  const h = c?.h;
+  const ipucu = `Claude haftalık ${kulDeger(c)}${c ? "\n" + kulDetay(c).replace(/ · (?=\d+ saat|Ölçüm)/g, "\n") : ""}`;
+  for (const el of $$("[data-kul]")) {
+    const html = `${ik("olcer")}${el.classList.contains("yan-btn") ? "<span>Claude</span>" : ""}<b>${kulDeger(c)}</b>`;
+    if (el.dataset.son !== html) { el.innerHTML = html; el.dataset.son = html; }
+    el.title = ipucu;
+    el.setAttribute("aria-label", "Claude haftalık kullanım " + kulDeger(c));
+    el.classList.toggle("kul-sari", h >= 80 && h < 95);
+    el.classList.toggle("kul-kirmizi", h >= 95);
+  }
+}
+
 // Başlık + bağlantı + toplam (seçili kanal ya da hepsi için video / foto / metin)
 function ustCiz() {
+  kulCiz();
   const d = S.durum;
   const n = $("#nabiz");
   if (!n) return;
@@ -2080,6 +2112,7 @@ document.addEventListener("click", async (e) => {
     if (a === "kurgu-sec") return stilSec(ds.vk);
     if (a === "metin-ac") return metinAc(ds.yol);
     if (a === "gecmis") return gecmisAc();
+    if (a === "kullanim") { const c = kulVeri(); return tost(ik("olcer") + "Claude haftalık " + kulDeger(c), false, kulDetay(c)); }
     if (a === "cikis") { oturum.sil(); return location.reload(); }
     if (a === "oynat") {
       // Başlık: aday kartındaki ad ya da çekmecenin başlığı; oran: kapaktan ölçülen ya da içerik türünden (meta gelince düzelir)
