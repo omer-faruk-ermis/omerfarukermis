@@ -27,6 +27,8 @@ const P = {
   onay: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.3 9.5"/>',
   depo: '<path d="M3.5 8.5 12 4l8.5 4.5v9L12 22l-8.5-4.5z"/><path d="m3.5 8.5 8.5 4.5 8.5-4.5M12 13v9"/>',
   kurgu: '<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 17M8.6 15.6 20 7"/>',
+  sponsor: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8.3" cy="8.3" r="1.6"/>',
+  trend: '<path d="m3.5 16.5 5.5-5.5 4 4 7.5-7.5"/><path d="M15 7.5h5.5V13"/>',
   gonder: '<path d="M4 12 20 4.5 13.5 20l-2.3-6.2z"/><path d="m11.2 13.8 3.8-3.8"/>',
   kapat: '<path d="M6 6l12 12M18 6 6 18"/>',
   evet: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
@@ -159,7 +161,9 @@ const S = {
   kurguRv: {}, // gönderilen kurgu revizeleri (iyimser)
   plSec: {}, // Şimdi paylaş seçimi: içerik → { platform: false } (varsayılan hepsi seçili)
 };
-const SEKMELER = [["sohbet", "Sohbet"], ["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"]];
+const SEKMELER = [["sohbet", "Sohbet"], ["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"], ["sponsor", "Sponsorluk"]];
+// Kanal seçicisi ve sayı rozeti olmayan bölümler (kendi galerileri var)
+const KANALSIZ = ["kurgu", "sohbet", "sponsor"];
 const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
 
 function kanal(k) {
@@ -532,6 +536,7 @@ function yerelKalsin(k, v) {
 function sekmeSayisi(sek, k = "") {
   if (!S.durum) return 0;
   if (sek === "kurgu") return (S.durum.kurgu || []).length;
+  if (sek === "sponsor") return (S.durum.sponsor?.ref || []).length;
   if (sek === "sira") return siraIsler().filter((x) => x.d === "sirada" && (!k || x.k === k)).length;
   const l = bolumdekiler(sek).filter((x) => !k || x.k === k).length;
   return sek === "yap" ? l + (S.durum.uretim || []).filter((g) => !k || g.u.some((u) => u.k === k)).length : l;
@@ -581,9 +586,9 @@ function ustCiz() {
   n.innerHTML = baglantiIc();
   $("#nabiz-nokta").className = a ? "acik" : "";
   $("#nabiz-nokta").title = a ? "Merkez bağlı" : "Merkez kapalı";
-  $("#baslik").innerHTML = S.sekme === "sohbet" ? `Sohbet${S.sh.ad ? `<small class="sh-ad" title="Merkez sohbeti">${esc(S.sh.ad)}</small>` : ""}` : `${sekmeAdi()}${d && S.sekme !== "kurgu" ? `<span>${say(sekmeSayisi(S.sekme, S.kanal))}</span>` : ""}`;
+  $("#baslik").innerHTML = S.sekme === "sohbet" ? `Sohbet${S.sh.ad ? `<small class="sh-ad" title="Merkez sohbeti">${esc(S.sh.ad)}</small>` : ""}` : `${sekmeAdi()}${d && !KANALSIZ.includes(S.sekme) ? `<span>${say(sekmeSayisi(S.sekme, S.kanal))}</span>` : ""}`;
   const kb = $("#kanal-btn");
-  kb.hidden = !d || ["kurgu", "sohbet"].includes(S.sekme);
+  kb.hidden = !d || KANALSIZ.includes(S.sekme);
   kb.innerHTML = (S.kanal ? rozet(S.kanal) : "Hepsi") + ik("asagi");
   if (d?.sayac) {
     const ks = S.kanal ? [S.kanal] : Object.keys(d.sayac);
@@ -591,11 +596,11 @@ function ustCiz() {
     $("#stok").innerHTML = `<h3>${S.kanal ? esc(kanalKisa(S.kanal)) + " toplam" : "Toplam"}</h3>` + [["video", "Video"], ["foto", "Foto"], ["metin", "Metin"]].map(([t, ad]) => `<span>${ad}</span><b>${say(top(t))}</b>`).join("");
   }
 }
-// Telefonda alt çubukta en çok 5 öğe: Depo ve Kurgu "Daha" altında (seçiliyse Daha onun adını alır)
-const DAHA = ["depo", "kurgu"];
+// Telefonda alt çubukta en çok 5 öğe: Depo, Kurgu ve Sponsorluk "Daha" altında (seçiliyse Daha onun adını alır)
+const DAHA = ["depo", "kurgu", "sponsor"];
 function navCiz() {
   const oge = ([id, ad]) => {
-    const n = ["kurgu", "sohbet"].includes(id) ? 0 : sekmeSayisi(id, S.kanal);
+    const n = KANALSIZ.includes(id) ? 0 : sekmeSayisi(id, S.kanal);
     const ak = S.sekme === id;
     // Sıra: çalışan sayısı (yeşil) + sıradaki sayısı; Sohbet: yanıt bekleyen mesaj
     const cal = id === "sira" ? siraIsler().filter((x) => CALISAN_D.includes(x.d)).length + digerler().filter((r) => !r.d).length : 0;
@@ -610,13 +615,13 @@ function navCiz() {
   for (const el of $$("[data-nav]")) { const h = el.classList.contains("alt-gez") ? alt : tam; if (el.dataset.son !== h) { el.innerHTML = h; el.dataset.son = h; } }
 }
 function dahaAc() {
-  cekmeceAc(`${cekmeceBas("Daha")}<div class="liste">${DAHA.map((id) => { const ad = SEKMELER.find((s) => s[0] === id)[1]; const n = id === "kurgu" ? (S.durum?.kurgu || []).length : sekmeSayisi(id, S.kanal); return `<a class="satir ince" href="#${id}" data-e="kapat">${ik(id)}<span class="gov"><b>${ad}</b></span><small>${say(n)}</small></a>`; }).join("")}</div>`);
+  cekmeceAc(`${cekmeceBas("Daha")}<div class="liste">${DAHA.map((id) => { const ad = SEKMELER.find((s) => s[0] === id)[1]; const n = KANALSIZ.includes(id) ? sekmeSayisi(id) : sekmeSayisi(id, S.kanal); return `<a class="satir ince" href="#${id}" data-e="kapat">${ik(id)}<span class="gov"><b>${ad}</b></span><small>${say(n)}</small></a>`; }).join("")}</div>`);
 }
 // Sol menüdeki kanal listesi (telefonda aynı seçim kanal düğmesinin açtığı tabloda)
 function kanalCiz() {
   const el = $("#kanallar");
   if (!el || !S.durum) return;
-  el.hidden = ["kurgu", "sohbet"].includes(S.sekme);
+  el.hidden = KANALSIZ.includes(S.sekme);
   const sat = (k, ic, ad, uzun) => { const n = sekmeSayisi(S.sekme, k); return `<button class="kanal-satir ${S.kanal === k ? "aktif" : ""} ${n ? "" : "sifir"}" data-e="kanal" data-v="${k}" aria-pressed="${S.kanal === k}" title="${esc(uzun)}">${ic}<span>${ad}</span><b>${say(n)}</b></button>`; };
   el.innerHTML = sat("", ik("hepsi"), "Hepsi", "Tüm kanallar") + Object.keys(S.durum.kanallar).map((k) => sat(k, `<i class="nokta" style="--r:${esc(kanal(k).renk)}"></i>`, esc(kanalKisa(k)), kanal(k).ad)).join("");
 }
@@ -638,7 +643,7 @@ function ciz() {
     $("#sayfa").dataset.son = "";
     return;
   }
-  const f = { sohbet: shSayfa, yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz }[S.sekme] || onayCiz;
+  const f = { sohbet: shSayfa, yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz, sponsor: sponsorCiz }[S.sekme] || onayCiz;
   document.documentElement.classList.toggle("sh-sayfa", S.sekme === "sohbet");
   const html = f();
   if ($("#sayfa").dataset.son !== html && !S.surukle) {
@@ -865,6 +870,92 @@ function kurguCiz() {
   }
   const l = hepsi.filter((s) => s.tur === f);
   return ust + (l.length ? kurguIzgara(l, f) : bos("kurgu", "Tarz yok"));
+}
+
+// Sponsorluk (kullanıcı 2026-12-09: "Bu şekilde bana burada sponsorluk kısmına o alanı ayır"): MailerFind iş birliği.
+// Sekmeler: Referanslar (kart = kapak; çekmecede video, Türkçe hook, ekran yazısı, neden tutuyor, uyarlama; EN orijinal katlanır) ·
+// Senaryolar (içerik modelindeki senaryo kartı: aynı çekmece, aynı komutlar; Onay sayısına ayrıca girmez) · Trend (hook kalıpları).
+// Merkez katalog dosyasını okuyamadıysa (yok / yarım) "Hazırlanıyor".
+const spV = () => S.durum?.sponsor || null;
+const spRef = (id) => (spV()?.ref || []).find((r) => r.id === id);
+const spBas = (r) => r.b || r.hk || r.id;
+const SP_SEN_D = { onay: ["soru", "sari", "Onay bekliyor"], onaylandi: ["evet", "yesil", "Onaylandı"], revize: ["revize", "turuncu", "Revize"], hayir: ["hayir", "gri", "Hayır"] };
+// Senaryo durumu: içerik kartı (iyimser karar dahil) esastır; kart yoksa katalogdaki durum
+function spSenDurum(s) {
+  const x = s.ic ? kart(s.ic) : null;
+  const y = s.ic ? S.yerel[s.ic] : "";
+  if (y === "onay" || x?.bl === "yap") return "onaylandi";
+  if (y === "revize" || x?.r) return "revize";
+  if (["asla", "ist"].includes(y)) return "hayir";
+  if (x?.bl === "onay") return "onay";
+  return s.d === "onaylandi" ? "onaylandi" : "onay";
+}
+const spSenEt = (d) => { const [i, c, a] = SP_SEN_D[d] || SP_SEN_D.onay; return `<span class="durum ${c}">${ik(i)}${a}</span>`; };
+function spRefKart(r) {
+  const yok = !r.vk && r.x;
+  return `<div class="kart" data-e="sp-ref" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(spBas(r))}">
+      <div class="kart-yuz">${kp(r.m, "video")}<span class="etk ust-sol">${r.p ? `<span title="${esc(plAd(r.p))}">${pik(r.p)}</span>` : ""}${yok ? `<span class="e-yok" title="${esc(r.x)}"><i></i>Video yok</span>` : ""}</span></div>
+      <b class="kart-b" title="${esc(r.b || r.hk || "")}">${esc(spBas(r))}</b>${r.h ? `<small class="alt-yazi">${esc(r.h)}</small>` : ""}
+    </div>`;
+}
+const spMiniRef = (ids) => (ids || []).map(spRef).filter(Boolean).map((r) => `<button class="sp-mini" data-e="sp-ref" data-id="${esc(r.id)}" title="${esc(spBas(r))}" aria-label="${esc(spBas(r))}">${kp(r.m, "video", "mini")}</button>`).join("");
+function sponsorCiz() {
+  const v = spV();
+  if (!v || v.d !== "hazir") return bos("kumsaat", "Hazırlanıyor");
+  const f = S.filtre.sponsor || "ref";
+  const ust = `<div class="sp-ust">${filtreCip("sponsor", f, [["ref", "Referanslar", v.ref.length], ["sen", "Senaryolar", v.sn.length], ["trend", "Trend"]])}${v.u ? `<a class="ib sp-kaynak" href="${esc(v.u)}" target="_blank" rel="noopener noreferrer" title="Notion" aria-label="Notion">${ik("dis")}</a>` : ""}</div>`;
+  if (f === "sen") {
+    if (!v.sn.length) return ust + bos("senaryo", "Senaryo yok");
+    return ust + `<div class="liste">${v.sn.map((s) => {
+      const x = s.ic ? kart(s.ic) : null;
+      const b = x ? bAd(x) : s.b;
+      const oku = s.mt?.[0];
+      return `<div class="satir sp-sen" data-e="sp-sen" data-id="${esc(s.id)}" role="button" tabindex="0">
+        <span class="tur">${ik("senaryo")}</span>
+        <span class="gov"><b>${esc(b)}</b><span class="satir-meta">${spSenEt(spSenDurum(s))}${s.rf?.length ? `<span class="sp-refler">${spMiniRef(s.rf)}</span>` : ""}</span></span>
+        ${oku ? `<button class="btn" data-e="metin-ac" data-yol="${esc(oku.yol)}">${ik("goz")}<span>Oku</span></button>` : ""}
+      </div>`;
+    }).join("")}</div>`;
+  }
+  if (f === "trend") {
+    const t = v.tr || {};
+    if (t.d !== "hazir") return ust + bos("kumsaat", "Hazırlanıyor");
+    if (!t.b?.length) return ust + bos("trend", "Trend yok");
+    return ust + t.b.map((g) => `<h2 class="grup-bas">${esc(g.b)}<span>${g.l.length}</span></h2><div class="liste">${g.l.map((m) => `<div class="satir ince sp-madde"><span class="gov">${m.e ? `<small class="sp-e">${esc(m.e)}</small>` : ""}<b>${esc(m.t)}</b>${farkli(m.t, m.a) ? `<small>${esc(m.a)}</small>` : ""}${farkli(m.t, m.o) && farkli(m.a, m.o) ? `<small class="sp-uy" title="Uyarlama">${ik("kalem")}${esc(m.o)}</small>` : ""}</span>${m.rf?.length ? `<span class="sp-refler">${spMiniRef(m.rf)}</span>` : ""}</div>`).join("")}</div>`).join("");
+  }
+  if (!v.ref.length) return ust + bos("kumsaat", "Hazırlanıyor");
+  // Bölümlere göre (katalog sırası); bölümü bilinmeyenler sonda
+  const ad = new Map((v.bl || []).map((b) => [b.id, b.ad]));
+  const gruplar = new Map();
+  for (const r of v.ref) { const k = ad.has(r.bl) ? r.bl : ""; gruplar.set(k, [...(gruplar.get(k) || []), r]); }
+  const sira = [...(v.bl || []).map((b) => b.id).filter((id) => gruplar.has(id)), ...(gruplar.has("") ? [""] : [])];
+  return ust + sira.map((k) => `${sira.length > 1 || k ? `<h2 class="grup-bas">${esc(ad.get(k) || "Diğer")}<span>${gruplar.get(k).length}</span></h2>` : ""}<div class="izgara">${gruplar.get(k).map(spRefKart).join("")}</div>`).join("");
+}
+function spRefAc(id) {
+  const r = spRef(id);
+  if (!r) return;
+  const bas = spBas(r);
+  const bl = (spV()?.bl || []).find((b) => b.id === r.bl)?.ad;
+  const sat = (ad, t) => (t ? `<dt>${ad}</dt><dd>${esc(t)}</dd>` : "");
+  const en = r.en || {};
+  const enHtml = [sat("Başlık", farkli(r.b, en.b)), sat("Hook", en.hk), sat("Ekran yazısı", en.ek), sat("Açıklama", en.ac)].join("");
+  const senler = (spV()?.sn || []).filter((s) => (s.rf || []).includes(r.id));
+  cekmeceAc(`<div class="sp-oyn">${oynatici({ v: r.v, vk: r.vk, yk: r.yk, m: r.m })}</div>
+    <div class="baslik-satir"><b>${esc(bas)}</b><div class="ic-meta">${r.p ? `<span class="tur-et">${pik(r.p)}${esc(plAd(r.p))}</span>` : ""}${r.h ? `<span class="tur-et">${esc(r.h)}</span>` : ""}${bl ? `<span class="tur-et">${ik("trend")}${esc(bl)}</span>` : ""}${r.ay ? `<span class="tur-et">${ik("takvim")}${esc(r.ay)}</span>` : ""}${!r.vk && r.x ? `<span class="tur-et bek" title="${esc(r.x)}">${ik("yasak")}Video yok</span>` : ""}</div></div>
+    ${r.hk && farkli(bas, r.hk) ? `<p class="sp-hook">${esc(r.hk)}</p>` : ""}
+    <dl class="kurgu-oz sp-oz">${sat("Ekran yazısı", farkli(r.hk, r.ek))}${sat("Açıklama", farkli(r.hk, r.ac))}${sat("Neden tutuyor", r.ne)}${sat("Uyarlama", r.ou)}</dl>
+    ${r.tt ? `<details class="parca"><summary>${ik("aciklama")}<b>Transkript</b></summary><p class="pre">${esc(r.tt)}</p></details>` : ""}
+    ${enHtml || en.tt ? `<details class="parca"><summary>${ik("metin")}<b>İngilizce</b><em>EN</em></summary>${enHtml ? `<dl class="kurgu-oz sp-oz">${enHtml}</dl>` : ""}${en.tt ? `<p class="pre">${esc(en.tt)}</p>` : ""}</details>` : ""}
+    ${senler.length ? `<div class="liste">${senler.map((s) => `<button class="satir ince" data-e="sp-sen" data-id="${esc(s.id)}">${ik("senaryo")}<span class="gov"><small>Senaryo</small><b>${esc(s.ic && kart(s.ic) ? bAd(kart(s.ic)) : s.b)}</b></span>${ik("asagi", "sag-ok")}</button>`).join("")}</div>` : ""}
+    ${r.u ? `<div class="liste"><a class="satir ince" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${ik("dis")}<span class="gov"><b>Orijinal</b></span>${r.p ? pik(r.p) : ""}</a></div>` : ""}`, null, "genis");
+}
+// Senaryo: içerik kartı varsa onun çekmecesi (Oku · Onayla · Revize · Notlar — senaryo içerik akışının kendisi); yoksa okuma
+function spSenAc(id) {
+  const s = (spV()?.sn || []).find((x) => x.id === id);
+  if (!s) return;
+  if (s.ic && kart(s.ic)) return icerikAc(s.ic);
+  if (s.mt?.[0]) return metinAc(s.mt[0].yol);
+  tost(ik("kumsaat") + "Hazırlanıyor");
 }
 
 // ---------- Sohbet (kullanıcı 2026-12-05: "Direkt bir chat ekranı görülmeli … fotoğraf falan da ekleyebilmeliyim, hatta ses kaydı
@@ -1859,7 +1950,8 @@ function mdHtml(s) {
   return h + (liste ? "</ul>" : "");
 }
 async function metinAc(yol) {
-  const x = (S.durum.icerik || []).find((c) => (c.mt || []).some((t) => t.yol === yol));
+  // Sponsorluk senaryosu içerik kartı olmadan da okunur (kart yoksa notlar yine metin biçiminde gider)
+  const x = (S.durum.icerik || []).find((c) => (c.mt || []).some((t) => t.yol === yol)) || (S.durum.sponsor?.sn || []).map((s) => ({ b: s.b, k: "omer", mt: s.mt })).find((c) => c.mt.some((t) => t.yol === yol));
   const t = x?.mt.find((m) => m.yol === yol);
   if (!t) return;
   const anah = `mz-metin:${yol}`;
@@ -2016,6 +2108,8 @@ document.addEventListener("click", async (e) => {
     if (a === "gorev") return gorevAc(ds.id);
     if (a === "kurgu-ac") return kurguAc(ds.id);
     if (a === "ref-ac") return refAc(ds.id);
+    if (a === "sp-ref") { e.stopPropagation(); return spRefAc(ds.id); }
+    if (a === "sp-sen") return spSenAc(ds.id);
     if (a === "kr-hazir") { const t = $("#kr-not"); t.value = t.value.trim() ? t.value.trim() + "\n" + ds.m : ds.m; t.dispatchEvent(new Event("input")); return t.focus(); }
     if (a === "kurgu-revize") {
       const not = ($("#kr-not")?.value || "").trim();

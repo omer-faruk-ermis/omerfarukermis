@@ -794,3 +794,22 @@ html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) -
   .yan .kul b { font-weight: 650; }
   .yan .kul:not(.kul-sari):not(.kul-kirmizi) b { color: var(--yazi2); }
 }
+
+/* Sponsorluk (2026-12-09): referans kartı = kapak; çekmecede büyük Türkçe hook; senaryo satırı + bağlı referans küçük kapakları */
+.sp-ust { display: flex; align-items: flex-end; gap: 6px; }
+.sp-ust .sekmeler { flex: 1; min-width: 0; }
+.sp-ust .sp-kaynak { margin: 0 0 16px; color: var(--soluk); }
+.sp-hook { margin: 2px 0 4px; font: 700 21px/1.32 var(--fd); letter-spacing: -0.012em; color: var(--yazi); overflow-wrap: anywhere; }
+dl.sp-oz:empty { display: none; }
+.sp-refler { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.sp-mini { display: inline-flex; padding: 0; border: 0; background: none; border-radius: 7px; cursor: pointer; }
+.sp-mini .kp.mini { width: 28px; height: 36px; border-radius: 6px; }
+.satir.sp-sen { cursor: pointer; }
+.satir.sp-sen > .btn { flex: none; }
+.satir.sp-madde .gov b { -webkit-line-clamp: 4; }
+.satir.sp-madde .gov small { white-space: normal; }
+.sp-oyn .oynatici { --yuk: 42vh; }
+dl.sp-oz dd { white-space: pre-line; overflow-wrap: anywhere; }
+.satir.sp-madde .gov small.sp-e { font-weight: 700; color: var(--yazi2); }
+.satir.sp-madde .gov small.sp-uy { display: flex; gap: 6px; align-items: flex-start; color: var(--yazi2); }
+.satir.sp-madde .gov small.sp-uy .ik { width: 14px; height: 14px; flex: none; margin-top: 2px; }
