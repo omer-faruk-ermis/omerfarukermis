@@ -858,3 +858,26 @@ dl.sp-oz dd { white-space: pre-line; overflow-wrap: anywhere; }
 .satir.sp-madde .gov small.sp-e { font-weight: 700; color: var(--yazi2); }
 .satir.sp-madde .gov small.sp-uy { display: flex; gap: 6px; align-items: flex-start; color: var(--yazi2); }
 .satir.sp-madde .gov small.sp-uy .ik { width: 14px; height: 14px; flex: none; margin-top: 2px; }
+/* Model etiketi + yeniden cevapla + varyantlar (2026-12-13) */
+.sh-yon { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 8px; min-height: 24px; border: 1px solid var(--cizgi2); border-radius: 999px; background: transparent; color: var(--yazi2); font: inherit; font-size: 12px; cursor: pointer; }
+.sh-yon i { font-style: normal; color: var(--soluk); padding-left: 5px; border-left: 1px solid var(--cizgi2); }
+.sh-yon .sari { color: var(--sari); }
+.sh-var { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.sh-var-cip, .sh-var-esas { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 12px; border: 1px solid var(--cizgi2); border-radius: 999px; background: transparent; color: var(--yazi2); font: inherit; font-size: 12.5px; cursor: pointer; }
+.sh-var-cip.acik { background: var(--yazi); color: var(--zemin); border-color: var(--yazi); }
+.sh-var-cip.hata { color: var(--kirmizi); }
+.sh-var-esas { color: var(--yazi); font-weight: 600; border-color: var(--yazi2); }
+.sh-yeni { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 12px; }
+.sh-yeni .btn.soluk { opacity: .45; }
+/* Sistem › Modeller (şema özeti) */
+.org-satir { width: 100%; text-align: left; background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.org-c { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 11px; color: var(--soluk); }
+.org-c em { font-style: normal; }
+.org-c i { display: inline-block; width: 34px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--soluk) var(--y), var(--cizgi2) var(--y)); }
+.org-c.hs-sari i { background: linear-gradient(90deg, var(--sari) var(--y), var(--cizgi2) var(--y)); }
+.org-c.hs-kirmizi i { background: linear-gradient(90deg, var(--kirmizi) var(--y), var(--cizgi2) var(--y)); }
+.org-b { font-size: 11.5px; color: var(--yazi2); white-space: nowrap; }
+.org-aday { width: 100%; text-align: left; background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.org-aday:disabled { cursor: default; }
+.org-aday.secili b { color: var(--yazi); }
+.org-satir .cal { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--yesil); color: #fff; display: inline-grid; place-items: center; font-size: 11px; font-weight: 600; margin-right: 4px; }

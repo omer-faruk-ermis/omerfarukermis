@@ -27,6 +27,7 @@ const P = {
   onay: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.3 9.5"/>',
   depo: '<path d="M3.5 8.5 12 4l8.5 4.5v9L12 22l-8.5-4.5z"/><path d="m3.5 8.5 8.5 4.5 8.5-4.5M12 13v9"/>',
   kurgu: '<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 17M8.6 15.6 20 7"/>',
+  sistem: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
   sponsor: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0z"/><circle cx="8.3" cy="8.3" r="1.6"/>',
   trend: '<path d="m3.5 16.5 5.5-5.5 4 4 7.5-7.5"/><path d="M15 7.5h5.5V13"/>',
   gonder: '<path d="M4 12 20 4.5 13.5 20l-2.3-6.2z"/><path d="m11.2 13.8 3.8-3.8"/>',
@@ -146,6 +147,7 @@ let depo = null;
 
 // ---------- durum ----------
 const S = {
+  shVar: {},
   sekme: (location.hash.slice(1) || "onay").split("?")[0],
   durum: null,
   sonGorulme: 0,
@@ -161,9 +163,9 @@ const S = {
   kurguRv: {}, // gönderilen kurgu revizeleri (iyimser)
   plSec: {}, // Şimdi paylaş seçimi: içerik → { platform: false } (varsayılan hepsi seçili)
 };
-const SEKMELER = [["sohbet", "Sohbet"], ["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"], ["sponsor", "Sponsorluk"]];
+const SEKMELER = [["sohbet", "Sohbet"], ["yap", "Yapılacak"], ["sira", "Sıra"], ["onay", "Onay"], ["depo", "Depo"], ["kurgu", "Kurgu"], ["sponsor", "Sponsorluk"], ["sistem", "Sistem"]];
 // Kanal seçicisi ve sayı rozeti olmayan bölümler (kendi galerileri var)
-const KANALSIZ = ["kurgu", "sohbet", "sponsor"];
+const KANALSIZ = ["kurgu", "sohbet", "sponsor", "sistem"];
 const kart = (id) => (S.durum?.icerik || []).find((x) => x.id === id);
 
 function kanal(k) {
@@ -294,7 +296,7 @@ const kp = (m, tur = "video", ek = "") => `<div class="kp ${ek}" ${m ? `data-k="
 // sürede "Geri al" onu hiç göndermez. Sonra köprüye gider (geliş sırasıyla); gittikten sonra "Geri çek" Merkez'e
 // {tur: "geri", hedef: kid} yollar, Merkez komuttan önceki kaydı aynen geri yazar. İyimser izler işlem kaydında (iz) durur.
 const GERI_MS = 8000;
-const GERI_TUR = ["karar", "plan", "platform-ekle", "simdi", "baslik-sec", "sira-tasi", "sira-calistir", "sira-cikar", "sira-durdur", "durdur", "devam", "istemiyorum", "istemiyorum-geri", "kurgu-cikar", "kurgu-geri", "kurgu-revize", "not"];
+const GERI_TUR = ["esas", "yonlendirme-one", "kademe", "karar", "plan", "platform-ekle", "simdi", "baslik-sec", "sira-tasi", "sira-calistir", "sira-cikar", "sira-durdur", "durdur", "devam", "istemiyorum", "istemiyorum-geri", "kurgu-cikar", "kurgu-geri", "kurgu-revize", "not"];
 S.bek = LS.al("mz-bek", []); // gönderilmeyi bekleyen: {lid, tur, govde, ozet, gz}
 S.islem = LS.al("mz-islem", []); // son işlemler: {lid, kid?, tur, ad, ic, iz: {yerel[], cikan, kurguRv, sira}, z, geri?}
 const lidYeni = () => "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -538,6 +540,7 @@ function sekmeSayisi(sek, k = "") {
   if (!S.durum) return 0;
   if (sek === "kurgu") return (S.durum.kurgu || []).length;
   if (sek === "sponsor") return (S.durum.sponsor?.ref || []).length;
+  if (sek === "sistem") return 0;
   if (sek === "sira") return siraIsler().filter((x) => x.d === "sirada" && (!k || x.k === k)).length;
   const l = bolumdekiler(sek).filter((x) => !k || x.k === k).length;
   return sek === "yap" ? l + (S.durum.uretim || []).filter((g) => !k || g.u.some((u) => u.k === k)).length : l;
@@ -652,7 +655,7 @@ function ustCiz() {
   }
 }
 // Telefonda alt çubukta en çok 5 öğe: Depo, Kurgu ve Sponsorluk "Daha" altında (seçiliyse Daha onun adını alır)
-const DAHA = ["depo", "kurgu", "sponsor"];
+const DAHA = ["depo", "kurgu", "sponsor", "sistem"];
 function navCiz() {
   const oge = ([id, ad]) => {
     const n = KANALSIZ.includes(id) ? 0 : sekmeSayisi(id, S.kanal);
@@ -698,7 +701,7 @@ function ciz() {
     $("#sayfa").dataset.son = "";
     return;
   }
-  const f = { sohbet: shSayfa, yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz, sponsor: sponsorCiz }[S.sekme] || onayCiz;
+  const f = { sohbet: shSayfa, yap: yapCiz, sira: siraCiz, onay: onayCiz, depo: depoCiz, kurgu: kurguCiz, sponsor: sponsorCiz, sistem: sistemCiz }[S.sekme] || onayCiz;
   document.documentElement.classList.toggle("sh-sayfa", S.sekme === "sohbet");
   const html = f();
   if ($("#sayfa").dataset.son !== html && !S.surukle) {
@@ -927,6 +930,44 @@ function kurguCiz() {
   return ust + (l.length ? kurguIzgara(l, f) : bos("kurgu", "Tarz yok"));
 }
 
+// Sistem (kullanıcı 2026-12-13: "mobil arayüzde de birebir"): Organizasyon şeması özeti (rol → şu anki model, yedek sayısı,
+// canlı iş; role dokun → adaylar → tek dokunuş öne al + Geri al), Disk büyükleri (salt okunur), Sınav sonuçları. Veri durum.org / dk / svz.
+const ORG_K = { sohbet: "Sohbet", yonetim: "Yönetim", calisan: "Çalışanlar", servis: "Üretim" };
+const orgM = (id) => (S.durum?.org?.m || []).find((m) => m.i === id);
+const orgMAd = (id) => { const m = orgM(String(id).split("|")[0]); return m ? (m.g === "claude" ? "Claude · " + m.t : m.a + (m.t && m.g !== "servis" ? " · " + m.t : "")) : String(id).split("|")[0]; };
+const orgSinif = (m) => (m ? hsDurumSinif({ d: m.d === "web" ? "hazir" : m.d, y: m.l?.h, s: m.l?.s, g: m.l?.g }) : "bos");
+const orgDur = { hazir: "yesil", web: "", limit: "kirmizi", giris: "sari", "kurulu-degil": "gri", kapali: "gri", hata: "kirmizi", "kredi-bitti": "kirmizi" };
+function orgOlc(m) {
+  const l = m?.l || {};
+  if (l.b) return `<small class="org-b">${esc(l.b)}</small>`;
+  const c = (ad, v) => (typeof v === "number" ? `<span class="org-c ${hsEsik(v)}"><em>${ad}</em><i style="--y:${Math.min(100, v)}%"></i></span>` : "");
+  return c("5s", l.s) + c("H", l.h) + c("Gün", l.g);
+}
+function orgRolAc(id) {
+  const r = (S.durum.org?.r || []).find((x) => x.i === id);
+  if (!r) return;
+  const secili = r.yerel ?? r.s ?? 0;
+  cekmeceAc(`${cekmeceBas(esc(r.a))}<div class="liste">${(r.c || []).map((c, i) => { const p = String(c).split("|"); const m = orgM(p[0]); return `<button class="satir ince org-aday${i === secili ? " secili" : ""}" data-e="org-one" data-rol="${esc(r.i)}" data-s="${i}" data-ad="${esc(r.a + ": " + orgMAd(c))}" ${i === 0 ? "disabled" : ""}><span class="dik"><i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(orgMAd(c))}</b>${p[1] ? `<small>${esc(p.slice(1).join(" · "))}</small>` : ""}</span>${i === secili ? '<small class="yesil">Şu an</small>' : i === 0 ? "" : `<small>${ik("yukari")}Öne al</small>`}</button>`; }).join("")}</div>`);
+}
+function sistemCiz() {
+  const f = S.filtre.sistem || "org";
+  const sek = filtreCip("sistem", f, [["org", "Modeller"], ["disk", "Disk"], ["sinav", "Sınav"]]);
+  let gov = "";
+  if (f === "org") {
+    const o = S.durum.org;
+    if (!o) gov = bos("kumsaat", "Merkez güncellemesi bekleniyor");
+    else gov = Object.entries(ORG_K).map(([k, ad]) => { const rl = o.r.filter((r) => r.k === k); if (!rl.length) return ""; return `<h2 class="grup-bas">${ad}</h2><div class="liste">${rl.map((r) => { const sec = r.yerel ?? r.s ?? 0; const d = String((r.c || [])[sec] || r.d).split("|")[0]; const m = orgM(d); return `<button class="satir ince org-satir" data-e="org-rol" data-id="${esc(r.i)}"><span class="dik"><i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(r.a)}</b><small>${esc(orgMAd(d))}${r.n > 1 ? " · +" + (r.n - 1) : ""}</small></span>${r.y ? `<i class="cal">${r.y}</i>` : ""}${orgOlc(m)}</button>`; }).join("")}</div>`; }).join("") + `<button class="btn" data-e="hesaplar">${ik("olcer")}Hesaplar</button>`;
+  } else if (f === "disk") {
+    const d = S.durum.dk;
+    const sat = (x, i) => `<div class="satir ince"><span class="dik">${i + 1}</span><span class="gov"><b>${esc(x.a)}</b>${x.p ? `<small>${esc(x.p)}</small>` : ""}</span><small class="mono">${x.b} GB</small></div>`;
+    gov = !d ? bos("depo", "Disk taraması yok") : `<h2 class="grup-bas">Oyunlar ve uygulamalar</h2><div class="liste">${d.u.map(sat).join("")}</div><h2 class="grup-bas">Büyük dosyalar</h2><div class="liste">${d.f.map(sat).join("")}</div>`;
+  } else {
+    const l = S.durum.svz || [];
+    const D = { gecti: ["evet", "yesil", "Geçti"], kaldi: ["hayir", "kirmizi", "Kaldı"], calisiyor: ["calis", "", "Sınavda"], bekliyor: ["kumsaat", "sari", "Bekliyor"] };
+    gov = l.length ? `<div class="liste">${l.map((x) => { const [i, c, a] = D[x.d] || ["soru", "gri", x.d || "—"]; return `<div class="satir ince"><span class="dik ${c}">${ik(i)}</span><span class="gov"><b>${esc(x.a)}</b></span><small>${esc(a)}${typeof x.p === "number" ? " · %" + x.p : ""}</small></div>`; }).join("")}</div>` : bos("evet", "Sınav yok");
+  }
+  return sek + gov;
+}
 // Sponsorluk (kullanıcı 2026-12-09: "Bu şekilde bana burada sponsorluk kısmına o alanı ayır"): MailerFind iş birliği.
 // Sekmeler: Referanslar (kart = kapak; çekmecede video, Türkçe hook, ekran yazısı, neden tutuyor, uyarlama; EN orijinal katlanır) ·
 // Senaryolar (içerik modelindeki senaryo kartı: aynı çekmece, aynı komutlar; Onay sayısına ayrıca girmez) · Trend (hook kalıpları).
@@ -1114,9 +1155,33 @@ function shMd(s) {
   return h;
 }
 const shSaat = (z) => (z ? new Date(z).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) : "");
+// Model etiketi (2026-12-13): l LLM · m model · h hesap · f efor; k kademe; x yedek
+const KADEME = { basit: "Hızlı", orta: "Orta", agir: "Derin" };
+const yonAd = (y) => (y ? [y.l, y.m, y.h, y.f].filter(Boolean).join(" · ") : "");
+function shYonAc(id) {
+  const x = S.sh.m && [...S.sh.m.values()].find((m) => m.id === id);
+  if (!x) return;
+  const y = x.y || {};
+  const sec = (S.durum?.yh || []).map((o) => `<button class="btn${o.ok ? "" : " soluk"}" data-e="sh-yeniden" data-id="${esc(id)}" data-h="${esc(o.i)}" data-m="${esc(o.m)}" ${o.ok ? "" : "disabled"}>${esc(o.a)}</button>`).join("");
+  cekmeceAc(`${cekmeceBas(ik("sohbet") + esc(yonAd(y) || "Model"))}<div class="liste">
+    ${y.k ? `<div class="satir ince"><span class="gov"><b>Kademe</b></span><small>${esc(KADEME[y.k] || y.k)}</small></div>` : ""}
+    ${y.x ? `<div class="satir ince"><span class="gov"><b>↷ Yedek</b></span><small>Öndeki model hata/limit verdi</small></div>` : ""}</div>
+    <h2 class="grup-bas">${ik("revize")}Yeniden cevapla</h2><div class="sh-yeni">${sec || bos("olcer", "Seçenek yok")}</div>`);
+}
 function shMesajHtml(x) {
   if (x.r === "o") return `<div class="sh-oto" title="${esc(x.t)}">${ik("calis", "mini")}${esc(String(x.t).replace(/^\[Merkez bildirimi\]\s*/, "").split("\n")[0].slice(0, 120))}</div>`;
-  if (x.r === "c") return `<div class="sh-m sh-o">${shMd(x.t)}${x.c ? '<span class="sh-yaziyor" aria-label="Yazıyor"><i></i><i></i><i></i></span>' : ""}<small>${shSaat(x.z)}</small></div>`;
+  if (x.r === "c") {
+    // Varyant: yerel seçim (S.shVar) ya da esas; esastan farklıysa onun metni + "Esas yap"
+    const vl = x.v && x.v.length > 1 ? x.v : null;
+    const sec = vl ? (S.shVar[x.id] || x.e || "v0") : "";
+    const gv = vl ? vl.find((v) => v.i === sec) || vl[0] : null;
+    const fark = gv && gv.i !== (x.e || "v0") ? gv : null;
+    const y = fark ? fark.y : x.y;
+    const govde = fark ? (fark.c ? '<span class="sh-yaziyor" aria-label="Yazıyor"><i></i><i></i><i></i></span>' : fark.h ? `<p class="kirmizi">${esc(fark.h)}</p>` : shMd(fark.t || "")) : shMd(x.t);
+    const cip = vl ? `<div class="sh-var">${vl.map((v) => `<button class="sh-var-cip${v.i === gv.i ? " acik" : ""}${v.h ? " hata" : ""}" data-e="sh-var" data-id="${esc(x.id)}" data-v="${esc(v.i)}">${v.c ? ik("calis", "mini doner") : v.i === (x.e || "v0") ? ik("evet", "mini") : ""}${esc(yonAd(v.y))}</button>`).join("")}${fark && !fark.c && !fark.h ? `<button class="sh-var-esas" data-e="sh-esas" data-id="${esc(x.id)}" data-v="${esc(fark.i)}">Esas yap</button>` : ""}</div>` : "";
+    const et = y && x.id && !x.c ? `<button class="sh-yon" data-e="sh-yon" data-id="${esc(x.id)}" aria-label="Model: ${esc(yonAd(y))}">${y.x ? '<b class="sari">↷</b>' : ""}${esc(yonAd(y))}${y.k ? ` <i>${esc(KADEME[y.k] || y.k)}</i>` : ""}</button>` : "";
+    return `<div class="sh-m sh-o">${cip}${govde}${x.c ? '<span class="sh-yaziyor" aria-label="Yazıyor"><i></i><i></i><i></i></span>' : ""}<small>${shSaat(x.z)}${et}</small></div>`;
+  }
   let t = x.r === "u" ? String(x.t).replace(/^\[uzak\]\s*/, "") : x.t;
   // Ses mesajı: etiket + dosya satırı yerine "Ses 0:10" çipi, altında döküm
   let ses = "";
@@ -1147,7 +1212,7 @@ function shCiz(kaydir = true) {
   const html = [`<div class="sh-bas">${enEski > 0 ? `<button class="btn" data-e="sh-eski">${ik("yukari")}<span>Önceki mesajlar</span><b class="say">${enEski}</b></button>` : ust}</div>`];
   const yeni = [];
   for (const x of l) {
-    const anah = x.i + "|" + x.t.length + "|" + (x.c || "") + "|" + (x.a || "") + "|" + x.t.slice(-40);
+    const anah = x.i + "|" + x.t.length + "|" + (x.c || "") + "|" + (x.a || "") + "|" + x.t.slice(-40) + "|" + JSON.stringify([x.y, x.e, S.shVar[x.id], (x.v || []).map((v) => [v.c, (v.t || "").length, v.h])]);
     let d = shDugum.get(x.i);
     if (!d || d.anah !== anah) {
       const el = document.createElement("div");
@@ -2262,6 +2327,32 @@ document.addEventListener("click", async (e) => {
     if (a === "metin-ac") return metinAc(ds.yol);
     if (a === "gecmis") return gecmisAc();
     if (a === "hesaplar") return hesaplarAc();
+    if (a === "sh-yon") return shYonAc(ds.id);
+    if (a === "sh-var") { S.shVar[ds.id] = ds.v; return shCiz(false); }
+    if (a === "sh-yeniden") {
+      gonder("yeniden", { mesaj: ds.id, hesap: ds.h, model: ds.m || "" }, "Yeniden cevapla · " + (el.textContent || "").trim());
+      cekmeceKapat();
+      return tost(ik("revize") + "Yeniden cevaplanıyor");
+    }
+    if (a === "sh-esas") {
+      const lid = komut("esas", { mesaj: ds.id, varyant: ds.v }, "Esas cevap", { ad: "Esas cevap" });
+      const x = [...S.sh.m.values()].find((m) => m.id === ds.id);
+      const once = x?.e || "v0";
+      if (x) x.e = ds.v;
+      delete S.shVar[ds.id];
+      geriTost(lid, ik("evet") + "Esas cevap", { esas: { id: ds.id, once } });
+      return shCiz(false);
+    }
+    if (a === "org-rol") return orgRolAc(ds.id);
+    if (a === "org-one") {
+      const lid = komut("yonlendirme-one", { rol: ds.rol, sira: Number(ds.s) }, "Model: " + ds.ad, { ad: "Model değişti" });
+      const r0 = (S.durum.org?.r || []).find((x) => x.i === ds.rol);
+      if (r0) { r0.yerel = Number(ds.s); }
+      cekmeceKapat();
+      geriTost(lid, ik("evet") + esc(ds.ad));
+      return ciz();
+    }
+    if (a === "sis-sek") { S.filtre.sistem = ds.v; LS.yaz("mz-filtre", S.filtre); return ciz(); }
     if (a === "kullanim") { if (hsVeri().length) return hesaplarAc(); const c = kulVeri(); return tost(ik("olcer") + "Claude haftalık " + kulDeger(c), false, kulDetay(c)); }
     if (a === "cikis") { oturum.sil(); return location.reload(); }
     if (a === "oynat") {
