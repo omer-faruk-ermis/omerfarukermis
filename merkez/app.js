@@ -951,7 +951,7 @@ function orgRolAc(id) {
 }
 function sistemCiz() {
   const f = S.filtre.sistem || "org";
-  const sek = filtreCip("sistem", f, [["org", "Modeller"], ["disk", "Disk"], ["sinav", "Sınav"]]);
+  const sek = filtreCip("sistem", f, [["org", "Modeller"], ["disk", "Disk"], ["sil", "Silinecek"], ["sinav", "Sınav"]]);
   let gov = "";
   if (f === "org") {
     const o = S.durum.org;
@@ -961,6 +961,13 @@ function sistemCiz() {
     const d = S.durum.dk;
     const sat = (x, i) => `<div class="satir ince"><span class="dik">${i + 1}</span><span class="gov"><b>${esc(x.a)}</b>${x.p ? `<small>${esc(x.p)}</small>` : ""}</span><small class="mono">${x.b} GB</small></div>`;
     gov = !d ? bos("depo", "Disk taraması yok") : `<h2 class="grup-bas">Oyunlar ve uygulamalar</h2><div class="liste">${d.u.map(sat).join("")}</div><h2 class="grup-bas">Büyük dosyalar</h2><div class="liste">${d.f.map(sat).join("")}</div>`;
+  } else if (f === "sil") {
+    // Silinecekler (kullanıcı 2026-12-13): tekrar eden içerik + Drive'da doğrulananlar, silinebilir fazlalığa göre; salt okunur
+    // (açma ve işaretleme Merkez'de). durum.sil = { k kazanç GB, kp kopya GB, d Drive GB, n satır, r: [{a, t v|k|d, b GB, y yol, dr ok|bk}] }
+    const s = S.durum.sil;
+    const g = (x) => Number(x || 0).toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+    const sat = (x, i) => `<div class="satir ince"><span class="dik">${i + 1}</span><span class="gov"><b>${esc(x.a)}</b>${x.y && farkli(x.y, x.a) ? `<small>${esc(x.y)}</small>` : ""}</span>${x.dr === "ok" ? `<small class="yesil">${ik("evet")}Drive</small>` : x.dr === "bk" ? `<small>${ik("kumsaat")}Drive</small>` : ""}<small class="mono">${g(x.b)} GB</small></div>`;
+    gov = !s ? bos("depo", "Merkez güncellemesi bekleniyor") : `<h2 class="grup-bas">${g(s.k)} GB${s.d ? ` · Drive'da ${g(s.d)} GB` : ""} · ${Number(s.n).toLocaleString("tr-TR")} satır</h2><div class="liste">${s.r.map(sat).join("")}</div>`;
   } else {
     const l = S.durum.svz || [];
     const D = { gecti: ["evet", "yesil", "Geçti"], kaldi: ["hayir", "kirmizi", "Kaldı"], calisiyor: ["calis", "", "Sınavda"], bekliyor: ["kumsaat", "sari", "Bekliyor"] };
