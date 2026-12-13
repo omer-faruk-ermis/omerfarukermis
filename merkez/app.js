@@ -579,12 +579,12 @@ function kulCiz() {
 // Hesap listesi (kullanıcı 2026-12-13: "Telefonda da hesap listesi göster"): durum.hs = [{ a ad, t tür, d durum, y / yr haftalık %
 // + sıfırlanma ms, s / sr 5 saat, lb limit bitişi, b / bb kalan kredi, z ölçüm ms }]. Salt okunur; anahtar/e-posta hiç gelmez.
 // Telefonda üst çubuktaki Claude %NN dokununca çekmece; geniş ekranda sol menü altında satırlar. Renk yalnız eşikte / sorunlu durumda.
-const HS_AD = { hazir: "Hazır", giris: "Giriş gerekli", limit: "Limitte", kapali: "Kapalı", "anahtar-yok": "Anahtar yok", hata: "Hata", bilinmiyor: "—", "kredi-bitti": "Kredi bitti", "ucretli-kapali": "Ücretli kapalı", tavan: "Tavan doldu" };
+const HS_AD = { hazir: "Hazır", giris: "Giriş gerekli", limit: "Limitte", kapali: "Kapalı", "anahtar-yok": "Anahtar yok", hata: "Hata", bilinmiyor: "—", "kredi-bitti": "Kredi bitti", "ucretli-kapali": "Ücretli kapalı", tavan: "Tavan doldu", desteklenmiyor: "Desteklenmiyor" };
 const hsVeri = () => (Array.isArray(S.durum?.hs) ? S.durum.hs : []);
 const hsEsik = (v) => (typeof v === "number" ? (v >= 95 ? "hs-kirmizi" : v >= 80 ? "hs-sari" : "") : "");
 const hsDurumSinif = (h) => {
-  const m = Math.max(typeof h.y === "number" ? h.y : -1, typeof h.s === "number" ? h.s : -1);
-  if (["limit", "hata", "kredi-bitti"].includes(h.d) || m >= 95) return "kirmizi";
+  const m = Math.max(typeof h.y === "number" ? h.y : -1, typeof h.s === "number" ? h.s : -1, typeof h.g === "number" && !h.gt ? h.g : -1);
+  if (["limit", "hata", "kredi-bitti", "desteklenmiyor"].includes(h.d) || m >= 95) return "kirmizi";
   if (["giris", "anahtar-yok", "tavan"].includes(h.d) || m >= 80) return "sari";
   if (h.d !== "hazir") return "bos";
   return "";
@@ -596,9 +596,10 @@ const hsSaat = (ms) => { const d = new Date(ms); const sa = d.toLocaleTimeString
 const hsEski = (h) => h.z && Date.now() - h.z > 36e5;
 // Sol menü satırı: nokta + ad + haftalık (yoksa kredi / durum) + 5 saat
 function hsSatir(h, i) {
-  const ana = typeof h.y === "number" ? `<b class="${hsEsik(h.y)}">${hsYuzde(h.y)}</b>` : hsKredi(h) ? `<b>${esc(hsKredi(h))}</b>` : `<b>${h.d === "hazir" ? "—" : esc(HS_AD[h.d] || "—")}</b>`;
+  // 2026-12-13: Gemini'nin limiti günlük (g; gt = Merkez sayacından tahmin, "~")
+  const ana = typeof h.y === "number" ? `<b class="${hsEsik(h.y)}">${hsYuzde(h.y)}</b>` : typeof h.g === "number" ? `<b class="${hsEsik(h.g)}" title="Günlük">${h.gt ? "~" : ""}${hsYuzde(h.g)}</b>` : hsKredi(h) ? `<b>${esc(hsKredi(h))}</b>` : `<b>${h.d === "hazir" ? "—" : esc(HS_AD[h.d] || "—")}</b>`;
   const ikinci = typeof h.s === "number" ? `<small class="${hsEsik(h.s)}" title="5 saat">${hsYuzde(h.s)}</small>` : "";
-  const ipucu = [h.a, HS_AD[h.d] || "", typeof h.y === "number" ? "Hafta " + hsYuzde(h.y) : "", typeof h.s === "number" ? "5 saat " + hsYuzde(h.s) : "", hsKredi(h) ? "Kalan " + hsKredi(h) : "", h.z ? "Ölçüm " + kulSaat(h.z, Date.now() - h.z > 864e5) : ""].filter(Boolean).join("\n");
+  const ipucu = [h.a, HS_AD[h.d] || "", typeof h.y === "number" ? "Hafta " + hsYuzde(h.y) : "", typeof h.s === "number" ? "5 saat " + hsYuzde(h.s) : "", typeof h.g === "number" ? "Günlük " + (h.gt ? "~" : "") + hsYuzde(h.g) + (h.gt ? " (tahmin)" : "") : "", hsKredi(h) ? "Kalan " + hsKredi(h) : "", h.z ? "Ölçüm " + kulSaat(h.z, Date.now() - h.z > 864e5) : ""].filter(Boolean).join("\n");
   return `<button class="hs-satir${hsEski(h) ? " eski" : ""}" data-e="hesaplar" data-i="${i}" title="${esc(ipucu)}"><i class="hs-n ${hsDurumSinif(h)}"></i><span>${esc(h.a)}</span>${ana}${ikinci}</button>`;
 }
 function hsCiz() {
@@ -611,13 +612,14 @@ function hsCiz() {
   document.documentElement.classList.toggle("hs-var", l.length > 0);
 }
 // Çekmece: hesap başına ölçer çubukları (Hafta, 5 saat), kalan kredi, sorunlu durum; sıfırlanma ve ölçüm saati küçük
-const hsCubuk = (ad, v, sifir) => `<div class="hs-olc ${hsEsik(v)}"><span>${ad}</span><i style="--y:${Math.max(0, Math.min(100, v))}%"></i><b>${hsYuzde(v)}</b>${sifir ? `<small title="Sıfırlanma">${ik("gecmis")}${esc(hsSaat(sifir))}</small>` : "<small></small>"}</div>`;
+const hsCubuk = (ad, v, sifir) => `<div class="hs-olc ${hsEsik(v)}"><span>${ad}</span><i style="--y:${typeof v === "number" ? Math.max(0, Math.min(100, v)) : 0}%"></i><b>${hsYuzde(v)}</b>${sifir ? `<small title="Sıfırlanma">${ik("gecmis")}${esc(hsSaat(sifir))}</small>` : "<small></small>"}</div>`;
 function hesaplarHtml() {
   const l = hsVeri();
   const kartlar = l.map((h) => {
     const tur = h.t && !String(h.a).toLocaleLowerCase("tr").includes(String(h.t).toLocaleLowerCase("tr")) ? `<span class="hs-tur">${esc(h.t)}</span>` : "";
     const durum = h.d !== "hazir" ? `<span class="hs-durum ${hsDurumSinif(h)}">${esc(HS_AD[h.d] || h.d)}${h.lb ? " · " + esc(hsSaat(h.lb)) : ""}</span>` : "";
-    const olc = [typeof h.y === "number" ? hsCubuk("Hafta", h.y, h.yr) : "", typeof h.s === "number" ? hsCubuk("5 saat", h.s, h.sr) : ""].join("");
+    const abonelik = ["Claude", "Codex"].includes(h.t);
+    const olc = [typeof h.y === "number" ? hsCubuk("Hafta", h.y, h.yr) : abonelik && h.d !== "kapali" ? hsCubuk("Hafta", null) : "", typeof h.s === "number" ? hsCubuk("5 saat", h.s, h.sr) : abonelik && h.d !== "kapali" ? hsCubuk("5 saat", null) : "", typeof h.g === "number" ? hsCubuk(h.gt ? "Gün ~" : "Gün", h.g, h.gr) : ""].join("");
     const kredi = hsKredi(h) ? `<div class="hs-olc"><span>Kalan</span><b class="hs-kredi">${esc(hsKredi(h))}</b></div>` : "";
     const bosOlc = !olc && !kredi && !durum ? `<div class="hs-olc"><span>Limit</span><b>—</b></div>` : "";
     const zmn = h.z ? `<small class="hs-z${hsEski(h) ? " eski" : ""}" title="Ölçüm">${ik("olcer")}${esc(hsSaat(h.z))}</small>` : "";
