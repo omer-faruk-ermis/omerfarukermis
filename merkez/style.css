@@ -795,6 +795,51 @@ html.vv #tostlar { bottom: auto; top: calc(var(--vvt, 0px) + var(--vvh, 100vh) -
   .yan .kul:not(.kul-sari):not(.kul-kirmizi) b { color: var(--yazi2); }
 }
 
+/* Hesap listesi (2026-12-13): telefonda Claude %NN → çekmece; geniş ekranda sol menü altında satırlar (Claude düğmesinin yerine).
+   Tek renk; sarı/kırmızı yalnız eşikte (≥80 / ≥95) ya da sorunlu durumda. Durum noktası: dolu = hazır, boş halka = kapalı */
+.hs-yan { display: none; }
+.hs-n { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--soluk); flex: none; }
+.hs-n.sari { background: var(--sari); }
+.hs-n.kirmizi { background: var(--kirmizi); }
+.hs-n.bos { background: none; box-shadow: inset 0 0 0 1.5px var(--soluk); }
+.hs-satir .hs-sari { color: var(--sari); }
+.hs-satir .hs-kirmizi { color: var(--kirmizi); }
+@media (min-width: 760px) {
+  html.hs-var .yan .kul { display: none; }
+  .hs-yan:not([hidden]) { display: flex; flex-direction: column; gap: 1px; padding: 6px 0 4px; }
+  .hs-yan h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; padding: 0 10px; font: 700 12.5px/1 var(--f); color: var(--yazi2); }
+  .hs-yan h3 .ik { width: 16px; height: 16px; color: var(--soluk); }
+  .hs-satir { display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 10px 0 14px; border-radius: 8px; width: 100%; text-align: left; font-size: 13px; color: var(--yazi2); font-variant-numeric: tabular-nums; }
+  .hs-satir span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hs-satir b { font-weight: 650; color: var(--yazi); }
+  .hs-satir small { min-width: 30px; text-align: right; font-size: 12px; color: var(--soluk); }
+  .hs-satir.eski b, .hs-satir.eski small { opacity: 0.55; }
+  @media (hover: hover) { .hs-satir:hover { background: var(--yuzey); } }
+}
+.hs-liste { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.hs-kart { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--cizgi); border-radius: var(--r); background: var(--yuzey); }
+.hs-bas { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 15px; }
+.hs-bas b { font-weight: 700; }
+.hs-tur { font-size: 12.5px; color: var(--soluk); }
+.hs-durum { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--cizgi2); font-size: 12px; font-weight: 600; color: var(--yazi2); }
+.hs-durum.sari { color: var(--sari); border-color: color-mix(in srgb, var(--sari) 55%, transparent); }
+.hs-durum.kirmizi { color: var(--kirmizi); border-color: color-mix(in srgb, var(--kirmizi) 55%, transparent); }
+.hs-z { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--soluk); font-variant-numeric: tabular-nums; }
+.hs-z .ik { width: 13px; height: 13px; }
+.hs-z.eski { color: var(--sari); }
+.hs-olc { display: grid; grid-template-columns: 52px 1fr 46px 96px; align-items: center; gap: 10px; font-size: 13px; color: var(--soluk); font-variant-numeric: tabular-nums; }
+.hs-olc > i { height: 6px; border-radius: 3px; background: var(--yuzey2); position: relative; overflow: hidden; }
+.hs-olc > i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--y); border-radius: 3px; background: var(--yazi2); }
+.hs-olc.hs-sari > i::after { background: var(--sari); }
+.hs-olc.hs-kirmizi > i::after { background: var(--kirmizi); }
+.hs-olc b { text-align: right; font-weight: 700; color: var(--yazi); }
+.hs-olc.hs-sari b { color: var(--sari); }
+.hs-olc.hs-kirmizi b { color: var(--kirmizi); }
+.hs-olc > span { color: var(--yazi2); font-weight: 600; }
+.hs-olc small { justify-self: end; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; }
+.hs-olc small .ik { width: 13px; height: 13px; }
+.hs-olc .hs-kredi { grid-column: 2 / 4; text-align: left; }
+
 /* Sponsorluk (2026-12-09): referans kartı = kapak; çekmecede büyük Türkçe hook; senaryo satırı + bağlı referans küçük kapakları */
 .sp-ust { display: flex; align-items: flex-end; gap: 6px; }
 .sp-ust .sekmeler { flex: 1; min-width: 0; }

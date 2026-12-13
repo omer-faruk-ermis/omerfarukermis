@@ -464,6 +464,7 @@ function iskelet() {
     <button class="stok" data-e="sayac" id="stok" title="Kanal başına toplam"></button>
     <div class="yan-alt">
       <button class="yan-btn kul" data-e="kullanim" data-kul></button>
+      <div class="hs-yan" data-hs hidden></div>
       <button class="yan-btn" data-e="gecmis">${ik("gecmis")}<span>Geçmiş</span><i class="say-rozet komut-say"></i></button>
       <span id="nabiz" class="baglanti"></span>
       <button class="yan-btn" data-e="cikis">${ik("cikis")}<span>Çıkış</span></button>
@@ -572,7 +573,59 @@ function kulCiz() {
     el.classList.toggle("kul-sari", h >= 80 && h < 95);
     el.classList.toggle("kul-kirmizi", h >= 95);
   }
+  hsCiz();
 }
+
+// Hesap listesi (kullanıcı 2026-12-13: "Telefonda da hesap listesi göster"): durum.hs = [{ a ad, t tür, d durum, y / yr haftalık %
+// + sıfırlanma ms, s / sr 5 saat, lb limit bitişi, b / bb kalan kredi, z ölçüm ms }]. Salt okunur; anahtar/e-posta hiç gelmez.
+// Telefonda üst çubuktaki Claude %NN dokununca çekmece; geniş ekranda sol menü altında satırlar. Renk yalnız eşikte / sorunlu durumda.
+const HS_AD = { hazir: "Hazır", giris: "Giriş gerekli", limit: "Limitte", kapali: "Kapalı", "anahtar-yok": "Anahtar yok", hata: "Hata", bilinmiyor: "—", "kredi-bitti": "Kredi bitti", "ucretli-kapali": "Ücretli kapalı", tavan: "Tavan doldu" };
+const hsVeri = () => (Array.isArray(S.durum?.hs) ? S.durum.hs : []);
+const hsEsik = (v) => (typeof v === "number" ? (v >= 95 ? "hs-kirmizi" : v >= 80 ? "hs-sari" : "") : "");
+const hsDurumSinif = (h) => {
+  const m = Math.max(typeof h.y === "number" ? h.y : -1, typeof h.s === "number" ? h.s : -1);
+  if (["limit", "hata", "kredi-bitti"].includes(h.d) || m >= 95) return "kirmizi";
+  if (["giris", "anahtar-yok", "tavan"].includes(h.d) || m >= 80) return "sari";
+  if (h.d !== "hazir") return "bos";
+  return "";
+};
+const hsKredi = (h) => (typeof h.b === "number" ? (h.bb && h.bb !== "USD" ? h.b + " " + h.bb : "$" + h.b) : "");
+const hsYuzde = (v) => (typeof v === "number" ? "%" + v : "—");
+// Kısa saat: bugün/24 sa içinde yalnız saat, değilse "17 Ara 09:47"
+const hsSaat = (ms) => { const d = new Date(ms); const sa = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); return Math.abs(ms - Date.now()) < 864e5 && d.getDate() === new Date().getDate() ? sa : d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + " " + sa; };
+const hsEski = (h) => h.z && Date.now() - h.z > 36e5;
+// Sol menü satırı: nokta + ad + haftalık (yoksa kredi / durum) + 5 saat
+function hsSatir(h, i) {
+  const ana = typeof h.y === "number" ? `<b class="${hsEsik(h.y)}">${hsYuzde(h.y)}</b>` : hsKredi(h) ? `<b>${esc(hsKredi(h))}</b>` : `<b>${h.d === "hazir" ? "—" : esc(HS_AD[h.d] || "—")}</b>`;
+  const ikinci = typeof h.s === "number" ? `<small class="${hsEsik(h.s)}" title="5 saat">${hsYuzde(h.s)}</small>` : "";
+  const ipucu = [h.a, HS_AD[h.d] || "", typeof h.y === "number" ? "Hafta " + hsYuzde(h.y) : "", typeof h.s === "number" ? "5 saat " + hsYuzde(h.s) : "", hsKredi(h) ? "Kalan " + hsKredi(h) : "", h.z ? "Ölçüm " + kulSaat(h.z, Date.now() - h.z > 864e5) : ""].filter(Boolean).join("\n");
+  return `<button class="hs-satir${hsEski(h) ? " eski" : ""}" data-e="hesaplar" data-i="${i}" title="${esc(ipucu)}"><i class="hs-n ${hsDurumSinif(h)}"></i><span>${esc(h.a)}</span>${ana}${ikinci}</button>`;
+}
+function hsCiz() {
+  const l = hsVeri();
+  const html = l.length ? `<h3>${ik("olcer")}Hesaplar</h3>` + l.map(hsSatir).join("") : "";
+  for (const el of $$("[data-hs]")) {
+    if (el.dataset.son !== html) { el.innerHTML = html; el.dataset.son = html; }
+    el.hidden = !l.length;
+  }
+  document.documentElement.classList.toggle("hs-var", l.length > 0);
+}
+// Çekmece: hesap başına ölçer çubukları (Hafta, 5 saat), kalan kredi, sorunlu durum; sıfırlanma ve ölçüm saati küçük
+const hsCubuk = (ad, v, sifir) => `<div class="hs-olc ${hsEsik(v)}"><span>${ad}</span><i style="--y:${Math.max(0, Math.min(100, v))}%"></i><b>${hsYuzde(v)}</b>${sifir ? `<small title="Sıfırlanma">${ik("gecmis")}${esc(hsSaat(sifir))}</small>` : "<small></small>"}</div>`;
+function hesaplarHtml() {
+  const l = hsVeri();
+  const kartlar = l.map((h) => {
+    const tur = h.t && !String(h.a).toLocaleLowerCase("tr").includes(String(h.t).toLocaleLowerCase("tr")) ? `<span class="hs-tur">${esc(h.t)}</span>` : "";
+    const durum = h.d !== "hazir" ? `<span class="hs-durum ${hsDurumSinif(h)}">${esc(HS_AD[h.d] || h.d)}${h.lb ? " · " + esc(hsSaat(h.lb)) : ""}</span>` : "";
+    const olc = [typeof h.y === "number" ? hsCubuk("Hafta", h.y, h.yr) : "", typeof h.s === "number" ? hsCubuk("5 saat", h.s, h.sr) : ""].join("");
+    const kredi = hsKredi(h) ? `<div class="hs-olc"><span>Kalan</span><b class="hs-kredi">${esc(hsKredi(h))}</b></div>` : "";
+    const bosOlc = !olc && !kredi && !durum ? `<div class="hs-olc"><span>Limit</span><b>—</b></div>` : "";
+    const zmn = h.z ? `<small class="hs-z${hsEski(h) ? " eski" : ""}" title="Ölçüm">${ik("olcer")}${esc(hsSaat(h.z))}</small>` : "";
+    return `<div class="hs-kart"><div class="hs-bas"><i class="hs-n ${hsDurumSinif(h)}"></i><b>${esc(h.a)}</b>${tur}${durum}${zmn}</div>${olc}${kredi}${bosOlc}</div>`;
+  }).join("");
+  return cekmeceBas(ik("olcer") + "Hesaplar") + `<div class="hs-liste">${kartlar || bos("olcer", "Hesap yok")}</div>`;
+}
+const hesaplarAc = () => cekmeceAc(hesaplarHtml(), () => { const ic = $("#cekmece .cekmece-ic"); const h = hesaplarHtml(); if (ic && ic.dataset.son !== h) { ic.innerHTML = h; ic.dataset.son = h; } }, "hs-cekmece");
 
 // Başlık + bağlantı + toplam (seçili kanal ya da hepsi için video / foto / metin)
 function ustCiz() {
@@ -2206,7 +2259,8 @@ document.addEventListener("click", async (e) => {
     if (a === "kurgu-sec") return stilSec(ds.vk);
     if (a === "metin-ac") return metinAc(ds.yol);
     if (a === "gecmis") return gecmisAc();
-    if (a === "kullanim") { const c = kulVeri(); return tost(ik("olcer") + "Claude haftalık " + kulDeger(c), false, kulDetay(c)); }
+    if (a === "hesaplar") return hesaplarAc();
+    if (a === "kullanim") { if (hsVeri().length) return hesaplarAc(); const c = kulVeri(); return tost(ik("olcer") + "Claude haftalık " + kulDeger(c), false, kulDetay(c)); }
     if (a === "cikis") { oturum.sil(); return location.reload(); }
     if (a === "oynat") {
       // Başlık: aday kartındaki ad ya da çekmecenin başlığı; oran: kapaktan ölçülen ya da içerik türünden (meta gelince düzelir)
