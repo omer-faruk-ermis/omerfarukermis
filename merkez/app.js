@@ -941,6 +941,10 @@ const orgSinif = (m) => (m ? hsDurumSinif({ d: m.d === "web" ? "hazir" : m.d, y:
 const orgMk = (m) => (m ? m.mk || markaAnahtar({ grup: m.g, id: m.i, ad: m.a }) : "notr");
 const orgLogo = (m) => `<span class="org-lg" style="--fc:var(--marka-${orgMk(m)})">${markaLogo(orgMk(m), m?.a || "")}</span>`;
 const orgDur = { hazir: "yesil", web: "", limit: "kirmizi", giris: "sari", "kurulu-degil": "gri", kapali: "gri", hata: "kirmizi", "kredi-bitti": "kirmizi" };
+// Efor rozeti (2026-12-13, salt okunur): rolün şu an otomatik seçilen eforu (durum.org.r[].e) — L/M/H/X tonu
+const EF_K = { low: "L", medium: "M", high: "H", xhigh: "X", max: "X+" };
+const EF_A = { low: "Düşük", medium: "Orta", high: "Yüksek", xhigh: "Çok yüksek", max: "En yüksek" };
+const efRoz = (e) => (EF_K[e] ? `<em class="ef-roz ef-${e}" title="Efor: ${EF_A[e]}">${EF_K[e]}</em>` : "");
 function orgOlc(m) {
   const l = m?.l || {};
   if (l.b) return `<small class="org-b">${esc(l.b)}</small>`;
@@ -960,7 +964,7 @@ function sistemCiz() {
   if (f === "org") {
     const o = S.durum.org;
     if (!o) gov = bos("kumsaat", "Merkez güncellemesi bekleniyor");
-    else gov = Object.entries(ORG_K).map(([k, ad]) => { const rl = o.r.filter((r) => r.k === k); if (!rl.length) return ""; return `<h2 class="grup-bas">${ad}</h2><div class="liste">${rl.map((r) => { const sec = r.yerel ?? r.s ?? 0; const d = String((r.c || [])[sec] || r.d).split("|")[0]; const m = orgM(d); return `<button class="satir ince org-satir" style="--fc:var(--marka-${orgMk(m)})" data-e="org-rol" data-id="${esc(r.i)}"><span class="dik">${orgLogo(m)}<i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(r.a)}</b><small>${esc(orgMAd(d))}${r.n > 1 ? " · +" + (r.n - 1) : ""}</small></span>${r.y ? `<i class="cal">${r.y}</i>` : ""}${orgOlc(m)}</button>`; }).join("")}</div>`; }).join("") + `<button class="btn" data-e="hesaplar">${ik("olcer")}Hesaplar</button>`;
+    else gov = Object.entries(ORG_K).map(([k, ad]) => { const rl = o.r.filter((r) => r.k === k); if (!rl.length) return ""; return `<h2 class="grup-bas">${ad}</h2><div class="liste">${rl.map((r) => { const sec = r.yerel ?? r.s ?? 0; const d = String((r.c || [])[sec] || r.d).split("|")[0]; const m = orgM(d); return `<button class="satir ince org-satir" style="--fc:var(--marka-${orgMk(m)})" data-e="org-rol" data-id="${esc(r.i)}"><span class="dik">${orgLogo(m)}<i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(r.a)}</b><small>${esc(orgMAd(d))}${sec === (r.s ?? 0) ? efRoz(r.e) : ""}${r.n > 1 ? " · +" + (r.n - 1) : ""}</small></span>${r.y ? `<i class="cal">${r.y}</i>` : ""}${orgOlc(m)}</button>`; }).join("")}</div>`; }).join("") + `<button class="btn" data-e="hesaplar">${ik("olcer")}Hesaplar</button>`;
   } else if (f === "disk") {
     const d = S.durum.dk;
     const sat = (x, i) => `<div class="satir ince"><span class="dik">${i + 1}</span><span class="gov"><b>${esc(x.a)}</b>${x.p ? `<small>${esc(x.p)}</small>` : ""}</span><small class="mono">${x.b} GB</small></div>`;

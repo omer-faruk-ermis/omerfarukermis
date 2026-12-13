@@ -892,3 +892,10 @@ dl.sp-oz dd { white-space: pre-line; overflow-wrap: anywhere; }
 .org-satir .dik, .org-aday .dik { position: relative; }
 .org-satir .dik .hs-n, .org-aday .dik .hs-n { position: absolute; right: -3px; bottom: -2px; width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--kart, var(--zemin, #fff)); }
 .org-c i { background: linear-gradient(90deg, var(--fc, var(--soluk)) var(--y), var(--cizgi2) var(--y)); }
+
+/* Efor rozeti (2026-12-13): L/M/H/X tonu; marka rengine dokunmaz */
+.ef-roz { --ef: #8a93a0; display: inline-flex; align-items: center; justify-content: center; min-width: 15px; height: 15px; padding: 0 3px; margin-left: 5px; border-radius: 4px; font: 700 9.5px/1 ui-monospace, Consolas, monospace; font-style: normal; vertical-align: 1px; background: color-mix(in srgb, var(--ef) 20%, transparent); color: var(--ef); }
+.ef-roz.ef-low { --ef: #2fae66; }
+.ef-roz.ef-medium { --ef: #4a7fe0; }
+.ef-roz.ef-high { --ef: #d98a1c; }
+.ef-roz.ef-xhigh, .ef-roz.ef-max { --ef: #e0483f; }
