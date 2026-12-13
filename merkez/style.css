@@ -881,3 +881,14 @@ dl.sp-oz dd { white-space: pre-line; overflow-wrap: anywhere; }
 .org-aday:disabled { cursor: default; }
 .org-aday.secili b { color: var(--yazi); }
 .org-satir .cal { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--yesil); color: #fff; display: inline-grid; place-items: center; font-size: 11px; font-weight: 600; margin-right: 4px; }
+/* Model markası (2026-12-13): renk + resmî logo — Merkez organizasyon.css :root ile aynı değerler */
+:root { --marka-claude: #d97757; --marka-openai: #10a37f; --marka-gemini: #4285f4; --marka-elevenlabs: var(--yazi); --marka-notegpt: #2e7cf6; --marka-flow: #7b8cff; --marka-anijam: #f2c200; --marka-yerel: #8a8f98; --marka-notr: var(--soluk); --marka-sen: var(--yazi2); }
+.marka-logo { width: 15px; height: 15px; flex: none; display: inline-block; }
+.marka-logo.resim { border-radius: 3px; object-fit: contain; }
+.marka-logo.harf { display: inline-grid; place-items: center; border-radius: 4px; background: var(--soluk); color: var(--zemin, #fff); font-size: 9px; font-weight: 700; }
+.org-lg { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--fc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--fc) 35%, transparent); }
+.org-satir, .org-aday { position: relative; }
+.org-satir::before, .org-aday::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--fc); }
+.org-satir .dik, .org-aday .dik { position: relative; }
+.org-satir .dik .hs-n, .org-aday .dik .hs-n { position: absolute; right: -3px; bottom: -2px; width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--kart, var(--zemin, #fff)); }
+.org-c i { background: linear-gradient(90deg, var(--fc, var(--soluk)) var(--y), var(--cizgi2) var(--y)); }

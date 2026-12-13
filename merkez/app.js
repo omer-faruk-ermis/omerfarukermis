@@ -2,6 +2,7 @@
 // içerik kartları köprünün Drive "Merkez" klasöründeki durum.json dosyasından okunur, komutlar köprüde sıraya girer, Merkez işler.
 // Birim = içerik (parçalar + platform durumları). Bölümler: Yapılacak · Onay · Depo (yayına hazır) · Kurgu. Geçmiş yok.
 // Medya Drive bağlantılarıyla gösterilir (video: Drive önizleme iframe, görsel: Drive küçük resmi).
+import { markaLogo, markaAnahtar } from "./marka.js"; // marka rengi + resmî logo (Merkez public/marka.js ile aynı dosya)
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -936,6 +937,9 @@ const ORG_K = { sohbet: "Sohbet", yonetim: "Yönetim", calisan: "Çalışanlar",
 const orgM = (id) => (S.durum?.org?.m || []).find((m) => m.i === id);
 const orgMAd = (id) => { const m = orgM(String(id).split("|")[0]); return m ? (m.g === "claude" ? "Claude · " + m.t : m.a + (m.t && m.g !== "servis" ? " · " + m.t : "")) : String(id).split("|")[0]; };
 const orgSinif = (m) => (m ? hsDurumSinif({ d: m.d === "web" ? "hazir" : m.d, y: m.l?.h, s: m.l?.s, g: m.l?.g }) : "bos");
+// Model markası (2026-12-13: "her llm/servis kendi logosunun renginde, gerçek logolar … telefonda/panelde de aynı")
+const orgMk = (m) => (m ? m.mk || markaAnahtar({ grup: m.g, id: m.i, ad: m.a }) : "notr");
+const orgLogo = (m) => `<span class="org-lg" style="--fc:var(--marka-${orgMk(m)})">${markaLogo(orgMk(m), m?.a || "")}</span>`;
 const orgDur = { hazir: "yesil", web: "", limit: "kirmizi", giris: "sari", "kurulu-degil": "gri", kapali: "gri", hata: "kirmizi", "kredi-bitti": "kirmizi" };
 function orgOlc(m) {
   const l = m?.l || {};
@@ -947,7 +951,7 @@ function orgRolAc(id) {
   const r = (S.durum.org?.r || []).find((x) => x.i === id);
   if (!r) return;
   const secili = r.yerel ?? r.s ?? 0;
-  cekmeceAc(`${cekmeceBas(esc(r.a))}<div class="liste">${(r.c || []).map((c, i) => { const p = String(c).split("|"); const m = orgM(p[0]); return `<button class="satir ince org-aday${i === secili ? " secili" : ""}" data-e="org-one" data-rol="${esc(r.i)}" data-s="${i}" data-ad="${esc(r.a + ": " + orgMAd(c))}" ${i === 0 ? "disabled" : ""}><span class="dik"><i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(orgMAd(c))}</b>${p[1] ? `<small>${esc(p.slice(1).join(" · "))}</small>` : ""}</span>${i === secili ? '<small class="yesil">Şu an</small>' : i === 0 ? "" : `<small>${ik("yukari")}Öne al</small>`}</button>`; }).join("")}</div>`);
+  cekmeceAc(`${cekmeceBas(esc(r.a))}<div class="liste">${(r.c || []).map((c, i) => { const p = String(c).split("|"); const m = orgM(p[0]); return `<button class="satir ince org-aday${i === secili ? " secili" : ""}" style="--fc:var(--marka-${orgMk(m)})" data-e="org-one" data-rol="${esc(r.i)}" data-s="${i}" data-ad="${esc(r.a + ": " + orgMAd(c))}" ${i === 0 ? "disabled" : ""}><span class="dik">${orgLogo(m)}<i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(orgMAd(c))}</b>${p[1] ? `<small>${esc(p.slice(1).join(" · "))}</small>` : ""}</span>${i === secili ? '<small class="yesil">Şu an</small>' : i === 0 ? "" : `<small>${ik("yukari")}Öne al</small>`}</button>`; }).join("")}</div>`);
 }
 function sistemCiz() {
   const f = S.filtre.sistem || "org";
@@ -956,7 +960,7 @@ function sistemCiz() {
   if (f === "org") {
     const o = S.durum.org;
     if (!o) gov = bos("kumsaat", "Merkez güncellemesi bekleniyor");
-    else gov = Object.entries(ORG_K).map(([k, ad]) => { const rl = o.r.filter((r) => r.k === k); if (!rl.length) return ""; return `<h2 class="grup-bas">${ad}</h2><div class="liste">${rl.map((r) => { const sec = r.yerel ?? r.s ?? 0; const d = String((r.c || [])[sec] || r.d).split("|")[0]; const m = orgM(d); return `<button class="satir ince org-satir" data-e="org-rol" data-id="${esc(r.i)}"><span class="dik"><i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(r.a)}</b><small>${esc(orgMAd(d))}${r.n > 1 ? " · +" + (r.n - 1) : ""}</small></span>${r.y ? `<i class="cal">${r.y}</i>` : ""}${orgOlc(m)}</button>`; }).join("")}</div>`; }).join("") + `<button class="btn" data-e="hesaplar">${ik("olcer")}Hesaplar</button>`;
+    else gov = Object.entries(ORG_K).map(([k, ad]) => { const rl = o.r.filter((r) => r.k === k); if (!rl.length) return ""; return `<h2 class="grup-bas">${ad}</h2><div class="liste">${rl.map((r) => { const sec = r.yerel ?? r.s ?? 0; const d = String((r.c || [])[sec] || r.d).split("|")[0]; const m = orgM(d); return `<button class="satir ince org-satir" style="--fc:var(--marka-${orgMk(m)})" data-e="org-rol" data-id="${esc(r.i)}"><span class="dik">${orgLogo(m)}<i class="hs-n ${orgSinif(m)}"></i></span><span class="gov"><b>${esc(r.a)}</b><small>${esc(orgMAd(d))}${r.n > 1 ? " · +" + (r.n - 1) : ""}</small></span>${r.y ? `<i class="cal">${r.y}</i>` : ""}${orgOlc(m)}</button>`; }).join("")}</div>`; }).join("") + `<button class="btn" data-e="hesaplar">${ik("olcer")}Hesaplar</button>`;
   } else if (f === "disk") {
     const d = S.durum.dk;
     const sat = (x, i) => `<div class="satir ince"><span class="dik">${i + 1}</span><span class="gov"><b>${esc(x.a)}</b>${x.p ? `<small>${esc(x.p)}</small>` : ""}</span><small class="mono">${x.b} GB</small></div>`;
